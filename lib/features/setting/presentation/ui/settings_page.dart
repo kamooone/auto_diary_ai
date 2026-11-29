@@ -154,17 +154,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
               child: Column(
                 children: [
                   SettingsRow(
-                    icon: Icons.timeline,
-                    title: "行動履歴を記録する",
-                    subtitle: "オンの間だけ、位置情報と行動を記録します",
-                    trailing: Switch(
-                      value: recording.isEnabled,
-                      onChanged: _setEnabled,
-                    ),
-                    onTap: () => _setEnabled(!recording.isEnabled),
-                  ),
-                  const RowDivider(),
-                  SettingsRow(
                     icon: Icons.location_on_outlined,
                     title: "位置情報を許可する",
                     subtitle: "行動履歴の記録に必要です",
@@ -173,6 +162,17 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                       onChanged: _setLocation,
                     ),
                     onTap: () => _setLocation(!recording.isLocationGranted),
+                  ),
+                  const RowDivider(),
+                  SettingsRow(
+                    icon: Icons.timeline,
+                    title: "行動履歴を記録する",
+                    subtitle: "オンの間だけ、位置情報と行動を記録します",
+                    trailing: Switch(
+                      value: recording.isEnabled,
+                      onChanged: _setEnabled,
+                    ),
+                    onTap: () => _setEnabled(!recording.isEnabled),
                   ),
                   const RowDivider(),
                   SettingsRow(
