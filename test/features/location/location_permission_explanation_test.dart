@@ -29,7 +29,8 @@ void main() {
     expect(find.textContaining('AIに日記を書いてもらう」ときの材料'), findsOneWidget);
     expect(find.textContaining('選ばなければ、送りません'), findsOneWidget);
     expect(find.textContaining('いつでもオフにできます'), findsOneWidget);
-    expect(find.textContaining('記録をオンにします'), findsOneWidget);
+    expect(find.textContaining('「アプリの使用時のみ」を選ぶと'), findsOneWidget);
+    expect(find.textContaining('「今回のみ」を選んでください'), findsOneWidget);
   });
 
   testWidgets('「同意して続ける」を押すと true(このあと、OSの許可のダイアログを出す)', (tester) async {

@@ -10,6 +10,7 @@ import '../../../../common/constants/map_constants.dart';
 import '../../../../core/app_info/install_date_provider.dart';
 import '../../../location/application/providers/location_providers.dart';
 import '../../../location/presentation/ui/location_permission_explanation.dart';
+import '../../../location/presentation/ui/recording_start_explanation.dart';
 import '../../../setting/presentation/providers/recording_settings_provider.dart';
 import '../../../location/domain/entities/timeline_item.dart';
 import '../../../location/presentation/ui/activity_permission_explanation.dart';
@@ -111,8 +112,9 @@ class _MapPageState extends ConsumerState<MapPage> {
 
       // 許可のダイアログを、順に出す(それぞれ、利用者が答えるまで待つ)
       //   1. 位置情報(先に、バックグラウンドで取得することなどを説明する)
-      //   2. 身体活動(位置情報を許可した人だけ。先に、何のためかを説明する)
-      // 1の説明に同意して許可した初回は、行動履歴の記録もオンにする(説明で、そう伝えている)
+      //   2. 1の説明に同意して許可した初回は、行動履歴の記録をオンにするかを、別に尋ねる
+      //      (オンにするときは、身体活動の説明と許可も、続けて尋ねる)
+      //   3. 1の確認がなかったとき(すでに許可していたとき)は、身体活動だけを尋ねる
       var consented = false;
       final granted = await vm.requestLocationPermission(
         explain: () async {
@@ -124,15 +126,19 @@ class _MapPageState extends ConsumerState<MapPage> {
       if (!mounted) return;
 
       if (granted && consented) {
-        // 記録をオンにする中で、身体活動の説明と許可も尋ねる(設定でオンにしたときと同じ)
-        await ref
-            .read(recordingSettingsProvider.notifier)
-            .setEnabled(
-              true,
-              explainActivity: () async =>
-                  mounted && await showActivityPermissionExplanation(context),
-            );
+        final startRecording = await showRecordingStartConfirmation(context);
         if (!mounted) return;
+
+        if (startRecording) {
+          await ref
+              .read(recordingSettingsProvider.notifier)
+              .setEnabled(
+                true,
+                explainActivity: () async =>
+                    mounted && await showActivityPermissionExplanation(context),
+              );
+          if (!mounted) return;
+        }
       } else if (granted) {
         await vm.askActivityPermissionOnce(
           explain: () => showActivityPermissionExplanation(context),
