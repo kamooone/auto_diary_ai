@@ -13,6 +13,7 @@ import '../../../ai/presentation/widgets/ai_select_card.dart';
 import '../../../inquiry/application/providers/inquiry_providers.dart';
 import '../../../plan/application/providers/plan_provider.dart';
 import '../../../plan/domain/entities/plan_availability.dart';
+import '../../../location/application/providers/location_providers.dart';
 import '../../../location/data/services/activity_recording_service.dart';
 import '../../../location/presentation/ui/activity_permission_explanation.dart';
 import '../../../location/presentation/ui/location_permission_explanation.dart';
@@ -281,10 +282,48 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
         );
 
     if (!succeeded) {
+      // OSが許可を尋ねてくれない状態なら、端末の設定で許可する案内を出す
+      if (enabled &&
+          mounted &&
+          await ref
+              .read(gpsLocationDataSourceProvider)
+              .isPermissionDeniedForever()) {
+        await _showLocationSettingsGuide();
+        return;
+      }
+
       messenger.showSnackBar(
         const SnackBar(content: Text("記録を開始できませんでした。位置情報を許可してください")),
       );
     }
+  }
+
+  // 位置情報の許可を、端末の設定でしてもらう案内
+  Future<void> _showLocationSettingsGuide() async {
+    final open = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        scrollable: true,
+        title: const Text("端末の設定で許可してください"),
+        content: const Text(
+          "位置情報が許可されていないため、記録を始められません。"
+          "端末の設定から、「権限」→「位置情報」を開き、「アプリの使用時のみ」を選んでください。\n\n"
+          "「アプリの使用時のみ」を選ぶと、アプリを閉じていても、記録を続けます。",
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text("閉じる"),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text("設定を開く"),
+          ),
+        ],
+      ),
+    );
+
+    if (open == true) await openActivitySettings();
   }
 
   // 身体活動の許可を、オン・オフする
