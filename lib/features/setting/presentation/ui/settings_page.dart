@@ -13,6 +13,7 @@ import '../../../ai/presentation/widgets/ai_select_card.dart';
 import '../../../inquiry/application/providers/inquiry_providers.dart';
 import '../../../plan/application/providers/plan_provider.dart';
 import '../../../plan/domain/entities/plan_availability.dart';
+import '../../../location/data/services/activity_recording_service.dart';
 import '../../../location/presentation/ui/activity_permission_explanation.dart';
 import '../../../location/presentation/ui/location_permission_explanation.dart';
 import '../../../privacy/presentation/ui/privacy_policy_page.dart';
@@ -163,6 +164,17 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   ),
                   const RowDivider(),
                   SettingsRow(
+                    icon: Icons.directions_walk,
+                    title: "移動手段を記録する(身体活動)",
+                    subtitle: "歩く・自転車・乗り物などの、移動の手段を記録します",
+                    trailing: Switch(
+                      value: recording.isActivityGranted,
+                      onChanged: _setActivity,
+                    ),
+                    onTap: () => _setActivity(!recording.isActivityGranted),
+                  ),
+                  const RowDivider(),
+                  SettingsRow(
                     icon: Icons.widgets_outlined,
                     title: "ホーム画面に、行動履歴の切り替えボタンを表示",
                     subtitle: recording.isWidgetPinned
@@ -273,6 +285,45 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
         const SnackBar(content: Text("記録を開始できませんでした。位置情報を許可してください")),
       );
     }
+  }
+
+  // 身体活動の許可を、オン・オフする
+  // オンにするときは、説明のあと、OSに尋ねる。OSが尋ねてくれないとき(「今後は表示しない」にした
+  // 場合など)と、オフにするときは、アプリからは切り替えられないので、端末の設定を開く案内を出す
+  Future<void> _setActivity(bool enabled) async {
+    if (enabled && await canAskActivityPermission()) {
+      if (!mounted || !await showActivityPermissionExplanation(context)) return;
+
+      await ref.read(recordingSettingsProvider.notifier).requestActivity();
+      return;
+    }
+
+    if (!mounted) return;
+
+    final open = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        scrollable: true,
+        title: const Text("端末の設定で切り替えます"),
+        content: Text(
+          enabled
+              ? "身体活動の許可は、端末の設定から、オンにしてください。「権限」→「身体活動」を、許可にします。"
+              : "身体活動の許可は、端末の設定から、オフにしてください。「権限」→「身体活動」を、許可しないにします。オフにしても、行動履歴は使えます。移動の手段は、移動の速さからの目安になります。",
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text("閉じる"),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text("設定を開く"),
+          ),
+        ],
+      ),
+    );
+
+    if (open == true) await openActivitySettings();
   }
 
   Future<void> _addWidget(RecordingSettingsState recording) async {

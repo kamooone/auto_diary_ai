@@ -29,6 +29,27 @@ Future<bool> canAskActivityPermission() async {
   }
 }
 
+/// 身体活動が許可されているか(Androidのみ。それ以外は false)
+Future<bool> hasActivityPermission() async {
+  if (!Platform.isAndroid) return false;
+
+  try {
+    return (await Permission.activityRecognition.status).isGranted;
+  } catch (e) {
+    debugPrint('身体活動の許可の状態を調べられませんでした: $e');
+    return false;
+  }
+}
+
+/// 端末の、このアプリの設定画面を開く(OSのダイアログが出ないときや、許可を外すときに使う)
+Future<void> openActivitySettings() async {
+  try {
+    await openAppSettings();
+  } catch (e) {
+    debugPrint('端末の設定画面を開けませんでした: $e');
+  }
+}
+
 /// 身体活動の許可を求める(Androidのみ。iOSは最初の取り込みのときにOSが尋ねる)
 Future<void> requestActivityPermission() async {
   if (!Platform.isAndroid) return;

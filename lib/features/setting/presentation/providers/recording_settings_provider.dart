@@ -9,6 +9,9 @@ class RecordingSettingsState {
   /// 行動履歴を記録しているかどうか
   final bool isEnabled;
 
+  /// 身体活動(移動手段の記録)が許可されているかどうか
+  final bool isActivityGranted;
+
   /// アプリからホーム画面へのウィジェットの追加を求められるかどうか
   final bool isWidgetPinSupported;
 
@@ -18,6 +21,7 @@ class RecordingSettingsState {
   const RecordingSettingsState({
     required this.isSupported,
     required this.isEnabled,
+    required this.isActivityGranted,
     required this.isWidgetPinSupported,
     required this.isWidgetPinned,
   });
@@ -41,6 +45,7 @@ class RecordingSettingsNotifier
     return RecordingSettingsState(
       isSupported: dataSource.isSupported,
       isEnabled: await dataSource.isEnabled(),
+      isActivityGranted: await hasActivityPermission(),
       isWidgetPinSupported: await dataSource.isWidgetPinSupported(),
       isWidgetPinned: await dataSource.isWidgetPinned(),
     );
@@ -87,5 +92,25 @@ class RecordingSettingsNotifier
   /// 求められなかった場合はfalseを返す
   Future<bool> requestPinWidget() {
     return ref.read(recordingStateDataSourceProvider).requestPinWidget();
+  }
+
+  /// 身体活動の許可を、OSに尋ねる(尋ねられるときだけ)。許可されたら true
+  ///
+  /// 記録がオンのときは、許可の直後から、移動手段の記録も始める
+  Future<bool> requestActivity() async {
+    if (!await canAskActivityPermission()) return false;
+
+    await requestActivityPermission();
+    final granted = await hasActivityPermission();
+
+    if (granted) {
+      final dataSource = ref.read(recordingStateDataSourceProvider);
+      if (await dataSource.isEnabled()) await dataSource.setEnabled(true);
+    }
+
+    ref.invalidateSelf();
+    await future;
+
+    return granted;
   }
 }
