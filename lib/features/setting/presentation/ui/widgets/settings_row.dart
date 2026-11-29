@@ -63,11 +63,7 @@ class SettingsRow extends StatelessWidget {
                   shape: BoxShape.circle,
                   color: AppColors.pink,
                 ),
-                child: Icon(
-                  icon,
-                  size: 20,
-                  color: AppColors.navy,
-                ),
+                child: Icon(icon, size: 20, color: AppColors.navy),
               ),
               const SizedBox(width: AppSizes.space12),
               Expanded(

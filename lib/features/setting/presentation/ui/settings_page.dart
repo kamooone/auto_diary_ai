@@ -165,6 +165,17 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   ),
                   const RowDivider(),
                   SettingsRow(
+                    icon: Icons.location_on_outlined,
+                    title: "位置情報を許可する",
+                    subtitle: "行動履歴の記録に必要です",
+                    trailing: Switch(
+                      value: recording.isLocationGranted,
+                      onChanged: _setLocation,
+                    ),
+                    onTap: () => _setLocation(!recording.isLocationGranted),
+                  ),
+                  const RowDivider(),
+                  SettingsRow(
                     icon: Icons.directions_walk,
                     title: "移動手段を記録する(身体活動)",
                     subtitle: "歩く・自転車・乗り物などの、移動の手段を記録します",
@@ -298,17 +309,50 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     }
   }
 
+  // 位置情報の許可を、オン・オフする
+  // オンにするときは、説明のあと、OSに尋ねる。OSが尋ねてくれないとき(「今後は表示しない」にした
+  // 場合など)と、オフにするときは、アプリからは切り替えられないので、端末の設定を開く案内を出す
+  Future<void> _setLocation(bool enabled) async {
+    final dataSource = ref.read(gpsLocationDataSourceProvider);
+
+    if (enabled && !await dataSource.isPermissionDeniedForever()) {
+      if (!mounted) return;
+
+      await ref
+          .read(recordingSettingsProvider.notifier)
+          .requestLocation(
+            explain: () async =>
+                mounted && await showLocationPermissionExplanation(context),
+          );
+
+      // 端末の位置情報の機能そのものがオフのときは、許可できない
+      if (mounted && !await dataSource.hasPermission()) {
+        if (await dataSource.isPermissionDeniedForever()) {
+          await _showLocationSettingsGuide(enabled: true);
+        }
+      }
+      return;
+    }
+
+    if (!mounted) return;
+    await _showLocationSettingsGuide(enabled: enabled);
+  }
+
   // 位置情報の許可を、端末の設定でしてもらう案内
-  Future<void> _showLocationSettingsGuide() async {
+  Future<void> _showLocationSettingsGuide({bool enabled = true}) async {
     final open = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         scrollable: true,
-        title: const Text("端末の設定で許可してください"),
-        content: const Text(
-          "位置情報が許可されていないため、記録を始められません。"
-          "端末の設定から、「権限」→「位置情報」を開き、「アプリの使用時のみ」を選んでください。\n\n"
-          "「アプリの使用時のみ」を選ぶと、アプリを閉じていても、記録を続けます。",
+        title: Text(enabled ? "端末の設定で許可してください" : "端末の設定で切り替えます"),
+        content: Text(
+          enabled
+              ? "位置情報が許可されていないため、記録を始められません。"
+                    "端末の設定から、「権限」→「位置情報」を開き、「アプリの使用時のみ」を選んでください。\n\n"
+                    "「アプリの使用時のみ」を選ぶと、アプリを閉じていても、記録を続けます。"
+              : "位置情報の許可は、端末の設定から、オフにしてください。"
+                    "「権限」→「位置情報」を、許可しないにします。"
+                    "オフにすると、行動履歴は記録できなくなります。",
         ),
         actions: [
           TextButton(

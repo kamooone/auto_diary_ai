@@ -9,6 +9,9 @@ class RecordingSettingsState {
   /// 行動履歴を記録しているかどうか
   final bool isEnabled;
 
+  /// 位置情報が許可されているかどうか
+  final bool isLocationGranted;
+
   /// 身体活動(移動手段の記録)が許可されているかどうか
   final bool isActivityGranted;
 
@@ -21,6 +24,7 @@ class RecordingSettingsState {
   const RecordingSettingsState({
     required this.isSupported,
     required this.isEnabled,
+    required this.isLocationGranted,
     required this.isActivityGranted,
     required this.isWidgetPinSupported,
     required this.isWidgetPinned,
@@ -45,6 +49,9 @@ class RecordingSettingsNotifier
     return RecordingSettingsState(
       isSupported: dataSource.isSupported,
       isEnabled: await dataSource.isEnabled(),
+      isLocationGranted: await ref
+          .read(gpsLocationDataSourceProvider)
+          .hasPermission(),
       isActivityGranted: await hasActivityPermission(),
       isWidgetPinSupported: await dataSource.isWidgetPinSupported(),
       isWidgetPinned: await dataSource.isWidgetPinned(),
@@ -92,6 +99,20 @@ class RecordingSettingsNotifier
   /// 求められなかった場合はfalseを返す
   Future<bool> requestPinWidget() {
     return ref.read(recordingStateDataSourceProvider).requestPinWidget();
+  }
+
+  /// 位置情報の許可を、OSに尋ねる。許可されたら true
+  ///
+  /// [explain]は、OSのダイアログの前の説明。「あとで」(false)なら、尋ねない
+  Future<bool> requestLocation({Future<bool> Function()? explain}) async {
+    final granted = await ref
+        .read(gpsLocationDataSourceProvider)
+        .requestPermission(explain: explain);
+
+    ref.invalidateSelf();
+    await future;
+
+    return granted;
   }
 
   /// 身体活動の許可を、OSに尋ねる(尋ねられるときだけ)。許可されたら true

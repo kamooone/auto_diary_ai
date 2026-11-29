@@ -17,11 +17,6 @@ class GpsLocationDataSource {
     }
   }
 
-  /// 許可を求める。まだ許可していなければ、OSのダイアログを出し、答えるまで待つ
-  ///
-  /// [explain]を渡すと、OSのダイアログを出す前(まだ許可しておらず、尋ねられるとき)に呼ぶ。
-  /// 何のために使うのかの説明を出して、同意なら true、「あとで」なら false を返す
-  /// (false のときは、OSのダイアログを出さず、許可されていない扱いにする)
   /// 位置情報の許可を、OSが尋ねてくれない状態かどうか(「今後は表示しない」にした場合など)
   /// この場合は、端末の設定から許可してもらうしかない
   Future<bool> isPermissionDeniedForever() async {
@@ -29,6 +24,11 @@ class GpsLocationDataSource {
         LocationPermission.deniedForever;
   }
 
+  /// 許可を求める。まだ許可していなければ、OSのダイアログを出し、答えるまで待つ
+  ///
+  /// [explain]を渡すと、OSのダイアログを出す前(まだ許可しておらず、尋ねられるとき)に呼ぶ。
+  /// 何のために使うのかの説明を出して、同意なら true、「あとで」なら false を返す
+  /// (false のときは、OSのダイアログを出さず、許可されていない扱いにする)
   Future<bool> requestPermission({Future<bool> Function()? explain}) async {
     final enabled = await Geolocator.isLocationServiceEnabled();
 
