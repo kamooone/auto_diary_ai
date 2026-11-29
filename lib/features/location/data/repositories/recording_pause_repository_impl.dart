@@ -9,7 +9,14 @@ class RecordingPauseRepositoryImpl implements RecordingPauseRepository {
 
   @override
   Future<List<RecordingPause>> getPauses(DateTime from, DateTime to) async {
-    final history = await dataSource.getHistory();
+    final all = await dataSource.getHistory();
+
+    // 最初の「オフ」は、アプリを初めて起動したときの初期状態。
+    // 一度も記録をオンにしていない間は、オフにしていた期間として扱わない
+    final firstOn = all.indexWhere((record) => record.enabled);
+    final history = firstOn < 0
+        ? const <({bool enabled, DateTime timestamp})>[]
+        : all.sublist(firstOn);
 
     // オフにした時刻から、次にオンにした時刻までを1つの期間にする
     final pauses = <RecordingPause>[];
