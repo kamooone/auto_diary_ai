@@ -23,6 +23,7 @@ Future<bool> showLocationPermissionExplanation(BuildContext context) async {
         "選ばなければ、送りません。\n\n"
         "記録中は、通知に「位置情報を記録しています」と表示します。"
         "設定で、いつでもオフにできます。\n\n"
+        "「同意して続ける」を押すと、行動履歴の記録をオンにします。"
         "このあとに表示される確認で、位置情報を許可してください。",
       ),
       actions: [

@@ -10,6 +10,7 @@ import '../../../../common/constants/map_constants.dart';
 import '../../../../core/app_info/install_date_provider.dart';
 import '../../../location/application/providers/location_providers.dart';
 import '../../../location/presentation/ui/location_permission_explanation.dart';
+import '../../../setting/presentation/providers/recording_settings_provider.dart';
 import '../../../location/domain/entities/timeline_item.dart';
 import '../../../location/presentation/ui/activity_permission_explanation.dart';
 import '../../../tutorial/application/tutorial_providers.dart';
@@ -109,14 +110,30 @@ class _MapPageState extends ConsumerState<MapPage> {
       if (!mounted) return;
 
       // 許可のダイアログを、順に出す(それぞれ、利用者が答えるまで待つ)
-      //   1. 位置情報  2. 身体活動(位置情報を許可した人だけ。先に、何のためかを説明する)
+      //   1. 位置情報(先に、バックグラウンドで取得することなどを説明する)
+      //   2. 身体活動(位置情報を許可した人だけ。先に、何のためかを説明する)
+      // 1の説明に同意して許可した初回は、行動履歴の記録もオンにする(説明で、そう伝えている)
+      var consented = false;
       final granted = await vm.requestLocationPermission(
-        explain: () async =>
-            mounted && await showLocationPermissionExplanation(context),
+        explain: () async {
+          consented =
+              mounted && await showLocationPermissionExplanation(context);
+          return consented;
+        },
       );
       if (!mounted) return;
 
-      if (granted) {
+      if (granted && consented) {
+        // 記録をオンにする中で、身体活動の説明と許可も尋ねる(設定でオンにしたときと同じ)
+        await ref
+            .read(recordingSettingsProvider.notifier)
+            .setEnabled(
+              true,
+              explainActivity: () async =>
+                  mounted && await showActivityPermissionExplanation(context),
+            );
+        if (!mounted) return;
+      } else if (granted) {
         await vm.askActivityPermissionOnce(
           explain: () => showActivityPermissionExplanation(context),
         );
