@@ -8,6 +8,7 @@ import '../../../plan/domain/entities/usage_info.dart';
 import '../../domain/services/consult_message.dart';
 import '../viewmodel/summary_consult_view_model.dart';
 import 'widgets/token_shortage_dialog.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// 「日記を1つにする」の書き方を、AIとチャットで相談する画面
 ///
@@ -67,7 +68,7 @@ class _SummaryConsultScreenState extends ConsumerState<SummaryConsultScreen> {
     });
 
     return Scaffold(
-      appBar: AppBar(title: Text("${model.label}に構成を相談")),
+      appBar: AppBar(title: Text(context.l10n.csTitle(model.label))),
       body: Column(
         children: [
           // 入力欄や送信ボタンから離して、いちばん上に置く
@@ -104,11 +105,14 @@ class _SummaryConsultScreenState extends ConsumerState<SummaryConsultScreen> {
 
     final parts = [
       if (usage != null)
-        "今月の使用量 ${formatTokens(usage.usedTokens)} / ${formatTokens(usage.limitTokens)} トークン"
-            "(残り ${formatTokens(usage.remainingTokens)})"
+        context.l10n.csUsage(
+          formatTokens(usage.usedTokens),
+          formatTokens(usage.limitTokens),
+          formatTokens(usage.remainingTokens),
+        )
       else
-        "今月の使用量を取得できていません",
-      if (consultTokens > 0) "この相談で 約${formatTokens(consultTokens)} トークン",
+        context.l10n.usageNotLoaded,
+      if (consultTokens > 0) context.l10n.csThisConsult(formatTokens(consultTokens)),
     ];
 
     return Container(
@@ -150,7 +154,7 @@ class _SummaryConsultScreenState extends ConsumerState<SummaryConsultScreen> {
             Padding(
               padding: const EdgeInsets.only(top: 2, left: 4),
               child: Text(
-                "このやり取りで 約${formatTokens(message.tokens!)} トークン",
+                context.l10n.csThisMessage(formatTokens(message.tokens!)),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ),
@@ -179,7 +183,7 @@ class _SummaryConsultScreenState extends ConsumerState<SummaryConsultScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("提案する書き方", style: Theme.of(context).textTheme.labelMedium),
+          Text(context.l10n.csProposal, style: Theme.of(context).textTheme.labelMedium),
           const SizedBox(height: 4),
           SelectableText(proposal),
           const SizedBox(height: 8),
@@ -188,7 +192,7 @@ class _SummaryConsultScreenState extends ConsumerState<SummaryConsultScreen> {
             child: FilledButton(
               // 「自分で指定」の記入欄に入れて、相談を終える(会話は消える)
               onPressed: () => Navigator.of(context).pop(proposal),
-              child: const Text("これでいいですか？(この書き方を使う)"),
+              child: Text(context.l10n.csUseThis),
             ),
           ),
         ],
@@ -207,7 +211,7 @@ class _SummaryConsultScreenState extends ConsumerState<SummaryConsultScreen> {
             child: CircularProgressIndicator(strokeWidth: 2),
           ),
           const SizedBox(width: 8),
-          Text("${ref.watch(aiModelProvider).label}が考えています…"),
+          Text(context.l10n.csThinking(ref.watch(aiModelProvider).label)),
         ],
       ),
     );
@@ -226,7 +230,7 @@ class _SummaryConsultScreenState extends ConsumerState<SummaryConsultScreen> {
           ),
           TextButton(
             onPressed: ref.read(summaryConsultProvider.notifier).retry,
-            child: const Text("もう一度送る"),
+            child: Text(context.l10n.csResend),
           ),
         ],
       ),
@@ -252,7 +256,7 @@ class _SummaryConsultScreenState extends ConsumerState<SummaryConsultScreen> {
               Padding(
                 padding: const EdgeInsets.only(bottom: 4),
                 child: Text(
-                  "今月のAIの使用量の上限に達したため、送れません",
+                  context.l10n.csLimitReached,
                   style: TextStyle(color: Theme.of(context).colorScheme.error),
                 ),
               ),
@@ -263,7 +267,7 @@ class _SummaryConsultScreenState extends ConsumerState<SummaryConsultScreen> {
                     controller: _controller,
                     enabled: enabled,
                     decoration: InputDecoration(
-                      hintText: "${ref.watch(aiModelProvider).label}に伝えたいこと(例: もっと短くしたい)",
+                      hintText: context.l10n.csHint(ref.watch(aiModelProvider).label),
                       border: OutlineInputBorder(),
                       isDense: true,
                     ),
@@ -275,7 +279,7 @@ class _SummaryConsultScreenState extends ConsumerState<SummaryConsultScreen> {
                 IconButton(
                   onPressed: enabled ? _send : null,
                   icon: const Icon(Icons.send),
-                  tooltip: "送信",
+                  tooltip: context.l10n.inquirySend,
                 ),
               ],
             ),

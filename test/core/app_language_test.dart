@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'dart:io';
 import 'dart:ui';
 
 import 'package:auto_diary_ai/core/language/app_language.dart';
@@ -7,7 +9,9 @@ import 'package:auto_diary_ai/features/diary_create/domain/services/summary_text
 import 'package:auto_diary_ai/features/diary_create/domain/services/timeline_text.dart';
 import 'package:auto_diary_ai/features/location/domain/entities/timeline_item.dart';
 import 'package:auto_diary_ai/l10n/app_localizations.dart';
+import 'package:auto_diary_ai/common/format/app_date_format.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 void main() {
   group('端末の言語から、アプリの言語を決める', () {
@@ -62,6 +66,52 @@ void main() {
           isTrue,
           reason: language.name,
         );
+      }
+    });
+  });
+
+  group('画面の日付の書き方', () {
+    setUpAll(initializeDateFormatting);
+
+    test('日本語は今までの書き方、ほかの言語はその言語の書き方', () {
+      final d = DateTime(2026, 1, 5);
+
+      expect(AppDateFormat.ymd(d, AppLanguage.ja), '2026年1月5日');
+      expect(AppDateFormat.ymdWeekday(d, AppLanguage.ja), '2026年1月5日（月）');
+      expect(AppDateFormat.month(1, AppLanguage.ja), '1月');
+      expect(AppDateFormat.ymd(d, AppLanguage.en), 'Jan 5, 2026');
+      expect(AppDateFormat.month(1, AppLanguage.en), 'January');
+      expect(AppDateFormat.weekdayShort(d, AppLanguage.en), 'Mon');
+      expect(AppDateFormat.ymd(d, AppLanguage.ko), '2026년 1월 5일');
+
+      // どの言語でも、書けること(言語のデータがないと例外になる)
+      for (final language in AppLanguage.values) {
+        expect(AppDateFormat.ymdWeekday(d, language), isNotEmpty, reason: language.name);
+        expect(AppDateFormat.ym(d, language), isNotEmpty, reason: language.name);
+      }
+    });
+  });
+
+  group('画面の文言(arb)', () {
+    test('どの言語も、英語と同じ文言がそろっていて、空のものがない', () {
+      Map<String, dynamic> load(String name) =>
+          jsonDecode(File('lib/l10n/app_$name.arb').readAsStringSync())
+              as Map<String, dynamic>;
+      Set<String> keys(Map<String, dynamic> arb) =>
+          arb.keys.where((k) => !k.startsWith('@')).toSet();
+
+      final english = keys(load('en'));
+      const names = [
+        'ja', 'zh', 'zh_Hant', 'ko', 'vi', 'pt', 'es', 'id', 'hi', 'de', 'fr',
+      ];
+
+      for (final name in names) {
+        final arb = load(name);
+        expect(keys(arb), english, reason: name);
+        // 件数の単位(「件」)は、英語などでは付けないので、空でよい
+        for (final key in english.difference({'xCountUnit'})) {
+          expect((arb[key] as String).trim(), isNotEmpty, reason: '$name: $key');
+        }
       }
     });
   });

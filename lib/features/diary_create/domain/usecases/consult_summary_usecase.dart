@@ -8,6 +8,7 @@ import '../services/consult_message.dart';
 import '../services/prompt_spec.dart';
 import '../services/consult_reply_parser.dart';
 import '../services/summary_text.dart';
+import 'package:auto_diary_ai/l10n/app_localizations.dart';
 
 /// AIの返答と、この返答までの今月の使用量
 class ConsultResult {
@@ -43,7 +44,7 @@ class ConsultSummaryUseCase {
     );
 
     // AIが材料メモを付けなかったときは、タイトルの一覧で代わりにする
-    final brief = result.reply.brief ?? fallbackBrief(diaries);
+    final brief = result.reply.brief ?? fallbackBrief(diaries, _language());
 
     return ConsultResult(
       reply: ConsultReply(
@@ -92,12 +93,20 @@ class ConsultSummaryUseCase {
     );
   }
 
-  /// 件数と、日付つきのタイトルの一覧
-  static String fallbackBrief(List<Diary> diaries) {
+  /// 件数と、日付つきのタイトルの一覧([language]の言葉で。AIに送る材料メモ)
+  static String fallbackBrief(
+    List<Diary> diaries, [
+    AppLanguage language = AppLanguage.ja,
+  ]) {
     final sorted = SummaryText.sorted(diaries);
     final titles = sorted
         .map((e) => "${e.date.month}/${e.date.day} ${e.headline}")
         .join("\n");
+
+    if (language != AppLanguage.ja) {
+      return lookupAppLocalizations(language.locale)
+          .csFallbackBrief(diaries.length, titles);
+    }
 
     return "${diaries.length}件の日記。タイトルの一覧:\n$titles";
   }

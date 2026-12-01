@@ -1477,4 +1477,617 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get xNotifFailed =>
       'Couldn\'t set up the notification. Please try again.';
+
+  @override
+  String get dcDiaryDate => 'Diary date';
+
+  @override
+  String get dcDiaryDateBody => 'Choose the date of the diary entry.';
+
+  @override
+  String get dcPeriod => 'Period to cover';
+
+  @override
+  String get dcPeriodBody =>
+      'Choose the period of events to include in the diary.';
+
+  @override
+  String get dcModelTitle => 'AI to use';
+
+  @override
+  String get dcModelBody =>
+      'Choose the AI that writes your diary.\nTap \"Compare\" to see the details.';
+
+  @override
+  String get dcUsageTitle => 'Token usage';
+
+  @override
+  String get dcUsageBody =>
+      'Shows this month\'s usage and your limit.\nIf the free monthly allowance runs out, see \"Points & games\" in Settings for how to keep using it.';
+
+  @override
+  String get dcPhotos => 'Photos';
+
+  @override
+  String get dcPhotosBody =>
+      'Choose photos to give the AI. The AI writes your diary based on them.\nThe photos you choose are sent to the AI service.\nDon\'t choose photos showing personal information, such as addresses or documents.\nSee the Privacy Policy for details.';
+
+  @override
+  String get dcSourcesTitle => 'X posts, notes, and activity history';
+
+  @override
+  String get dcSourcesBody =>
+      'Choose the data to give the AI when it writes your diary.\nWhat you choose is sent to the AI service.\nThe activity history includes location information, such as your home.\nDon\'t choose anything containing personal information.';
+
+  @override
+  String get dcStyle => 'Writing style';
+
+  @override
+  String get dcStyleBody =>
+      'Choose how the AI writes your diary.\nBesides blog style or bullet points, you can also describe your own.';
+
+  @override
+  String get dcLengthTitle => 'Approximate length';
+
+  @override
+  String get dcLengthBody =>
+      'You can set an approximate length. You can also leave it blank.';
+
+  @override
+  String get dcNoteTitle => 'Anything else to tell the AI';
+
+  @override
+  String get dcNoteBody =>
+      'You can tell the AI more about the day or how you\'d like it written.';
+
+  @override
+  String get dcGenerateTitle => 'Have the AI write it';
+
+  @override
+  String get dcGenerateBody =>
+      'The AI starts writing your diary.\nIf the estimated tokens exceed your remaining tokens, it can\'t be written.';
+
+  @override
+  String dcWriteWith(String model) {
+    return 'Write with $model';
+  }
+
+  @override
+  String get dcWhichDay => 'Which day?';
+
+  @override
+  String get dcMaterials => 'Diary material';
+
+  @override
+  String get dcMaterialsNote => 'Only usable material is included';
+
+  @override
+  String get dcNoPosts => 'No posts on this day';
+
+  @override
+  String get dcMemos => 'Notes';
+
+  @override
+  String get dcNoMemos => 'No notes on this day';
+
+  @override
+  String dcAddressCount(int count) {
+    return 'Send address too: $count';
+  }
+
+  @override
+  String get dcCustomLabel => 'How you\'d like it written';
+
+  @override
+  String get dcCustomHint =>
+      'e.g. Focus on what I ate, in a polite tone, about 120 words';
+
+  @override
+  String dcNoteLabel(String model) {
+    return 'Anything else to tell $model';
+  }
+
+  @override
+  String get dcNoteHint =>
+      'e.g. Focus on how much fun I had. Add a table of contents';
+
+  @override
+  String dcGenerateWith(String model) {
+    return 'Have $model write the diary';
+  }
+
+  @override
+  String dcEstimate(String estimate, String remaining) {
+    return 'Estimated tokens: about $estimate ($remaining left)';
+  }
+
+  @override
+  String get commonLoading => 'Loading…';
+
+  @override
+  String dcSelectedOf(int total, int selected) {
+    return '$selected of $total selected';
+  }
+
+  @override
+  String get dcWriteSelfTitle => 'Write it yourself';
+
+  @override
+  String get dcWriteSelfBody =>
+      'Choose the date, write a title and text, add photos, and save.';
+
+  @override
+  String get dcAiTitle => 'Have the AI write your diary';
+
+  @override
+  String get dcAiBody =>
+      'Opens the screen for having the AI write your diary. Choose activity history, photos, X posts, notes, and more, and the AI writes the diary.';
+
+  @override
+  String get dcReviewTitle => 'Create a review';
+
+  @override
+  String get dcReviewBody =>
+      'Opens the review screen. Create a review from several existing diary entries, in a form such as blog style or a list of events.';
+
+  @override
+  String get dcCreateTitle => 'Create diary';
+
+  @override
+  String get dcTitleHint => 'Today in a few words';
+
+  @override
+  String get dcBodyHint => 'Write freely about what happened and how you felt';
+
+  @override
+  String get dcSaved => 'Diary saved';
+
+  @override
+  String get dcAiHelp => 'Get help from AI';
+
+  @override
+  String get styleDiary => 'Diary';
+
+  @override
+  String get styleDiaryDesc =>
+      'Turns the day\'s events into a single diary entry';
+
+  @override
+  String get styleBlog => 'Blog style';
+
+  @override
+  String get styleBlogDesc =>
+      'Written like an article, with headings (good for trips or several days)';
+
+  @override
+  String get styleRecord => 'Timeline';
+
+  @override
+  String get styleRecordDesc => 'Lists the events plainly in time order';
+
+  @override
+  String get styleBullets => 'Bullet points';
+
+  @override
+  String get styleBulletsDesc => 'Lists the events as bullet points';
+
+  @override
+  String get styleCustom => 'Your own style';
+
+  @override
+  String get styleCustomDesc => 'Describe how you want it written';
+
+  @override
+  String get summaryChronicle => 'Join the entries';
+
+  @override
+  String get summaryChronicleDesc =>
+      'Joins the entries as they are, by date, without AI (uses no tokens)';
+
+  @override
+  String get summaryList => 'List of events';
+
+  @override
+  String get summaryListDesc => 'Lists each day\'s events as bullet points';
+
+  @override
+  String get summaryBrief => 'Article (short blog style)';
+
+  @override
+  String get summaryBriefDesc =>
+      'A shorter blog style that covers memorable events with dates';
+
+  @override
+  String get summaryReading => 'Article (blog style)';
+
+  @override
+  String get summaryReadingDesc =>
+      'Detailed, blog-like writing with chapters by theme, leaving nothing out';
+
+  @override
+  String get lengthLabel => 'Approximate length in words (optional)';
+
+  @override
+  String lengthHint(int example) {
+    return 'e.g. $example';
+  }
+
+  @override
+  String get lengthHelper =>
+      'This is only a guide. The result may not match exactly.';
+
+  @override
+  String photosSelected(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String periodDays(String start, String end, int days) {
+    return '$start – $end ($days days)';
+  }
+
+  @override
+  String get sdDiaries => 'Entries to use';
+
+  @override
+  String get sdDiariesBody =>
+      'Choose existing diary entries to use for the review.\nYou need at least 2. You can choose a whole month or year.\nThe content of the chosen entries is sent to the AI service (\"Join the entries\" doesn\'t use AI, so nothing is sent).';
+
+  @override
+  String get sdModelBody =>
+      'Choose the AI that writes your review.\nTap \"Compare\" to see the details.';
+
+  @override
+  String get sdStyleBody =>
+      'Choose how the review is written.\nBesides blog style or bullet points, you can also describe your own.\n\"Join the entries\" joins them without AI, so it uses no tokens.';
+
+  @override
+  String get sdConsult => 'Get advice on the structure';
+
+  @override
+  String get sdConsultBody =>
+      'Ask the AI which writing style suits the entries you chose.';
+
+  @override
+  String get sdLengthBody =>
+      'You can set an approximate length for the review. You can also leave it blank.';
+
+  @override
+  String get sdNoteBody =>
+      'You can tell the AI what kind of review you want, or how you\'d like it written.';
+
+  @override
+  String get sdGenerateBody =>
+      'The AI starts writing your review.\nIf the estimated tokens exceed your remaining tokens, it can\'t be written.';
+
+  @override
+  String get sdTitle => 'Create a review';
+
+  @override
+  String get sdChosen => 'Chosen entries';
+
+  @override
+  String get sdNoDiaries => 'No diary entries yet';
+
+  @override
+  String get sdCustomHint =>
+      'e.g. Focus only on work, in a polite tone, about 300 words';
+
+  @override
+  String sdConsultWith(String model) {
+    return 'Ask $model about the structure';
+  }
+
+  @override
+  String get sdNoteHint =>
+      'e.g. Show how things changed this year. Add a table of contents';
+
+  @override
+  String sdGenerateWith(String model) {
+    return 'Have $model write the review';
+  }
+
+  @override
+  String sdMinCount(int count) {
+    return 'Please choose at least $count entries';
+  }
+
+  @override
+  String get sdNeedCustom =>
+      'When you choose \"Your own style\", describe how it should be written';
+
+  @override
+  String get sdNoTokens => 'No AI is used, so no tokens are consumed';
+
+  @override
+  String get rsBackTitle => 'Go back?';
+
+  @override
+  String get rsBackMessage =>
+      'It hasn\'t been saved, so the AI\'s diary will be lost.\nUsed tokens won\'t be refunded.';
+
+  @override
+  String get rsStay => 'Stay here';
+
+  @override
+  String get rsCheckAi => 'Check the AI diary';
+
+  @override
+  String get rsCheck => 'Check the diary';
+
+  @override
+  String get rsCopy => 'Copy';
+
+  @override
+  String get rsSave => 'Save this';
+
+  @override
+  String get rsCopied => 'Copied the title and text';
+
+  @override
+  String get rsBackToInput => 'Back to input';
+
+  @override
+  String get rsAiNote =>
+      'This was written by the AI. Edit it if needed, then save.';
+
+  @override
+  String get rsJoinNote =>
+      'The chosen entries joined in date order. Edit if needed, then save.';
+
+  @override
+  String rsCharCount(int count) {
+    return '$count chars';
+  }
+
+  @override
+  String rsWordCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count words',
+      one: '1 word',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csTitle(String model) {
+    return 'Ask $model about the structure';
+  }
+
+  @override
+  String csUsage(String used, String limit, String remaining) {
+    return 'This month: $used / $limit tokens ($remaining left)';
+  }
+
+  @override
+  String csThisConsult(String tokens) {
+    return 'About $tokens tokens for this consultation';
+  }
+
+  @override
+  String csThisMessage(String tokens) {
+    return 'About $tokens tokens for this exchange';
+  }
+
+  @override
+  String get csProposal => 'Suggested writing style';
+
+  @override
+  String get csUseThis => 'Use this style';
+
+  @override
+  String csThinking(String model) {
+    return '$model is thinking…';
+  }
+
+  @override
+  String get csResend => 'Send again';
+
+  @override
+  String get csLimitReached =>
+      'You\'ve reached this month\'s AI usage limit, so you can\'t send';
+
+  @override
+  String csHint(String model) {
+    return 'Message to $model (e.g. Make it shorter)';
+  }
+
+  @override
+  String get gfAdTitle => 'Watch an ad?';
+
+  @override
+  String get gfAdBody =>
+      'To have the AI write your diary, you need to watch an ad (video) to the end.';
+
+  @override
+  String get gfWatchAd => 'Watch ad';
+
+  @override
+  String get gfAdIncomplete =>
+      'Watch the ad to the end to have the AI write your diary';
+
+  @override
+  String gfRemaining(String tokens) {
+    return ' ($tokens left this month)';
+  }
+
+  @override
+  String get gfConsultTitle => 'Ask the AI about the structure?';
+
+  @override
+  String gfConsultBody(String estimate, String remaining) {
+    return 'The chosen entries will be sent to the AI. Estimated tokens: about $estimate$remaining.\nFollow-up messages don\'t send the full entries, so they use fewer tokens, but if you run out partway, you won\'t be able to send more.';
+  }
+
+  @override
+  String get gfConsult => 'Ask';
+
+  @override
+  String get tsTitle => 'Not enough tokens';
+
+  @override
+  String tsBody(String estimated, String remaining, String photo) {
+    return 'This diary is expected to need about $estimated tokens (an estimate). You have $remaining left this month.\n\nUsing fewer photos or a shorter period reduces the amount needed. Each photo uses about $photo tokens.\n\nThe free monthly allowance resets on the 1st of next month. Wait until then, or earn points in games and exchange them for tokens.';
+  }
+
+  @override
+  String get gpWriting => 'Writing your diary…';
+
+  @override
+  String get gpProcessing => 'Processing…';
+
+  @override
+  String get gpBusy => 'The AI is busy, so this may take a while. Please wait.';
+
+  @override
+  String get gpGauge =>
+      'The progress bar is an estimate. More photos or entries take longer.';
+
+  @override
+  String get joinDiary => 'Diary';
+
+  @override
+  String joinMonth(String month) {
+    return 'Diary for $month';
+  }
+
+  @override
+  String joinRange(String start, String end) {
+    return 'Diary for $start – $end';
+  }
+
+  @override
+  String csFallbackBrief(int count, String titles) {
+    return '$count diary entries. List of titles:\n$titles';
+  }
+
+  @override
+  String selDiaries(int selected, int total) {
+    return 'Diary ($selected/$total)';
+  }
+
+  @override
+  String selMemos(int selected, int total) {
+    return 'Notes ($selected/$total)';
+  }
+
+  @override
+  String selPosts(int selected, int total) {
+    return 'X posts ($selected/$total)';
+  }
+
+  @override
+  String selTimeline(int selected, int total) {
+    return 'Activity history ($selected/$total)';
+  }
+
+  @override
+  String get selDeselectShown => 'Deselect shown';
+
+  @override
+  String get selSelectShown => 'Select shown';
+
+  @override
+  String get selDeselectAll => 'Deselect all';
+
+  @override
+  String get selSelectAll => 'Select all';
+
+  @override
+  String selTooLong(String chars, String limit) {
+    return 'The selected entries are too long ($chars / $limit characters). Please choose fewer.';
+  }
+
+  @override
+  String selConfirmCount(int count) {
+    return 'Done ($count)';
+  }
+
+  @override
+  String get selNoTitle => '(No title)';
+
+  @override
+  String get selPhotosLoadFailed =>
+      'Couldn\'t load photos. Please allow access to your photos.';
+
+  @override
+  String selPhotosTitle(int count) {
+    return 'Choose photos ($count)';
+  }
+
+  @override
+  String get selNoPhotos => 'No photos';
+
+  @override
+  String get selNoPhotosPeriod => 'No photos taken in this period';
+
+  @override
+  String get selSendAddress => 'Send address too';
+
+  @override
+  String selSendContent(String address) {
+    return 'Will send: $address';
+  }
+
+  @override
+  String get selNoSendFacility => 'Not sent (only the place name is sent)';
+
+  @override
+  String get selNoSendPlace => 'Not sent (the AI won\'t know the place)';
+
+  @override
+  String get selAddressHelp =>
+      'Turn on \"Send address too\" (shown after selecting) only for stays that need it.\nFor trips and the like, sending the address helps the AI write a more detailed diary.\nPlease don\'t send addresses that are personal information, such as your home, workplace, or school.';
+
+  @override
+  String get selSendAllAddresses => 'Send addresses for all shown stays';
+
+  @override
+  String get selDeselectDay => 'Deselect this day';
+
+  @override
+  String get selSelectDay => 'Select this whole day';
+
+  @override
+  String get selDeselectMonth => 'Deselect this month';
+
+  @override
+  String get selSelectMonth => 'Select this whole month';
+
+  @override
+  String get photoLoadFailed => 'Couldn\'t load the photo';
+
+  @override
+  String get errLimitReached => 'You\'ve reached this month\'s AI usage limit';
+
+  @override
+  String get errTimeoutGenerate =>
+      'It took too long and couldn\'t be written. Try a shorter length, or wait a bit and try again.';
+
+  @override
+  String get errEmptyMaybeUsed =>
+      'The AI\'s answer was empty, so nothing was written. Please try again (tokens may have been used).';
+
+  @override
+  String get errEmptyNotUsed =>
+      'The AI\'s answer was empty, so nothing was written. No tokens were used. Please try again.';
+
+  @override
+  String get errBusy =>
+      'The AI seems busy. No tokens were used. Please wait a bit and try again.';
+
+  @override
+  String get errUpload => 'Couldn\'t upload the photos';
+
+  @override
+  String get errGenerate => 'Couldn\'t write it';
+
+  @override
+  String get errTimeoutSend =>
+      'It took too long and couldn\'t be sent. Please wait a bit and try again.';
+
+  @override
+  String get errSend => 'Couldn\'t send';
 }

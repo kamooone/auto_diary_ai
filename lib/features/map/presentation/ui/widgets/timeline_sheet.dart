@@ -648,7 +648,7 @@ class TimelineSheet extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text("閉じる"),
+            child: Text(context.l10n.commonClose),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),

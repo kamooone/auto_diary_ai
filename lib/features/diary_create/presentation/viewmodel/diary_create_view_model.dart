@@ -22,6 +22,7 @@ import '../../domain/services/archive_post_source.dart';
 import '../../domain/services/summary_join.dart';
 import '../../domain/services/token_estimator.dart';
 import '../../domain/entities/photo.dart';
+import 'package:auto_diary_ai/core/language/app_language_provider.dart';
 
 class DiaryCreateState {
   /// 自分で書く日記のタイトルと本文
@@ -618,8 +619,8 @@ class DiaryCreateViewModel extends AutoDisposeNotifier<DiaryCreateState> {
       final diaries = state.summaryDiaries;
 
       state = state.copyWith(
-        generatedTitle: SummaryJoin.title(diaries),
-        generatedDiary: SummaryJoin.content(diaries),
+        generatedTitle: SummaryJoin.title(diaries, ref.read(appLanguageProvider)),
+        generatedDiary: SummaryJoin.content(diaries, ref.read(appLanguageProvider)),
         generatedByAi: false,
         generatedModel: '',
         isLoading: false,
@@ -692,7 +693,7 @@ class DiaryCreateViewModel extends AutoDisposeNotifier<DiaryCreateState> {
 
       state = state.copyWith(
         isLoading: false,
-        errorMessage: "今月のAIの使用量の上限に達しました",
+        errorMessage: ref.read(l10nProvider).errLimitReached,
       );
     } on ContentBlockedException catch (e) {
       AppLog.add('日記', '選んだ内容に、AIに送れない内容が含まれている可能性があった');
@@ -701,7 +702,7 @@ class DiaryCreateViewModel extends AutoDisposeNotifier<DiaryCreateState> {
 
       state = state.copyWith(
         isLoading: false,
-        errorMessage: e.message,
+        errorMessage: e.messageIn(ref.read(l10nProvider)),
       );
     } on AiTimeoutException {
       AppLog.add('日記', '生成が時間切れ');
@@ -710,8 +711,7 @@ class DiaryCreateViewModel extends AutoDisposeNotifier<DiaryCreateState> {
 
       state = state.copyWith(
         isLoading: false,
-        errorMessage:
-            "時間がかかりすぎて、生成できませんでした。文字数の目安を短くするか、少し時間をおいて、もう一度お試しください",
+        errorMessage: ref.read(l10nProvider).errTimeoutGenerate,
       );
     } on AiEmptyDiaryException catch (e) {
       AppLog.add('日記', 'AIの回答が空だった');
@@ -725,8 +725,8 @@ class DiaryCreateViewModel extends AutoDisposeNotifier<DiaryCreateState> {
       state = state.copyWith(
         isLoading: false,
         errorMessage: e.tokensUsed
-            ? "AIの回答が空だったため、生成できませんでした。もう一度お試しください(トークンは使われている場合があります)"
-            : "AIの回答が空だったため、生成できませんでした。トークンは減っていません。もう一度お試しください",
+            ? ref.read(l10nProvider).errEmptyMaybeUsed
+            : ref.read(l10nProvider).errEmptyNotUsed,
       );
     } on AiBusyException catch (e) {
       AppLog.add('日記', 'AIが混み合っていて失敗: $e');
@@ -735,7 +735,7 @@ class DiaryCreateViewModel extends AutoDisposeNotifier<DiaryCreateState> {
 
       state = state.copyWith(
         isLoading: false,
-        errorMessage: "AIが混み合っているようです。トークンは減っていません。少し時間をおいて、もう一度お試しください",
+        errorMessage: ref.read(l10nProvider).errBusy,
       );
     } on AiUploadException catch (e, stackTrace) {
       AppLog.add('日記', '写真のアップロードに失敗: $e');
@@ -746,7 +746,7 @@ class DiaryCreateViewModel extends AutoDisposeNotifier<DiaryCreateState> {
 
       state = state.copyWith(
         isLoading: false,
-        errorMessage: "写真のアップロードに失敗しました",
+        errorMessage: ref.read(l10nProvider).errUpload,
       );
     } catch (e, stackTrace) {
       AppLog.add('日記', '生成に失敗: $e');
@@ -757,7 +757,7 @@ class DiaryCreateViewModel extends AutoDisposeNotifier<DiaryCreateState> {
 
       state = state.copyWith(
         isLoading: false,
-        errorMessage: "生成に失敗しました",
+        errorMessage: ref.read(l10nProvider).errGenerate,
       );
     }
   }

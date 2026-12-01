@@ -1462,4 +1462,611 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get xNotifFailed =>
       'Tidak dapat mengatur notifikasi. Silakan coba lagi.';
+
+  @override
+  String get dcDiaryDate => 'Tanggal buku harian';
+
+  @override
+  String get dcDiaryDateBody => 'Pilih tanggal buku harian.';
+
+  @override
+  String get dcPeriod => 'Periode buku harian';
+
+  @override
+  String get dcPeriodBody =>
+      'Pilih periode kejadian yang dijadikan buku harian.';
+
+  @override
+  String get dcModelTitle => 'AI yang digunakan';
+
+  @override
+  String get dcModelBody =>
+      'Pilih AI yang menulis buku harian.\nKetuk \"Lihat perbedaan\" untuk detailnya.';
+
+  @override
+  String get dcUsageTitle => 'Penggunaan token';
+
+  @override
+  String get dcUsageBody =>
+      'Menampilkan penggunaan bulan ini dan batasnya.\nJika kuota gratis bulanan habis, lihat cara melanjutkan di \"Poin & game\" pada Pengaturan.';
+
+  @override
+  String get dcPhotos => 'Foto';
+
+  @override
+  String get dcPhotosBody =>
+      'Pilih foto untuk AI. AI menulis buku harian berdasarkan foto ini.\nFoto yang dipilih dikirim ke layanan AI.\nJangan pilih foto berisi informasi pribadi seperti alamat atau dokumen.\nLihat Kebijakan Privasi untuk detailnya.';
+
+  @override
+  String get dcSourcesTitle => 'Postingan X, catatan, dan riwayat aktivitas';
+
+  @override
+  String get dcSourcesBody =>
+      'Pilih data yang diberikan ke AI saat menulis buku harian.\nYang dipilih akan dikirim ke layanan AI.\nRiwayat aktivitas berisi informasi lokasi seperti rumah.\nJangan pilih yang berisi informasi pribadi.';
+
+  @override
+  String get dcStyle => 'Gaya penulisan';
+
+  @override
+  String get dcStyleBody =>
+      'Pilih cara AI menulis buku harian.\nSelain gaya blog atau poin-poin, Anda juga bisa menentukan sendiri.';
+
+  @override
+  String get dcLengthTitle => 'Perkiraan panjang';
+
+  @override
+  String get dcLengthBody =>
+      'Anda bisa menentukan perkiraan panjang. Boleh juga dikosongkan.';
+
+  @override
+  String get dcNoteTitle => 'Hal lain untuk AI';
+
+  @override
+  String get dcNoteBody =>
+      'Anda bisa memberi tahu AI lebih banyak tentang hari itu atau gaya penulisan yang diinginkan.';
+
+  @override
+  String get dcGenerateTitle => 'Minta AI menulis';
+
+  @override
+  String get dcGenerateBody =>
+      'AI mulai menulis buku harian.\nJika perkiraan token melebihi sisa token, tidak bisa ditulis.';
+
+  @override
+  String dcWriteWith(String model) {
+    return 'Tulis dengan $model';
+  }
+
+  @override
+  String get dcWhichDay => 'Buku harian kapan?';
+
+  @override
+  String get dcMaterials => 'Bahan buku harian';
+
+  @override
+  String get dcMaterialsNote => 'Hanya bahan yang bisa dipakai yang dimasukkan';
+
+  @override
+  String get dcNoPosts => 'Tidak ada postingan hari ini';
+
+  @override
+  String get dcMemos => 'Catatan';
+
+  @override
+  String get dcNoMemos => 'Tidak ada catatan hari ini';
+
+  @override
+  String dcAddressCount(int count) {
+    return 'Kirim alamat juga: $count';
+  }
+
+  @override
+  String get dcCustomLabel => 'Ingin ditulis seperti apa';
+
+  @override
+  String get dcCustomHint =>
+      'Contoh: Fokus pada makanan, dengan nada sopan, sekitar 120 kata';
+
+  @override
+  String dcNoteLabel(String model) {
+    return 'Hal lain untuk $model';
+  }
+
+  @override
+  String get dcNoteHint =>
+      'Contoh: Fokus pada rasa senang. Tambahkan daftar isi';
+
+  @override
+  String dcGenerateWith(String model) {
+    return 'Minta $model menulis buku harian';
+  }
+
+  @override
+  String dcEstimate(String estimate, String remaining) {
+    return 'Perkiraan token: sekitar $estimate (sisa $remaining)';
+  }
+
+  @override
+  String get commonLoading => 'Memuat…';
+
+  @override
+  String dcSelectedOf(int total, int selected) {
+    return '$selected dari $total dipilih';
+  }
+
+  @override
+  String get dcWriteSelfTitle => 'Tulis sendiri';
+
+  @override
+  String get dcWriteSelfBody =>
+      'Pilih tanggal, tulis judul dan isi, tambahkan foto, lalu simpan.';
+
+  @override
+  String get dcAiTitle => 'Minta AI menulis buku harian';
+
+  @override
+  String get dcAiBody =>
+      'Membuka layar untuk meminta AI menulis buku harian. Pilih riwayat aktivitas, foto, postingan X, catatan, dll., lalu AI menulisnya.';
+
+  @override
+  String get dcReviewTitle => 'Buat kilas balik';
+
+  @override
+  String get dcReviewBody =>
+      'Membuka layar kilas balik. Buat dari beberapa buku harian dalam bentuk gaya blog, daftar kejadian, dll.';
+
+  @override
+  String get dcCreateTitle => 'Buat buku harian';
+
+  @override
+  String get dcTitleHint => 'Hari ini dalam beberapa kata';
+
+  @override
+  String get dcBodyHint => 'Tulis bebas apa yang terjadi dan yang dirasakan';
+
+  @override
+  String get dcSaved => 'Buku harian tersimpan';
+
+  @override
+  String get dcAiHelp => 'Bantuan AI';
+
+  @override
+  String get styleDiary => 'Buku harian';
+
+  @override
+  String get styleDiaryDesc =>
+      'Menjadikan kejadian hari itu satu tulisan buku harian';
+
+  @override
+  String get styleBlog => 'Gaya blog';
+
+  @override
+  String get styleBlogDesc =>
+      'Ditulis seperti artikel, dengan subjudul (cocok untuk perjalanan atau beberapa hari)';
+
+  @override
+  String get styleRecord => 'Linimasa';
+
+  @override
+  String get styleRecordDesc => 'Mencantumkan kejadian sesuai urutan waktu';
+
+  @override
+  String get styleBullets => 'Poin-poin';
+
+  @override
+  String get styleBulletsDesc => 'Mencantumkan kejadian dalam poin-poin';
+
+  @override
+  String get styleCustom => 'Tentukan sendiri';
+
+  @override
+  String get styleCustomDesc => 'Tulis sendiri gaya yang diinginkan';
+
+  @override
+  String get summaryChronicle => 'Gabungkan buku harian';
+
+  @override
+  String get summaryChronicleDesc =>
+      'Menggabungkan buku harian apa adanya sesuai tanggal, tanpa AI (tanpa token)';
+
+  @override
+  String get summaryList => 'Daftar kejadian';
+
+  @override
+  String get summaryListDesc =>
+      'Mencantumkan kejadian tiap tanggal dalam poin-poin';
+
+  @override
+  String get summaryBrief => 'Bacaan (gaya blog singkat)';
+
+  @override
+  String get summaryBriefDesc =>
+      'Gaya blog singkat yang menulis kejadian berkesan beserta tanggalnya';
+
+  @override
+  String get summaryReading => 'Bacaan (gaya blog)';
+
+  @override
+  String get summaryReadingDesc =>
+      'Dibagi per tema, ditulis rinci seperti blog tanpa ada yang dilewatkan';
+
+  @override
+  String get lengthLabel => 'Perkiraan panjang dalam kata (opsional)';
+
+  @override
+  String lengthHint(int example) {
+    return 'Contoh: $example';
+  }
+
+  @override
+  String get lengthHelper =>
+      'Hanya perkiraan. Hasilnya belum tentu sama persis.';
+
+  @override
+  String photosSelected(int count) {
+    return '$count dipilih';
+  }
+
+  @override
+  String periodDays(String start, String end, int days) {
+    return '$start – $end ($days hari)';
+  }
+
+  @override
+  String get sdDiaries => 'Buku harian yang dipakai';
+
+  @override
+  String get sdDiariesBody =>
+      'Pilih buku harian yang dipakai untuk kilas balik.\nPerlu minimal 2. Bisa memilih sebulan atau setahun penuh.\nIsi buku harian yang dipilih dikirim ke layanan AI (\"Gabungkan buku harian\" tidak memakai AI, jadi tidak dikirim).';
+
+  @override
+  String get sdModelBody =>
+      'Pilih AI yang menulis kilas balik.\nKetuk \"Lihat perbedaan\" untuk detailnya.';
+
+  @override
+  String get sdStyleBody =>
+      'Pilih cara menulis kilas balik.\nSelain gaya blog atau poin-poin, Anda juga bisa menentukan sendiri.\n\"Gabungkan buku harian\" menggabungkan tanpa AI, jadi tidak memakai token.';
+
+  @override
+  String get sdConsult => 'Konsultasikan struktur';
+
+  @override
+  String get sdConsultBody =>
+      'Tanyakan ke AI gaya penulisan yang cocok untuk buku harian yang dipilih.';
+
+  @override
+  String get sdLengthBody =>
+      'Anda bisa menentukan perkiraan panjang kilas balik. Boleh juga dikosongkan.';
+
+  @override
+  String get sdNoteBody =>
+      'Anda bisa memberi tahu AI kilas balik seperti apa yang diinginkan atau gaya penulisannya.';
+
+  @override
+  String get sdGenerateBody =>
+      'AI mulai menulis kilas balik.\nJika perkiraan token melebihi sisa token, tidak bisa dibuat.';
+
+  @override
+  String get sdTitle => 'Buat kilas balik';
+
+  @override
+  String get sdChosen => 'Buku harian dipilih';
+
+  @override
+  String get sdNoDiaries => 'Belum ada buku harian';
+
+  @override
+  String get sdCustomHint =>
+      'Contoh: Fokus pada pekerjaan saja, nada sopan, sekitar 300 kata';
+
+  @override
+  String sdConsultWith(String model) {
+    return 'Konsultasikan struktur dengan $model';
+  }
+
+  @override
+  String get sdNoteHint =>
+      'Contoh: Tunjukkan perubahan tahun ini. Tambahkan daftar isi';
+
+  @override
+  String sdGenerateWith(String model) {
+    return 'Minta $model membuat kilas balik';
+  }
+
+  @override
+  String sdMinCount(int count) {
+    return 'Pilih minimal $count buku harian';
+  }
+
+  @override
+  String get sdNeedCustom =>
+      'Jika memilih \"Tentukan sendiri\", tuliskan gaya yang diinginkan';
+
+  @override
+  String get sdNoTokens => 'Tidak memakai AI, jadi tidak memakai token';
+
+  @override
+  String get rsBackTitle => 'Yakin ingin kembali?';
+
+  @override
+  String get rsBackMessage =>
+      'Belum disimpan, jadi buku harian dari AI akan hilang.\nToken yang terpakai tidak kembali.';
+
+  @override
+  String get rsStay => 'Tetap di sini';
+
+  @override
+  String get rsCheckAi => 'Periksa buku harian AI';
+
+  @override
+  String get rsCheck => 'Periksa buku harian';
+
+  @override
+  String get rsCopy => 'Salin';
+
+  @override
+  String get rsSave => 'Simpan ini';
+
+  @override
+  String get rsCopied => 'Judul dan isi disalin';
+
+  @override
+  String get rsBackToInput => 'Kembali ke layar input';
+
+  @override
+  String get rsAiNote => 'Ini ditulis oleh AI. Edit jika perlu, lalu simpan.';
+
+  @override
+  String get rsJoinNote =>
+      'Buku harian yang dipilih digabung sesuai tanggal. Edit jika perlu, lalu simpan.';
+
+  @override
+  String rsCharCount(int count) {
+    return '$count karakter';
+  }
+
+  @override
+  String rsWordCount(int count) {
+    return '$count kata';
+  }
+
+  @override
+  String csTitle(String model) {
+    return 'Struktur dengan $model';
+  }
+
+  @override
+  String csUsage(String used, String limit, String remaining) {
+    return 'Bulan ini: $used / $limit token (sisa $remaining)';
+  }
+
+  @override
+  String csThisConsult(String tokens) {
+    return 'Sekitar $tokens token untuk konsultasi ini';
+  }
+
+  @override
+  String csThisMessage(String tokens) {
+    return 'Sekitar $tokens token untuk percakapan ini';
+  }
+
+  @override
+  String get csProposal => 'Gaya yang disarankan';
+
+  @override
+  String get csUseThis => 'Pakai gaya ini';
+
+  @override
+  String csThinking(String model) {
+    return '$model sedang berpikir…';
+  }
+
+  @override
+  String get csResend => 'Kirim lagi';
+
+  @override
+  String get csLimitReached =>
+      'Batas penggunaan AI bulan ini tercapai, jadi tidak bisa mengirim';
+
+  @override
+  String csHint(String model) {
+    return 'Pesan untuk $model (contoh: buat lebih singkat)';
+  }
+
+  @override
+  String get gfAdTitle => 'Tonton iklan?';
+
+  @override
+  String get gfAdBody =>
+      'Agar AI menulis buku harian, Anda perlu menonton iklan (video) sampai selesai.';
+
+  @override
+  String get gfWatchAd => 'Tonton iklan';
+
+  @override
+  String get gfAdIncomplete =>
+      'Tonton iklan sampai selesai agar AI menulis buku harian';
+
+  @override
+  String gfRemaining(String tokens) {
+    return ' (sisa $tokens bulan ini)';
+  }
+
+  @override
+  String get gfConsultTitle => 'Konsultasikan struktur dengan AI?';
+
+  @override
+  String gfConsultBody(String estimate, String remaining) {
+    return 'Isi buku harian yang dipilih akan dikirim ke AI. Perkiraan token: sekitar $estimate$remaining.\nPesan lanjutan tidak mengirim seluruh teks sehingga lebih hemat, tetapi jika token habis di tengah jalan, Anda tidak bisa mengirim lagi.';
+  }
+
+  @override
+  String get gfConsult => 'Tanya';
+
+  @override
+  String get tsTitle => 'Token tidak cukup';
+
+  @override
+  String tsBody(String estimated, String remaining, String photo) {
+    return 'Buku harian ini diperkirakan butuh sekitar $estimated token (perkiraan). Sisa bulan ini $remaining.\n\nMengurangi foto atau memperpendek periode akan mengurangi kebutuhan. Setiap foto sekitar $photo token.\n\nKuota gratis bulanan pulih pada tanggal 1 bulan depan. Tunggu sampai saat itu, atau kumpulkan poin di game dan tukarkan dengan token.';
+  }
+
+  @override
+  String get gpWriting => 'Sedang menulis buku harian…';
+
+  @override
+  String get gpProcessing => 'Memproses…';
+
+  @override
+  String get gpBusy => 'AI sedang sibuk, jadi mungkin agak lama. Mohon tunggu.';
+
+  @override
+  String get gpGauge =>
+      'Bilah kemajuan hanya perkiraan. Lebih banyak foto atau entri butuh waktu lebih lama.';
+
+  @override
+  String get joinDiary => 'Buku harian';
+
+  @override
+  String joinMonth(String month) {
+    return 'Buku harian $month';
+  }
+
+  @override
+  String joinRange(String start, String end) {
+    return 'Buku harian $start – $end';
+  }
+
+  @override
+  String csFallbackBrief(int count, String titles) {
+    return '$count buku harian. Daftar judul:\n$titles';
+  }
+
+  @override
+  String selDiaries(int selected, int total) {
+    return 'Buku harian ($selected/$total)';
+  }
+
+  @override
+  String selMemos(int selected, int total) {
+    return 'Catatan ($selected/$total)';
+  }
+
+  @override
+  String selPosts(int selected, int total) {
+    return 'Postingan X ($selected/$total)';
+  }
+
+  @override
+  String selTimeline(int selected, int total) {
+    return 'Riwayat aktivitas ($selected/$total)';
+  }
+
+  @override
+  String get selDeselectShown => 'Batalkan yang tampil';
+
+  @override
+  String get selSelectShown => 'Pilih yang tampil';
+
+  @override
+  String get selDeselectAll => 'Batalkan semua';
+
+  @override
+  String get selSelectAll => 'Pilih semua';
+
+  @override
+  String selTooLong(String chars, String limit) {
+    return 'Buku harian yang dipilih terlalu panjang ($chars/$limit karakter). Kurangi jumlahnya.';
+  }
+
+  @override
+  String selConfirmCount(int count) {
+    return 'Selesai ($count)';
+  }
+
+  @override
+  String get selNoTitle => '(Tanpa judul)';
+
+  @override
+  String get selPhotosLoadFailed =>
+      'Tidak dapat memuat foto. Izinkan akses ke foto.';
+
+  @override
+  String selPhotosTitle(int count) {
+    return 'Pilih foto ($count)';
+  }
+
+  @override
+  String get selNoPhotos => 'Tidak ada foto';
+
+  @override
+  String get selNoPhotosPeriod => 'Tidak ada foto pada periode ini';
+
+  @override
+  String get selSendAddress => 'Kirim alamat juga';
+
+  @override
+  String selSendContent(String address) {
+    return 'Dikirim: $address';
+  }
+
+  @override
+  String get selNoSendFacility => 'Tidak dikirim (hanya nama tempat)';
+
+  @override
+  String get selNoSendPlace => 'Tidak dikirim (AI tidak tahu tempatnya)';
+
+  @override
+  String get selAddressHelp =>
+      'Aktifkan \"Kirim alamat juga\" (muncul setelah memilih) hanya untuk singgah yang memerlukannya.\nSaat bepergian, mengirim alamat membantu AI menulis lebih rinci.\nJangan kirim alamat yang merupakan informasi pribadi, seperti rumah, kantor, atau sekolah.';
+
+  @override
+  String get selSendAllAddresses => 'Kirim alamat semua singgah yang tampil';
+
+  @override
+  String get selDeselectDay => 'Batalkan hari ini';
+
+  @override
+  String get selSelectDay => 'Pilih seluruh hari ini';
+
+  @override
+  String get selDeselectMonth => 'Batalkan bulan ini';
+
+  @override
+  String get selSelectMonth => 'Pilih seluruh bulan ini';
+
+  @override
+  String get photoLoadFailed => 'Tidak dapat memuat foto';
+
+  @override
+  String get errLimitReached => 'Batas penggunaan AI bulan ini tercapai';
+
+  @override
+  String get errTimeoutGenerate =>
+      'Terlalu lama sehingga gagal dibuat. Perpendek panjangnya, atau tunggu sebentar lalu coba lagi.';
+
+  @override
+  String get errEmptyMaybeUsed =>
+      'Jawaban AI kosong sehingga gagal dibuat. Coba lagi (token mungkin sudah terpakai).';
+
+  @override
+  String get errEmptyNotUsed =>
+      'Jawaban AI kosong sehingga gagal dibuat. Token tidak berkurang. Coba lagi.';
+
+  @override
+  String get errBusy =>
+      'AI tampaknya sibuk. Token tidak berkurang. Tunggu sebentar lalu coba lagi.';
+
+  @override
+  String get errUpload => 'Gagal mengunggah foto';
+
+  @override
+  String get errGenerate => 'Gagal membuat';
+
+  @override
+  String get errTimeoutSend =>
+      'Terlalu lama sehingga gagal dikirim. Tunggu sebentar lalu coba lagi.';
+
+  @override
+  String get errSend => 'Gagal mengirim';
 }

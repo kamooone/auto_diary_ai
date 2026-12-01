@@ -5,6 +5,7 @@ import '../../domain/entities/photo.dart';
 import '../../domain/services/photo_period_filter.dart';
 import 'widgets/photo_period_filter_bar.dart';
 import 'widgets/photo_thumbnail.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// 日記に使う写真を選択する画面
 /// 「確定」で選択した写真の一覧を返す
@@ -113,7 +114,7 @@ class _PhotoPickerPageState extends ConsumerState<PhotoPickerPage> {
 
       if (!mounted || generation != _generation) return;
       setState(() {
-        _errorMessage = "写真を読み込めませんでした。写真へのアクセスを許可してください。";
+        _errorMessage = context.l10n.selPhotosLoadFailed;
         _hasMore = false;
         _isLoading = false;
       });
@@ -135,7 +136,7 @@ class _PhotoPickerPageState extends ConsumerState<PhotoPickerPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("写真を選択 (${_selected.length}枚)"),
+        title: Text(context.l10n.selPhotosTitle(_selected.length)),
       ),
       body: Column(
         children: [
@@ -152,7 +153,7 @@ class _PhotoPickerPageState extends ConsumerState<PhotoPickerPage> {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
           child: ElevatedButton(
             onPressed: () => Navigator.of(context).pop(_selected),
-            child: Text("確定（${_selected.length}枚）"),
+            child: Text(context.l10n.selConfirmCount(_selected.length)),
           ),
         ),
       ),
@@ -175,8 +176,8 @@ class _PhotoPickerPageState extends ConsumerState<PhotoPickerPage> {
             ? const CircularProgressIndicator()
             : Text(
                 _filter == PhotoPeriodFilter.all
-                    ? "写真がありません"
-                    : "この期間に撮影した写真はありません",
+                    ? context.l10n.selNoPhotos
+                    : context.l10n.selNoPhotosPeriod,
               ),
       );
     }

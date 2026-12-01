@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
+import 'package:auto_diary_ai/common/format/app_date_format.dart';
 
 /// 選択画面の、月ごとの見出し
 /// 「この月をすべて選択」で、その月の項目をまとめて選択・解除できる。
@@ -54,7 +56,7 @@ class MonthHeader extends StatelessWidget {
                     const SizedBox(width: 4),
                     Expanded(
                       child: Text(
-                        "${month.year}年${month.month}月  $selectedCount/$totalCount",
+                        "${AppDateFormat.ym(month, context.language)}  $selectedCount/$totalCount",
                         style: Theme.of(context).textTheme.titleMedium
                             ?.copyWith(color: scheme.onPrimaryContainer),
                       ),
@@ -66,7 +68,7 @@ class MonthHeader extends StatelessWidget {
           ),
           TextButton(
             onPressed: onToggle,
-            child: Text(isAllSelected ? "この月を解除" : "この月をすべて選択"),
+            child: Text(isAllSelected ? context.l10n.selDeselectMonth : context.l10n.selSelectMonth),
           ),
         ],
       ),

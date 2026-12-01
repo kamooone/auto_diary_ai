@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../application/providers/diary_usecase_providers.dart';
 import '../../../domain/entities/photo.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// 写真を全画面で見る画面(左右にめくれる。つまんで拡大できる)
 Future<void> showPhotoViewer(
@@ -142,9 +143,9 @@ class _PhotoPageState extends ConsumerState<_PhotoPage> {
         }
         final bytes = _zoomed ?? snapshot.data;
         if (bytes == null) {
-          return const Center(
+          return Center(
             child: Text(
-              '写真を読み込めませんでした',
+              context.l10n.photoLoadFailed,
               style: TextStyle(color: Colors.white70),
             ),
           );

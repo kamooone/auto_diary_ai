@@ -1456,4 +1456,608 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get xNotifFailed => 'Không thể cài đặt thông báo. Vui lòng thử lại.';
+
+  @override
+  String get dcDiaryDate => 'Ngày nhật ký';
+
+  @override
+  String get dcDiaryDateBody => 'Chọn ngày của nhật ký.';
+
+  @override
+  String get dcPeriod => 'Khoảng thời gian';
+
+  @override
+  String get dcPeriodBody =>
+      'Chọn khoảng thời gian các sự việc sẽ được viết thành nhật ký.';
+
+  @override
+  String get dcModelTitle => 'AI sử dụng';
+
+  @override
+  String get dcModelBody =>
+      'Chọn AI viết nhật ký.\nNhấn \"Xem khác biệt\" để xem chi tiết.';
+
+  @override
+  String get dcUsageTitle => 'Mức dùng token';
+
+  @override
+  String get dcUsageBody =>
+      'Hiển thị mức dùng tháng này và giới hạn.\nKhi hết hạn mức miễn phí hằng tháng, xem cách tiếp tục dùng ở \"Điểm & trò chơi\" trong Cài đặt.';
+
+  @override
+  String get dcPhotos => 'Ảnh';
+
+  @override
+  String get dcPhotosBody =>
+      'Chọn ảnh để đưa cho AI. AI sẽ viết nhật ký dựa trên các ảnh này.\nẢnh đã chọn sẽ được gửi đến dịch vụ AI.\nĐừng chọn ảnh có thông tin cá nhân như địa chỉ hay giấy tờ.\nXem Chính sách quyền riêng tư để biết chi tiết.';
+
+  @override
+  String get dcSourcesTitle => 'Bài đăng X, ghi chú và lịch sử hoạt động';
+
+  @override
+  String get dcSourcesBody =>
+      'Chọn dữ liệu đưa cho AI khi viết nhật ký.\nNhững gì bạn chọn sẽ được gửi đến dịch vụ AI.\nLịch sử hoạt động có thông tin vị trí như nhà bạn.\nĐừng chọn nội dung có thông tin cá nhân.';
+
+  @override
+  String get dcStyle => 'Cách viết';
+
+  @override
+  String get dcStyleBody =>
+      'Chọn cách AI viết nhật ký.\nNgoài kiểu blog hay gạch đầu dòng, bạn cũng có thể tự chỉ định.';
+
+  @override
+  String get dcLengthTitle => 'Độ dài ước chừng';
+
+  @override
+  String get dcLengthBody =>
+      'Bạn có thể đặt độ dài ước chừng. Cũng có thể để trống.';
+
+  @override
+  String get dcNoteTitle => 'Điều muốn nói thêm với AI';
+
+  @override
+  String get dcNoteBody =>
+      'Bạn có thể nói thêm với AI về ngày hôm đó hoặc cách viết mong muốn.';
+
+  @override
+  String get dcGenerateTitle => 'Nhờ AI viết';
+
+  @override
+  String get dcGenerateBody =>
+      'AI bắt đầu viết nhật ký.\nNếu số token ước tính vượt quá số token còn lại thì không thể viết.';
+
+  @override
+  String dcWriteWith(String model) {
+    return 'Viết bằng $model';
+  }
+
+  @override
+  String get dcWhichDay => 'Nhật ký ngày nào?';
+
+  @override
+  String get dcMaterials => 'Tư liệu nhật ký';
+
+  @override
+  String get dcMaterialsNote => 'Chỉ dùng tư liệu có thể dùng';
+
+  @override
+  String get dcNoPosts => 'Không có bài đăng ngày này';
+
+  @override
+  String get dcMemos => 'Ghi chú';
+
+  @override
+  String get dcNoMemos => 'Không có ghi chú ngày này';
+
+  @override
+  String dcAddressCount(int count) {
+    return 'Gửi cả địa chỉ: $count';
+  }
+
+  @override
+  String get dcCustomLabel => 'Bạn muốn viết thế nào';
+
+  @override
+  String get dcCustomHint =>
+      'VD: Tập trung vào món đã ăn, giọng lịch sự, khoảng 120 từ';
+
+  @override
+  String dcNoteLabel(String model) {
+    return 'Điều muốn nói thêm với $model';
+  }
+
+  @override
+  String get dcNoteHint => 'VD: Tập trung vào niềm vui. Thêm mục lục';
+
+  @override
+  String dcGenerateWith(String model) {
+    return 'Nhờ $model viết nhật ký';
+  }
+
+  @override
+  String dcEstimate(String estimate, String remaining) {
+    return 'Token ước tính: khoảng $estimate (còn $remaining)';
+  }
+
+  @override
+  String get commonLoading => 'Đang tải…';
+
+  @override
+  String dcSelectedOf(int total, int selected) {
+    return 'Đã chọn $selected/$total';
+  }
+
+  @override
+  String get dcWriteSelfTitle => 'Tự viết nhật ký';
+
+  @override
+  String get dcWriteSelfBody =>
+      'Chọn ngày, viết tiêu đề và nội dung, thêm ảnh rồi lưu.';
+
+  @override
+  String get dcAiTitle => 'Nhờ AI viết nhật ký';
+
+  @override
+  String get dcAiBody =>
+      'Mở màn hình nhờ AI viết nhật ký. Chọn lịch sử hoạt động, ảnh, bài đăng X, ghi chú… và AI sẽ viết.';
+
+  @override
+  String get dcReviewTitle => 'Tạo bài nhìn lại';
+
+  @override
+  String get dcReviewBody =>
+      'Mở màn hình tạo bài nhìn lại. Tạo từ nhiều nhật ký đã viết, theo kiểu blog hoặc danh sách sự việc.';
+
+  @override
+  String get dcCreateTitle => 'Tạo nhật ký';
+
+  @override
+  String get dcTitleHint => 'Hôm nay trong vài chữ';
+
+  @override
+  String get dcBodyHint => 'Tự do viết về chuyện hôm nay và cảm xúc của bạn';
+
+  @override
+  String get dcSaved => 'Đã lưu nhật ký';
+
+  @override
+  String get dcAiHelp => 'Nhờ AI giúp';
+
+  @override
+  String get styleDiary => 'Nhật ký';
+
+  @override
+  String get styleDiaryDesc =>
+      'Viết các sự việc trong ngày thành một bài nhật ký';
+
+  @override
+  String get styleBlog => 'Kiểu blog';
+
+  @override
+  String get styleBlogDesc =>
+      'Viết như bài đọc, có đề mục (hợp với chuyến đi hoặc nhiều ngày)';
+
+  @override
+  String get styleRecord => 'Ghi theo thời gian';
+
+  @override
+  String get styleRecordDesc => 'Liệt kê các sự việc theo thứ tự thời gian';
+
+  @override
+  String get styleBullets => 'Gạch đầu dòng';
+
+  @override
+  String get styleBulletsDesc => 'Liệt kê sự việc bằng gạch đầu dòng';
+
+  @override
+  String get styleCustom => 'Tự chỉ định';
+
+  @override
+  String get styleCustomDesc => 'Tự viết cách bạn muốn';
+
+  @override
+  String get summaryChronicle => 'Nối các nhật ký';
+
+  @override
+  String get summaryChronicleDesc =>
+      'Nối các nhật ký theo ngày, giữ nguyên, không dùng AI (không tốn token)';
+
+  @override
+  String get summaryList => 'Danh sách sự việc';
+
+  @override
+  String get summaryListDesc => 'Liệt kê sự việc từng ngày bằng gạch đầu dòng';
+
+  @override
+  String get summaryBrief => 'Bài đọc (kiểu blog ngắn)';
+
+  @override
+  String get summaryBriefDesc =>
+      'Kiểu blog ngắn gọn, viết các sự việc đáng nhớ kèm ngày';
+
+  @override
+  String get summaryReading => 'Bài đọc (kiểu blog)';
+
+  @override
+  String get summaryReadingDesc =>
+      'Chia chương theo chủ đề, viết chi tiết như blog, không lược bỏ';
+
+  @override
+  String get lengthLabel => 'Độ dài ước chừng theo số từ (không bắt buộc)';
+
+  @override
+  String lengthHint(int example) {
+    return 'VD: $example';
+  }
+
+  @override
+  String get lengthHelper =>
+      'Chỉ là ước chừng. Kết quả có thể không đúng chính xác.';
+
+  @override
+  String photosSelected(int count) {
+    return 'Đã chọn $count';
+  }
+
+  @override
+  String periodDays(String start, String end, int days) {
+    return '$start – $end ($days ngày)';
+  }
+
+  @override
+  String get sdDiaries => 'Nhật ký dùng để nhìn lại';
+
+  @override
+  String get sdDiariesBody =>
+      'Chọn các nhật ký đã viết để nhìn lại.\nCần ít nhất 2 bài. Có thể chọn cả tháng hoặc cả năm.\nNội dung nhật ký đã chọn sẽ được gửi đến dịch vụ AI (\"Nối các nhật ký\" không dùng AI nên không gửi).';
+
+  @override
+  String get sdModelBody =>
+      'Chọn AI viết bài nhìn lại.\nNhấn \"Xem khác biệt\" để xem chi tiết.';
+
+  @override
+  String get sdStyleBody =>
+      'Chọn cách viết bài nhìn lại.\nNgoài kiểu blog hay gạch đầu dòng, bạn cũng có thể tự chỉ định.\n\"Nối các nhật ký\" nối mà không dùng AI nên không tốn token.';
+
+  @override
+  String get sdConsult => 'Hỏi ý kiến về bố cục';
+
+  @override
+  String get sdConsultBody =>
+      'Hỏi AI cách viết nào hợp với các nhật ký đã chọn.';
+
+  @override
+  String get sdLengthBody =>
+      'Bạn có thể đặt độ dài ước chừng cho bài nhìn lại. Cũng có thể để trống.';
+
+  @override
+  String get sdNoteBody =>
+      'Bạn có thể nói thêm với AI muốn bài nhìn lại thế nào hoặc cách viết mong muốn.';
+
+  @override
+  String get sdGenerateBody =>
+      'AI bắt đầu viết bài nhìn lại.\nNếu số token ước tính vượt quá số token còn lại thì không thể viết.';
+
+  @override
+  String get sdTitle => 'Tạo bài nhìn lại';
+
+  @override
+  String get sdChosen => 'Nhật ký đã chọn';
+
+  @override
+  String get sdNoDiaries => 'Chưa có nhật ký nào';
+
+  @override
+  String get sdCustomHint =>
+      'VD: Chỉ tập trung vào công việc, giọng lịch sự, khoảng 300 từ';
+
+  @override
+  String sdConsultWith(String model) {
+    return 'Hỏi $model về bố cục';
+  }
+
+  @override
+  String get sdNoteHint => 'VD: Thể hiện sự thay đổi trong năm. Thêm mục lục';
+
+  @override
+  String sdGenerateWith(String model) {
+    return 'Nhờ $model viết bài nhìn lại';
+  }
+
+  @override
+  String sdMinCount(int count) {
+    return 'Hãy chọn ít nhất $count nhật ký';
+  }
+
+  @override
+  String get sdNeedCustom => 'Khi chọn \"Tự chỉ định\", hãy viết cách bạn muốn';
+
+  @override
+  String get sdNoTokens => 'Không dùng AI nên không tốn token';
+
+  @override
+  String get rsBackTitle => 'Bạn có chắc muốn quay lại?';
+
+  @override
+  String get rsBackMessage =>
+      'Chưa lưu nên nhật ký do AI viết sẽ mất.\nToken đã dùng sẽ không được hoàn lại.';
+
+  @override
+  String get rsStay => 'Ở lại';
+
+  @override
+  String get rsCheckAi => 'Kiểm tra nhật ký AI';
+
+  @override
+  String get rsCheck => 'Kiểm tra nhật ký';
+
+  @override
+  String get rsCopy => 'Sao chép';
+
+  @override
+  String get rsSave => 'Lưu nội dung này';
+
+  @override
+  String get rsCopied => 'Đã sao chép tiêu đề và nội dung';
+
+  @override
+  String get rsBackToInput => 'Quay lại màn hình nhập';
+
+  @override
+  String get rsAiNote => 'Nội dung do AI viết. Sửa nếu cần rồi lưu.';
+
+  @override
+  String get rsJoinNote =>
+      'Các nhật ký đã chọn được nối theo ngày. Sửa nếu cần rồi lưu.';
+
+  @override
+  String rsCharCount(int count) {
+    return '$count ký tự';
+  }
+
+  @override
+  String rsWordCount(int count) {
+    return '$count từ';
+  }
+
+  @override
+  String csTitle(String model) {
+    return 'Hỏi $model về bố cục';
+  }
+
+  @override
+  String csUsage(String used, String limit, String remaining) {
+    return 'Tháng này: $used / $limit token (còn $remaining)';
+  }
+
+  @override
+  String csThisConsult(String tokens) {
+    return 'Lần hỏi này khoảng $tokens token';
+  }
+
+  @override
+  String csThisMessage(String tokens) {
+    return 'Lượt này khoảng $tokens token';
+  }
+
+  @override
+  String get csProposal => 'Cách viết đề xuất';
+
+  @override
+  String get csUseThis => 'Dùng cách viết này';
+
+  @override
+  String csThinking(String model) {
+    return '$model đang suy nghĩ…';
+  }
+
+  @override
+  String get csResend => 'Gửi lại';
+
+  @override
+  String get csLimitReached =>
+      'Đã đạt giới hạn dùng AI tháng này nên không thể gửi';
+
+  @override
+  String csHint(String model) {
+    return 'Nhắn cho $model (VD: Viết ngắn hơn)';
+  }
+
+  @override
+  String get gfAdTitle => 'Xem quảng cáo?';
+
+  @override
+  String get gfAdBody =>
+      'Để AI viết nhật ký, bạn cần xem hết quảng cáo (video).';
+
+  @override
+  String get gfWatchAd => 'Xem quảng cáo';
+
+  @override
+  String get gfAdIncomplete => 'Xem hết quảng cáo để AI viết nhật ký';
+
+  @override
+  String gfRemaining(String tokens) {
+    return ' (còn $tokens trong tháng)';
+  }
+
+  @override
+  String get gfConsultTitle => 'Hỏi AI về bố cục?';
+
+  @override
+  String gfConsultBody(String estimate, String remaining) {
+    return 'Nội dung các nhật ký đã chọn sẽ được gửi cho AI. Token ước tính: khoảng $estimate$remaining.\nKhi hỏi tiếp sẽ không gửi lại toàn văn nên tốn ít hơn, nhưng nếu giữa chừng hết token thì không gửi tiếp được.';
+  }
+
+  @override
+  String get gfConsult => 'Hỏi';
+
+  @override
+  String get tsTitle => 'Không đủ token';
+
+  @override
+  String tsBody(String estimated, String remaining, String photo) {
+    return 'Nhật ký này dự kiến cần khoảng $estimated token (ước tính). Tháng này bạn còn $remaining.\n\nGiảm số ảnh hoặc rút ngắn khoảng thời gian sẽ giảm lượng cần. Mỗi ảnh khoảng $photo token.\n\nHạn mức miễn phí hằng tháng sẽ đặt lại vào ngày 1 tháng sau. Hãy chờ đến lúc đó, hoặc tích điểm trong trò chơi rồi đổi thành token.';
+  }
+
+  @override
+  String get gpWriting => 'Đang viết nhật ký…';
+
+  @override
+  String get gpProcessing => 'Đang xử lý…';
+
+  @override
+  String get gpBusy => 'AI đang bận nên có thể mất thời gian. Vui lòng chờ.';
+
+  @override
+  String get gpGauge =>
+      'Thanh tiến trình chỉ là ước tính. Nhiều ảnh hoặc nhiều bài sẽ lâu hơn.';
+
+  @override
+  String get joinDiary => 'Nhật ký';
+
+  @override
+  String joinMonth(String month) {
+    return 'Nhật ký $month';
+  }
+
+  @override
+  String joinRange(String start, String end) {
+    return 'Nhật ký $start – $end';
+  }
+
+  @override
+  String csFallbackBrief(int count, String titles) {
+    return '$count nhật ký. Danh sách tiêu đề:\n$titles';
+  }
+
+  @override
+  String selDiaries(int selected, int total) {
+    return 'Nhật ký ($selected/$total)';
+  }
+
+  @override
+  String selMemos(int selected, int total) {
+    return 'Ghi chú ($selected/$total)';
+  }
+
+  @override
+  String selPosts(int selected, int total) {
+    return 'Bài đăng X ($selected/$total)';
+  }
+
+  @override
+  String selTimeline(int selected, int total) {
+    return 'Lịch sử hoạt động ($selected/$total)';
+  }
+
+  @override
+  String get selDeselectShown => 'Bỏ chọn mục đang hiện';
+
+  @override
+  String get selSelectShown => 'Chọn mục đang hiện';
+
+  @override
+  String get selDeselectAll => 'Bỏ chọn tất cả';
+
+  @override
+  String get selSelectAll => 'Chọn tất cả';
+
+  @override
+  String selTooLong(String chars, String limit) {
+    return 'Nhật ký đã chọn quá dài ($chars/$limit ký tự). Hãy chọn ít hơn.';
+  }
+
+  @override
+  String selConfirmCount(int count) {
+    return 'Xong ($count)';
+  }
+
+  @override
+  String get selNoTitle => '(Không có tiêu đề)';
+
+  @override
+  String get selPhotosLoadFailed =>
+      'Không thể tải ảnh. Hãy cho phép truy cập ảnh.';
+
+  @override
+  String selPhotosTitle(int count) {
+    return 'Chọn ảnh ($count)';
+  }
+
+  @override
+  String get selNoPhotos => 'Không có ảnh';
+
+  @override
+  String get selNoPhotosPeriod =>
+      'Không có ảnh chụp trong khoảng thời gian này';
+
+  @override
+  String get selSendAddress => 'Gửi cả địa chỉ';
+
+  @override
+  String selSendContent(String address) {
+    return 'Sẽ gửi: $address';
+  }
+
+  @override
+  String get selNoSendFacility => 'Không gửi (chỉ gửi tên địa điểm)';
+
+  @override
+  String get selNoSendPlace => 'Không gửi (AI sẽ không biết địa điểm)';
+
+  @override
+  String get selAddressHelp =>
+      'Chỉ bật \"Gửi cả địa chỉ\" (hiện sau khi chọn) cho những lần dừng chân cần địa chỉ.\nKhi đi du lịch, gửi địa chỉ giúp AI viết nhật ký chi tiết hơn.\nĐừng gửi địa chỉ là thông tin cá nhân như nhà, nơi làm việc hay trường học.';
+
+  @override
+  String get selSendAllAddresses =>
+      'Gửi địa chỉ của tất cả lần dừng chân đang hiện';
+
+  @override
+  String get selDeselectDay => 'Bỏ chọn ngày này';
+
+  @override
+  String get selSelectDay => 'Chọn cả ngày này';
+
+  @override
+  String get selDeselectMonth => 'Bỏ chọn tháng này';
+
+  @override
+  String get selSelectMonth => 'Chọn cả tháng này';
+
+  @override
+  String get photoLoadFailed => 'Không thể tải ảnh';
+
+  @override
+  String get errLimitReached => 'Đã đạt giới hạn dùng AI tháng này';
+
+  @override
+  String get errTimeoutGenerate =>
+      'Mất quá nhiều thời gian nên không thể tạo. Hãy giảm độ dài hoặc đợi một chút rồi thử lại.';
+
+  @override
+  String get errEmptyMaybeUsed =>
+      'Câu trả lời của AI trống nên không thể tạo. Vui lòng thử lại (có thể đã tốn token).';
+
+  @override
+  String get errEmptyNotUsed =>
+      'Câu trả lời của AI trống nên không thể tạo. Không tốn token. Vui lòng thử lại.';
+
+  @override
+  String get errBusy =>
+      'AI có vẻ đang bận. Không tốn token. Hãy đợi một chút rồi thử lại.';
+
+  @override
+  String get errUpload => 'Tải ảnh lên thất bại';
+
+  @override
+  String get errGenerate => 'Tạo thất bại';
+
+  @override
+  String get errTimeoutSend =>
+      'Mất quá nhiều thời gian nên không thể gửi. Hãy đợi một chút rồi thử lại.';
+
+  @override
+  String get errSend => 'Gửi thất bại';
 }

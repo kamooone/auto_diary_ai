@@ -13,6 +13,7 @@ import '../../domain/services/diary_copy_text.dart';
 import '../providers/diary_create_provider.dart';
 import '../viewmodel/diary_create_view_model.dart';
 import 'widgets/generation_progress.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// AIが書いた日記を確認・修正して保存する画面
 class DiaryResultScreen extends ConsumerStatefulWidget {
@@ -93,10 +94,10 @@ class _DiaryResultScreenState extends ConsumerState<DiaryResultScreen> {
     return showConfirmDialog(
       context,
       icon: Icons.arrow_back,
-      title: "本当に戻りますか？",
-      message: "保存していないので、AIが書いた日記は消えます。\n使ったトークンは、戻りません。",
-      cancelLabel: "この画面に残る",
-      confirmLabel: "戻る",
+      title: context.l10n.rsBackTitle,
+      message: context.l10n.rsBackMessage,
+      cancelLabel: context.l10n.rsStay,
+      confirmLabel: context.l10n.commonBack,
     );
   }
 
@@ -106,7 +107,7 @@ class _DiaryResultScreenState extends ConsumerState<DiaryResultScreen> {
     bool isCompleted,
   ) {
     return Scaffold(
-      appBar: AppBar(title: Text(state.generatedByAi ? "AI日記の確認" : "日記の確認")),
+      appBar: AppBar(title: Text(state.generatedByAi ? context.l10n.rsCheckAi : context.l10n.rsCheck)),
       body: Padding(
         padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
         child: _buildBody(context, state),
@@ -136,7 +137,7 @@ class _DiaryResultScreenState extends ConsumerState<DiaryResultScreen> {
                               height: 52,
                               child: SecondaryButton(
                                 icon: Icons.copy,
-                                label: "コピー",
+                                label: context.l10n.rsCopy,
                                 onPressed: isEmpty ? null : _copy,
                               ),
                             ),
@@ -146,7 +147,7 @@ class _DiaryResultScreenState extends ConsumerState<DiaryResultScreen> {
                             flex: 3,
                             child: PrimaryButton(
                               icon: Icons.save_outlined,
-                              label: "この内容で保存する",
+                              label: context.l10n.rsSave,
                               onPressed: isEmpty ? null : _save,
                             ),
                           ),
@@ -164,6 +165,7 @@ class _DiaryResultScreenState extends ConsumerState<DiaryResultScreen> {
   // 修正した内容も含めて、今の入力欄のタイトルと本文をコピーする
   Future<void> _copy() async {
     final messenger = ScaffoldMessenger.of(context);
+    final copiedText = context.l10n.rsCopied;
 
     await Clipboard.setData(
       ClipboardData(
@@ -174,12 +176,13 @@ class _DiaryResultScreenState extends ConsumerState<DiaryResultScreen> {
       ),
     );
 
-    messenger.showSnackBar(const SnackBar(content: Text("タイトルと本文をコピーしました")));
+    messenger.showSnackBar(SnackBar(content: Text(copiedText)));
   }
 
   Future<void> _save() async {
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
+    final l10n = context.l10n;
 
     final viewModel = ref.read(diaryCreateProvider.notifier);
     final saved = await viewModel.saveGeneratedDiary(
@@ -188,7 +191,7 @@ class _DiaryResultScreenState extends ConsumerState<DiaryResultScreen> {
     );
 
     messenger.showSnackBar(
-      SnackBar(content: Text(saved ? "日記を保存しました" : "保存に失敗しました")),
+      SnackBar(content: Text(saved ? l10n.dcSaved : l10n.commonSaveFailed)),
     );
 
     // 保存できたら、入力画面も閉じてホームに戻る
@@ -228,7 +231,7 @@ class _DiaryResultScreenState extends ConsumerState<DiaryResultScreen> {
             const SizedBox(height: 16),
             ElevatedButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text("入力画面に戻る"),
+              child: Text(context.l10n.rsBackToInput),
             ),
           ],
         ),
@@ -268,8 +271,8 @@ class _DiaryResultScreenState extends ConsumerState<DiaryResultScreen> {
                       padding: const EdgeInsets.only(top: 2),
                       child: Text(
                         state.generatedByAi
-                            ? "AIが書いた内容です。必要なら修正してから保存してください。"
-                            : "選んだ日記を日付順につなげた内容です。必要なら修正してから保存してください。",
+                            ? context.l10n.rsAiNote
+                            : context.l10n.rsJoinNote,
                         style: const TextStyle(
                           fontSize: 15,
                           height: 1.6,
@@ -290,7 +293,7 @@ class _DiaryResultScreenState extends ConsumerState<DiaryResultScreen> {
           ),
         ),
         const SizedBox(height: AppSizes.space24),
-        AppTextField(label: "タイトル", controller: _titleController, bold: true),
+        AppTextField(label: context.l10n.diaryTitleLabel, controller: _titleController, bold: true),
         const SizedBox(height: AppSizes.space24),
         // 本文(項目名の右に、文字数)
         Padding(
@@ -302,9 +305,9 @@ class _DiaryResultScreenState extends ConsumerState<DiaryResultScreen> {
           ),
           child: Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: Text(
-                  "本文",
+                  context.l10n.diaryBodyLabel,
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
@@ -316,7 +319,11 @@ class _DiaryResultScreenState extends ConsumerState<DiaryResultScreen> {
               ValueListenableBuilder<TextEditingValue>(
                 valueListenable: _contentController,
                 builder: (context, value, child) => Text(
-                  "${value.text.characters.length}文字",
+                  context.language.countsChars
+                      ? context.l10n.rsCharCount(value.text.characters.length)
+                      : context.l10n.rsWordCount(
+                          RegExp(r'\S+').allMatches(value.text).length,
+                        ),
                   style: const TextStyle(
                     fontSize: 12,
                     color: AppColors.textSub,

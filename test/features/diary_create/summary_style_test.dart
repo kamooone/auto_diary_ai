@@ -1,3 +1,5 @@
+import 'package:auto_diary_ai/core/language/app_language.dart';
+import 'package:auto_diary_ai/core/language/app_language_provider.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'package:auto_diary_ai/features/ai/domain/entities/ai_message_request.dart';
@@ -97,6 +99,8 @@ void main() {
       final ai = ScriptedAi([]);
       final container = ProviderContainer(
         overrides: [
+          // 日本語(文言を日本語で確かめる)
+          appLanguageProvider.overrideWithValue(AppLanguage.ja),
           aiRepositoryProvider.overrideWithValue(ai),
           summaryStyleRepositoryProvider.overrideWithValue(
             MemoryStyleRepository(),
@@ -130,6 +134,8 @@ void main() {
     test('画面を離れて消すと、指示は空になり、日記に戻る', () {
       final container = ProviderContainer(
         overrides: [
+          // 日本語(文言を日本語で確かめる)
+          appLanguageProvider.overrideWithValue(AppLanguage.ja),
           diaryStyleRepositoryProvider.overrideWithValue(
             MemoryDiaryStyleRepository(),
           ),
@@ -170,6 +176,8 @@ void main() {
       final repository = MemoryStyleRepository();
       final container = ProviderContainer(
         overrides: [
+          // 日本語(文言を日本語で確かめる)
+          appLanguageProvider.overrideWithValue(AppLanguage.ja),
           summaryStyleRepositoryProvider.overrideWithValue(repository),
         ],
       );
@@ -193,6 +201,8 @@ void main() {
     test('ほかの書き方を選んでいたときは、書き方はそのまま', () {
       final container = ProviderContainer(
         overrides: [
+          // 日本語(文言を日本語で確かめる)
+          appLanguageProvider.overrideWithValue(AppLanguage.ja),
           summaryStyleRepositoryProvider.overrideWithValue(
             MemoryStyleRepository(),
           ),

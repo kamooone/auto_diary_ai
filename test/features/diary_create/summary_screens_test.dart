@@ -1,3 +1,5 @@
+import 'package:auto_diary_ai/core/language/app_language.dart';
+import 'package:auto_diary_ai/core/language/app_language_provider.dart';
 import 'package:auto_diary_ai/common/constants/app_colors.dart';
 import 'package:auto_diary_ai/features/ads/application/ads_provider.dart';
 import 'package:auto_diary_ai/features/ai/application/providers/ai_provider.dart';
@@ -66,6 +68,8 @@ class FakeAi implements AiRepository {
 }
 
 List<Override> overrides(List<Diary> diaries, {FakeAi? ai}) => [
+  // 日本語(文言を日本語で確かめる)
+  appLanguageProvider.overrideWithValue(AppLanguage.ja),
   diariesProvider.overrideWith((ref) => Stream.value(diaries)),
   usageRepositoryProvider.overrideWithValue(FakeUsage()),
   summaryStyleRepositoryProvider.overrideWithValue(FakeStyleRepository()),

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../../../../common/constants/app_sizes.dart';
 import '../../../../../common/widgets/filter_chip_field.dart';
 import '../../../domain/services/month_filter.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
+import 'package:auto_diary_ai/common/format/app_date_format.dart';
 
 /// 年と月のセレクトボックス。一覧を絞り込むのに使う
 /// 項目がないときは、何も表示しない
@@ -47,21 +49,21 @@ class MonthFilterBar extends StatelessWidget {
           children: [
             FilterChipField<int>(
               key: const Key('filterYear'),
-              label: "年",
+              label: context.l10n.xFilterYear,
               value: value.year,
               options: [
-                (null, "すべて"),
-                for (final year in years) (year, "$year年"),
+                (null, context.l10n.xFilterAll),
+                for (final year in years) (year, AppDateFormat.year(year, context.language)),
               ],
               onChanged: (year) => onChanged(value.withYear(year)),
             ),
             FilterChipField<int>(
               key: Key('filterMonth-${value.year}'),
-              label: "月",
+              label: context.l10n.xFilterMonth,
               value: value.month,
               options: [
-                (null, "すべて"),
-                for (final month in months) (month, "$month月"),
+                (null, context.l10n.xFilterAll),
+                for (final month in months) (month, AppDateFormat.month(month, context.language)),
               ],
               // 年を選ぶまでは、月は選べない
               onChanged: value.year == null
@@ -81,15 +83,15 @@ class MonthFilterBar extends StatelessWidget {
             child: DropdownButtonFormField<int?>(
               key: const Key('filterYear'),
               initialValue: value.year,
-              decoration: const InputDecoration(
-                labelText: "年",
+              decoration: InputDecoration(
+                labelText: context.l10n.xFilterYear,
                 isDense: true,
                 border: OutlineInputBorder(),
               ),
               items: [
-                const DropdownMenuItem(value: null, child: Text("すべて")),
+                DropdownMenuItem(value: null, child: Text(context.l10n.xFilterAll)),
                 for (final year in years)
-                  DropdownMenuItem(value: year, child: Text("$year年")),
+                  DropdownMenuItem(value: year, child: Text(AppDateFormat.year(year, context.language))),
               ],
               onChanged: (year) => onChanged(value.withYear(year)),
             ),
@@ -99,15 +101,15 @@ class MonthFilterBar extends StatelessWidget {
             child: DropdownButtonFormField<int?>(
               key: Key('filterMonth-${value.year}'),
               initialValue: value.month,
-              decoration: const InputDecoration(
-                labelText: "月",
+              decoration: InputDecoration(
+                labelText: context.l10n.xFilterMonth,
                 isDense: true,
                 border: OutlineInputBorder(),
               ),
               items: [
-                const DropdownMenuItem(value: null, child: Text("すべて")),
+                DropdownMenuItem(value: null, child: Text(context.l10n.xFilterAll)),
                 for (final month in months)
-                  DropdownMenuItem(value: month, child: Text("$month月")),
+                  DropdownMenuItem(value: month, child: Text(AppDateFormat.month(month, context.language))),
               ],
               // 年を選ぶまでは、月は選べない
               onChanged: value.year == null

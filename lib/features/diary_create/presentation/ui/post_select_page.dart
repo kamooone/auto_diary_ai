@@ -5,6 +5,7 @@ import '../../domain/services/month_filter.dart';
 import 'widgets/day_header.dart';
 import 'widgets/month_header.dart';
 import 'widgets/month_filter_bar.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// AIに渡すXの投稿を選択する画面
 /// 「確定」で選択した投稿の一覧を返す
@@ -80,7 +81,7 @@ class _PostSelectPageState extends State<PostSelectPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text("Xの投稿 (${_selected.length}/${widget.posts.length})"),
+        title: Text(context.l10n.selPosts(_selected.length, widget.posts.length)),
         actions: [
           TextButton(
             onPressed: () {
@@ -94,8 +95,8 @@ class _PostSelectPageState extends State<PostSelectPage> {
             },
             child: Text(
               _filter.isActive
-                  ? (isAllSelected ? "表示中を解除" : "表示中を選択")
-                  : (isAllSelected ? "すべて解除" : "すべて選択"),
+                  ? (isAllSelected ? context.l10n.selDeselectShown : context.l10n.selSelectShown)
+                  : (isAllSelected ? context.l10n.selDeselectAll : context.l10n.selSelectAll),
             ),
           ),
         ],
@@ -148,7 +149,7 @@ class _PostSelectPageState extends State<PostSelectPage> {
         return CheckboxListTile(
           value: _selected.contains(post),
           title: Text(
-            post.text.isEmpty ? "(テキストなし)" : post.text,
+            post.text.isEmpty ? context.l10n.shareNoText : post.text,
             maxLines: 4,
             overflow: TextOverflow.ellipsis,
           ),
@@ -176,7 +177,7 @@ class _PostSelectPageState extends State<PostSelectPage> {
           onPressed: () => Navigator.of(
             context,
           ).pop(widget.posts.where(_selected.contains).toList()),
-          child: Text("確定（${_selected.length}件）"),
+          child: Text(context.l10n.selConfirmCount(_selected.length)),
         ),
       ),
     );

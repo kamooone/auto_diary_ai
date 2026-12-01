@@ -5,6 +5,7 @@ import 'package:auto_diary_ai/common/widgets/select_row.dart';
 import '../../../domain/entities/photo.dart';
 import '../photo_picker_page.dart';
 import 'photo_thumbnail.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// 日記に添える写真の選択(行)と、選択済みの写真の一覧
 ///
@@ -39,8 +40,8 @@ class PhotoSelectionRows extends StatelessWidget {
       children: [
         SelectRow(
           icon: Icons.image_outlined,
-          label: "写真",
-          value: "${photos.length}枚を選択中",
+          label: context.l10n.dcPhotos,
+          value: context.l10n.photosSelected(photos.length),
           onTap: () async {
             final selected = await Navigator.of(context).push<List<Photo>>(
               MaterialPageRoute(

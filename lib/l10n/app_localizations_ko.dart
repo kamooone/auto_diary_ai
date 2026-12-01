@@ -1415,4 +1415,583 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get xNotifFailed => '알림을 설정하지 못했습니다. 다시 시도해 주세요';
+
+  @override
+  String get dcDiaryDate => '일기 날짜';
+
+  @override
+  String get dcDiaryDateBody => '작성할 일기의 날짜를 선택합니다.';
+
+  @override
+  String get dcPeriod => '일기로 쓸 기간';
+
+  @override
+  String get dcPeriodBody => '언제부터 언제까지의 일을 일기로 쓸지 선택합니다.';
+
+  @override
+  String get dcModelTitle => '사용할 AI';
+
+  @override
+  String get dcModelBody => '일기를 쓸 AI를 선택합니다.\n「차이 보기」를 탭하면 자세한 내용을 볼 수 있습니다.';
+
+  @override
+  String get dcUsageTitle => '토큰 사용량';
+
+  @override
+  String get dcUsageBody =>
+      '이번 달 사용량과 사용 가능한 한도가 표시됩니다.\n매달 무료 한도가 부족해지면 설정의 「포인트・게임」에서 계속 쓰는 방법을 확인할 수 있습니다.';
+
+  @override
+  String get dcPhotos => '사진';
+
+  @override
+  String get dcPhotosBody =>
+      'AI에 넘길 사진을 선택합니다. 이 사진을 바탕으로 AI가 일기를 씁니다.\n선택한 사진은 AI 서비스로 전송됩니다.\n주소나 서류 등 개인정보가 찍힌 사진은 선택하지 마세요.\n자세한 내용은 개인정보 처리방침을 확인해 주세요.';
+
+  @override
+  String get dcSourcesTitle => 'X 게시물・한마디・행동 기록';
+
+  @override
+  String get dcSourcesBody =>
+      'AI에게 일기를 맡길 때 넘길 데이터를 선택합니다.\n선택한 것은 AI 서비스로 전송됩니다.\n행동 기록에는 집 등 장소 정보가 포함됩니다.\n개인정보 등이 담긴 것은 선택하지 마세요.';
+
+  @override
+  String get dcStyle => '글쓰기 방식';
+
+  @override
+  String get dcStyleBody =>
+      'AI에게 일기를 맡길 때의 글쓰기 방식을 선택합니다.\n블로그풍이나 글머리 기호 외에 직접 지정할 수도 있습니다.';
+
+  @override
+  String get dcLengthTitle => '글자 수 기준';
+
+  @override
+  String get dcLengthBody => '일기 길이의 기준을 지정할 수 있습니다. 지정하지 않아도 작성할 수 있습니다.';
+
+  @override
+  String get dcNoteTitle => 'AI에게 추가로 전하고 싶은 것';
+
+  @override
+  String get dcNoteBody => '그날의 일이나 글쓰기에 대한 바람 등을 AI에게 추가로 전할 수 있습니다.';
+
+  @override
+  String get dcGenerateTitle => '일기 맡기기';
+
+  @override
+  String get dcGenerateBody =>
+      'AI가 일기 작성을 시작합니다.\n예상 소모 토큰이 남은 사용 가능 토큰보다 많으면 작성할 수 없습니다.';
+
+  @override
+  String dcWriteWith(String model) {
+    return '$model에게 맡기기';
+  }
+
+  @override
+  String get dcWhichDay => '언제의 일기?';
+
+  @override
+  String get dcMaterials => '일기 재료';
+
+  @override
+  String get dcMaterialsNote => '쓸 수 있는 재료만 반영됩니다';
+
+  @override
+  String get dcNoPosts => '이날의 게시물이 없습니다';
+
+  @override
+  String get dcMemos => '한마디 메모';
+
+  @override
+  String get dcNoMemos => '이날의 메모가 없습니다';
+
+  @override
+  String dcAddressCount(int count) {
+    return '주소도 보내기: $count개';
+  }
+
+  @override
+  String get dcCustomLabel => '어떤 방식으로 쓰고 싶은지';
+
+  @override
+  String get dcCustomHint => '예: 먹은 것 중심으로, 존댓말로, 300자 정도로 써 주세요';
+
+  @override
+  String dcNoteLabel(String model) {
+    return '$model에게 추가로 전하고 싶은 것';
+  }
+
+  @override
+  String get dcNoteHint => '예: 즐거웠던 기분을 중심으로. 목차를 붙여서';
+
+  @override
+  String dcGenerateWith(String model) {
+    return '$model에게 일기 맡기기';
+  }
+
+  @override
+  String dcEstimate(String estimate, String remaining) {
+    return '예상 소모 토큰 약 $estimate(남은 $remaining)';
+  }
+
+  @override
+  String get commonLoading => '불러오는 중…';
+
+  @override
+  String dcSelectedOf(int total, int selected) {
+    return '$total개 중 $selected개 선택';
+  }
+
+  @override
+  String get dcWriteSelfTitle => '직접 일기 쓰기';
+
+  @override
+  String get dcWriteSelfBody => '일기 날짜를 고르고, 제목과 본문을 쓰고, 사진을 붙여 저장합니다.';
+
+  @override
+  String get dcAiTitle => 'AI에게 일기 맡기기';
+
+  @override
+  String get dcAiBody =>
+      'AI에게 일기를 맡기는 화면으로 이동합니다. 행동 기록, 사진, X 게시물, 한마디 등을 고르면 AI가 일기를 씁니다.';
+
+  @override
+  String get dcReviewTitle => '돌아보기 만들기';
+
+  @override
+  String get dcReviewBody =>
+      '돌아보기 작성 화면으로 이동합니다. 작성한 여러 일기에서 블로그풍이나 일 목록 등의 형태로 돌아보기를 만들 수 있습니다.';
+
+  @override
+  String get dcCreateTitle => '일기 작성';
+
+  @override
+  String get dcTitleHint => '오늘의 일을 한마디로';
+
+  @override
+  String get dcBodyHint => '오늘 있었던 일과 느낀 점을 자유롭게';
+
+  @override
+  String get dcSaved => '일기를 저장했습니다';
+
+  @override
+  String get dcAiHelp => 'AI의 힘을 빌리기';
+
+  @override
+  String get styleDiary => '일기';
+
+  @override
+  String get styleDiaryDesc => '그날의 일을 한 편의 일기로 씁니다';
+
+  @override
+  String get styleBlog => '블로그풍';
+
+  @override
+  String get styleBlogDesc => '소제목을 붙여 읽을거리처럼 씁니다(여행이나 여러 날에 적합)';
+
+  @override
+  String get styleRecord => '시간순 기록';
+
+  @override
+  String get styleRecordDesc => '시각 순서대로 일을 담담하게 나열합니다';
+
+  @override
+  String get styleBullets => '글머리 기호';
+
+  @override
+  String get styleBulletsDesc => '일을 글머리 기호로 나열합니다';
+
+  @override
+  String get styleCustom => '직접 지정';
+
+  @override
+  String get styleCustomDesc => '원하는 방식을 직접 써서 지정합니다';
+
+  @override
+  String get summaryChronicle => '일기 이어 붙이기';
+
+  @override
+  String get summaryChronicleDesc =>
+      'AI를 쓰지 않고 일기를 날짜순으로 그대로 이어 붙입니다(토큰을 쓰지 않습니다)';
+
+  @override
+  String get summaryList => '일 목록';
+
+  @override
+  String get summaryListDesc => '날짜별 일을 글머리 기호로 나열합니다';
+
+  @override
+  String get summaryBrief => '읽을거리(간단한 블로그풍)';
+
+  @override
+  String get summaryBriefDesc => '블로그풍을 간결하게 하여 인상 깊은 일을 날짜와 함께 씁니다';
+
+  @override
+  String get summaryReading => '읽을거리(블로그풍)';
+
+  @override
+  String get summaryReadingDesc => '테마별로 장을 나누어 생략 없이 블로그처럼 자세히 씁니다';
+
+  @override
+  String get lengthLabel => '글자 수 기준(선택)';
+
+  @override
+  String lengthHint(int example) {
+    return '예: $example';
+  }
+
+  @override
+  String get lengthHelper => '어디까지나 기준입니다. 이 글자 수가 된다고는 할 수 없습니다';
+
+  @override
+  String photosSelected(int count) {
+    return '$count장 선택';
+  }
+
+  @override
+  String periodDays(String start, String end, int days) {
+    return '$start~$end($days일간)';
+  }
+
+  @override
+  String get sdDiaries => '돌아보기에 쓸 일기';
+
+  @override
+  String get sdDiariesBody =>
+      '작성한 일기 중에서 돌아보기에 쓸 일기를 선택합니다.\n2개 이상 선택하면 만들 수 있습니다. 한 달 치나 1년 치도 선택할 수 있습니다.\n선택한 일기 내용은 AI 서비스로 전송됩니다(「일기 이어 붙이기」는 AI를 쓰지 않으므로 전송되지 않습니다).';
+
+  @override
+  String get sdModelBody =>
+      '돌아보기를 쓸 AI를 선택합니다.\n「차이 보기」를 탭하면 자세한 내용을 볼 수 있습니다.';
+
+  @override
+  String get sdStyleBody =>
+      '돌아보기의 글쓰기 방식을 선택합니다.\n블로그풍이나 글머리 기호 외에 직접 지정할 수도 있습니다.\n「일기 이어 붙이기」는 AI 없이 일기를 이어 붙이므로 토큰을 쓰지 않습니다.';
+
+  @override
+  String get sdConsult => '구성 상담하기';
+
+  @override
+  String get sdConsultBody => '선택한 일기를 바탕으로 어떤 방식이 좋을지 AI에게 상담할 수 있습니다.';
+
+  @override
+  String get sdLengthBody => '돌아보기 길이의 기준을 지정할 수 있습니다. 지정하지 않아도 만들 수 있습니다.';
+
+  @override
+  String get sdNoteBody => '어떤 돌아보기를 원하는지, 글쓰기에 대한 바람 등을 AI에게 추가로 전할 수 있습니다.';
+
+  @override
+  String get sdGenerateBody =>
+      'AI가 돌아보기 작성을 시작합니다.\n예상 소모 토큰이 남은 사용 가능 토큰보다 많으면 만들 수 없습니다.';
+
+  @override
+  String get sdTitle => '돌아보기 만들기';
+
+  @override
+  String get sdChosen => '선택한 일기';
+
+  @override
+  String get sdNoDiaries => '아직 일기가 없습니다';
+
+  @override
+  String get sdCustomHint => '예: 일 이야기만 중심으로, 존댓말로, 800자 정도로 써 주세요';
+
+  @override
+  String sdConsultWith(String model) {
+    return '$model에게 구성 상담하기';
+  }
+
+  @override
+  String get sdNoteHint => '예: 이 1년의 변화가 보이도록. 목차를 붙여서';
+
+  @override
+  String sdGenerateWith(String model) {
+    return '$model에게 돌아보기 맡기기';
+  }
+
+  @override
+  String sdMinCount(int count) {
+    return '일기를 $count개 이상 선택해 주세요';
+  }
+
+  @override
+  String get sdNeedCustom => '「직접 지정」을 선택했을 때는 방식을 써 주세요';
+
+  @override
+  String get sdNoTokens => 'AI를 쓰지 않으므로 토큰을 소모하지 않습니다';
+
+  @override
+  String get rsBackTitle => '정말 돌아갈까요?';
+
+  @override
+  String get rsBackMessage => '저장하지 않았으므로 AI가 쓴 일기는 사라집니다.\n사용한 토큰은 돌아오지 않습니다.';
+
+  @override
+  String get rsStay => '이 화면에 남기';
+
+  @override
+  String get rsCheckAi => 'AI 일기 확인';
+
+  @override
+  String get rsCheck => '일기 확인';
+
+  @override
+  String get rsCopy => '복사';
+
+  @override
+  String get rsSave => '이 내용으로 저장';
+
+  @override
+  String get rsCopied => '제목과 본문을 복사했습니다';
+
+  @override
+  String get rsBackToInput => '입력 화면으로 돌아가기';
+
+  @override
+  String get rsAiNote => 'AI가 쓴 내용입니다. 필요하면 고친 뒤 저장해 주세요.';
+
+  @override
+  String get rsJoinNote => '선택한 일기를 날짜순으로 이어 붙인 내용입니다. 필요하면 고친 뒤 저장해 주세요.';
+
+  @override
+  String rsCharCount(int count) {
+    return '$count자';
+  }
+
+  @override
+  String rsWordCount(int count) {
+    return '$count단어';
+  }
+
+  @override
+  String csTitle(String model) {
+    return '$model에게 구성 상담';
+  }
+
+  @override
+  String csUsage(String used, String limit, String remaining) {
+    return '이번 달 사용량 $used / $limit 토큰(남은 $remaining)';
+  }
+
+  @override
+  String csThisConsult(String tokens) {
+    return '이번 상담에서 약 $tokens 토큰';
+  }
+
+  @override
+  String csThisMessage(String tokens) {
+    return '이번 대화에서 약 $tokens 토큰';
+  }
+
+  @override
+  String get csProposal => '제안하는 글쓰기 방식';
+
+  @override
+  String get csUseThis => '이걸로 할까요?(이 방식 사용)';
+
+  @override
+  String csThinking(String model) {
+    return '$model이(가) 생각 중…';
+  }
+
+  @override
+  String get csResend => '다시 보내기';
+
+  @override
+  String get csLimitReached => '이번 달 AI 사용량 한도에 도달해 보낼 수 없습니다';
+
+  @override
+  String csHint(String model) {
+    return '$model에게 전하고 싶은 것(예: 더 짧게 하고 싶어요)';
+  }
+
+  @override
+  String get gfAdTitle => '광고를 볼까요?';
+
+  @override
+  String get gfAdBody => 'AI에게 일기를 맡기려면 광고(동영상)를 끝까지 봐야 합니다.';
+
+  @override
+  String get gfWatchAd => '광고 보기';
+
+  @override
+  String get gfAdIncomplete => '광고를 끝까지 보면 AI에게 일기를 맡길 수 있습니다';
+
+  @override
+  String gfRemaining(String tokens) {
+    return '(이번 달 남은 $tokens)';
+  }
+
+  @override
+  String get gfConsultTitle => 'AI에게 구성을 상담할까요?';
+
+  @override
+  String gfConsultBody(String estimate, String remaining) {
+    return '선택한 일기 내용을 AI에 보냅니다. 예상 소모 토큰은 약 $estimate$remaining입니다.\n이어서 상담할 때는 일기 전문을 보내지 않아 소모가 줄지만, 도중에 토큰이 부족해지면 다음 전송부터 쓸 수 없습니다.';
+  }
+
+  @override
+  String get gfConsult => '상담하기';
+
+  @override
+  String get tsTitle => '토큰이 부족합니다';
+
+  @override
+  String tsBody(String estimated, String remaining, String photo) {
+    return '이 일기에 필요한 토큰은 약 $estimated로 예상됩니다(기준). 이번 달 남은 양은 $remaining입니다.\n\n사진을 줄이거나 기간을 짧게 하면 필요한 양이 줄어듭니다. 사진은 1장에 약 $photo 토큰입니다.\n\n매달 무료 한도는 다음 달 1일에 돌아옵니다. 그때까지 기다리거나, 게임에서 포인트를 모아 토큰으로 교환해 주세요.';
+  }
+
+  @override
+  String get gpWriting => '일기를 쓰고 있습니다…';
+
+  @override
+  String get gpProcessing => '처리 중…';
+
+  @override
+  String get gpBusy => 'AI가 붐비면 시간이 걸립니다. 그대로 기다려 주세요';
+
+  @override
+  String get gpGauge => '게이지는 기준입니다. 사진이나 개수가 많으면 시간이 걸립니다';
+
+  @override
+  String get joinDiary => '일기';
+
+  @override
+  String joinMonth(String month) {
+    return '$month의 일기';
+  }
+
+  @override
+  String joinRange(String start, String end) {
+    return '$start~$end의 일기';
+  }
+
+  @override
+  String csFallbackBrief(int count, String titles) {
+    return '일기 $count개. 제목 목록:\n$titles';
+  }
+
+  @override
+  String selDiaries(int selected, int total) {
+    return '일기 ($selected/$total)';
+  }
+
+  @override
+  String selMemos(int selected, int total) {
+    return '한마디 메모 ($selected/$total)';
+  }
+
+  @override
+  String selPosts(int selected, int total) {
+    return 'X 게시물 ($selected/$total)';
+  }
+
+  @override
+  String selTimeline(int selected, int total) {
+    return '행동 기록 ($selected/$total)';
+  }
+
+  @override
+  String get selDeselectShown => '표시 중인 항목 해제';
+
+  @override
+  String get selSelectShown => '표시 중인 항목 선택';
+
+  @override
+  String get selDeselectAll => '모두 해제';
+
+  @override
+  String get selSelectAll => '모두 선택';
+
+  @override
+  String selTooLong(String chars, String limit) {
+    return '선택한 일기가 너무 깁니다($chars자/상한 $limit자). 개수를 줄여 주세요';
+  }
+
+  @override
+  String selConfirmCount(int count) {
+    return '확정($count)';
+  }
+
+  @override
+  String get selNoTitle => '(제목 없음)';
+
+  @override
+  String get selPhotosLoadFailed => '사진을 불러오지 못했습니다. 사진 접근을 허용해 주세요.';
+
+  @override
+  String selPhotosTitle(int count) {
+    return '사진 선택($count장)';
+  }
+
+  @override
+  String get selNoPhotos => '사진이 없습니다';
+
+  @override
+  String get selNoPhotosPeriod => '이 기간에 찍은 사진이 없습니다';
+
+  @override
+  String get selSendAddress => '주소도 보내기';
+
+  @override
+  String selSendContent(String address) {
+    return '보낼 내용: $address';
+  }
+
+  @override
+  String get selNoSendFacility => '보내지 않음(시설명만 보냅니다)';
+
+  @override
+  String get selNoSendPlace => '보내지 않음(장소는 AI에 전달되지 않습니다)';
+
+  @override
+  String get selAddressHelp =>
+      '주소가 필요한 머묾만, 선택 후 나타나는 「주소도 보내기」를 켜 주세요.\n여행 갔을 때 등은 주소도 보내면 AI가 더 자세히 일기를 씁니다.\n집, 직장, 학교 등 개인정보에 해당하는 주소는 보내지 않도록 해 주세요.';
+
+  @override
+  String get selSendAllAddresses => '표시 중인 머묾의 주소를 모두 보내기';
+
+  @override
+  String get selDeselectDay => '이날 해제';
+
+  @override
+  String get selSelectDay => '이날 모두 선택';
+
+  @override
+  String get selDeselectMonth => '이 달 해제';
+
+  @override
+  String get selSelectMonth => '이 달 모두 선택';
+
+  @override
+  String get photoLoadFailed => '사진을 불러오지 못했습니다';
+
+  @override
+  String get errLimitReached => '이번 달 AI 사용량 한도에 도달했습니다';
+
+  @override
+  String get errTimeoutGenerate =>
+      '시간이 너무 걸려 생성하지 못했습니다. 글자 수 기준을 줄이거나, 잠시 후 다시 시도해 주세요';
+
+  @override
+  String get errEmptyMaybeUsed =>
+      'AI의 답변이 비어 있어 생성하지 못했습니다. 다시 시도해 주세요(토큰이 사용되었을 수 있습니다)';
+
+  @override
+  String get errEmptyNotUsed =>
+      'AI의 답변이 비어 있어 생성하지 못했습니다. 토큰은 줄지 않았습니다. 다시 시도해 주세요';
+
+  @override
+  String get errBusy => 'AI가 붐비는 것 같습니다. 토큰은 줄지 않았습니다. 잠시 후 다시 시도해 주세요';
+
+  @override
+  String get errUpload => '사진 업로드에 실패했습니다';
+
+  @override
+  String get errGenerate => '생성에 실패했습니다';
+
+  @override
+  String get errTimeoutSend => '시간이 너무 걸려 보내지 못했습니다. 잠시 후 다시 시도해 주세요';
+
+  @override
+  String get errSend => '보내기에 실패했습니다';
 }

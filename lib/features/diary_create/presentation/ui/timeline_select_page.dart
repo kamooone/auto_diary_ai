@@ -8,6 +8,7 @@ import '../../domain/services/month_filter.dart';
 import 'widgets/day_header.dart';
 import 'widgets/month_header.dart';
 import 'widgets/month_filter_bar.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// AIに渡す行動履歴(滞在と移動)を選択する画面
 /// 「確定」で、選択した行動履歴の一覧と、住所も送ると決めた滞在を返す([TimelineSelection])
@@ -97,11 +98,13 @@ class _TimelineSelectPageState extends State<TimelineSelectPage> {
     return SwitchListTile(
       dense: true,
       contentPadding: const EdgeInsets.only(left: 72, right: 16),
-      title: const Text("住所も送る"),
+      title: Text(context.l10n.selSendAddress),
       subtitle: Text(
         send
-            ? "送る内容: ${TimelineText.addressOf(stay)}"
-            : (isEstimated ? "送らない(施設名だけを送ります)" : "送らない(場所は、AIに伝わりません)"),
+            ? context.l10n.selSendContent(TimelineText.addressOf(stay))
+            : (isEstimated
+                  ? context.l10n.selNoSendFacility
+                  : context.l10n.selNoSendPlace),
       ),
       value: send,
       onChanged: (value) => setState(() {
@@ -124,7 +127,7 @@ class _TimelineSelectPageState extends State<TimelineSelectPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text("行動履歴 (${_selected.length}/${widget.items.length})"),
+        title: Text(context.l10n.selTimeline(_selected.length, widget.items.length)),
         actions: [
           TextButton(
             onPressed: () {
@@ -138,8 +141,8 @@ class _TimelineSelectPageState extends State<TimelineSelectPage> {
             },
             child: Text(
               _filter.isActive
-                  ? (isAllSelected ? "表示中を解除" : "表示中を選択")
-                  : (isAllSelected ? "すべて解除" : "すべて選択"),
+                  ? (isAllSelected ? context.l10n.selDeselectShown : context.l10n.selSelectShown)
+                  : (isAllSelected ? context.l10n.selDeselectAll : context.l10n.selSelectAll),
             ),
           ),
         ],
@@ -157,16 +160,14 @@ class _TimelineSelectPageState extends State<TimelineSelectPage> {
             color: Theme.of(context).colorScheme.surfaceContainerHighest,
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
             child: Text(
-              "住所が必要な滞在だけ、選んだあとに出る「住所も送る」を、オンにしてください。\n"
-              "旅行に行ったときなどは、住所も送ると、AIがより詳しく日記を書いてくれます。\n"
-              "自宅、職場、学校など、あなたの個人情報にあたる住所は送らないようにしてください。",
+              context.l10n.selAddressHelp,
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
           if (addressChoices.isNotEmpty)
             SwitchListTile(
               dense: true,
-              title: const Text("表示中の滞在の住所を、すべて送る"),
+              title: Text(context.l10n.selSendAllAddresses),
               value: addressChoices.every(_addressStays.contains),
               onChanged: _toggleAllAddresses,
             ),
@@ -210,13 +211,13 @@ class _TimelineSelectPageState extends State<TimelineSelectPage> {
                     RecordingOff() => Icons.pause_circle_outline,
                   }),
                   title: Text(switch (item) {
-                    Stay() => TimelineFormatter.stayTitle(item),
-                    Move() => TimelineFormatter.moveTitle(item),
-                    RecordingOff() => TimelineFormatter.recordingOffTitle,
+                    Stay() => TimelineFormatter.stayTitle(item, l10n: context.l10n),
+                    Move() => TimelineFormatter.moveTitle(item, context.l10n),
+                    RecordingOff() => TimelineFormatter.recordingOff(context.l10n),
                   }),
                   subtitle: Text(switch (item) {
                     Stay() =>
-                      "$time（${TimelineFormatter.duration(item.duration)}）",
+                      "$time（${TimelineFormatter.duration(item.duration, context.l10n)}）",
                     Move() || RecordingOff() => time,
                   }),
                   onChanged: (checked) {
@@ -260,7 +261,7 @@ class _TimelineSelectPageState extends State<TimelineSelectPage> {
                 ),
               );
             },
-            child: Text("確定（${_selected.length}件）"),
+            child: Text(context.l10n.selConfirmCount(_selected.length)),
           ),
         ),
       ),

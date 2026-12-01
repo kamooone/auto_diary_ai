@@ -1,3 +1,5 @@
+import 'package:auto_diary_ai/core/language/app_language.dart';
+import 'package:auto_diary_ai/core/language/app_language_provider.dart';
 import 'package:auto_diary_ai/features/ai/application/providers/ai_provider.dart';
 import 'package:auto_diary_ai/features/ai/domain/entities/ai_message_request.dart';
 import 'package:auto_diary_ai/features/ai/domain/entities/ai_reply.dart';
@@ -42,6 +44,8 @@ void main() {
   test('AIに送れない内容が含まれていると断られたら、見直す案内を出す(生成)', () async {
     final container = ProviderContainer(
       overrides: [
+        // 日本語(文言を日本語で確かめる)
+        appLanguageProvider.overrideWithValue(AppLanguage.ja),
         aiRepositoryProvider.overrideWithValue(
           BlockedAi(const ['diariesText']),
         ),

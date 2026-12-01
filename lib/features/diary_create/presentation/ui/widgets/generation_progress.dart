@@ -6,6 +6,7 @@ import '../../../../../common/widgets/app_card.dart';
 import '../../../../../common/widgets/app_tag.dart';
 import '../../../../home/presentation/ui/widgets/trail_illustration.dart';
 import '../../../domain/services/generation_gauge.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// 日記を作っている間の表示(ダウンロードのようなゲージと、パーセント)
 ///
@@ -138,9 +139,9 @@ class _GenerationProgressState extends State<GenerationProgress>
               children: [
                 const TrailPicture(),
                 const SizedBox(height: AppSizes.space16),
-                const Text(
-                  "日記を書いています…",
-                  style: TextStyle(
+                Text(
+                  context.l10n.gpWriting,
+                  style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w700,
                     color: AppColors.text,
@@ -156,7 +157,7 @@ class _GenerationProgressState extends State<GenerationProgress>
                 ),
                 const SizedBox(height: AppSizes.space12),
                 Text(
-                  fraction == null ? "処理中…" : "${(fraction * 100).floor()}%",
+                  fraction == null ? context.l10n.gpProcessing : "${(fraction * 100).floor()}%",
                   style: const TextStyle(
                     fontSize: 28,
                     fontWeight: FontWeight.w700,
@@ -166,8 +167,8 @@ class _GenerationProgressState extends State<GenerationProgress>
                 const SizedBox(height: AppSizes.space12),
                 Text(
                   isIndeterminate
-                      ? "AIが混み合っていると、時間がかかります。そのままお待ちください"
-                      : "ゲージは目安です。写真や件数が多いと、時間がかかります",
+                      ? context.l10n.gpBusy
+                      : context.l10n.gpGauge,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontSize: 13,

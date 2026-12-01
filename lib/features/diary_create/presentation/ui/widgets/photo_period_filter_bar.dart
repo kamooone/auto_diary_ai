@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../domain/services/photo_period_filter.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
+import 'package:auto_diary_ai/common/format/app_date_format.dart';
 
 /// 写真を選ぶ画面の、年と月のセレクトボックス
 class PhotoPeriodFilterBar extends StatelessWidget {
@@ -31,15 +33,15 @@ class PhotoPeriodFilterBar extends StatelessWidget {
             child: DropdownButtonFormField<int?>(
               key: const Key('photoYear'),
               initialValue: value.year,
-              decoration: const InputDecoration(
-                labelText: "年",
+              decoration: InputDecoration(
+                labelText: context.l10n.xFilterYear,
                 isDense: true,
                 border: OutlineInputBorder(),
               ),
               items: [
-                const DropdownMenuItem(value: null, child: Text("すべて")),
+                DropdownMenuItem(value: null, child: Text(context.l10n.xFilterAll)),
                 for (final year in yearItems)
-                  DropdownMenuItem(value: year, child: Text("$year年")),
+                  DropdownMenuItem(value: year, child: Text(AppDateFormat.year(year, context.language))),
               ],
               onChanged: (year) => onChanged(value.withYear(year)),
             ),
@@ -49,15 +51,15 @@ class PhotoPeriodFilterBar extends StatelessWidget {
             child: DropdownButtonFormField<int?>(
               key: Key('photoMonth-${value.year}'),
               initialValue: value.month,
-              decoration: const InputDecoration(
-                labelText: "月",
+              decoration: InputDecoration(
+                labelText: context.l10n.xFilterMonth,
                 isDense: true,
                 border: OutlineInputBorder(),
               ),
               items: [
-                const DropdownMenuItem(value: null, child: Text("すべて")),
+                DropdownMenuItem(value: null, child: Text(context.l10n.xFilterAll)),
                 for (var month = 1; month <= 12; month++)
-                  DropdownMenuItem(value: month, child: Text("$month月")),
+                  DropdownMenuItem(value: month, child: Text(AppDateFormat.month(month, context.language))),
               ],
               // 年を選ぶまでは、月は選べない
               onChanged: value.year == null

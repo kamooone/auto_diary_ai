@@ -8,6 +8,7 @@ import '../../../plan/domain/exceptions/usage_limit_exception.dart';
 import '../../application/providers/diary_usecase_providers.dart';
 import '../../domain/services/consult_message.dart';
 import '../../domain/usecases/consult_summary_usecase.dart';
+import 'package:auto_diary_ai/core/language/app_language_provider.dart';
 
 class SummaryConsultState {
   const SummaryConsultState({
@@ -100,7 +101,11 @@ class SummaryConsultViewModel
     final result = await ref
         .read(consultSummaryUseCaseProvider)
         .followUp(
-          brief: _brief ?? ConsultSummaryUseCase.fallbackBrief(_diaries),
+          brief: _brief ??
+              ConsultSummaryUseCase.fallbackBrief(
+                _diaries,
+                ref.read(appLanguageProvider),
+              ),
           history: history,
           message: message,
           plan: ref.read(planTypeProvider),
@@ -149,25 +154,25 @@ class SummaryConsultViewModel
       final usage = e.usage;
       if (usage != null) ref.read(usageProvider.notifier).update(usage);
 
-      _fail("今月のAIの使用量の上限に達しました");
+      _fail(ref.read(l10nProvider).errLimitReached);
     } on ContentBlockedException catch (e) {
       AppLog.add('日記', '相談に、AIに送れない内容が含まれている可能性があった');
 
-      _fail(e.message);
+      _fail(e.messageIn(ref.read(l10nProvider)));
     } on AiTimeoutException {
       AppLog.add('日記', '相談が時間切れ');
 
-      _fail("時間がかかりすぎて、送信できませんでした。少し時間をおいて、もう一度お試しください");
+      _fail(ref.read(l10nProvider).errTimeoutSend);
     } on AiBusyException catch (e) {
       AppLog.add('日記', '相談に失敗: AIが混み合っている: $e');
 
-      _fail("AIが混み合っているようです。トークンは減っていません。少し時間をおいて、もう一度お試しください");
+      _fail(ref.read(l10nProvider).errBusy);
     } catch (e, stackTrace) {
       AppLog.add('日記', '相談に失敗: $e');
       debugPrint(e.toString());
       debugPrintStack(stackTrace: stackTrace);
 
-      _fail("送信に失敗しました");
+      _fail(ref.read(l10nProvider).errSend);
     }
   }
 

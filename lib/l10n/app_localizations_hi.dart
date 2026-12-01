@@ -1452,4 +1452,606 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get xNotifFailed => 'सूचना सेट नहीं हो सकी। फिर कोशिश करें।';
+
+  @override
+  String get dcDiaryDate => 'डायरी की तारीख़';
+
+  @override
+  String get dcDiaryDateBody => 'डायरी की तारीख़ चुनें।';
+
+  @override
+  String get dcPeriod => 'डायरी की अवधि';
+
+  @override
+  String get dcPeriodBody =>
+      'चुनें कि किस दिन से किस दिन तक की घटनाएँ डायरी में हों।';
+
+  @override
+  String get dcModelTitle => 'इस्तेमाल होने वाला AI';
+
+  @override
+  String get dcModelBody =>
+      'डायरी लिखने वाला AI चुनें।\nविवरण के लिए \"अंतर देखें\" पर टैप करें।';
+
+  @override
+  String get dcUsageTitle => 'टोकन उपयोग';
+
+  @override
+  String get dcUsageBody =>
+      'इस महीने का उपयोग और सीमा दिखती है।\nमुफ़्त सीमा पूरी हो जाए, तो सेटिंग्स में \"पॉइंट और गेम\" से इस्तेमाल जारी रखने का तरीका देखें।';
+
+  @override
+  String get dcPhotos => 'फ़ोटो';
+
+  @override
+  String get dcPhotosBody =>
+      'AI को देने के लिए फ़ोटो चुनें। AI इन्हीं के आधार पर डायरी लिखता है।\nचुनी गई फ़ोटो AI सेवा को भेजी जाती हैं।\nपता या दस्तावेज़ जैसी निजी जानकारी वाली फ़ोटो न चुनें।\nविवरण के लिए गोपनीयता नीति देखें।';
+
+  @override
+  String get dcSourcesTitle => 'X पोस्ट, नोट और गतिविधि इतिहास';
+
+  @override
+  String get dcSourcesBody =>
+      'डायरी लिखवाते समय AI को कौन-सा डेटा देना है, चुनें।\nचुनी गई चीज़ें AI सेवा को भेजी जाती हैं।\nगतिविधि इतिहास में घर जैसी जगहों की जानकारी होती है।\nनिजी जानकारी वाली चीज़ें न चुनें।';
+
+  @override
+  String get dcStyle => 'लिखने का तरीका';
+
+  @override
+  String get dcStyleBody =>
+      'चुनें कि AI डायरी कैसे लिखे।\nब्लॉग जैसा या बिंदुवार के अलावा, आप अपना तरीका भी बता सकते हैं।';
+
+  @override
+  String get dcLengthTitle => 'लगभग लंबाई';
+
+  @override
+  String get dcLengthBody =>
+      'आप लगभग लंबाई तय कर सकते हैं। खाली भी छोड़ सकते हैं।';
+
+  @override
+  String get dcNoteTitle => 'AI को और क्या बताना है';
+
+  @override
+  String get dcNoteBody =>
+      'आप AI को उस दिन के बारे में या लिखने के तरीके के बारे में और बता सकते हैं।';
+
+  @override
+  String get dcGenerateTitle => 'AI से लिखवाएँ';
+
+  @override
+  String get dcGenerateBody =>
+      'AI डायरी लिखना शुरू करता है।\nअगर अनुमानित टोकन बाकी टोकन से ज़्यादा हों, तो नहीं लिखा जा सकता।';
+
+  @override
+  String dcWriteWith(String model) {
+    return '$model से लिखवाएँ';
+  }
+
+  @override
+  String get dcWhichDay => 'किस दिन की डायरी?';
+
+  @override
+  String get dcMaterials => 'डायरी की सामग्री';
+
+  @override
+  String get dcMaterialsNote => 'सिर्फ़ इस्तेमाल लायक सामग्री शामिल होती है';
+
+  @override
+  String get dcNoPosts => 'इस दिन कोई पोस्ट नहीं';
+
+  @override
+  String get dcMemos => 'नोट';
+
+  @override
+  String get dcNoMemos => 'इस दिन कोई नोट नहीं';
+
+  @override
+  String dcAddressCount(int count) {
+    return 'पता भी भेजें: $count';
+  }
+
+  @override
+  String get dcCustomLabel => 'आप कैसे लिखवाना चाहते हैं';
+
+  @override
+  String get dcCustomHint =>
+      'उदा.: जो खाया उस पर ध्यान दें, विनम्र लहजे में, लगभग 120 शब्द';
+
+  @override
+  String dcNoteLabel(String model) {
+    return '$model को और क्या बताना है';
+  }
+
+  @override
+  String get dcNoteHint => 'उदा.: मज़े पर ध्यान दें। विषय-सूची जोड़ें';
+
+  @override
+  String dcGenerateWith(String model) {
+    return '$model से डायरी लिखवाएँ';
+  }
+
+  @override
+  String dcEstimate(String estimate, String remaining) {
+    return 'अनुमानित टोकन: लगभग $estimate ($remaining बाकी)';
+  }
+
+  @override
+  String get commonLoading => 'लोड हो रहा है…';
+
+  @override
+  String dcSelectedOf(int total, int selected) {
+    return '$total में से $selected चुने गए';
+  }
+
+  @override
+  String get dcWriteSelfTitle => 'खुद डायरी लिखें';
+
+  @override
+  String get dcWriteSelfBody =>
+      'तारीख़ चुनें, शीर्षक और पाठ लिखें, फ़ोटो जोड़ें और सेव करें।';
+
+  @override
+  String get dcAiTitle => 'AI से डायरी लिखवाएँ';
+
+  @override
+  String get dcAiBody =>
+      'AI से डायरी लिखवाने वाली स्क्रीन खुलती है। गतिविधि इतिहास, फ़ोटो, X पोस्ट, नोट वगैरह चुनें, AI डायरी लिख देगा।';
+
+  @override
+  String get dcReviewTitle => 'सिंहावलोकन बनाएँ';
+
+  @override
+  String get dcReviewBody =>
+      'सिंहावलोकन वाली स्क्रीन खुलती है। लिखी हुई कई डायरियों से ब्लॉग जैसा या घटनाओं की सूची जैसा सिंहावलोकन बनाएँ।';
+
+  @override
+  String get dcCreateTitle => 'डायरी बनाएँ';
+
+  @override
+  String get dcTitleHint => 'आज का दिन कुछ शब्दों में';
+
+  @override
+  String get dcBodyHint => 'आज क्या हुआ और कैसा लगा, खुलकर लिखें';
+
+  @override
+  String get dcSaved => 'डायरी सेव हो गई';
+
+  @override
+  String get dcAiHelp => 'AI की मदद लें';
+
+  @override
+  String get styleDiary => 'डायरी';
+
+  @override
+  String get styleDiaryDesc => 'दिन की घटनाओं को एक डायरी में लिखता है';
+
+  @override
+  String get styleBlog => 'ब्लॉग जैसा';
+
+  @override
+  String get styleBlogDesc =>
+      'शीर्षकों के साथ लेख की तरह लिखता है (यात्रा या कई दिनों के लिए अच्छा)';
+
+  @override
+  String get styleRecord => 'समय के क्रम में';
+
+  @override
+  String get styleRecordDesc => 'घटनाओं को समय के क्रम में सीधे-सीधे लिखता है';
+
+  @override
+  String get styleBullets => 'बिंदुवार';
+
+  @override
+  String get styleBulletsDesc => 'घटनाओं को बिंदुओं में लिखता है';
+
+  @override
+  String get styleCustom => 'अपना तरीका';
+
+  @override
+  String get styleCustomDesc => 'लिखने का तरीका खुद बताएँ';
+
+  @override
+  String get summaryChronicle => 'डायरियाँ जोड़ें';
+
+  @override
+  String get summaryChronicleDesc =>
+      'AI के बिना, डायरियों को तारीख़ के क्रम में वैसे ही जोड़ता है (टोकन नहीं लगते)';
+
+  @override
+  String get summaryList => 'घटनाओं की सूची';
+
+  @override
+  String get summaryListDesc => 'हर दिन की घटनाएँ बिंदुओं में लिखता है';
+
+  @override
+  String get summaryBrief => 'लेख (छोटा ब्लॉग)';
+
+  @override
+  String get summaryBriefDesc =>
+      'छोटा ब्लॉग, जिसमें यादगार घटनाएँ तारीख़ के साथ हों';
+
+  @override
+  String get summaryReading => 'लेख (ब्लॉग जैसा)';
+
+  @override
+  String get summaryReadingDesc =>
+      'विषयों के हिसाब से अध्याय बनाकर, बिना छोड़े, ब्लॉग की तरह विस्तार से';
+
+  @override
+  String get lengthLabel => 'लगभग लंबाई शब्दों में (वैकल्पिक)';
+
+  @override
+  String lengthHint(int example) {
+    return 'उदा.: $example';
+  }
+
+  @override
+  String get lengthHelper =>
+      'यह सिर्फ़ अंदाज़ा है। नतीजा बिल्कुल इतना ही हो, ज़रूरी नहीं।';
+
+  @override
+  String photosSelected(int count) {
+    return '$count चुनी गईं';
+  }
+
+  @override
+  String periodDays(String start, String end, int days) {
+    return '$start – $end ($days दिन)';
+  }
+
+  @override
+  String get sdDiaries => 'सिंहावलोकन के लिए डायरी';
+
+  @override
+  String get sdDiariesBody =>
+      'सिंहावलोकन के लिए लिखी हुई डायरियाँ चुनें।\nकम से कम 2 चाहिए। पूरा महीना या साल भी चुन सकते हैं।\nचुनी गई डायरियों की सामग्री AI सेवा को भेजी जाती है (\"डायरियाँ जोड़ें\" में AI नहीं लगता, इसलिए कुछ नहीं भेजा जाता)।';
+
+  @override
+  String get sdModelBody =>
+      'सिंहावलोकन लिखने वाला AI चुनें।\nविवरण के लिए \"अंतर देखें\" पर टैप करें।';
+
+  @override
+  String get sdStyleBody =>
+      'सिंहावलोकन लिखने का तरीका चुनें।\nब्लॉग जैसा या बिंदुवार के अलावा, अपना तरीका भी बता सकते हैं।\n\"डायरियाँ जोड़ें\" AI के बिना जोड़ता है, इसलिए टोकन नहीं लगते।';
+
+  @override
+  String get sdConsult => 'ढाँचे पर सलाह लें';
+
+  @override
+  String get sdConsultBody =>
+      'चुनी गई डायरियों के लिए कौन-सा तरीका ठीक रहेगा, AI से पूछें।';
+
+  @override
+  String get sdLengthBody =>
+      'सिंहावलोकन की लगभग लंबाई तय कर सकते हैं। खाली भी छोड़ सकते हैं।';
+
+  @override
+  String get sdNoteBody =>
+      'आप AI को बता सकते हैं कि कैसा सिंहावलोकन चाहिए या कैसे लिखा जाए।';
+
+  @override
+  String get sdGenerateBody =>
+      'AI सिंहावलोकन लिखना शुरू करता है।\nअगर अनुमानित टोकन बाकी टोकन से ज़्यादा हों, तो नहीं बन सकता।';
+
+  @override
+  String get sdTitle => 'सिंहावलोकन बनाएँ';
+
+  @override
+  String get sdChosen => 'चुनी गई डायरियाँ';
+
+  @override
+  String get sdNoDiaries => 'अभी कोई डायरी नहीं';
+
+  @override
+  String get sdCustomHint =>
+      'उदा.: सिर्फ़ काम पर, विनम्र लहजे में, लगभग 300 शब्द';
+
+  @override
+  String sdConsultWith(String model) {
+    return '$model से ढाँचे पर सलाह लें';
+  }
+
+  @override
+  String get sdNoteHint => 'उदा.: इस साल क्या बदला, यह दिखे। विषय-सूची जोड़ें';
+
+  @override
+  String sdGenerateWith(String model) {
+    return '$model से सिंहावलोकन बनवाएँ';
+  }
+
+  @override
+  String sdMinCount(int count) {
+    return 'कम से कम $count डायरियाँ चुनें';
+  }
+
+  @override
+  String get sdNeedCustom => '\"अपना तरीका\" चुनने पर लिखने का तरीका बताएँ';
+
+  @override
+  String get sdNoTokens => 'AI नहीं लगता, इसलिए टोकन खर्च नहीं होते';
+
+  @override
+  String get rsBackTitle => 'क्या सच में वापस जाना है?';
+
+  @override
+  String get rsBackMessage =>
+      'सेव नहीं किया है, इसलिए AI की लिखी डायरी मिट जाएगी।\nइस्तेमाल हुए टोकन वापस नहीं मिलेंगे।';
+
+  @override
+  String get rsStay => 'यहीं रहें';
+
+  @override
+  String get rsCheckAi => 'AI डायरी जाँचें';
+
+  @override
+  String get rsCheck => 'डायरी जाँचें';
+
+  @override
+  String get rsCopy => 'कॉपी';
+
+  @override
+  String get rsSave => 'ऐसे ही सेव करें';
+
+  @override
+  String get rsCopied => 'शीर्षक और पाठ कॉपी हो गए';
+
+  @override
+  String get rsBackToInput => 'इनपुट स्क्रीन पर लौटें';
+
+  @override
+  String get rsAiNote => 'यह AI ने लिखा है। ज़रूरत हो तो बदलकर सेव करें।';
+
+  @override
+  String get rsJoinNote =>
+      'चुनी गई डायरियाँ तारीख़ के क्रम में जुड़ी हैं। ज़रूरत हो तो बदलकर सेव करें।';
+
+  @override
+  String rsCharCount(int count) {
+    return '$count अक्षर';
+  }
+
+  @override
+  String rsWordCount(int count) {
+    return '$count शब्द';
+  }
+
+  @override
+  String csTitle(String model) {
+    return '$model से ढाँचे पर सलाह';
+  }
+
+  @override
+  String csUsage(String used, String limit, String remaining) {
+    return 'इस महीने: $used / $limit टोकन ($remaining बाकी)';
+  }
+
+  @override
+  String csThisConsult(String tokens) {
+    return 'इस सलाह में लगभग $tokens टोकन';
+  }
+
+  @override
+  String csThisMessage(String tokens) {
+    return 'इस बातचीत में लगभग $tokens टोकन';
+  }
+
+  @override
+  String get csProposal => 'सुझाया गया तरीका';
+
+  @override
+  String get csUseThis => 'यही तरीका इस्तेमाल करें';
+
+  @override
+  String csThinking(String model) {
+    return '$model सोच रहा है…';
+  }
+
+  @override
+  String get csResend => 'फिर भेजें';
+
+  @override
+  String get csLimitReached =>
+      'इस महीने की AI सीमा पूरी हो गई, इसलिए भेज नहीं सकते';
+
+  @override
+  String csHint(String model) {
+    return '$model को संदेश (उदा.: और छोटा करें)';
+  }
+
+  @override
+  String get gfAdTitle => 'विज्ञापन देखना है?';
+
+  @override
+  String get gfAdBody =>
+      'AI से डायरी लिखवाने के लिए विज्ञापन (वीडियो) पूरा देखना होगा।';
+
+  @override
+  String get gfWatchAd => 'विज्ञापन देखें';
+
+  @override
+  String get gfAdIncomplete => 'विज्ञापन पूरा देखने पर AI डायरी लिखेगा';
+
+  @override
+  String gfRemaining(String tokens) {
+    return ' (इस महीने $tokens बाकी)';
+  }
+
+  @override
+  String get gfConsultTitle => 'AI से ढाँचे पर सलाह लेनी है?';
+
+  @override
+  String gfConsultBody(String estimate, String remaining) {
+    return 'चुनी गई डायरियों की सामग्री AI को भेजी जाएगी। अनुमानित टोकन: लगभग $estimate$remaining।\nआगे के संदेशों में पूरा पाठ नहीं भेजा जाता, इसलिए कम टोकन लगते हैं, पर बीच में टोकन खत्म हुए तो आगे नहीं भेज पाएँगे।';
+  }
+
+  @override
+  String get gfConsult => 'सलाह लें';
+
+  @override
+  String get tsTitle => 'टोकन कम हैं';
+
+  @override
+  String tsBody(String estimated, String remaining, String photo) {
+    return 'इस डायरी के लिए लगभग $estimated टोकन लगने का अनुमान है (अंदाज़ा)। इस महीने $remaining बाकी हैं।\n\nकम फ़ोटो या छोटी अवधि से ज़रूरत घटती है। हर फ़ोटो में लगभग $photo टोकन लगते हैं।\n\nहर महीने की मुफ़्त सीमा अगले महीने की 1 तारीख़ को लौटती है। तब तक इंतज़ार करें, या गेम में पॉइंट जमा करके टोकन से बदलें।';
+  }
+
+  @override
+  String get gpWriting => 'डायरी लिखी जा रही है…';
+
+  @override
+  String get gpProcessing => 'प्रोसेस हो रहा है…';
+
+  @override
+  String get gpBusy =>
+      'AI व्यस्त है, इसलिए समय लग सकता है। कृपया इंतज़ार करें।';
+
+  @override
+  String get gpGauge =>
+      'प्रगति पट्टी अंदाज़ा है। ज़्यादा फ़ोटो या डायरियों में ज़्यादा समय लगता है।';
+
+  @override
+  String get joinDiary => 'डायरी';
+
+  @override
+  String joinMonth(String month) {
+    return '$month की डायरी';
+  }
+
+  @override
+  String joinRange(String start, String end) {
+    return '$start – $end की डायरी';
+  }
+
+  @override
+  String csFallbackBrief(int count, String titles) {
+    return '$count डायरियाँ। शीर्षकों की सूची:\n$titles';
+  }
+
+  @override
+  String selDiaries(int selected, int total) {
+    return 'डायरी ($selected/$total)';
+  }
+
+  @override
+  String selMemos(int selected, int total) {
+    return 'नोट ($selected/$total)';
+  }
+
+  @override
+  String selPosts(int selected, int total) {
+    return 'X पोस्ट ($selected/$total)';
+  }
+
+  @override
+  String selTimeline(int selected, int total) {
+    return 'गतिविधि इतिहास ($selected/$total)';
+  }
+
+  @override
+  String get selDeselectShown => 'दिख रहे हटाएँ';
+
+  @override
+  String get selSelectShown => 'दिख रहे चुनें';
+
+  @override
+  String get selDeselectAll => 'सब हटाएँ';
+
+  @override
+  String get selSelectAll => 'सब चुनें';
+
+  @override
+  String selTooLong(String chars, String limit) {
+    return 'चुनी गई डायरियाँ बहुत लंबी हैं ($chars/$limit अक्षर)। कम चुनें।';
+  }
+
+  @override
+  String selConfirmCount(int count) {
+    return 'पूरा ($count)';
+  }
+
+  @override
+  String get selNoTitle => '(कोई शीर्षक नहीं)';
+
+  @override
+  String get selPhotosLoadFailed =>
+      'फ़ोटो लोड नहीं हो सकीं। फ़ोटो की अनुमति दें।';
+
+  @override
+  String selPhotosTitle(int count) {
+    return 'फ़ोटो चुनें ($count)';
+  }
+
+  @override
+  String get selNoPhotos => 'कोई फ़ोटो नहीं';
+
+  @override
+  String get selNoPhotosPeriod => 'इस अवधि में कोई फ़ोटो नहीं ली गई';
+
+  @override
+  String get selSendAddress => 'पता भी भेजें';
+
+  @override
+  String selSendContent(String address) {
+    return 'भेजा जाएगा: $address';
+  }
+
+  @override
+  String get selNoSendFacility => 'नहीं भेजेंगे (सिर्फ़ जगह का नाम जाएगा)';
+
+  @override
+  String get selNoSendPlace => 'नहीं भेजेंगे (AI को जगह पता नहीं चलेगी)';
+
+  @override
+  String get selAddressHelp =>
+      '\"पता भी भेजें\" (चुनने के बाद दिखता है) सिर्फ़ उन ठहरावों के लिए चालू करें जिन्हें ज़रूरत हो।\nयात्रा वगैरह में पता भेजने से AI ज़्यादा विस्तार से लिखता है।\nघर, दफ़्तर, स्कूल जैसे निजी जानकारी वाले पते न भेजें।';
+
+  @override
+  String get selSendAllAddresses => 'दिख रहे सभी ठहरावों के पते भेजें';
+
+  @override
+  String get selDeselectDay => 'यह दिन हटाएँ';
+
+  @override
+  String get selSelectDay => 'पूरा दिन चुनें';
+
+  @override
+  String get selDeselectMonth => 'यह महीना हटाएँ';
+
+  @override
+  String get selSelectMonth => 'पूरा महीना चुनें';
+
+  @override
+  String get photoLoadFailed => 'फ़ोटो लोड नहीं हो सकी';
+
+  @override
+  String get errLimitReached => 'इस महीने की AI उपयोग सीमा पूरी हो गई';
+
+  @override
+  String get errTimeoutGenerate =>
+      'बहुत समय लगा, इसलिए नहीं बन सका। लंबाई कम करें या थोड़ी देर बाद फिर कोशिश करें।';
+
+  @override
+  String get errEmptyMaybeUsed =>
+      'AI का जवाब ख़ाली था, इसलिए नहीं बना। फिर कोशिश करें (टोकन इस्तेमाल हुए हो सकते हैं)।';
+
+  @override
+  String get errEmptyNotUsed =>
+      'AI का जवाब ख़ाली था, इसलिए नहीं बना। टोकन नहीं घटे। फिर कोशिश करें।';
+
+  @override
+  String get errBusy =>
+      'AI व्यस्त लग रहा है। टोकन नहीं घटे। थोड़ी देर बाद फिर कोशिश करें।';
+
+  @override
+  String get errUpload => 'फ़ोटो अपलोड नहीं हो सकीं';
+
+  @override
+  String get errGenerate => 'नहीं बन सका';
+
+  @override
+  String get errTimeoutSend =>
+      'बहुत समय लगा, इसलिए नहीं भेजा जा सका। थोड़ी देर बाद फिर कोशिश करें।';
+
+  @override
+  String get errSend => 'भेजा नहीं जा सका';
 }

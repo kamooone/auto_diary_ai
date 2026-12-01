@@ -7,6 +7,7 @@ import '../../../ai/application/providers/ai_model_provider.dart';
 import '../../domain/services/token_estimator.dart';
 import '../../../plan/application/providers/plan_provider.dart';
 import 'widgets/token_shortage_dialog.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// AIに日記を書いてもらう前の確認(トークン不足の案内 → 広告の許可 → 広告)
 ///
@@ -24,16 +25,16 @@ Future<bool> confirmBeforeGenerate(
     context: context,
     builder: (context) => AlertDialog(
       scrollable: true,
-      title: const Text("広告を見ますか？"),
-      content: const Text("AIに日記を書いてもらうには、広告(動画)を最後まで見る必要があります。"),
+      title: Text(context.l10n.gfAdTitle),
+      content: Text(context.l10n.gfAdBody),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text("やめる"),
+          child: Text(context.l10n.pointsCancelAction),
         ),
         TextButton(
           onPressed: () => Navigator.of(context).pop(true),
-          child: const Text("広告を見る"),
+          child: Text(context.l10n.gfWatchAd),
         ),
       ],
     ),
@@ -49,7 +50,7 @@ Future<bool> confirmBeforeGenerate(
     // 広告を最後まで見ないと、日記を書いてもらえない
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(const SnackBar(content: Text("広告を最後まで見ると、AIに日記を書いてもらえます")));
+    ).showSnackBar(SnackBar(content: Text(context.l10n.gfAdIncomplete)));
     return false;
   }
 
@@ -96,27 +97,24 @@ Future<bool> confirmBeforeConsult(
   final usage = ref.read(usageProvider);
   final remaining = usage == null
       ? ""
-      : "(今月の残り ${formatTokens(usage.remainingTokens)})";
+      : context.l10n.gfRemaining(formatTokens(usage.remainingTokens));
 
   final agreed = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
       scrollable: true,
-      title: const Text("AIに構成を相談しますか？"),
+      title: Text(context.l10n.gfConsultTitle),
       content: Text(
-        "選んだ日記の内容をAIに送ります。消費トークンの目安は、"
-        "約${formatTokens(estimatedTokens)}$remainingです。\n"
-        "続けて相談するときは、日記の全文は送らないので、消費は少なくなりますが、"
-        "途中でトークンが足りなくなると、次の送信から使えなくなります。",
+        context.l10n.gfConsultBody(formatTokens(estimatedTokens), remaining),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text("やめる"),
+          child: Text(context.l10n.pointsCancelAction),
         ),
         TextButton(
           onPressed: () => Navigator.of(context).pop(true),
-          child: const Text("相談する"),
+          child: Text(context.l10n.gfConsult),
         ),
       ],
     ),

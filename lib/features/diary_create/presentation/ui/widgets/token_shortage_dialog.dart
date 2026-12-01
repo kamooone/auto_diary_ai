@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// トークンが足りないときの、ユーザーの選択(足りないときは、AIに送れない)
 enum TokenShortageChoice { cancel, openPoints }
@@ -16,25 +17,24 @@ Future<TokenShortageChoice> showTokenShortageDialog(
     context: context,
     builder: (context) => AlertDialog(
       scrollable: true,
-      title: const Text("トークンが足りません"),
+      title: Text(context.l10n.tsTitle),
       content: Text(
-        "この日記に必要なトークンは、約${formatTokens(estimated)}の見込みです"
-        "(目安です)。今月の残りは、${formatTokens(remaining)}です。\n\n"
-        "写真を減らしたり、期間を短くしたりすると、必要な量が減ります。"
-        "写真は1枚で約${formatTokens(photoTokens)}トークンです。\n\n"
-        "毎月の無料の枠は、来月の1日に戻ります。それまで待つか、"
-        "ゲームでポイントを貯めて、トークンに交換してください。",
+        context.l10n.tsBody(
+          formatTokens(estimated),
+          formatTokens(remaining),
+          formatTokens(photoTokens),
+        ),
       ),
       actions: [
         TextButton(
           onPressed: () =>
               Navigator.of(context).pop(TokenShortageChoice.cancel),
-          child: const Text("やめる"),
+          child: Text(context.l10n.pointsCancelAction),
         ),
         TextButton(
           onPressed: () =>
               Navigator.of(context).pop(TokenShortageChoice.openPoints),
-          child: const Text("ポイント・トークンを見る"),
+          child: Text(context.l10n.usageSeePoints),
         ),
       ],
     ),

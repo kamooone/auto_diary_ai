@@ -1490,4 +1490,621 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get xNotifFailed =>
       'No se pudo configurar el aviso. Inténtalo de nuevo.';
+
+  @override
+  String get dcDiaryDate => 'Fecha del diario';
+
+  @override
+  String get dcDiaryDateBody => 'Elige la fecha del diario.';
+
+  @override
+  String get dcPeriod => 'Periodo del diario';
+
+  @override
+  String get dcPeriodBody =>
+      'Elige el periodo de los sucesos que se incluirán en el diario.';
+
+  @override
+  String get dcModelTitle => 'IA que se usará';
+
+  @override
+  String get dcModelBody =>
+      'Elige la IA que escribirá tu diario.\nToca \"Ver diferencias\" para ver los detalles.';
+
+  @override
+  String get dcUsageTitle => 'Uso de tokens';
+
+  @override
+  String get dcUsageBody =>
+      'Muestra el uso de este mes y el límite.\nSi se agota el cupo gratuito mensual, consulta en \"Puntos y juegos\" de Ajustes cómo seguir usándola.';
+
+  @override
+  String get dcPhotos => 'Fotos';
+
+  @override
+  String get dcPhotosBody =>
+      'Elige las fotos para la IA. La IA escribe el diario a partir de ellas.\nLas fotos elegidas se envían al servicio de IA.\nNo elijas fotos con datos personales, como direcciones o documentos.\nConsulta la Política de privacidad para más detalles.';
+
+  @override
+  String get dcSourcesTitle => 'Publicaciones de X, notas e historial';
+
+  @override
+  String get dcSourcesBody =>
+      'Elige los datos que recibirá la IA para escribir tu diario.\nLo que elijas se envía al servicio de IA.\nEl historial de actividad incluye información de lugares, como tu casa.\nNo elijas nada que contenga datos personales.';
+
+  @override
+  String get dcStyle => 'Estilo';
+
+  @override
+  String get dcStyleBody =>
+      'Elige cómo escribirá la IA tu diario.\nAdemás del estilo blog o las viñetas, puedes indicar el tuyo.';
+
+  @override
+  String get dcLengthTitle => 'Extensión aproximada';
+
+  @override
+  String get dcLengthBody =>
+      'Puedes indicar una extensión aproximada. También puedes dejarlo en blanco.';
+
+  @override
+  String get dcNoteTitle => 'Algo más que decir a la IA';
+
+  @override
+  String get dcNoteBody =>
+      'Puedes contarle a la IA más sobre el día o cómo prefieres que escriba.';
+
+  @override
+  String get dcGenerateTitle => 'Pedir a la IA que escriba';
+
+  @override
+  String get dcGenerateBody =>
+      'La IA empieza a escribir tu diario.\nSi la estimación de tokens supera los que te quedan, no se podrá escribir.';
+
+  @override
+  String dcWriteWith(String model) {
+    return 'Escribir con $model';
+  }
+
+  @override
+  String get dcWhichDay => '¿De qué día?';
+
+  @override
+  String get dcMaterials => 'Material del diario';
+
+  @override
+  String get dcMaterialsNote => 'Solo se incluye el material utilizable';
+
+  @override
+  String get dcNoPosts => 'No hay publicaciones este día';
+
+  @override
+  String get dcMemos => 'Notas';
+
+  @override
+  String get dcNoMemos => 'No hay notas este día';
+
+  @override
+  String dcAddressCount(int count) {
+    return 'Enviar también la dirección: $count';
+  }
+
+  @override
+  String get dcCustomLabel => 'Cómo quieres que se escriba';
+
+  @override
+  String get dcCustomHint =>
+      'Ej.: Céntrate en lo que comí, en tono cortés, unas 120 palabras';
+
+  @override
+  String dcNoteLabel(String model) {
+    return 'Algo más que decir a $model';
+  }
+
+  @override
+  String get dcNoteHint =>
+      'Ej.: Céntrate en lo bien que lo pasé. Añade un índice';
+
+  @override
+  String dcGenerateWith(String model) {
+    return 'Pedir a $model que escriba el diario';
+  }
+
+  @override
+  String dcEstimate(String estimate, String remaining) {
+    return 'Tokens estimados: unos $estimate (quedan $remaining)';
+  }
+
+  @override
+  String get commonLoading => 'Cargando…';
+
+  @override
+  String dcSelectedOf(int total, int selected) {
+    return '$selected de $total seleccionados';
+  }
+
+  @override
+  String get dcWriteSelfTitle => 'Escribirlo tú';
+
+  @override
+  String get dcWriteSelfBody =>
+      'Elige la fecha, escribe el título y el texto, añade fotos y guarda.';
+
+  @override
+  String get dcAiTitle => 'Pedir a la IA que escriba tu diario';
+
+  @override
+  String get dcAiBody =>
+      'Abre la pantalla para que la IA escriba tu diario. Elige historial de actividad, fotos, publicaciones de X, notas y más, y la IA lo escribe.';
+
+  @override
+  String get dcReviewTitle => 'Crear un resumen';
+
+  @override
+  String get dcReviewBody =>
+      'Abre la pantalla de resúmenes. Crea uno a partir de varios diarios, en estilo blog, lista de sucesos, etc.';
+
+  @override
+  String get dcCreateTitle => 'Crear diario';
+
+  @override
+  String get dcTitleHint => 'Tu día en pocas palabras';
+
+  @override
+  String get dcBodyHint => 'Escribe libremente lo que pasó y lo que sentiste';
+
+  @override
+  String get dcSaved => 'Diario guardado';
+
+  @override
+  String get dcAiHelp => 'Ayuda de la IA';
+
+  @override
+  String get styleDiary => 'Diario';
+
+  @override
+  String get styleDiaryDesc =>
+      'Convierte lo que pasó en el día en una entrada de diario';
+
+  @override
+  String get styleBlog => 'Estilo blog';
+
+  @override
+  String get styleBlogDesc =>
+      'Escrito como un artículo, con subtítulos (ideal para viajes o varios días)';
+
+  @override
+  String get styleRecord => 'Cronología';
+
+  @override
+  String get styleRecordDesc =>
+      'Enumera los sucesos por orden de hora, sin adornos';
+
+  @override
+  String get styleBullets => 'Viñetas';
+
+  @override
+  String get styleBulletsDesc => 'Enumera los sucesos en viñetas';
+
+  @override
+  String get styleCustom => 'Personalizado';
+
+  @override
+  String get styleCustomDesc => 'Describe cómo quieres que se escriba';
+
+  @override
+  String get summaryChronicle => 'Unir los diarios';
+
+  @override
+  String get summaryChronicleDesc =>
+      'Une los diarios tal cual por fecha, sin IA (no gasta tokens)';
+
+  @override
+  String get summaryList => 'Lista de sucesos';
+
+  @override
+  String get summaryListDesc => 'Enumera los sucesos de cada día en viñetas';
+
+  @override
+  String get summaryBrief => 'Artículo (blog breve)';
+
+  @override
+  String get summaryBriefDesc =>
+      'Estilo blog más breve, con los sucesos más memorables y sus fechas';
+
+  @override
+  String get summaryReading => 'Artículo (estilo blog)';
+
+  @override
+  String get summaryReadingDesc =>
+      'Dividido en capítulos por tema, detallado como un blog, sin omitir nada';
+
+  @override
+  String get lengthLabel => 'Extensión aproximada en palabras (opcional)';
+
+  @override
+  String lengthHint(int example) {
+    return 'Ej.: $example';
+  }
+
+  @override
+  String get lengthHelper =>
+      'Es solo orientativo. El resultado puede no coincidir.';
+
+  @override
+  String photosSelected(int count) {
+    return '$count seleccionadas';
+  }
+
+  @override
+  String periodDays(String start, String end, int days) {
+    return '$start – $end ($days días)';
+  }
+
+  @override
+  String get sdDiaries => 'Diarios que se usarán';
+
+  @override
+  String get sdDiariesBody =>
+      'Elige los diarios que usará el resumen.\nSe necesitan al menos 2. Puedes elegir un mes o un año entero.\nEl contenido de los diarios elegidos se envía al servicio de IA (\"Unir los diarios\" no usa IA, así que no se envía nada).';
+
+  @override
+  String get sdModelBody =>
+      'Elige la IA que escribirá el resumen.\nToca \"Ver diferencias\" para ver los detalles.';
+
+  @override
+  String get sdStyleBody =>
+      'Elige cómo se escribirá el resumen.\nAdemás del estilo blog o las viñetas, puedes indicar el tuyo.\n\"Unir los diarios\" los une sin IA, así que no gasta tokens.';
+
+  @override
+  String get sdConsult => 'Consultar la estructura';
+
+  @override
+  String get sdConsultBody =>
+      'Pregunta a la IA qué estilo encaja con los diarios elegidos.';
+
+  @override
+  String get sdLengthBody =>
+      'Puedes indicar una extensión aproximada. También puedes dejarlo en blanco.';
+
+  @override
+  String get sdNoteBody =>
+      'Puedes decirle a la IA qué tipo de resumen quieres o cómo prefieres que se escriba.';
+
+  @override
+  String get sdGenerateBody =>
+      'La IA empieza a escribir el resumen.\nSi la estimación de tokens supera los que te quedan, no se podrá.';
+
+  @override
+  String get sdTitle => 'Crear resumen';
+
+  @override
+  String get sdChosen => 'Diarios elegidos';
+
+  @override
+  String get sdNoDiaries => 'Aún no hay diarios';
+
+  @override
+  String get sdCustomHint =>
+      'Ej.: Solo sobre el trabajo, en tono cortés, unas 300 palabras';
+
+  @override
+  String sdConsultWith(String model) {
+    return 'Consultar la estructura con $model';
+  }
+
+  @override
+  String get sdNoteHint =>
+      'Ej.: Que se note cómo cambió todo este año. Añade un índice';
+
+  @override
+  String sdGenerateWith(String model) {
+    return 'Pedir a $model que escriba el resumen';
+  }
+
+  @override
+  String sdMinCount(int count) {
+    return 'Elige al menos $count diarios';
+  }
+
+  @override
+  String get sdNeedCustom =>
+      'Si eliges \"Personalizado\", describe cómo quieres que se escriba';
+
+  @override
+  String get sdNoTokens => 'No usa IA, así que no gasta tokens';
+
+  @override
+  String get rsBackTitle => '¿Seguro que quieres volver?';
+
+  @override
+  String get rsBackMessage =>
+      'No se ha guardado, así que el diario de la IA se perderá.\nLos tokens usados no se devuelven.';
+
+  @override
+  String get rsStay => 'Quedarme aquí';
+
+  @override
+  String get rsCheckAi => 'Revisar el diario de la IA';
+
+  @override
+  String get rsCheck => 'Revisar el diario';
+
+  @override
+  String get rsCopy => 'Copiar';
+
+  @override
+  String get rsSave => 'Guardar así';
+
+  @override
+  String get rsCopied => 'Título y texto copiados';
+
+  @override
+  String get rsBackToInput => 'Volver a la pantalla anterior';
+
+  @override
+  String get rsAiNote =>
+      'Lo ha escrito la IA. Edítalo si hace falta y luego guárdalo.';
+
+  @override
+  String get rsJoinNote =>
+      'Los diarios elegidos unidos por fecha. Edítalo si hace falta y guárdalo.';
+
+  @override
+  String rsCharCount(int count) {
+    return '$count caracteres';
+  }
+
+  @override
+  String rsWordCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count palabras',
+      one: '1 palabra',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csTitle(String model) {
+    return 'Estructura con $model';
+  }
+
+  @override
+  String csUsage(String used, String limit, String remaining) {
+    return 'Este mes: $used / $limit tokens (quedan $remaining)';
+  }
+
+  @override
+  String csThisConsult(String tokens) {
+    return 'Unos $tokens tokens en esta consulta';
+  }
+
+  @override
+  String csThisMessage(String tokens) {
+    return 'Unos $tokens tokens en este intercambio';
+  }
+
+  @override
+  String get csProposal => 'Estilo sugerido';
+
+  @override
+  String get csUseThis => 'Usar este estilo';
+
+  @override
+  String csThinking(String model) {
+    return '$model está pensando…';
+  }
+
+  @override
+  String get csResend => 'Volver a enviar';
+
+  @override
+  String get csLimitReached =>
+      'Has alcanzado el límite de uso de IA de este mes y no puedes enviar';
+
+  @override
+  String csHint(String model) {
+    return 'Mensaje para $model (ej.: más corto)';
+  }
+
+  @override
+  String get gfAdTitle => '¿Ver un anuncio?';
+
+  @override
+  String get gfAdBody =>
+      'Para que la IA escriba tu diario, tienes que ver un anuncio (vídeo) hasta el final.';
+
+  @override
+  String get gfWatchAd => 'Ver anuncio';
+
+  @override
+  String get gfAdIncomplete =>
+      'Ve el anuncio hasta el final para que la IA escriba tu diario';
+
+  @override
+  String gfRemaining(String tokens) {
+    return ' (quedan $tokens este mes)';
+  }
+
+  @override
+  String get gfConsultTitle => '¿Consultar la estructura con la IA?';
+
+  @override
+  String gfConsultBody(String estimate, String remaining) {
+    return 'Se enviará a la IA el contenido de los diarios elegidos. Tokens estimados: unos $estimate$remaining.\nEn los siguientes mensajes no se reenvía todo el texto, así que se gasta menos, pero si te quedas sin tokens a mitad, no podrás enviar más.';
+  }
+
+  @override
+  String get gfConsult => 'Consultar';
+
+  @override
+  String get tsTitle => 'No hay suficientes tokens';
+
+  @override
+  String tsBody(String estimated, String remaining, String photo) {
+    return 'Se calcula que este diario necesitará unos $estimated tokens (estimación). Te quedan $remaining este mes.\n\nCon menos fotos o un periodo más corto se necesita menos. Cada foto gasta unos $photo tokens.\n\nEl cupo gratuito mensual se restablece el día 1 del mes que viene. Espera hasta entonces o gana puntos en los juegos y canjéalos por tokens.';
+  }
+
+  @override
+  String get gpWriting => 'Escribiendo el diario…';
+
+  @override
+  String get gpProcessing => 'Procesando…';
+
+  @override
+  String get gpBusy => 'La IA está ocupada y puede tardar. Espera, por favor.';
+
+  @override
+  String get gpGauge =>
+      'La barra es orientativa. Más fotos o diarios tardan más.';
+
+  @override
+  String get joinDiary => 'Diario';
+
+  @override
+  String joinMonth(String month) {
+    return 'Diario de $month';
+  }
+
+  @override
+  String joinRange(String start, String end) {
+    return 'Diario de $start a $end';
+  }
+
+  @override
+  String csFallbackBrief(int count, String titles) {
+    return '$count diarios. Lista de títulos:\n$titles';
+  }
+
+  @override
+  String selDiaries(int selected, int total) {
+    return 'Diario ($selected/$total)';
+  }
+
+  @override
+  String selMemos(int selected, int total) {
+    return 'Notas ($selected/$total)';
+  }
+
+  @override
+  String selPosts(int selected, int total) {
+    return 'Publicaciones de X ($selected/$total)';
+  }
+
+  @override
+  String selTimeline(int selected, int total) {
+    return 'Historial ($selected/$total)';
+  }
+
+  @override
+  String get selDeselectShown => 'Desmarcar los mostrados';
+
+  @override
+  String get selSelectShown => 'Seleccionar los mostrados';
+
+  @override
+  String get selDeselectAll => 'Desmarcar todo';
+
+  @override
+  String get selSelectAll => 'Seleccionar todo';
+
+  @override
+  String selTooLong(String chars, String limit) {
+    return 'Los diarios elegidos son demasiado largos ($chars/$limit caracteres). Elige menos.';
+  }
+
+  @override
+  String selConfirmCount(int count) {
+    return 'Listo ($count)';
+  }
+
+  @override
+  String get selNoTitle => '(Sin título)';
+
+  @override
+  String get selPhotosLoadFailed =>
+      'No se pudieron cargar las fotos. Permite el acceso a las fotos.';
+
+  @override
+  String selPhotosTitle(int count) {
+    return 'Elegir fotos ($count)';
+  }
+
+  @override
+  String get selNoPhotos => 'No hay fotos';
+
+  @override
+  String get selNoPhotosPeriod => 'No hay fotos tomadas en este periodo';
+
+  @override
+  String get selSendAddress => 'Enviar también la dirección';
+
+  @override
+  String selSendContent(String address) {
+    return 'Se enviará: $address';
+  }
+
+  @override
+  String get selNoSendFacility =>
+      'No se envía (solo se envía el nombre del lugar)';
+
+  @override
+  String get selNoSendPlace => 'No se envía (la IA no sabrá el lugar)';
+
+  @override
+  String get selAddressHelp =>
+      'Activa \"Enviar también la dirección\" (aparece al seleccionar) solo en las estancias que lo necesiten.\nEn viajes, enviar la dirección ayuda a la IA a escribir un diario más detallado.\nNo envíes direcciones que sean datos personales, como tu casa, trabajo o escuela.';
+
+  @override
+  String get selSendAllAddresses =>
+      'Enviar las direcciones de todas las estancias mostradas';
+
+  @override
+  String get selDeselectDay => 'Desmarcar este día';
+
+  @override
+  String get selSelectDay => 'Seleccionar todo el día';
+
+  @override
+  String get selDeselectMonth => 'Desmarcar este mes';
+
+  @override
+  String get selSelectMonth => 'Seleccionar todo el mes';
+
+  @override
+  String get photoLoadFailed => 'No se pudo cargar la foto';
+
+  @override
+  String get errLimitReached =>
+      'Has alcanzado el límite de uso de IA de este mes';
+
+  @override
+  String get errTimeoutGenerate =>
+      'Tardó demasiado y no se pudo crear. Reduce la extensión o espera un poco e inténtalo de nuevo.';
+
+  @override
+  String get errEmptyMaybeUsed =>
+      'La respuesta de la IA llegó vacía y no se creó nada. Inténtalo de nuevo (puede que se hayan usado tokens).';
+
+  @override
+  String get errEmptyNotUsed =>
+      'La respuesta de la IA llegó vacía y no se creó nada. No se usaron tokens. Inténtalo de nuevo.';
+
+  @override
+  String get errBusy =>
+      'La IA parece ocupada. No se usaron tokens. Espera un poco e inténtalo de nuevo.';
+
+  @override
+  String get errUpload => 'No se pudieron subir las fotos';
+
+  @override
+  String get errGenerate => 'No se pudo crear';
+
+  @override
+  String get errTimeoutSend =>
+      'Tardó demasiado y no se pudo enviar. Espera un poco e inténtalo de nuevo.';
+
+  @override
+  String get errSend => 'No se pudo enviar';
 }

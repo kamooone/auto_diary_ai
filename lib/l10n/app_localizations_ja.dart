@@ -1405,4 +1405,581 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get xNotifFailed => '通知を設定できませんでした。もう一度お試しください';
+
+  @override
+  String get dcDiaryDate => '日記の日付';
+
+  @override
+  String get dcDiaryDateBody => '作成する日記の日付を選びます。';
+
+  @override
+  String get dcPeriod => '日記にする期間';
+
+  @override
+  String get dcPeriodBody => 'いつからいつまでの出来事を日記にするかを選びます。';
+
+  @override
+  String get dcModelTitle => '使用するAI';
+
+  @override
+  String get dcModelBody => '日記を書いてもらうAIを選択します。\n「違いを見る」をタップすると、詳細を確認できます。';
+
+  @override
+  String get dcUsageTitle => 'トークン使用量';
+
+  @override
+  String get dcUsageBody =>
+      '今月の使用量と、使える上限が表示されます。\n毎月の無料枠が足りなくなったときは、設定の「ポイント・ゲーム」から、続けて使う方法を確認できます。';
+
+  @override
+  String get dcPhotos => '写真';
+
+  @override
+  String get dcPhotosBody =>
+      'AIに渡す写真を選びます。この写真をもとにAIが日記を書きます。\n選んだ写真は、AIのサービスに送信されます。\n住所や書類など、個人情報が写っているものは、選ばないでください。\n詳しくは、プライバシーポリシーをご確認ください。';
+
+  @override
+  String get dcSourcesTitle => 'Xの投稿・ひとこと・行動履歴';
+
+  @override
+  String get dcSourcesBody =>
+      'AIに日記を書いてもらう際に渡すデータを選びます。\n選んだものは、AIのサービスに送信されます。\n行動履歴には、自宅など場所の情報が含まれます。\n個人情報などが載っているものは、選ばないでください。';
+
+  @override
+  String get dcStyle => '書き方';
+
+  @override
+  String get dcStyleBody =>
+      'AIに日記を書いてもらう際の書き方を選びます。\nブログ風や箇条書きなどのほかに、自分で指定することもできます。';
+
+  @override
+  String get dcLengthTitle => '文字数の目安';
+
+  @override
+  String get dcLengthBody => '日記の長さの目安を指定できます。指定しなくても、作成できます。';
+
+  @override
+  String get dcNoteTitle => 'AIに追加で伝えたいこと';
+
+  @override
+  String get dcNoteBody => 'その日の出来事や、書き方のこだわりなどを追加でAIに伝えられます。';
+
+  @override
+  String get dcGenerateTitle => '日記を書いてもらう';
+
+  @override
+  String get dcGenerateBody =>
+      'AIが日記の作成を開始します。\n消費トークンの目安が残り使用可能トークン数を上回っている場合は作成は出来ません。';
+
+  @override
+  String dcWriteWith(String model) {
+    return '$modelに書いてもらう';
+  }
+
+  @override
+  String get dcWhichDay => 'いつの日記？';
+
+  @override
+  String get dcMaterials => '日記の材料';
+
+  @override
+  String get dcMaterialsNote => '使える材料だけが反映されます';
+
+  @override
+  String get dcNoPosts => 'この日の投稿はありません';
+
+  @override
+  String get dcMemos => 'ひとことメモ';
+
+  @override
+  String get dcNoMemos => 'この日のメモはありません';
+
+  @override
+  String dcAddressCount(int count) {
+    return '住所も送る: $count件';
+  }
+
+  @override
+  String get dcCustomLabel => 'どんな書き方にしたいか';
+
+  @override
+  String get dcCustomHint => '例: 食べたものを中心に、です・ます調で、300文字くらいで書いてほしい';
+
+  @override
+  String dcNoteLabel(String model) {
+    return '$modelに追加で伝えたいこと';
+  }
+
+  @override
+  String get dcNoteHint => '例：楽しかった気持ちを中心に。目次をつけて';
+
+  @override
+  String dcGenerateWith(String model) {
+    return '$modelに日記を書いてもらう';
+  }
+
+  @override
+  String dcEstimate(String estimate, String remaining) {
+    return '消費トークンの目安 約$estimate（残り $remaining）';
+  }
+
+  @override
+  String get commonLoading => '読み込み中…';
+
+  @override
+  String dcSelectedOf(int total, int selected) {
+    return '$total件中$selected件を選択中';
+  }
+
+  @override
+  String get dcWriteSelfTitle => '自分で日記を書く';
+
+  @override
+  String get dcWriteSelfBody => '日記の日付を選び、タイトルと本文を書いて、写真を添えて、保存します。';
+
+  @override
+  String get dcAiTitle => 'AIに日記を書いてもらう';
+
+  @override
+  String get dcAiBody =>
+      'AIに日記を書いてもらう画面に移ります。行動履歴や写真、Xの投稿、ひとことなどを選ぶと、AIが日記を作成します。';
+
+  @override
+  String get dcReviewTitle => '振り返りを作成する';
+
+  @override
+  String get dcReviewBody =>
+      '振り返りの作成画面に移ります。作成済みの複数の日記から、ブログ風や出来事の一覧などの形で、振り返りを作成できます。';
+
+  @override
+  String get dcCreateTitle => '日記作成';
+
+  @override
+  String get dcTitleHint => '今日のできごとをひとことで';
+
+  @override
+  String get dcBodyHint => '今日あったこと、感じたことを自由に';
+
+  @override
+  String get dcSaved => '日記を保存しました';
+
+  @override
+  String get dcAiHelp => 'AIの力をかりる';
+
+  @override
+  String get styleDiary => '日記';
+
+  @override
+  String get styleDiaryDesc => 'その日の出来事を、1本の日記の文章にします';
+
+  @override
+  String get styleBlog => 'ブログ風';
+
+  @override
+  String get styleBlogDesc => '見出しをつけて、読み物のように書きます(旅行や複数日の期間に向きます)';
+
+  @override
+  String get styleRecord => '時系列の記録';
+
+  @override
+  String get styleRecordDesc => '時刻の順に、出来事を淡々と並べます';
+
+  @override
+  String get styleBullets => '箇条書き';
+
+  @override
+  String get styleBulletsDesc => '出来事を、箇条書きで並べます';
+
+  @override
+  String get styleCustom => '自分で指定';
+
+  @override
+  String get styleCustomDesc => '書き方を自分で書いて指定します';
+
+  @override
+  String get summaryChronicle => '日記を連結させる';
+
+  @override
+  String get summaryChronicleDesc => 'AIを使わず、日記を日付順にそのままつなげます(トークンを使いません)';
+
+  @override
+  String get summaryList => '出来事の一覧';
+
+  @override
+  String get summaryListDesc => '日付ごとの出来事を、箇条書きで並べます';
+
+  @override
+  String get summaryBrief => '読み物(簡単なブログ風)';
+
+  @override
+  String get summaryBriefDesc => 'ブログ風を簡潔にして、印象に残った出来事を日付つきで書きます';
+
+  @override
+  String get summaryReading => '読み物(ブログ風)';
+
+  @override
+  String get summaryReadingDesc => 'テーマごとに章立てして、省略せずに、詳しく、ブログのように書きます';
+
+  @override
+  String get lengthLabel => '文字数の目安（任意）';
+
+  @override
+  String lengthHint(int example) {
+    return '例：$example';
+  }
+
+  @override
+  String get lengthHelper => 'あくまで目安です。この通りの文字数になるとは限りません';
+
+  @override
+  String photosSelected(int count) {
+    return '$count枚を選択中';
+  }
+
+  @override
+  String periodDays(String start, String end, int days) {
+    return '$start〜$end（$days日間）';
+  }
+
+  @override
+  String get sdDiaries => '振り返りに使う日記';
+
+  @override
+  String get sdDiariesBody =>
+      '作成済みの日記から、振り返りに使う日記を選びます。\n2件以上選ぶと作成できます。1か月分や1年分も選べます。\n選んだ日記の内容は、AIのサービスに送信されます(「日記を連結させる」は、AIを使わないので送信されません)。';
+
+  @override
+  String get sdModelBody => '振り返りを書いてもらうAIを選択します。\n「違いを見る」をタップすると、詳細を確認できます。';
+
+  @override
+  String get sdStyleBody =>
+      '振り返りの書き方を選びます。\nブログ風や箇条書きなどのほかに、自分で指定することもできます。\n「日記を連結させる」は、AIを使わずに日記をつなげるので、トークンを使いません。';
+
+  @override
+  String get sdConsult => '構成を相談する';
+
+  @override
+  String get sdConsultBody => '選んだ日記から、どんな書き方がよいかをAIに相談できます。';
+
+  @override
+  String get sdLengthBody => '振り返りの長さの目安を指定できます。指定しなくても、作成できます。';
+
+  @override
+  String get sdNoteBody => 'どんな振り返りにしたいかや、書き方のこだわりなどを、追加でAIに伝えられます。';
+
+  @override
+  String get sdGenerateBody =>
+      'AIが振り返りの作成を開始します。\n消費トークンの目安が残り使用可能トークン数を上回っている場合は作成は出来ません。';
+
+  @override
+  String get sdTitle => '振り返り作成';
+
+  @override
+  String get sdChosen => '選んだ日記';
+
+  @override
+  String get sdNoDiaries => 'まだ日記がありません';
+
+  @override
+  String get sdCustomHint => '例: 仕事の話だけを中心に、です・ます調で、800文字くらいで書いてほしい';
+
+  @override
+  String sdConsultWith(String model) {
+    return '$modelに構成を相談する';
+  }
+
+  @override
+  String get sdNoteHint => '例：この1年の変化がわかるように。目次をつけて';
+
+  @override
+  String sdGenerateWith(String model) {
+    return '$modelに振り返りを作成してもらう';
+  }
+
+  @override
+  String sdMinCount(int count) {
+    return '日記を$count件以上選んでください';
+  }
+
+  @override
+  String get sdNeedCustom => '「自分で指定」を選んだときは、書き方を書いてください';
+
+  @override
+  String get sdNoTokens => 'AIを使わないので、トークンは消費しません';
+
+  @override
+  String get rsBackTitle => '本当に戻りますか？';
+
+  @override
+  String get rsBackMessage => '保存していないので、AIが書いた日記は消えます。\n使ったトークンは、戻りません。';
+
+  @override
+  String get rsStay => 'この画面に残る';
+
+  @override
+  String get rsCheckAi => 'AI日記の確認';
+
+  @override
+  String get rsCheck => '日記の確認';
+
+  @override
+  String get rsCopy => 'コピー';
+
+  @override
+  String get rsSave => 'この内容で保存する';
+
+  @override
+  String get rsCopied => 'タイトルと本文をコピーしました';
+
+  @override
+  String get rsBackToInput => '入力画面に戻る';
+
+  @override
+  String get rsAiNote => 'AIが書いた内容です。必要なら修正してから保存してください。';
+
+  @override
+  String get rsJoinNote => '選んだ日記を日付順につなげた内容です。必要なら修正してから保存してください。';
+
+  @override
+  String rsCharCount(int count) {
+    return '$count文字';
+  }
+
+  @override
+  String rsWordCount(int count) {
+    return '$count単語';
+  }
+
+  @override
+  String csTitle(String model) {
+    return '$modelに構成を相談';
+  }
+
+  @override
+  String csUsage(String used, String limit, String remaining) {
+    return '今月の使用量 $used / $limit トークン(残り $remaining)';
+  }
+
+  @override
+  String csThisConsult(String tokens) {
+    return 'この相談で 約$tokens トークン';
+  }
+
+  @override
+  String csThisMessage(String tokens) {
+    return 'このやり取りで 約$tokens トークン';
+  }
+
+  @override
+  String get csProposal => '提案する書き方';
+
+  @override
+  String get csUseThis => 'これでいいですか？(この書き方を使う)';
+
+  @override
+  String csThinking(String model) {
+    return '$modelが考えています…';
+  }
+
+  @override
+  String get csResend => 'もう一度送る';
+
+  @override
+  String get csLimitReached => '今月のAIの使用量の上限に達したため、送れません';
+
+  @override
+  String csHint(String model) {
+    return '$modelに伝えたいこと(例: もっと短くしたい)';
+  }
+
+  @override
+  String get gfAdTitle => '広告を見ますか？';
+
+  @override
+  String get gfAdBody => 'AIに日記を書いてもらうには、広告(動画)を最後まで見る必要があります。';
+
+  @override
+  String get gfWatchAd => '広告を見る';
+
+  @override
+  String get gfAdIncomplete => '広告を最後まで見ると、AIに日記を書いてもらえます';
+
+  @override
+  String gfRemaining(String tokens) {
+    return '(今月の残り $tokens)';
+  }
+
+  @override
+  String get gfConsultTitle => 'AIに構成を相談しますか？';
+
+  @override
+  String gfConsultBody(String estimate, String remaining) {
+    return '選んだ日記の内容をAIに送ります。消費トークンの目安は、約$estimate$remainingです。\n続けて相談するときは、日記の全文は送らないので、消費は少なくなりますが、途中でトークンが足りなくなると、次の送信から使えなくなります。';
+  }
+
+  @override
+  String get gfConsult => '相談する';
+
+  @override
+  String get tsTitle => 'トークンが足りません';
+
+  @override
+  String tsBody(String estimated, String remaining, String photo) {
+    return 'この日記に必要なトークンは、約$estimatedの見込みです(目安です)。今月の残りは、$remainingです。\n\n写真を減らしたり、期間を短くしたりすると、必要な量が減ります。写真は1枚で約$photoトークンです。\n\n毎月の無料の枠は、来月の1日に戻ります。それまで待つか、ゲームでポイントを貯めて、トークンに交換してください。';
+  }
+
+  @override
+  String get gpWriting => '日記を書いています…';
+
+  @override
+  String get gpProcessing => '処理中…';
+
+  @override
+  String get gpBusy => 'AIが混み合っていると、時間がかかります。そのままお待ちください';
+
+  @override
+  String get gpGauge => 'ゲージは目安です。写真や件数が多いと、時間がかかります';
+
+  @override
+  String get joinDiary => '日記';
+
+  @override
+  String joinMonth(String month) {
+    return '$monthの日記';
+  }
+
+  @override
+  String joinRange(String start, String end) {
+    return '$start〜$endの日記';
+  }
+
+  @override
+  String csFallbackBrief(int count, String titles) {
+    return '$count件の日記。タイトルの一覧:\n$titles';
+  }
+
+  @override
+  String selDiaries(int selected, int total) {
+    return '日記 ($selected/$total)';
+  }
+
+  @override
+  String selMemos(int selected, int total) {
+    return 'ひとことメモ ($selected/$total)';
+  }
+
+  @override
+  String selPosts(int selected, int total) {
+    return 'Xの投稿 ($selected/$total)';
+  }
+
+  @override
+  String selTimeline(int selected, int total) {
+    return '行動履歴 ($selected/$total)';
+  }
+
+  @override
+  String get selDeselectShown => '表示中を解除';
+
+  @override
+  String get selSelectShown => '表示中を選択';
+
+  @override
+  String get selDeselectAll => 'すべて解除';
+
+  @override
+  String get selSelectAll => 'すべて選択';
+
+  @override
+  String selTooLong(String chars, String limit) {
+    return '選んだ日記が長すぎます($chars文字/上限$limit文字)。件数を減らしてください';
+  }
+
+  @override
+  String selConfirmCount(int count) {
+    return '確定（$count件）';
+  }
+
+  @override
+  String get selNoTitle => '(タイトルなし)';
+
+  @override
+  String get selPhotosLoadFailed => '写真を読み込めませんでした。写真へのアクセスを許可してください。';
+
+  @override
+  String selPhotosTitle(int count) {
+    return '写真を選択 ($count枚)';
+  }
+
+  @override
+  String get selNoPhotos => '写真がありません';
+
+  @override
+  String get selNoPhotosPeriod => 'この期間に撮影した写真はありません';
+
+  @override
+  String get selSendAddress => '住所も送る';
+
+  @override
+  String selSendContent(String address) {
+    return '送る内容: $address';
+  }
+
+  @override
+  String get selNoSendFacility => '送らない(施設名だけを送ります)';
+
+  @override
+  String get selNoSendPlace => '送らない(場所は、AIに伝わりません)';
+
+  @override
+  String get selAddressHelp =>
+      '住所が必要な滞在だけ、選んだあとに出る「住所も送る」を、オンにしてください。\n旅行に行ったときなどは、住所も送ると、AIがより詳しく日記を書いてくれます。\n自宅、職場、学校など、あなたの個人情報にあたる住所は送らないようにしてください。';
+
+  @override
+  String get selSendAllAddresses => '表示中の滞在の住所を、すべて送る';
+
+  @override
+  String get selDeselectDay => 'この日を解除';
+
+  @override
+  String get selSelectDay => 'この日をすべて選択';
+
+  @override
+  String get selDeselectMonth => 'この月を解除';
+
+  @override
+  String get selSelectMonth => 'この月をすべて選択';
+
+  @override
+  String get photoLoadFailed => '写真を読み込めませんでした';
+
+  @override
+  String get errLimitReached => '今月のAIの使用量の上限に達しました';
+
+  @override
+  String get errTimeoutGenerate =>
+      '時間がかかりすぎて、生成できませんでした。文字数の目安を短くするか、少し時間をおいて、もう一度お試しください';
+
+  @override
+  String get errEmptyMaybeUsed =>
+      'AIの回答が空だったため、生成できませんでした。もう一度お試しください(トークンは使われている場合があります)';
+
+  @override
+  String get errEmptyNotUsed =>
+      'AIの回答が空だったため、生成できませんでした。トークンは減っていません。もう一度お試しください';
+
+  @override
+  String get errBusy => 'AIが混み合っているようです。トークンは減っていません。少し時間をおいて、もう一度お試しください';
+
+  @override
+  String get errUpload => '写真のアップロードに失敗しました';
+
+  @override
+  String get errGenerate => '生成に失敗しました';
+
+  @override
+  String get errTimeoutSend => '時間がかかりすぎて、送信できませんでした。少し時間をおいて、もう一度お試しください';
+
+  @override
+  String get errSend => '送信に失敗しました';
 }

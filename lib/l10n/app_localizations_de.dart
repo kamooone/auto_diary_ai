@@ -1494,4 +1494,621 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get xNotifFailed =>
       'Benachrichtigung konnte nicht eingerichtet werden. Bitte erneut versuchen.';
+
+  @override
+  String get dcDiaryDate => 'Datum des Eintrags';
+
+  @override
+  String get dcDiaryDateBody => 'Wählen Sie das Datum des Eintrags.';
+
+  @override
+  String get dcPeriod => 'Zeitraum';
+
+  @override
+  String get dcPeriodBody => 'Wählen Sie, welcher Zeitraum ins Tagebuch soll.';
+
+  @override
+  String get dcModelTitle => 'Verwendete KI';
+
+  @override
+  String get dcModelBody =>
+      'Wählen Sie die KI, die Ihr Tagebuch schreibt.\nTippen Sie auf „Vergleichen“ für Details.';
+
+  @override
+  String get dcUsageTitle => 'Token-Nutzung';
+
+  @override
+  String get dcUsageBody =>
+      'Zeigt die Nutzung dieses Monats und Ihr Limit.\nIst das kostenlose Monatskontingent aufgebraucht, finden Sie unter „Punkte & Spiele“ in den Einstellungen, wie es weitergeht.';
+
+  @override
+  String get dcPhotos => 'Fotos';
+
+  @override
+  String get dcPhotosBody =>
+      'Wählen Sie Fotos für die KI. Sie schreibt Ihr Tagebuch auf dieser Grundlage.\nDie gewählten Fotos werden an den KI-Dienst gesendet.\nWählen Sie keine Fotos mit persönlichen Daten wie Adressen oder Dokumenten.\nEinzelheiten finden Sie in der Datenschutzerklärung.';
+
+  @override
+  String get dcSourcesTitle => 'X-Beiträge, Notizen und Aktivitätsverlauf';
+
+  @override
+  String get dcSourcesBody =>
+      'Wählen Sie die Daten, die die KI zum Schreiben erhält.\nIhre Auswahl wird an den KI-Dienst gesendet.\nDer Aktivitätsverlauf enthält Ortsangaben, etwa Ihr Zuhause.\nWählen Sie nichts mit persönlichen Daten.';
+
+  @override
+  String get dcStyle => 'Schreibstil';
+
+  @override
+  String get dcStyleBody =>
+      'Wählen Sie, wie die KI Ihr Tagebuch schreibt.\nNeben Blogstil oder Stichpunkten können Sie auch eigene Vorgaben machen.';
+
+  @override
+  String get dcLengthTitle => 'Ungefähre Länge';
+
+  @override
+  String get dcLengthBody =>
+      'Sie können eine ungefähre Länge angeben. Sie können es auch leer lassen.';
+
+  @override
+  String get dcNoteTitle => 'Weitere Hinweise an die KI';
+
+  @override
+  String get dcNoteBody =>
+      'Sie können der KI mehr über den Tag oder Ihre Wünsche zum Stil mitteilen.';
+
+  @override
+  String get dcGenerateTitle => 'Von der KI schreiben lassen';
+
+  @override
+  String get dcGenerateBody =>
+      'Die KI beginnt mit dem Schreiben.\nÜbersteigen die geschätzten Tokens Ihre verbleibenden Tokens, ist das nicht möglich.';
+
+  @override
+  String dcWriteWith(String model) {
+    return 'Mit $model schreiben';
+  }
+
+  @override
+  String get dcWhichDay => 'Welcher Tag?';
+
+  @override
+  String get dcMaterials => 'Material';
+
+  @override
+  String get dcMaterialsNote => 'Nur nutzbares Material wird verwendet';
+
+  @override
+  String get dcNoPosts => 'Keine Beiträge an diesem Tag';
+
+  @override
+  String get dcMemos => 'Notizen';
+
+  @override
+  String get dcNoMemos => 'Keine Notizen an diesem Tag';
+
+  @override
+  String dcAddressCount(int count) {
+    return 'Adresse mitsenden: $count';
+  }
+
+  @override
+  String get dcCustomLabel => 'Wie es geschrieben werden soll';
+
+  @override
+  String get dcCustomHint =>
+      'z. B. Schwerpunkt auf dem Essen, höflicher Ton, etwa 120 Wörter';
+
+  @override
+  String dcNoteLabel(String model) {
+    return 'Weitere Hinweise an $model';
+  }
+
+  @override
+  String get dcNoteHint =>
+      'z. B. Schwerpunkt auf der Freude. Mit Inhaltsverzeichnis';
+
+  @override
+  String dcGenerateWith(String model) {
+    return '$model das Tagebuch schreiben lassen';
+  }
+
+  @override
+  String dcEstimate(String estimate, String remaining) {
+    return 'Geschätzte Tokens: etwa $estimate (noch $remaining)';
+  }
+
+  @override
+  String get commonLoading => 'Wird geladen …';
+
+  @override
+  String dcSelectedOf(int total, int selected) {
+    return '$selected von $total ausgewählt';
+  }
+
+  @override
+  String get dcWriteSelfTitle => 'Selbst schreiben';
+
+  @override
+  String get dcWriteSelfBody =>
+      'Datum wählen, Titel und Text schreiben, Fotos hinzufügen und speichern.';
+
+  @override
+  String get dcAiTitle => 'Tagebuch von der KI schreiben lassen';
+
+  @override
+  String get dcAiBody =>
+      'Öffnet den Bildschirm, auf dem die KI Ihr Tagebuch schreibt. Wählen Sie Aktivitätsverlauf, Fotos, X-Beiträge, Notizen usw., und die KI schreibt den Eintrag.';
+
+  @override
+  String get dcReviewTitle => 'Rückblick erstellen';
+
+  @override
+  String get dcReviewBody =>
+      'Öffnet den Rückblick-Bildschirm. Erstellen Sie aus mehreren Einträgen einen Rückblick, etwa im Blogstil oder als Ereignisliste.';
+
+  @override
+  String get dcCreateTitle => 'Tagebuch erstellen';
+
+  @override
+  String get dcTitleHint => 'Der Tag in wenigen Worten';
+
+  @override
+  String get dcBodyHint =>
+      'Schreiben Sie frei, was passiert ist und wie es Ihnen ging';
+
+  @override
+  String get dcSaved => 'Eintrag gespeichert';
+
+  @override
+  String get dcAiHelp => 'Mit KI-Unterstützung';
+
+  @override
+  String get styleDiary => 'Tagebuch';
+
+  @override
+  String get styleDiaryDesc =>
+      'Macht aus den Ereignissen des Tages einen Tagebucheintrag';
+
+  @override
+  String get styleBlog => 'Blogstil';
+
+  @override
+  String get styleBlogDesc =>
+      'Wie ein Artikel mit Zwischenüberschriften (gut für Reisen oder mehrere Tage)';
+
+  @override
+  String get styleRecord => 'Zeitlicher Ablauf';
+
+  @override
+  String get styleRecordDesc =>
+      'Listet die Ereignisse sachlich in zeitlicher Reihenfolge';
+
+  @override
+  String get styleBullets => 'Stichpunkte';
+
+  @override
+  String get styleBulletsDesc => 'Listet die Ereignisse als Stichpunkte';
+
+  @override
+  String get styleCustom => 'Eigene Vorgabe';
+
+  @override
+  String get styleCustomDesc =>
+      'Beschreiben Sie selbst, wie geschrieben werden soll';
+
+  @override
+  String get summaryChronicle => 'Einträge zusammenfügen';
+
+  @override
+  String get summaryChronicleDesc =>
+      'Fügt die Einträge ohne KI nach Datum aneinander (verbraucht keine Tokens)';
+
+  @override
+  String get summaryList => 'Ereignisliste';
+
+  @override
+  String get summaryListDesc =>
+      'Listet die Ereignisse jedes Tages als Stichpunkte';
+
+  @override
+  String get summaryBrief => 'Text (kurzer Blogstil)';
+
+  @override
+  String get summaryBriefDesc =>
+      'Kürzerer Blogstil mit den einprägsamsten Ereignissen samt Datum';
+
+  @override
+  String get summaryReading => 'Text (Blogstil)';
+
+  @override
+  String get summaryReadingDesc =>
+      'Ausführlich wie ein Blog, nach Themen gegliedert, ohne etwas auszulassen';
+
+  @override
+  String get lengthLabel => 'Ungefähre Länge in Wörtern (optional)';
+
+  @override
+  String lengthHint(int example) {
+    return 'z. B. $example';
+  }
+
+  @override
+  String get lengthHelper => 'Nur ein Richtwert. Das Ergebnis kann abweichen.';
+
+  @override
+  String photosSelected(int count) {
+    return '$count ausgewählt';
+  }
+
+  @override
+  String periodDays(String start, String end, int days) {
+    return '$start – $end ($days Tage)';
+  }
+
+  @override
+  String get sdDiaries => 'Verwendete Einträge';
+
+  @override
+  String get sdDiariesBody =>
+      'Wählen Sie vorhandene Einträge für den Rückblick.\nMindestens 2 sind nötig. Sie können auch einen ganzen Monat oder ein Jahr wählen.\nDer Inhalt wird an den KI-Dienst gesendet („Einträge zusammenfügen“ nutzt keine KI und sendet nichts).';
+
+  @override
+  String get sdModelBody =>
+      'Wählen Sie die KI, die den Rückblick schreibt.\nTippen Sie auf „Vergleichen“ für Details.';
+
+  @override
+  String get sdStyleBody =>
+      'Wählen Sie, wie der Rückblick geschrieben wird.\nNeben Blogstil oder Stichpunkten können Sie eigene Vorgaben machen.\n„Einträge zusammenfügen“ arbeitet ohne KI und verbraucht keine Tokens.';
+
+  @override
+  String get sdConsult => 'Zum Aufbau beraten lassen';
+
+  @override
+  String get sdConsultBody =>
+      'Fragen Sie die KI, welcher Stil zu den gewählten Einträgen passt.';
+
+  @override
+  String get sdLengthBody =>
+      'Sie können eine ungefähre Länge angeben oder es leer lassen.';
+
+  @override
+  String get sdNoteBody =>
+      'Sie können der KI sagen, welchen Rückblick Sie möchten und wie er geschrieben sein soll.';
+
+  @override
+  String get sdGenerateBody =>
+      'Die KI beginnt mit dem Rückblick.\nÜbersteigen die geschätzten Tokens Ihre verbleibenden Tokens, ist das nicht möglich.';
+
+  @override
+  String get sdTitle => 'Rückblick erstellen';
+
+  @override
+  String get sdChosen => 'Gewählte Einträge';
+
+  @override
+  String get sdNoDiaries => 'Noch keine Einträge';
+
+  @override
+  String get sdCustomHint =>
+      'z. B. Nur über die Arbeit, höflicher Ton, etwa 300 Wörter';
+
+  @override
+  String sdConsultWith(String model) {
+    return '$model zum Aufbau befragen';
+  }
+
+  @override
+  String get sdNoteHint =>
+      'z. B. Veränderungen dieses Jahres zeigen. Mit Inhaltsverzeichnis';
+
+  @override
+  String sdGenerateWith(String model) {
+    return '$model den Rückblick schreiben lassen';
+  }
+
+  @override
+  String sdMinCount(int count) {
+    return 'Bitte wählen Sie mindestens $count Einträge';
+  }
+
+  @override
+  String get sdNeedCustom =>
+      'Bei „Eigene Vorgabe“ beschreiben Sie bitte, wie geschrieben werden soll';
+
+  @override
+  String get sdNoTokens => 'Ohne KI, daher keine Tokens';
+
+  @override
+  String get rsBackTitle => 'Wirklich zurück?';
+
+  @override
+  String get rsBackMessage =>
+      'Es wurde nicht gespeichert, daher geht der Text der KI verloren.\nVerbrauchte Tokens werden nicht erstattet.';
+
+  @override
+  String get rsStay => 'Hierbleiben';
+
+  @override
+  String get rsCheckAi => 'KI-Eintrag prüfen';
+
+  @override
+  String get rsCheck => 'Eintrag prüfen';
+
+  @override
+  String get rsCopy => 'Kopieren';
+
+  @override
+  String get rsSave => 'So speichern';
+
+  @override
+  String get rsCopied => 'Titel und Text kopiert';
+
+  @override
+  String get rsBackToInput => 'Zurück zur Eingabe';
+
+  @override
+  String get rsAiNote =>
+      'Von der KI geschrieben. Bei Bedarf bearbeiten und dann speichern.';
+
+  @override
+  String get rsJoinNote =>
+      'Die gewählten Einträge nach Datum zusammengefügt. Bei Bedarf bearbeiten und speichern.';
+
+  @override
+  String rsCharCount(int count) {
+    return '$count Zeichen';
+  }
+
+  @override
+  String rsWordCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Wörter',
+      one: '1 Wort',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csTitle(String model) {
+    return 'Aufbau mit $model';
+  }
+
+  @override
+  String csUsage(String used, String limit, String remaining) {
+    return 'Diesen Monat: $used / $limit Tokens (noch $remaining)';
+  }
+
+  @override
+  String csThisConsult(String tokens) {
+    return 'Etwa $tokens Tokens für diese Beratung';
+  }
+
+  @override
+  String csThisMessage(String tokens) {
+    return 'Etwa $tokens Tokens für diesen Austausch';
+  }
+
+  @override
+  String get csProposal => 'Vorgeschlagener Stil';
+
+  @override
+  String get csUseThis => 'Diesen Stil verwenden';
+
+  @override
+  String csThinking(String model) {
+    return '$model denkt nach …';
+  }
+
+  @override
+  String get csResend => 'Erneut senden';
+
+  @override
+  String get csLimitReached =>
+      'Das KI-Limit dieses Monats ist erreicht, Senden nicht möglich';
+
+  @override
+  String csHint(String model) {
+    return 'Nachricht an $model (z. B. kürzer)';
+  }
+
+  @override
+  String get gfAdTitle => 'Werbung ansehen?';
+
+  @override
+  String get gfAdBody =>
+      'Damit die KI Ihr Tagebuch schreibt, müssen Sie eine Werbung (Video) bis zum Ende ansehen.';
+
+  @override
+  String get gfWatchAd => 'Werbung ansehen';
+
+  @override
+  String get gfAdIncomplete =>
+      'Sehen Sie die Werbung bis zum Ende, damit die KI schreibt';
+
+  @override
+  String gfRemaining(String tokens) {
+    return ' (noch $tokens diesen Monat)';
+  }
+
+  @override
+  String get gfConsultTitle => 'Die KI zum Aufbau befragen?';
+
+  @override
+  String gfConsultBody(String estimate, String remaining) {
+    return 'Der Inhalt der gewählten Einträge wird an die KI gesendet. Geschätzte Tokens: etwa $estimate$remaining.\nFolgenachrichten senden nicht den ganzen Text und verbrauchen weniger, aber wenn die Tokens unterwegs ausgehen, können Sie nicht weiter senden.';
+  }
+
+  @override
+  String get gfConsult => 'Fragen';
+
+  @override
+  String get tsTitle => 'Nicht genug Tokens';
+
+  @override
+  String tsBody(String estimated, String remaining, String photo) {
+    return 'Für diesen Eintrag werden voraussichtlich etwa $estimated Tokens benötigt (Schätzung). Diesen Monat haben Sie noch $remaining.\n\nWeniger Fotos oder ein kürzerer Zeitraum verringern den Bedarf. Jedes Foto braucht etwa $photo Tokens.\n\nDas kostenlose Monatskontingent wird am 1. des nächsten Monats zurückgesetzt. Warten Sie bis dahin oder sammeln Sie Punkte in Spielen und tauschen Sie sie gegen Tokens.';
+  }
+
+  @override
+  String get gpWriting => 'Tagebuch wird geschrieben …';
+
+  @override
+  String get gpProcessing => 'Wird verarbeitet …';
+
+  @override
+  String get gpBusy => 'Die KI ist ausgelastet, das kann dauern. Bitte warten.';
+
+  @override
+  String get gpGauge =>
+      'Der Balken ist nur ein Richtwert. Mehr Fotos oder Einträge dauern länger.';
+
+  @override
+  String get joinDiary => 'Tagebuch';
+
+  @override
+  String joinMonth(String month) {
+    return 'Tagebuch $month';
+  }
+
+  @override
+  String joinRange(String start, String end) {
+    return 'Tagebuch $start – $end';
+  }
+
+  @override
+  String csFallbackBrief(int count, String titles) {
+    return '$count Einträge. Liste der Titel:\n$titles';
+  }
+
+  @override
+  String selDiaries(int selected, int total) {
+    return 'Einträge ($selected/$total)';
+  }
+
+  @override
+  String selMemos(int selected, int total) {
+    return 'Notizen ($selected/$total)';
+  }
+
+  @override
+  String selPosts(int selected, int total) {
+    return 'X-Beiträge ($selected/$total)';
+  }
+
+  @override
+  String selTimeline(int selected, int total) {
+    return 'Aktivitätsverlauf ($selected/$total)';
+  }
+
+  @override
+  String get selDeselectShown => 'Angezeigte abwählen';
+
+  @override
+  String get selSelectShown => 'Angezeigte auswählen';
+
+  @override
+  String get selDeselectAll => 'Alle abwählen';
+
+  @override
+  String get selSelectAll => 'Alle auswählen';
+
+  @override
+  String selTooLong(String chars, String limit) {
+    return 'Die gewählten Einträge sind zu lang ($chars/$limit Zeichen). Bitte weniger wählen.';
+  }
+
+  @override
+  String selConfirmCount(int count) {
+    return 'Fertig ($count)';
+  }
+
+  @override
+  String get selNoTitle => '(Kein Titel)';
+
+  @override
+  String get selPhotosLoadFailed =>
+      'Fotos konnten nicht geladen werden. Bitte erlauben Sie den Zugriff auf Fotos.';
+
+  @override
+  String selPhotosTitle(int count) {
+    return 'Fotos auswählen ($count)';
+  }
+
+  @override
+  String get selNoPhotos => 'Keine Fotos';
+
+  @override
+  String get selNoPhotosPeriod => 'Keine Fotos aus diesem Zeitraum';
+
+  @override
+  String get selSendAddress => 'Adresse mitsenden';
+
+  @override
+  String selSendContent(String address) {
+    return 'Wird gesendet: $address';
+  }
+
+  @override
+  String get selNoSendFacility =>
+      'Nicht senden (nur der Ortsname wird gesendet)';
+
+  @override
+  String get selNoSendPlace => 'Nicht senden (die KI kennt den Ort nicht)';
+
+  @override
+  String get selAddressHelp =>
+      'Schalten Sie „Adresse mitsenden“ (erscheint nach der Auswahl) nur für Aufenthalte ein, bei denen es nötig ist.\nBei Reisen hilft die Adresse der KI, ausführlicher zu schreiben.\nSenden Sie keine Adressen mit persönlichen Daten wie Zuhause, Arbeitsplatz oder Schule.';
+
+  @override
+  String get selSendAllAddresses =>
+      'Adressen aller angezeigten Aufenthalte senden';
+
+  @override
+  String get selDeselectDay => 'Diesen Tag abwählen';
+
+  @override
+  String get selSelectDay => 'Ganzen Tag auswählen';
+
+  @override
+  String get selDeselectMonth => 'Diesen Monat abwählen';
+
+  @override
+  String get selSelectMonth => 'Ganzen Monat auswählen';
+
+  @override
+  String get photoLoadFailed => 'Foto konnte nicht geladen werden';
+
+  @override
+  String get errLimitReached => 'Das KI-Limit dieses Monats ist erreicht';
+
+  @override
+  String get errTimeoutGenerate =>
+      'Es hat zu lange gedauert. Verringern Sie die Länge oder versuchen Sie es später erneut.';
+
+  @override
+  String get errEmptyMaybeUsed =>
+      'Die Antwort der KI war leer. Bitte erneut versuchen (Tokens wurden eventuell verbraucht).';
+
+  @override
+  String get errEmptyNotUsed =>
+      'Die Antwort der KI war leer. Es wurden keine Tokens verbraucht. Bitte erneut versuchen.';
+
+  @override
+  String get errBusy =>
+      'Die KI scheint ausgelastet. Es wurden keine Tokens verbraucht. Bitte später erneut versuchen.';
+
+  @override
+  String get errUpload => 'Fotos konnten nicht hochgeladen werden';
+
+  @override
+  String get errGenerate => 'Erstellen fehlgeschlagen';
+
+  @override
+  String get errTimeoutSend =>
+      'Es hat zu lange gedauert. Bitte später erneut versuchen.';
+
+  @override
+  String get errSend => 'Senden fehlgeschlagen';
 }

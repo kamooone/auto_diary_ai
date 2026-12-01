@@ -17,6 +17,7 @@ import '../providers/diary_create_provider.dart';
 import 'widgets/diary_period_text.dart';
 import 'diary_ai_screen.dart';
 import 'widgets/photo_selection_card.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// 日記を自分で書く画面
 /// AIに書いてもらう場合は、ここからAI用の画面へ進む
@@ -52,19 +53,19 @@ class _DiaryCreateScreenState extends ConsumerState<DiaryCreateScreen> {
       // 日付・タイトルと本文・写真・保存は、基本的な操作なので、一番上の日付だけを光らせて、1ページで説明する
       TutorialStep(
         target: _dateKey,
-        title: "自分で日記を書く",
-        body: "日記の日付を選び、タイトルと本文を書いて、写真を添えて、保存します。",
+        title: context.l10n.dcWriteSelfTitle,
+        body: context.l10n.dcWriteSelfBody,
       ),
       TutorialStep(
         target: _aiKey,
-        title: "AIに日記を書いてもらう",
-        body: "AIに日記を書いてもらう画面に移ります。行動履歴や写真、Xの投稿、ひとことなどを選ぶと、AIが日記を作成します。",
+        title: context.l10n.dcAiTitle,
+        body: context.l10n.dcAiBody,
         bubbleAbove: true,
       ),
       TutorialStep(
         target: _summaryKey,
-        title: "振り返りを作成する",
-        body: "振り返りの作成画面に移ります。作成済みの複数の日記から、ブログ風や出来事の一覧などの形で、振り返りを作成できます。",
+        title: context.l10n.dcReviewTitle,
+        body: context.l10n.dcReviewBody,
         bubbleAbove: true,
       ),
     ]);
@@ -80,7 +81,7 @@ class _DiaryCreateScreenState extends ConsumerState<DiaryCreateScreen> {
     final date = state.startDate;
 
     return Scaffold(
-      appBar: AppBar(title: const Text("日記作成")),
+      appBar: AppBar(title: Text(context.l10n.dcCreateTitle)),
       // 画面の下部に、バナー広告を表示する(読み込めたときだけ、白い帯で出る)
       bottomNavigationBar: const SafeArea(child: BannerAdView(band: true)),
       body: ListView(
@@ -93,8 +94,8 @@ class _DiaryCreateScreenState extends ConsumerState<DiaryCreateScreen> {
             key: _dateKey,
             child: SelectRow(
               icon: Icons.calendar_today_outlined,
-              label: "日記の日付",
-              value: dateWithWeekday(date),
+              label: context.l10n.dcDiaryDate,
+              value: dateWithWeekday(date, context.language),
               onTap: () async {
                 final now = DateTime.now();
                 final installDate = ref.read(installDateProvider);
@@ -122,14 +123,14 @@ class _DiaryCreateScreenState extends ConsumerState<DiaryCreateScreen> {
 
           // ---------- 日記の内容
           AppTextField(
-            label: "タイトル",
-            hintText: "今日のできごとをひとことで",
+            label: context.l10n.diaryTitleLabel,
+            hintText: context.l10n.dcTitleHint,
             onChanged: viewModel.setInputTitle,
           ),
           const SizedBox(height: 16),
           AppTextField(
-            label: "本文",
-            hintText: "今日あったこと、感じたことを自由に",
+            label: context.l10n.diaryBodyLabel,
+            hintText: context.l10n.dcBodyHint,
             height: 220,
             onChanged: viewModel.setMainContent,
           ),
@@ -145,19 +146,20 @@ class _DiaryCreateScreenState extends ConsumerState<DiaryCreateScreen> {
           // ---------- 保存
           PrimaryButton(
             icon: Icons.save_outlined,
-            label: "保存する",
+            label: context.l10n.commonSaveAction,
             // 本文が空の日記は保存できない
             onPressed: state.content.trim().isEmpty
                 ? null
                 : () async {
                     final messenger = ScaffoldMessenger.of(context);
                     final navigator = Navigator.of(context);
+                    final l10n = context.l10n;
 
                     final saved = await viewModel.saveManualDiary();
 
                     messenger.showSnackBar(
                       SnackBar(
-                        content: Text(saved ? "日記を保存しました" : "保存に失敗しました"),
+                        content: Text(saved ? l10n.dcSaved : l10n.commonSaveFailed),
                       ),
                     );
 
@@ -169,12 +171,12 @@ class _DiaryCreateScreenState extends ConsumerState<DiaryCreateScreen> {
           const SizedBox(height: 24),
 
           // ---------- AIの力をかりる
-          const SectionTitle("AIの力をかりる"),
+          SectionTitle(context.l10n.dcAiHelp),
           // AIに書いてもらう場合は専用の画面へ
           SecondaryButton(
             key: _aiKey,
             icon: Icons.auto_awesome,
-            label: "AIに日記を書いてもらう",
+            label: context.l10n.dcAiTitle,
             onPressed: () {
               Navigator.of(context).push(
                 MaterialPageRoute(builder: (context) => const DiaryAiScreen()),
@@ -187,7 +189,7 @@ class _DiaryCreateScreenState extends ConsumerState<DiaryCreateScreen> {
           SecondaryButton(
             key: _summaryKey,
             icon: Icons.menu_book_outlined,
-            label: "振り返りを作成する",
+            label: context.l10n.dcReviewTitle,
             onPressed: () => context.push(AppRoutes.summaryDiary),
           ),
         ],

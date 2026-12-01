@@ -30,6 +30,8 @@ import 'generate_flow.dart';
 import 'summary_consult_screen.dart';
 import 'widgets/length_field.dart';
 import 'widgets/token_shortage_dialog.dart';
+import 'widgets/style_texts.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// 作成済みの日記を選んで、AIに1つの日記(月の振り返り・1年の振り返りなど)にしてもらう画面
 class SummaryDiaryScreen extends ConsumerStatefulWidget {
@@ -95,51 +97,47 @@ class _SummaryDiaryScreenState extends ConsumerState<SummaryDiaryScreen> {
     await showTutorial(context, [
       TutorialStep(
         target: _diariesKey,
-        title: "振り返りに使う日記",
-        body:
-            "作成済みの日記から、振り返りに使う日記を選びます。\n2件以上選ぶと作成できます。1か月分や1年分も選べます。\n選んだ日記の内容は、AIのサービスに送信されます(「日記を連結させる」は、AIを使わないので送信されません)。",
+        title: context.l10n.sdDiaries,
+        body: context.l10n.sdDiariesBody,
       ),
       TutorialStep(
         target: _modelKey,
-        title: "使用するAI",
-        body: "振り返りを書いてもらうAIを選択します。\n「違いを見る」をタップすると、詳細を確認できます。",
+        title: context.l10n.dcModelTitle,
+        body: context.l10n.sdModelBody,
       ),
       TutorialStep(
         target: _usageKey,
-        title: "トークン使用量",
-        body:
-            "今月の使用量と、使える上限が表示されます。\n"
-            "毎月の無料枠が足りなくなったときは、設定の「ポイント・ゲーム」から、続けて使う方法を確認できます。",
+        title: context.l10n.dcUsageTitle,
+        body: context.l10n.dcUsageBody,
       ),
       TutorialStep(
         target: _styleKey,
-        title: "書き方",
-        body:
-            "振り返りの書き方を選びます。\nブログ風や箇条書きなどのほかに、自分で指定することもできます。\n「日記を連結させる」は、AIを使わずに日記をつなげるので、トークンを使いません。",
+        title: context.l10n.dcStyle,
+        body: context.l10n.sdStyleBody,
         // 縦に長く、説明も長いので、下端に置いて、吹き出しを上に出す
         bubbleAbove: true,
         scrollAlignment: 1,
       ),
       TutorialStep(
         target: _consultKey,
-        title: "構成を相談する",
-        body: "選んだ日記から、どんな書き方がよいかをAIに相談できます。",
+        title: context.l10n.sdConsult,
+        body: context.l10n.sdConsultBody,
       ),
       TutorialStep(
         target: _lengthKey,
-        title: "文字数の目安",
-        body: "振り返りの長さの目安を指定できます。指定しなくても、作成できます。",
+        title: context.l10n.dcLengthTitle,
+        body: context.l10n.sdLengthBody,
       ),
       TutorialStep(
         target: _noteKey,
-        title: "AIに追加で伝えたいこと",
-        body: "どんな振り返りにしたいかや、書き方のこだわりなどを、追加でAIに伝えられます。",
+        title: context.l10n.dcNoteTitle,
+        body: context.l10n.sdNoteBody,
         bubbleAbove: true,
       ),
       TutorialStep(
         target: _generateKey,
-        title: "振り返りを作成する",
-        body: "AIが振り返りの作成を開始します。\n消費トークンの目安が残り使用可能トークン数を上回っている場合は作成は出来ません。",
+        title: context.l10n.dcReviewTitle,
+        body: context.l10n.sdGenerateBody,
         bubbleAbove: true,
       ),
     ]);
@@ -185,7 +183,7 @@ class _SummaryDiaryScreenState extends ConsumerState<SummaryDiaryScreen> {
             needsCustom);
 
     return Scaffold(
-      appBar: AppBar(title: const Text("振り返り作成")),
+      appBar: AppBar(title: Text(context.l10n.sdTitle)),
       // 画面の下部に、バナー広告を表示する(読み込めたときだけ、白い帯で出る)
       bottomNavigationBar: const SafeArea(child: BannerAdView(band: true)),
       body: ListView(
@@ -194,15 +192,15 @@ class _SummaryDiaryScreenState extends ConsumerState<SummaryDiaryScreen> {
         scrollCacheExtent: const ScrollCacheExtent.pixels(6000),
         children: [
           // ---------- 振り返りに使う日記
-          const SectionTitle("振り返りに使う日記"),
+          SectionTitle(context.l10n.sdDiaries),
           AppCard(
             key: _diariesKey,
             child: SelectRow(
               icon: Icons.menu_book_outlined,
-              label: "選んだ日記",
+              label: context.l10n.sdChosen,
               value: diaries.isEmpty
-                  ? "まだ日記がありません"
-                  : "${diaries.length}件中${selected.length}件を選択中",
+                  ? context.l10n.sdNoDiaries
+                  : context.l10n.dcSelectedOf(diaries.length, selected.length),
               enabled: diaries.isNotEmpty,
               onTap: () => _select(context, diaries, selected),
             ),
@@ -224,12 +222,12 @@ class _SummaryDiaryScreenState extends ConsumerState<SummaryDiaryScreen> {
             key: _styleKey,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SectionTitle("書き方"),
+              SectionTitle(context.l10n.dcStyle),
               StyleRadioList<SummaryStyle>(
                 values: SummaryStyle.values,
                 selected: state.summaryStyle,
-                label: (style) => style.label,
-                description: (style) => style.description,
+                label: (style) => summaryStyleLabel(context, style),
+                description: (style) => summaryStyleDescription(context, style),
                 onSelected: viewModel.setSummaryStyle,
               ),
             ],
@@ -238,8 +236,8 @@ class _SummaryDiaryScreenState extends ConsumerState<SummaryDiaryScreen> {
             const SizedBox(height: 16),
             AppTextField(
               controller: _customController,
-              label: "どんな書き方にしたいか",
-              hintText: "例: 仕事の話だけを中心に、です・ます調で、800文字くらいで書いてほしい",
+              label: context.l10n.dcCustomLabel,
+              hintText: context.l10n.sdCustomHint,
               height: 120,
               onChanged: viewModel.setSummaryCustom,
             ),
@@ -250,7 +248,7 @@ class _SummaryDiaryScreenState extends ConsumerState<SummaryDiaryScreen> {
           SecondaryButton(
             key: _consultKey,
             icon: Icons.chat_outlined,
-            label: "${model.label}に構成を相談する",
+            label: context.l10n.sdConsultWith(model.label),
             // 1つにするには、2件以上必要なので、それまでは相談もできない
             onPressed: selected.length < SummaryText.minCount || isExceeded
                 ? null
@@ -276,8 +274,8 @@ class _SummaryDiaryScreenState extends ConsumerState<SummaryDiaryScreen> {
             AppTextField(
               key: _noteKey,
               controller: _noteController,
-              label: "${model.label}に追加で伝えたいこと",
-              hintText: "例：この1年の変化がわかるように。目次をつけて",
+              label: context.l10n.dcNoteLabel(model.label),
+              hintText: context.l10n.sdNoteHint,
               height: 120,
               onChanged: viewModel.setAiNote,
             ),
@@ -288,7 +286,7 @@ class _SummaryDiaryScreenState extends ConsumerState<SummaryDiaryScreen> {
           PrimaryButton(
             key: _generateKey,
             icon: Icons.auto_awesome,
-            label: isJoin ? "振り返りを作成する" : "${model.label}に振り返りを作成してもらう",
+            label: isJoin ? context.l10n.dcReviewTitle : context.l10n.sdGenerateWith(model.label),
             // 2件以上選ぶまでは押せない。使用量の上限に達している場合も、押せない
             onPressed: canGenerate ? () => _generate(context) : null,
           ),
@@ -316,13 +314,15 @@ class _SummaryDiaryScreenState extends ConsumerState<SummaryDiaryScreen> {
   }) {
     final notes = <String>[
       if (selectedCount < SummaryText.minCount)
-        "日記を${SummaryText.minCount}件以上選んでください",
-      if (needsCustom) "「自分で指定」を選んだときは、書き方を書いてください",
+        context.l10n.sdMinCount(SummaryText.minCount),
+      if (needsCustom) context.l10n.sdNeedCustom,
       if (isJoin && selectedCount > 0)
-        "AIを使わないので、トークンは消費しません"
+        context.l10n.sdNoTokens
       else if (usage != null && selectedCount > 0)
-        "消費トークンの目安 約${formatTokens(_estimate(state))}"
-            "（残り ${formatTokens(usage.remainingTokens)}）",
+        context.l10n.dcEstimate(
+          formatTokens(_estimate(state)),
+          formatTokens(usage.remainingTokens),
+        ),
     ];
 
     return [

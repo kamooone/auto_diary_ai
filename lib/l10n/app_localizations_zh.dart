@@ -1379,6 +1379,574 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get xNotifFailed => '无法设置通知。请重试';
+
+  @override
+  String get dcDiaryDate => '日记日期';
+
+  @override
+  String get dcDiaryDateBody => '选择要写的日记日期。';
+
+  @override
+  String get dcPeriod => '日记的期间';
+
+  @override
+  String get dcPeriodBody => '选择要把哪段时间的事情写进日记。';
+
+  @override
+  String get dcModelTitle => '使用的AI';
+
+  @override
+  String get dcModelBody => '选择写日记的AI。\n点“查看区别”可以查看详情。';
+
+  @override
+  String get dcUsageTitle => '令牌用量';
+
+  @override
+  String get dcUsageBody => '显示本月用量和可用上限。\n每月免费额度不够时，可以在设置的“积分・游戏”中查看继续使用的方法。';
+
+  @override
+  String get dcPhotos => '照片';
+
+  @override
+  String get dcPhotosBody =>
+      '选择交给AI的照片。AI会根据这些照片写日记。\n所选照片会发送给AI服务。\n请勿选择拍到地址、文件等个人信息的照片。\n详情请查看隐私政策。';
+
+  @override
+  String get dcSourcesTitle => 'X帖子・随手记・行动记录';
+
+  @override
+  String get dcSourcesBody =>
+      '选择让AI写日记时交给它的数据。\n所选内容会发送给AI服务。\n行动记录中包含住处等地点信息。\n请勿选择含有个人信息的内容。';
+
+  @override
+  String get dcStyle => '写法';
+
+  @override
+  String get dcStyleBody => '选择让AI写日记时的写法。\n除了博客风、条列式等，也可以自己指定。';
+
+  @override
+  String get dcLengthTitle => '字数参考';
+
+  @override
+  String get dcLengthBody => '可以指定日记长度的参考。不指定也可以写。';
+
+  @override
+  String get dcNoteTitle => '补充告诉AI的内容';
+
+  @override
+  String get dcNoteBody => '可以补充告诉AI当天的事情或写法上的讲究。';
+
+  @override
+  String get dcGenerateTitle => '让AI写日记';
+
+  @override
+  String get dcGenerateBody => 'AI开始写日记。\n如果预计消耗的令牌超过剩余可用令牌，则无法写作。';
+
+  @override
+  String dcWriteWith(String model) {
+    return '让$model写';
+  }
+
+  @override
+  String get dcWhichDay => '哪一天的日记？';
+
+  @override
+  String get dcMaterials => '日记素材';
+
+  @override
+  String get dcMaterialsNote => '只会采用可用的素材';
+
+  @override
+  String get dcNoPosts => '这一天没有帖子';
+
+  @override
+  String get dcMemos => '随手记';
+
+  @override
+  String get dcNoMemos => '这一天没有随手记';
+
+  @override
+  String dcAddressCount(int count) {
+    return '同时发送地址：$count个';
+  }
+
+  @override
+  String get dcCustomLabel => '想要怎样的写法';
+
+  @override
+  String get dcCustomHint => '例：以吃的东西为主，用礼貌的语气，写300字左右';
+
+  @override
+  String dcNoteLabel(String model) {
+    return '补充告诉$model的内容';
+  }
+
+  @override
+  String get dcNoteHint => '例：以开心的心情为主。加上目录';
+
+  @override
+  String dcGenerateWith(String model) {
+    return '让$model写日记';
+  }
+
+  @override
+  String dcEstimate(String estimate, String remaining) {
+    return '预计消耗令牌 约$estimate(剩余 $remaining)';
+  }
+
+  @override
+  String get commonLoading => '加载中…';
+
+  @override
+  String dcSelectedOf(int total, int selected) {
+    return '已选$selected/$total';
+  }
+
+  @override
+  String get dcWriteSelfTitle => '自己写日记';
+
+  @override
+  String get dcWriteSelfBody => '选择日记日期，写好标题和正文，附上照片后保存。';
+
+  @override
+  String get dcAiTitle => '让AI写日记';
+
+  @override
+  String get dcAiBody => '进入让AI写日记的界面。选择行动记录、照片、X帖子、随手记等后，AI会写日记。';
+
+  @override
+  String get dcReviewTitle => '制作回顾';
+
+  @override
+  String get dcReviewBody => '进入制作回顾的界面。可以从已写的多篇日记中，以博客风、事件列表等形式制作回顾。';
+
+  @override
+  String get dcCreateTitle => '写日记';
+
+  @override
+  String get dcTitleHint => '用一句话概括今天';
+
+  @override
+  String get dcBodyHint => '自由写下今天发生的事和感受';
+
+  @override
+  String get dcSaved => '日记已保存';
+
+  @override
+  String get dcAiHelp => '借助AI';
+
+  @override
+  String get styleDiary => '日记';
+
+  @override
+  String get styleDiaryDesc => '把当天的事情写成一篇日记';
+
+  @override
+  String get styleBlog => '博客风';
+
+  @override
+  String get styleBlogDesc => '加上小标题，像文章一样书写(适合旅行或多日期间)';
+
+  @override
+  String get styleRecord => '时间顺序记录';
+
+  @override
+  String get styleRecordDesc => '按时间顺序平实地列出事件';
+
+  @override
+  String get styleBullets => '条列式';
+
+  @override
+  String get styleBulletsDesc => '以条列式列出事件';
+
+  @override
+  String get styleCustom => '自己指定';
+
+  @override
+  String get styleCustomDesc => '自己写下想要的写法';
+
+  @override
+  String get summaryChronicle => '连接日记';
+
+  @override
+  String get summaryChronicleDesc => '不使用AI，按日期顺序直接连接日记(不消耗令牌)';
+
+  @override
+  String get summaryList => '事件列表';
+
+  @override
+  String get summaryListDesc => '按日期以条列式列出事件';
+
+  @override
+  String get summaryBrief => '文章(简短博客风)';
+
+  @override
+  String get summaryBriefDesc => '简化博客风，带日期写下印象深刻的事件';
+
+  @override
+  String get summaryReading => '文章(博客风)';
+
+  @override
+  String get summaryReadingDesc => '按主题分章节，不省略，像博客一样详细书写';
+
+  @override
+  String get lengthLabel => '字数参考(选填)';
+
+  @override
+  String lengthHint(int example) {
+    return '例：$example';
+  }
+
+  @override
+  String get lengthHelper => '仅供参考，不一定正好是这个字数';
+
+  @override
+  String photosSelected(int count) {
+    return '已选$count张';
+  }
+
+  @override
+  String periodDays(String start, String end, int days) {
+    return '$start～$end(共$days天)';
+  }
+
+  @override
+  String get sdDiaries => '用于回顾的日记';
+
+  @override
+  String get sdDiariesBody =>
+      '从已写的日记中选择用于回顾的日记。\n选2篇以上即可制作。也可以选一个月或一年的量。\n所选日记的内容会发送给AI服务(“连接日记”不使用AI，因此不会发送)。';
+
+  @override
+  String get sdModelBody => '选择写回顾的AI。\n点“查看区别”可以查看详情。';
+
+  @override
+  String get sdStyleBody =>
+      '选择回顾的写法。\n除了博客风、条列式等，也可以自己指定。\n“连接日记”不使用AI直接连接日记，因此不消耗令牌。';
+
+  @override
+  String get sdConsult => '商量结构';
+
+  @override
+  String get sdConsultBody => '可以就所选日记，向AI咨询适合的写法。';
+
+  @override
+  String get sdLengthBody => '可以指定回顾长度的参考。不指定也可以制作。';
+
+  @override
+  String get sdNoteBody => '可以补充告诉AI想要怎样的回顾或写法上的讲究。';
+
+  @override
+  String get sdGenerateBody => 'AI开始制作回顾。\n如果预计消耗的令牌超过剩余可用令牌，则无法制作。';
+
+  @override
+  String get sdTitle => '制作回顾';
+
+  @override
+  String get sdChosen => '所选日记';
+
+  @override
+  String get sdNoDiaries => '还没有日记';
+
+  @override
+  String get sdCustomHint => '例：只围绕工作，用礼貌的语气，写800字左右';
+
+  @override
+  String sdConsultWith(String model) {
+    return '向$model商量结构';
+  }
+
+  @override
+  String get sdNoteHint => '例：要能看出这一年的变化。加上目录';
+
+  @override
+  String sdGenerateWith(String model) {
+    return '让$model制作回顾';
+  }
+
+  @override
+  String sdMinCount(int count) {
+    return '请选择$count篇以上的日记';
+  }
+
+  @override
+  String get sdNeedCustom => '选择“自己指定”时，请写下写法';
+
+  @override
+  String get sdNoTokens => '不使用AI，因此不消耗令牌';
+
+  @override
+  String get rsBackTitle => '确定要返回吗？';
+
+  @override
+  String get rsBackMessage => '尚未保存，AI写的日记会消失。\n已用的令牌不会退还。';
+
+  @override
+  String get rsStay => '留在此界面';
+
+  @override
+  String get rsCheckAi => '确认AI日记';
+
+  @override
+  String get rsCheck => '确认日记';
+
+  @override
+  String get rsCopy => '复制';
+
+  @override
+  String get rsSave => '按此内容保存';
+
+  @override
+  String get rsCopied => '已复制标题和正文';
+
+  @override
+  String get rsBackToInput => '返回输入界面';
+
+  @override
+  String get rsAiNote => '这是AI写的内容。如有需要请修改后再保存。';
+
+  @override
+  String get rsJoinNote => '这是把所选日记按日期顺序连接的内容。如有需要请修改后再保存。';
+
+  @override
+  String rsCharCount(int count) {
+    return '$count字';
+  }
+
+  @override
+  String rsWordCount(int count) {
+    return '$count词';
+  }
+
+  @override
+  String csTitle(String model) {
+    return '向$model商量结构';
+  }
+
+  @override
+  String csUsage(String used, String limit, String remaining) {
+    return '本月用量 $used / $limit 令牌(剩余 $remaining)';
+  }
+
+  @override
+  String csThisConsult(String tokens) {
+    return '本次咨询约 $tokens 令牌';
+  }
+
+  @override
+  String csThisMessage(String tokens) {
+    return '本次对话约 $tokens 令牌';
+  }
+
+  @override
+  String get csProposal => '建议的写法';
+
+  @override
+  String get csUseThis => '这样可以吗？(使用这个写法)';
+
+  @override
+  String csThinking(String model) {
+    return '$model正在思考…';
+  }
+
+  @override
+  String get csResend => '再次发送';
+
+  @override
+  String get csLimitReached => '本月AI用量已达上限，无法发送';
+
+  @override
+  String csHint(String model) {
+    return '想告诉$model的事(例：想写短一点)';
+  }
+
+  @override
+  String get gfAdTitle => '要看广告吗？';
+
+  @override
+  String get gfAdBody => '要让AI写日记，需要把广告(视频)看完。';
+
+  @override
+  String get gfWatchAd => '看广告';
+
+  @override
+  String get gfAdIncomplete => '看完广告后，就能让AI写日记';
+
+  @override
+  String gfRemaining(String tokens) {
+    return '(本月剩余 $tokens)';
+  }
+
+  @override
+  String get gfConsultTitle => '要向AI商量结构吗？';
+
+  @override
+  String gfConsultBody(String estimate, String remaining) {
+    return '会把所选日记的内容发送给AI。预计消耗令牌约$estimate$remaining。\n继续咨询时不会再发送日记全文，消耗会减少，但如果中途令牌不足，下次就无法发送。';
+  }
+
+  @override
+  String get gfConsult => '咨询';
+
+  @override
+  String get tsTitle => '令牌不足';
+
+  @override
+  String tsBody(String estimated, String remaining, String photo) {
+    return '这篇日记预计需要约$estimated令牌(仅供参考)。本月剩余$remaining。\n\n减少照片或缩短期间可以减少所需量。每张照片约$photo令牌。\n\n每月免费额度会在下月1日恢复。请等到那时，或在游戏中攒积分兑换令牌。';
+  }
+
+  @override
+  String get gpWriting => '正在写日记…';
+
+  @override
+  String get gpProcessing => '处理中…';
+
+  @override
+  String get gpBusy => 'AI繁忙时会比较慢，请稍候';
+
+  @override
+  String get gpGauge => '进度条仅供参考。照片或篇数多时会比较慢';
+
+  @override
+  String get joinDiary => '日记';
+
+  @override
+  String joinMonth(String month) {
+    return '$month的日记';
+  }
+
+  @override
+  String joinRange(String start, String end) {
+    return '$start～$end的日记';
+  }
+
+  @override
+  String csFallbackBrief(int count, String titles) {
+    return '$count篇日记。标题列表：\n$titles';
+  }
+
+  @override
+  String selDiaries(int selected, int total) {
+    return '日记 ($selected/$total)';
+  }
+
+  @override
+  String selMemos(int selected, int total) {
+    return '随手记 ($selected/$total)';
+  }
+
+  @override
+  String selPosts(int selected, int total) {
+    return 'X帖子 ($selected/$total)';
+  }
+
+  @override
+  String selTimeline(int selected, int total) {
+    return '行动记录 ($selected/$total)';
+  }
+
+  @override
+  String get selDeselectShown => '取消选择显示中的';
+
+  @override
+  String get selSelectShown => '选择显示中的';
+
+  @override
+  String get selDeselectAll => '全部取消';
+
+  @override
+  String get selSelectAll => '全选';
+
+  @override
+  String selTooLong(String chars, String limit) {
+    return '所选日记太长($chars字/上限$limit字)。请减少篇数';
+  }
+
+  @override
+  String selConfirmCount(int count) {
+    return '确定($count)';
+  }
+
+  @override
+  String get selNoTitle => '(无标题)';
+
+  @override
+  String get selPhotosLoadFailed => '无法加载照片。请允许访问照片。';
+
+  @override
+  String selPhotosTitle(int count) {
+    return '选择照片($count张)';
+  }
+
+  @override
+  String get selNoPhotos => '没有照片';
+
+  @override
+  String get selNoPhotosPeriod => '这段期间没有拍摄的照片';
+
+  @override
+  String get selSendAddress => '同时发送地址';
+
+  @override
+  String selSendContent(String address) {
+    return '发送内容：$address';
+  }
+
+  @override
+  String get selNoSendFacility => '不发送(只发送设施名称)';
+
+  @override
+  String get selNoSendPlace => '不发送(AI不会知道地点)';
+
+  @override
+  String get selAddressHelp =>
+      '只对需要地址的停留，在选择后打开出现的“同时发送地址”。\n旅行时等发送地址，AI能写出更详细的日记。\n请不要发送住处、工作单位、学校等属于个人信息的地址。';
+
+  @override
+  String get selSendAllAddresses => '发送所有显示中停留的地址';
+
+  @override
+  String get selDeselectDay => '取消这一天';
+
+  @override
+  String get selSelectDay => '全选这一天';
+
+  @override
+  String get selDeselectMonth => '取消这个月';
+
+  @override
+  String get selSelectMonth => '全选这个月';
+
+  @override
+  String get photoLoadFailed => '无法加载照片';
+
+  @override
+  String get errLimitReached => '本月AI用量已达上限';
+
+  @override
+  String get errTimeoutGenerate => '耗时过长，未能生成。请缩短字数参考，或稍后再试';
+
+  @override
+  String get errEmptyMaybeUsed => 'AI的回答为空，未能生成。请重试(可能已消耗令牌)';
+
+  @override
+  String get errEmptyNotUsed => 'AI的回答为空，未能生成。令牌没有减少。请重试';
+
+  @override
+  String get errBusy => 'AI似乎很繁忙。令牌没有减少。请稍后再试';
+
+  @override
+  String get errUpload => '照片上传失败';
+
+  @override
+  String get errGenerate => '生成失败';
+
+  @override
+  String get errTimeoutSend => '耗时过长，未能发送。请稍后再试';
+
+  @override
+  String get errSend => '发送失败';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2758,4 +3326,572 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get xNotifFailed => '無法設定通知。請重試';
+
+  @override
+  String get dcDiaryDate => '日記日期';
+
+  @override
+  String get dcDiaryDateBody => '選擇要寫的日記日期。';
+
+  @override
+  String get dcPeriod => '日記的期間';
+
+  @override
+  String get dcPeriodBody => '選擇要把哪段時間的事情寫進日記。';
+
+  @override
+  String get dcModelTitle => '使用的AI';
+
+  @override
+  String get dcModelBody => '選擇寫日記的AI。\n點「查看差異」可以查看詳情。';
+
+  @override
+  String get dcUsageTitle => '代幣用量';
+
+  @override
+  String get dcUsageBody => '顯示本月用量和可用上限。\n每月免費額度不夠時，可以在設定的「點數・遊戲」中查看繼續使用的方法。';
+
+  @override
+  String get dcPhotos => '照片';
+
+  @override
+  String get dcPhotosBody =>
+      '選擇交給AI的照片。AI會根據這些照片寫日記。\n所選照片會傳送給AI服務。\n請勿選擇拍到地址、文件等個人資訊的照片。\n詳情請查看隱私權政策。';
+
+  @override
+  String get dcSourcesTitle => 'X貼文・隨手記・行動紀錄';
+
+  @override
+  String get dcSourcesBody =>
+      '選擇讓AI寫日記時交給它的資料。\n所選內容會傳送給AI服務。\n行動紀錄中包含住處等地點資訊。\n請勿選擇含有個人資訊的內容。';
+
+  @override
+  String get dcStyle => '寫法';
+
+  @override
+  String get dcStyleBody => '選擇讓AI寫日記時的寫法。\n除了部落格風、條列式等，也可以自己指定。';
+
+  @override
+  String get dcLengthTitle => '字數參考';
+
+  @override
+  String get dcLengthBody => '可以指定日記長度的參考。不指定也可以寫。';
+
+  @override
+  String get dcNoteTitle => '補充告訴AI的內容';
+
+  @override
+  String get dcNoteBody => '可以補充告訴AI當天的事情或寫法上的講究。';
+
+  @override
+  String get dcGenerateTitle => '讓AI寫日記';
+
+  @override
+  String get dcGenerateBody => 'AI開始寫日記。\n如果預計消耗的代幣超過剩餘可用代幣，則無法寫作。';
+
+  @override
+  String dcWriteWith(String model) {
+    return '讓$model寫';
+  }
+
+  @override
+  String get dcWhichDay => '哪一天的日記？';
+
+  @override
+  String get dcMaterials => '日記素材';
+
+  @override
+  String get dcMaterialsNote => '只會採用可用的素材';
+
+  @override
+  String get dcNoPosts => '這一天沒有貼文';
+
+  @override
+  String get dcMemos => '隨手記';
+
+  @override
+  String get dcNoMemos => '這一天沒有隨手記';
+
+  @override
+  String dcAddressCount(int count) {
+    return '同時傳送地址：$count個';
+  }
+
+  @override
+  String get dcCustomLabel => '想要怎樣的寫法';
+
+  @override
+  String get dcCustomHint => '例：以吃的東西為主，用禮貌的語氣，寫300字左右';
+
+  @override
+  String dcNoteLabel(String model) {
+    return '補充告訴$model的內容';
+  }
+
+  @override
+  String get dcNoteHint => '例：以開心的心情為主。加上目錄';
+
+  @override
+  String dcGenerateWith(String model) {
+    return '讓$model寫日記';
+  }
+
+  @override
+  String dcEstimate(String estimate, String remaining) {
+    return '預計消耗代幣 約$estimate(剩餘 $remaining)';
+  }
+
+  @override
+  String get commonLoading => '載入中…';
+
+  @override
+  String dcSelectedOf(int total, int selected) {
+    return '已選$selected/$total';
+  }
+
+  @override
+  String get dcWriteSelfTitle => '自己寫日記';
+
+  @override
+  String get dcWriteSelfBody => '選擇日記日期，寫好標題和內文，附上照片後儲存。';
+
+  @override
+  String get dcAiTitle => '讓AI寫日記';
+
+  @override
+  String get dcAiBody => '進入讓AI寫日記的畫面。選擇行動紀錄、照片、X貼文、隨手記等後，AI會寫日記。';
+
+  @override
+  String get dcReviewTitle => '製作回顧';
+
+  @override
+  String get dcReviewBody => '進入製作回顧的畫面。可以從已寫的多篇日記中，以部落格風、事件列表等形式製作回顧。';
+
+  @override
+  String get dcCreateTitle => '寫日記';
+
+  @override
+  String get dcTitleHint => '用一句話概括今天';
+
+  @override
+  String get dcBodyHint => '自由寫下今天發生的事和感受';
+
+  @override
+  String get dcSaved => '日記已儲存';
+
+  @override
+  String get dcAiHelp => '借助AI';
+
+  @override
+  String get styleDiary => '日記';
+
+  @override
+  String get styleDiaryDesc => '把當天的事情寫成一篇日記';
+
+  @override
+  String get styleBlog => '部落格風';
+
+  @override
+  String get styleBlogDesc => '加上小標題，像文章一樣書寫(適合旅行或多日期間)';
+
+  @override
+  String get styleRecord => '時間順序紀錄';
+
+  @override
+  String get styleRecordDesc => '按時間順序平實地列出事件';
+
+  @override
+  String get styleBullets => '條列式';
+
+  @override
+  String get styleBulletsDesc => '以條列式列出事件';
+
+  @override
+  String get styleCustom => '自己指定';
+
+  @override
+  String get styleCustomDesc => '自己寫下想要的寫法';
+
+  @override
+  String get summaryChronicle => '連接日記';
+
+  @override
+  String get summaryChronicleDesc => '不使用AI，按日期順序直接連接日記(不消耗代幣)';
+
+  @override
+  String get summaryList => '事件列表';
+
+  @override
+  String get summaryListDesc => '按日期以條列式列出事件';
+
+  @override
+  String get summaryBrief => '文章(簡短部落格風)';
+
+  @override
+  String get summaryBriefDesc => '簡化部落格風，帶日期寫下印象深刻的事件';
+
+  @override
+  String get summaryReading => '文章(部落格風)';
+
+  @override
+  String get summaryReadingDesc => '按主題分章節，不省略，像部落格一樣詳細書寫';
+
+  @override
+  String get lengthLabel => '字數參考(選填)';
+
+  @override
+  String lengthHint(int example) {
+    return '例：$example';
+  }
+
+  @override
+  String get lengthHelper => '僅供參考，不一定正好是這個字數';
+
+  @override
+  String photosSelected(int count) {
+    return '已選$count張';
+  }
+
+  @override
+  String periodDays(String start, String end, int days) {
+    return '$start～$end(共$days天)';
+  }
+
+  @override
+  String get sdDiaries => '用於回顧的日記';
+
+  @override
+  String get sdDiariesBody =>
+      '從已寫的日記中選擇用於回顧的日記。\n選2篇以上即可製作。也可以選一個月或一年的量。\n所選日記的內容會傳送給AI服務(「連接日記」不使用AI，因此不會傳送)。';
+
+  @override
+  String get sdModelBody => '選擇寫回顧的AI。\n點「查看差異」可以查看詳情。';
+
+  @override
+  String get sdStyleBody =>
+      '選擇回顧的寫法。\n除了部落格風、條列式等，也可以自己指定。\n「連接日記」不使用AI直接連接日記，因此不消耗代幣。';
+
+  @override
+  String get sdConsult => '商量結構';
+
+  @override
+  String get sdConsultBody => '可以就所選日記，向AI諮詢適合的寫法。';
+
+  @override
+  String get sdLengthBody => '可以指定回顧長度的參考。不指定也可以製作。';
+
+  @override
+  String get sdNoteBody => '可以補充告訴AI想要怎樣的回顧或寫法上的講究。';
+
+  @override
+  String get sdGenerateBody => 'AI開始製作回顧。\n如果預計消耗的代幣超過剩餘可用代幣，則無法製作。';
+
+  @override
+  String get sdTitle => '製作回顧';
+
+  @override
+  String get sdChosen => '所選日記';
+
+  @override
+  String get sdNoDiaries => '還沒有日記';
+
+  @override
+  String get sdCustomHint => '例：只圍繞工作，用禮貌的語氣，寫800字左右';
+
+  @override
+  String sdConsultWith(String model) {
+    return '向$model商量結構';
+  }
+
+  @override
+  String get sdNoteHint => '例：要能看出這一年的變化。加上目錄';
+
+  @override
+  String sdGenerateWith(String model) {
+    return '讓$model製作回顧';
+  }
+
+  @override
+  String sdMinCount(int count) {
+    return '請選擇$count篇以上的日記';
+  }
+
+  @override
+  String get sdNeedCustom => '選擇「自己指定」時，請寫下寫法';
+
+  @override
+  String get sdNoTokens => '不使用AI，因此不消耗代幣';
+
+  @override
+  String get rsBackTitle => '確定要返回嗎？';
+
+  @override
+  String get rsBackMessage => '尚未儲存，AI寫的日記會消失。\n已用的代幣不會退還。';
+
+  @override
+  String get rsStay => '留在此畫面';
+
+  @override
+  String get rsCheckAi => '確認AI日記';
+
+  @override
+  String get rsCheck => '確認日記';
+
+  @override
+  String get rsCopy => '複製';
+
+  @override
+  String get rsSave => '按此內容儲存';
+
+  @override
+  String get rsCopied => '已複製標題和內文';
+
+  @override
+  String get rsBackToInput => '返回輸入畫面';
+
+  @override
+  String get rsAiNote => '這是AI寫的內容。如有需要請修改後再儲存。';
+
+  @override
+  String get rsJoinNote => '這是把所選日記按日期順序連接的內容。如有需要請修改後再儲存。';
+
+  @override
+  String rsCharCount(int count) {
+    return '$count字';
+  }
+
+  @override
+  String rsWordCount(int count) {
+    return '$count詞';
+  }
+
+  @override
+  String csTitle(String model) {
+    return '向$model商量結構';
+  }
+
+  @override
+  String csUsage(String used, String limit, String remaining) {
+    return '本月用量 $used / $limit 代幣(剩餘 $remaining)';
+  }
+
+  @override
+  String csThisConsult(String tokens) {
+    return '本次諮詢約 $tokens 代幣';
+  }
+
+  @override
+  String csThisMessage(String tokens) {
+    return '本次對話約 $tokens 代幣';
+  }
+
+  @override
+  String get csProposal => '建議的寫法';
+
+  @override
+  String get csUseThis => '這樣可以嗎？(使用這個寫法)';
+
+  @override
+  String csThinking(String model) {
+    return '$model正在思考…';
+  }
+
+  @override
+  String get csResend => '再次傳送';
+
+  @override
+  String get csLimitReached => '本月AI用量已達上限，無法傳送';
+
+  @override
+  String csHint(String model) {
+    return '想告訴$model的事(例：想寫短一點)';
+  }
+
+  @override
+  String get gfAdTitle => '要看廣告嗎？';
+
+  @override
+  String get gfAdBody => '要讓AI寫日記，需要把廣告(影片)看完。';
+
+  @override
+  String get gfWatchAd => '看廣告';
+
+  @override
+  String get gfAdIncomplete => '看完廣告後，就能讓AI寫日記';
+
+  @override
+  String gfRemaining(String tokens) {
+    return '(本月剩餘 $tokens)';
+  }
+
+  @override
+  String get gfConsultTitle => '要向AI商量結構嗎？';
+
+  @override
+  String gfConsultBody(String estimate, String remaining) {
+    return '會把所選日記的內容傳送給AI。預計消耗代幣約$estimate$remaining。\n繼續諮詢時不會再傳送日記全文，消耗會減少，但如果中途代幣不足，下次就無法傳送。';
+  }
+
+  @override
+  String get gfConsult => '諮詢';
+
+  @override
+  String get tsTitle => '代幣不足';
+
+  @override
+  String tsBody(String estimated, String remaining, String photo) {
+    return '這篇日記預計需要約$estimated代幣(僅供參考)。本月剩餘$remaining。\n\n減少照片或縮短期間可以減少所需量。每張照片約$photo代幣。\n\n每月免費額度會在下月1日恢復。請等到那時，或在遊戲中累積點數兌換代幣。';
+  }
+
+  @override
+  String get gpWriting => '正在寫日記…';
+
+  @override
+  String get gpProcessing => '處理中…';
+
+  @override
+  String get gpBusy => 'AI繁忙時會比較慢，請稍候';
+
+  @override
+  String get gpGauge => '進度條僅供參考。照片或篇數多時會比較慢';
+
+  @override
+  String get joinDiary => '日記';
+
+  @override
+  String joinMonth(String month) {
+    return '$month的日記';
+  }
+
+  @override
+  String joinRange(String start, String end) {
+    return '$start～$end的日記';
+  }
+
+  @override
+  String csFallbackBrief(int count, String titles) {
+    return '$count篇日記。標題列表：\n$titles';
+  }
+
+  @override
+  String selDiaries(int selected, int total) {
+    return '日記 ($selected/$total)';
+  }
+
+  @override
+  String selMemos(int selected, int total) {
+    return '隨手記 ($selected/$total)';
+  }
+
+  @override
+  String selPosts(int selected, int total) {
+    return 'X貼文 ($selected/$total)';
+  }
+
+  @override
+  String selTimeline(int selected, int total) {
+    return '行動紀錄 ($selected/$total)';
+  }
+
+  @override
+  String get selDeselectShown => '取消選擇顯示中的';
+
+  @override
+  String get selSelectShown => '選擇顯示中的';
+
+  @override
+  String get selDeselectAll => '全部取消';
+
+  @override
+  String get selSelectAll => '全選';
+
+  @override
+  String selTooLong(String chars, String limit) {
+    return '所選日記太長($chars字/上限$limit字)。請減少篇數';
+  }
+
+  @override
+  String selConfirmCount(int count) {
+    return '確定($count)';
+  }
+
+  @override
+  String get selNoTitle => '(無標題)';
+
+  @override
+  String get selPhotosLoadFailed => '無法載入照片。請允許存取照片。';
+
+  @override
+  String selPhotosTitle(int count) {
+    return '選擇照片($count張)';
+  }
+
+  @override
+  String get selNoPhotos => '沒有照片';
+
+  @override
+  String get selNoPhotosPeriod => '這段期間沒有拍攝的照片';
+
+  @override
+  String get selSendAddress => '同時傳送地址';
+
+  @override
+  String selSendContent(String address) {
+    return '傳送內容：$address';
+  }
+
+  @override
+  String get selNoSendFacility => '不傳送(只傳送設施名稱)';
+
+  @override
+  String get selNoSendPlace => '不傳送(AI不會知道地點)';
+
+  @override
+  String get selAddressHelp =>
+      '只對需要地址的停留，在選擇後開啟出現的「同時傳送地址」。\n旅行時等傳送地址，AI能寫出更詳細的日記。\n請不要傳送住處、工作地點、學校等屬於個人資訊的地址。';
+
+  @override
+  String get selSendAllAddresses => '傳送所有顯示中停留的地址';
+
+  @override
+  String get selDeselectDay => '取消這一天';
+
+  @override
+  String get selSelectDay => '全選這一天';
+
+  @override
+  String get selDeselectMonth => '取消這個月';
+
+  @override
+  String get selSelectMonth => '全選這個月';
+
+  @override
+  String get photoLoadFailed => '無法載入照片';
+
+  @override
+  String get errLimitReached => '本月AI用量已達上限';
+
+  @override
+  String get errTimeoutGenerate => '耗時過長，未能生成。請縮短字數參考，或稍後再試';
+
+  @override
+  String get errEmptyMaybeUsed => 'AI的回答為空，未能生成。請重試(可能已消耗代幣)';
+
+  @override
+  String get errEmptyNotUsed => 'AI的回答為空，未能生成。代幣沒有減少。請重試';
+
+  @override
+  String get errBusy => 'AI似乎很繁忙。代幣沒有減少。請稍後再試';
+
+  @override
+  String get errUpload => '照片上傳失敗';
+
+  @override
+  String get errGenerate => '生成失敗';
+
+  @override
+  String get errTimeoutSend => '耗時過長，未能傳送。請稍後再試';
+
+  @override
+  String get errSend => '傳送失敗';
 }

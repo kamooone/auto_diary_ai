@@ -2660,6 +2660,996 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t set up the notification. Please try again.'**
   String get xNotifFailed;
+
+  /// No description provided for @dcDiaryDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Diary date'**
+  String get dcDiaryDate;
+
+  /// No description provided for @dcDiaryDateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the date of the diary entry.'**
+  String get dcDiaryDateBody;
+
+  /// No description provided for @dcPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period to cover'**
+  String get dcPeriod;
+
+  /// No description provided for @dcPeriodBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the period of events to include in the diary.'**
+  String get dcPeriodBody;
+
+  /// No description provided for @dcModelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI to use'**
+  String get dcModelTitle;
+
+  /// No description provided for @dcModelBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the AI that writes your diary.\nTap \"Compare\" to see the details.'**
+  String get dcModelBody;
+
+  /// No description provided for @dcUsageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Token usage'**
+  String get dcUsageTitle;
+
+  /// No description provided for @dcUsageBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows this month\'s usage and your limit.\nIf the free monthly allowance runs out, see \"Points & games\" in Settings for how to keep using it.'**
+  String get dcUsageBody;
+
+  /// No description provided for @dcPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get dcPhotos;
+
+  /// No description provided for @dcPhotosBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose photos to give the AI. The AI writes your diary based on them.\nThe photos you choose are sent to the AI service.\nDon\'t choose photos showing personal information, such as addresses or documents.\nSee the Privacy Policy for details.'**
+  String get dcPhotosBody;
+
+  /// No description provided for @dcSourcesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'X posts, notes, and activity history'**
+  String get dcSourcesTitle;
+
+  /// No description provided for @dcSourcesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the data to give the AI when it writes your diary.\nWhat you choose is sent to the AI service.\nThe activity history includes location information, such as your home.\nDon\'t choose anything containing personal information.'**
+  String get dcSourcesBody;
+
+  /// No description provided for @dcStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing style'**
+  String get dcStyle;
+
+  /// No description provided for @dcStyleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how the AI writes your diary.\nBesides blog style or bullet points, you can also describe your own.'**
+  String get dcStyleBody;
+
+  /// No description provided for @dcLengthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate length'**
+  String get dcLengthTitle;
+
+  /// No description provided for @dcLengthBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can set an approximate length. You can also leave it blank.'**
+  String get dcLengthBody;
+
+  /// No description provided for @dcNoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything else to tell the AI'**
+  String get dcNoteTitle;
+
+  /// No description provided for @dcNoteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can tell the AI more about the day or how you\'d like it written.'**
+  String get dcNoteBody;
+
+  /// No description provided for @dcGenerateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Have the AI write it'**
+  String get dcGenerateTitle;
+
+  /// No description provided for @dcGenerateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI starts writing your diary.\nIf the estimated tokens exceed your remaining tokens, it can\'t be written.'**
+  String get dcGenerateBody;
+
+  /// No description provided for @dcWriteWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Write with {model}'**
+  String dcWriteWith(String model);
+
+  /// No description provided for @dcWhichDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Which day?'**
+  String get dcWhichDay;
+
+  /// No description provided for @dcMaterials.
+  ///
+  /// In en, this message translates to:
+  /// **'Diary material'**
+  String get dcMaterials;
+
+  /// No description provided for @dcMaterialsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only usable material is included'**
+  String get dcMaterialsNote;
+
+  /// No description provided for @dcNoPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'No posts on this day'**
+  String get dcNoPosts;
+
+  /// No description provided for @dcMemos.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get dcMemos;
+
+  /// No description provided for @dcNoMemos.
+  ///
+  /// In en, this message translates to:
+  /// **'No notes on this day'**
+  String get dcNoMemos;
+
+  /// No description provided for @dcAddressCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Send address too: {count}'**
+  String dcAddressCount(int count);
+
+  /// No description provided for @dcCustomLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'How you\'d like it written'**
+  String get dcCustomLabel;
+
+  /// No description provided for @dcCustomHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Focus on what I ate, in a polite tone, about 120 words'**
+  String get dcCustomHint;
+
+  /// No description provided for @dcNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything else to tell {model}'**
+  String dcNoteLabel(String model);
+
+  /// No description provided for @dcNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Focus on how much fun I had. Add a table of contents'**
+  String get dcNoteHint;
+
+  /// No description provided for @dcGenerateWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Have {model} write the diary'**
+  String dcGenerateWith(String model);
+
+  /// No description provided for @dcEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated tokens: about {estimate} ({remaining} left)'**
+  String dcEstimate(String estimate, String remaining);
+
+  /// No description provided for @commonLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get commonLoading;
+
+  /// No description provided for @dcSelectedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{selected} of {total} selected'**
+  String dcSelectedOf(int total, int selected);
+
+  /// No description provided for @dcWriteSelfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Write it yourself'**
+  String get dcWriteSelfTitle;
+
+  /// No description provided for @dcWriteSelfBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the date, write a title and text, add photos, and save.'**
+  String get dcWriteSelfBody;
+
+  /// No description provided for @dcAiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Have the AI write your diary'**
+  String get dcAiTitle;
+
+  /// No description provided for @dcAiBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the screen for having the AI write your diary. Choose activity history, photos, X posts, notes, and more, and the AI writes the diary.'**
+  String get dcAiBody;
+
+  /// No description provided for @dcReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a review'**
+  String get dcReviewTitle;
+
+  /// No description provided for @dcReviewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the review screen. Create a review from several existing diary entries, in a form such as blog style or a list of events.'**
+  String get dcReviewBody;
+
+  /// No description provided for @dcCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create diary'**
+  String get dcCreateTitle;
+
+  /// No description provided for @dcTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Today in a few words'**
+  String get dcTitleHint;
+
+  /// No description provided for @dcBodyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write freely about what happened and how you felt'**
+  String get dcBodyHint;
+
+  /// No description provided for @dcSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Diary saved'**
+  String get dcSaved;
+
+  /// No description provided for @dcAiHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Get help from AI'**
+  String get dcAiHelp;
+
+  /// No description provided for @styleDiary.
+  ///
+  /// In en, this message translates to:
+  /// **'Diary'**
+  String get styleDiary;
+
+  /// No description provided for @styleDiaryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Turns the day\'s events into a single diary entry'**
+  String get styleDiaryDesc;
+
+  /// No description provided for @styleBlog.
+  ///
+  /// In en, this message translates to:
+  /// **'Blog style'**
+  String get styleBlog;
+
+  /// No description provided for @styleBlogDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Written like an article, with headings (good for trips or several days)'**
+  String get styleBlogDesc;
+
+  /// No description provided for @styleRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeline'**
+  String get styleRecord;
+
+  /// No description provided for @styleRecordDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Lists the events plainly in time order'**
+  String get styleRecordDesc;
+
+  /// No description provided for @styleBullets.
+  ///
+  /// In en, this message translates to:
+  /// **'Bullet points'**
+  String get styleBullets;
+
+  /// No description provided for @styleBulletsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Lists the events as bullet points'**
+  String get styleBulletsDesc;
+
+  /// No description provided for @styleCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own style'**
+  String get styleCustom;
+
+  /// No description provided for @styleCustomDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe how you want it written'**
+  String get styleCustomDesc;
+
+  /// No description provided for @summaryChronicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the entries'**
+  String get summaryChronicle;
+
+  /// No description provided for @summaryChronicleDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Joins the entries as they are, by date, without AI (uses no tokens)'**
+  String get summaryChronicleDesc;
+
+  /// No description provided for @summaryList.
+  ///
+  /// In en, this message translates to:
+  /// **'List of events'**
+  String get summaryList;
+
+  /// No description provided for @summaryListDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Lists each day\'s events as bullet points'**
+  String get summaryListDesc;
+
+  /// No description provided for @summaryBrief.
+  ///
+  /// In en, this message translates to:
+  /// **'Article (short blog style)'**
+  String get summaryBrief;
+
+  /// No description provided for @summaryBriefDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'A shorter blog style that covers memorable events with dates'**
+  String get summaryBriefDesc;
+
+  /// No description provided for @summaryReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Article (blog style)'**
+  String get summaryReading;
+
+  /// No description provided for @summaryReadingDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed, blog-like writing with chapters by theme, leaving nothing out'**
+  String get summaryReadingDesc;
+
+  /// 中国語・韓国語は文字数、ほかは単語数
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate length in words (optional)'**
+  String get lengthLabel;
+
+  /// No description provided for @lengthHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. {example}'**
+  String lengthHint(int example);
+
+  /// No description provided for @lengthHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'This is only a guide. The result may not match exactly.'**
+  String get lengthHelper;
+
+  /// No description provided for @photosSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String photosSelected(int count);
+
+  /// No description provided for @periodDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} – {end} ({days} days)'**
+  String periodDays(String start, String end, int days);
+
+  /// No description provided for @sdDiaries.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries to use'**
+  String get sdDiaries;
+
+  /// No description provided for @sdDiariesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose existing diary entries to use for the review.\nYou need at least 2. You can choose a whole month or year.\nThe content of the chosen entries is sent to the AI service (\"Join the entries\" doesn\'t use AI, so nothing is sent).'**
+  String get sdDiariesBody;
+
+  /// No description provided for @sdModelBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the AI that writes your review.\nTap \"Compare\" to see the details.'**
+  String get sdModelBody;
+
+  /// No description provided for @sdStyleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how the review is written.\nBesides blog style or bullet points, you can also describe your own.\n\"Join the entries\" joins them without AI, so it uses no tokens.'**
+  String get sdStyleBody;
+
+  /// No description provided for @sdConsult.
+  ///
+  /// In en, this message translates to:
+  /// **'Get advice on the structure'**
+  String get sdConsult;
+
+  /// No description provided for @sdConsultBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the AI which writing style suits the entries you chose.'**
+  String get sdConsultBody;
+
+  /// No description provided for @sdLengthBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can set an approximate length for the review. You can also leave it blank.'**
+  String get sdLengthBody;
+
+  /// No description provided for @sdNoteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can tell the AI what kind of review you want, or how you\'d like it written.'**
+  String get sdNoteBody;
+
+  /// No description provided for @sdGenerateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI starts writing your review.\nIf the estimated tokens exceed your remaining tokens, it can\'t be written.'**
+  String get sdGenerateBody;
+
+  /// No description provided for @sdTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a review'**
+  String get sdTitle;
+
+  /// No description provided for @sdChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen entries'**
+  String get sdChosen;
+
+  /// No description provided for @sdNoDiaries.
+  ///
+  /// In en, this message translates to:
+  /// **'No diary entries yet'**
+  String get sdNoDiaries;
+
+  /// No description provided for @sdCustomHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Focus only on work, in a polite tone, about 300 words'**
+  String get sdCustomHint;
+
+  /// No description provided for @sdConsultWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {model} about the structure'**
+  String sdConsultWith(String model);
+
+  /// No description provided for @sdNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Show how things changed this year. Add a table of contents'**
+  String get sdNoteHint;
+
+  /// No description provided for @sdGenerateWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Have {model} write the review'**
+  String sdGenerateWith(String model);
+
+  /// No description provided for @sdMinCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose at least {count} entries'**
+  String sdMinCount(int count);
+
+  /// No description provided for @sdNeedCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'When you choose \"Your own style\", describe how it should be written'**
+  String get sdNeedCustom;
+
+  /// No description provided for @sdNoTokens.
+  ///
+  /// In en, this message translates to:
+  /// **'No AI is used, so no tokens are consumed'**
+  String get sdNoTokens;
+
+  /// No description provided for @rsBackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back?'**
+  String get rsBackTitle;
+
+  /// No description provided for @rsBackMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'It hasn\'t been saved, so the AI\'s diary will be lost.\nUsed tokens won\'t be refunded.'**
+  String get rsBackMessage;
+
+  /// No description provided for @rsStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay here'**
+  String get rsStay;
+
+  /// No description provided for @rsCheckAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the AI diary'**
+  String get rsCheckAi;
+
+  /// No description provided for @rsCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the diary'**
+  String get rsCheck;
+
+  /// No description provided for @rsCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get rsCopy;
+
+  /// No description provided for @rsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this'**
+  String get rsSave;
+
+  /// No description provided for @rsCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied the title and text'**
+  String get rsCopied;
+
+  /// No description provided for @rsBackToInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to input'**
+  String get rsBackToInput;
+
+  /// No description provided for @rsAiNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This was written by the AI. Edit it if needed, then save.'**
+  String get rsAiNote;
+
+  /// No description provided for @rsJoinNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The chosen entries joined in date order. Edit if needed, then save.'**
+  String get rsJoinNote;
+
+  /// No description provided for @rsCharCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} chars'**
+  String rsCharCount(int count);
+
+  /// No description provided for @rsWordCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 word} other{{count} words}}'**
+  String rsWordCount(int count);
+
+  /// No description provided for @csTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {model} about the structure'**
+  String csTitle(String model);
+
+  /// No description provided for @csUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'This month: {used} / {limit} tokens ({remaining} left)'**
+  String csUsage(String used, String limit, String remaining);
+
+  /// No description provided for @csThisConsult.
+  ///
+  /// In en, this message translates to:
+  /// **'About {tokens} tokens for this consultation'**
+  String csThisConsult(String tokens);
+
+  /// No description provided for @csThisMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'About {tokens} tokens for this exchange'**
+  String csThisMessage(String tokens);
+
+  /// No description provided for @csProposal.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested writing style'**
+  String get csProposal;
+
+  /// No description provided for @csUseThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this style'**
+  String get csUseThis;
+
+  /// No description provided for @csThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'{model} is thinking…'**
+  String csThinking(String model);
+
+  /// No description provided for @csResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get csResend;
+
+  /// No description provided for @csLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reached this month\'s AI usage limit, so you can\'t send'**
+  String get csLimitReached;
+
+  /// No description provided for @csHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Message to {model} (e.g. Make it shorter)'**
+  String csHint(String model);
+
+  /// No description provided for @gfAdTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch an ad?'**
+  String get gfAdTitle;
+
+  /// No description provided for @gfAdBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To have the AI write your diary, you need to watch an ad (video) to the end.'**
+  String get gfAdBody;
+
+  /// No description provided for @gfWatchAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch ad'**
+  String get gfWatchAd;
+
+  /// No description provided for @gfAdIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the ad to the end to have the AI write your diary'**
+  String get gfAdIncomplete;
+
+  /// No description provided for @gfRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **' ({tokens} left this month)'**
+  String gfRemaining(String tokens);
+
+  /// No description provided for @gfConsultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the AI about the structure?'**
+  String get gfConsultTitle;
+
+  /// No description provided for @gfConsultBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The chosen entries will be sent to the AI. Estimated tokens: about {estimate}{remaining}.\nFollow-up messages don\'t send the full entries, so they use fewer tokens, but if you run out partway, you won\'t be able to send more.'**
+  String gfConsultBody(String estimate, String remaining);
+
+  /// No description provided for @gfConsult.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask'**
+  String get gfConsult;
+
+  /// No description provided for @tsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough tokens'**
+  String get tsTitle;
+
+  /// No description provided for @tsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This diary is expected to need about {estimated} tokens (an estimate). You have {remaining} left this month.\n\nUsing fewer photos or a shorter period reduces the amount needed. Each photo uses about {photo} tokens.\n\nThe free monthly allowance resets on the 1st of next month. Wait until then, or earn points in games and exchange them for tokens.'**
+  String tsBody(String estimated, String remaining, String photo);
+
+  /// No description provided for @gpWriting.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing your diary…'**
+  String get gpWriting;
+
+  /// No description provided for @gpProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing…'**
+  String get gpProcessing;
+
+  /// No description provided for @gpBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI is busy, so this may take a while. Please wait.'**
+  String get gpBusy;
+
+  /// No description provided for @gpGauge.
+  ///
+  /// In en, this message translates to:
+  /// **'The progress bar is an estimate. More photos or entries take longer.'**
+  String get gpGauge;
+
+  /// No description provided for @joinDiary.
+  ///
+  /// In en, this message translates to:
+  /// **'Diary'**
+  String get joinDiary;
+
+  /// month は「2026年1月」「January 2026」の形
+  ///
+  /// In en, this message translates to:
+  /// **'Diary for {month}'**
+  String joinMonth(String month);
+
+  /// No description provided for @joinRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Diary for {start} – {end}'**
+  String joinRange(String start, String end);
+
+  /// 相談でAIに送る材料メモ(AIが作れなかったとき)
+  ///
+  /// In en, this message translates to:
+  /// **'{count} diary entries. List of titles:\n{titles}'**
+  String csFallbackBrief(int count, String titles);
+
+  /// No description provided for @selDiaries.
+  ///
+  /// In en, this message translates to:
+  /// **'Diary ({selected}/{total})'**
+  String selDiaries(int selected, int total);
+
+  /// No description provided for @selMemos.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes ({selected}/{total})'**
+  String selMemos(int selected, int total);
+
+  /// No description provided for @selPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'X posts ({selected}/{total})'**
+  String selPosts(int selected, int total);
+
+  /// No description provided for @selTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity history ({selected}/{total})'**
+  String selTimeline(int selected, int total);
+
+  /// No description provided for @selDeselectShown.
+  ///
+  /// In en, this message translates to:
+  /// **'Deselect shown'**
+  String get selDeselectShown;
+
+  /// No description provided for @selSelectShown.
+  ///
+  /// In en, this message translates to:
+  /// **'Select shown'**
+  String get selSelectShown;
+
+  /// No description provided for @selDeselectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Deselect all'**
+  String get selDeselectAll;
+
+  /// No description provided for @selSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get selSelectAll;
+
+  /// No description provided for @selTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected entries are too long ({chars} / {limit} characters). Please choose fewer.'**
+  String selTooLong(String chars, String limit);
+
+  /// No description provided for @selConfirmCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Done ({count})'**
+  String selConfirmCount(int count);
+
+  /// No description provided for @selNoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'(No title)'**
+  String get selNoTitle;
+
+  /// No description provided for @selPhotosLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load photos. Please allow access to your photos.'**
+  String get selPhotosLoadFailed;
+
+  /// No description provided for @selPhotosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose photos ({count})'**
+  String selPhotosTitle(int count);
+
+  /// No description provided for @selNoPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'No photos'**
+  String get selNoPhotos;
+
+  /// No description provided for @selNoPhotosPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'No photos taken in this period'**
+  String get selNoPhotosPeriod;
+
+  /// No description provided for @selSendAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Send address too'**
+  String get selSendAddress;
+
+  /// No description provided for @selSendContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Will send: {address}'**
+  String selSendContent(String address);
+
+  /// No description provided for @selNoSendFacility.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent (only the place name is sent)'**
+  String get selNoSendFacility;
+
+  /// No description provided for @selNoSendPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent (the AI won\'t know the place)'**
+  String get selNoSendPlace;
+
+  /// No description provided for @selAddressHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on \"Send address too\" (shown after selecting) only for stays that need it.\nFor trips and the like, sending the address helps the AI write a more detailed diary.\nPlease don\'t send addresses that are personal information, such as your home, workplace, or school.'**
+  String get selAddressHelp;
+
+  /// No description provided for @selSendAllAddresses.
+  ///
+  /// In en, this message translates to:
+  /// **'Send addresses for all shown stays'**
+  String get selSendAllAddresses;
+
+  /// No description provided for @selDeselectDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Deselect this day'**
+  String get selDeselectDay;
+
+  /// No description provided for @selSelectDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Select this whole day'**
+  String get selSelectDay;
+
+  /// No description provided for @selDeselectMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Deselect this month'**
+  String get selDeselectMonth;
+
+  /// No description provided for @selSelectMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Select this whole month'**
+  String get selSelectMonth;
+
+  /// No description provided for @photoLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the photo'**
+  String get photoLoadFailed;
+
+  /// No description provided for @errLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reached this month\'s AI usage limit'**
+  String get errLimitReached;
+
+  /// No description provided for @errTimeoutGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'It took too long and couldn\'t be written. Try a shorter length, or wait a bit and try again.'**
+  String get errTimeoutGenerate;
+
+  /// No description provided for @errEmptyMaybeUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI\'s answer was empty, so nothing was written. Please try again (tokens may have been used).'**
+  String get errEmptyMaybeUsed;
+
+  /// No description provided for @errEmptyNotUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI\'s answer was empty, so nothing was written. No tokens were used. Please try again.'**
+  String get errEmptyNotUsed;
+
+  /// No description provided for @errBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI seems busy. No tokens were used. Please wait a bit and try again.'**
+  String get errBusy;
+
+  /// No description provided for @errUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t upload the photos'**
+  String get errUpload;
+
+  /// No description provided for @errGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t write it'**
+  String get errGenerate;
+
+  /// No description provided for @errTimeoutSend.
+  ///
+  /// In en, this message translates to:
+  /// **'It took too long and couldn\'t be sent. Please wait a bit and try again.'**
+  String get errTimeoutSend;
+
+  /// No description provided for @errSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send'**
+  String get errSend;
 }
 
 class _AppLocalizationsDelegate

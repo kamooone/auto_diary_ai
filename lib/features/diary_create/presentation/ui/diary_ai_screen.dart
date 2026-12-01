@@ -34,6 +34,8 @@ import '../../domain/entities/diary_style.dart';
 import '../../domain/entities/timeline_selection.dart';
 import 'widgets/length_field.dart';
 import '../../domain/services/token_estimator.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
+import 'widgets/style_texts.dart';
 
 /// AIに日記を書いてもらうための情報を選択する画面
 class DiaryAiScreen extends ConsumerStatefulWidget {
@@ -114,58 +116,54 @@ class _DiaryAiScreenState extends ConsumerState<DiaryAiScreen> {
     if (!mounted) return;
 
     await showTutorial(context, [
-      TutorialStep(target: _dateKey, title: "日記の日付", body: "作成する日記の日付を選びます。"),
+      TutorialStep(target: _dateKey, title: context.l10n.dcDiaryDate, body: context.l10n.dcDiaryDateBody),
       TutorialStep(
         target: _periodKey,
-        title: "日記にする期間",
-        body: "いつからいつまでの出来事を日記にするかを選びます。",
+        title: context.l10n.dcPeriod,
+        body: context.l10n.dcPeriodBody,
       ),
       TutorialStep(
         target: _modelKey,
-        title: "使用するAI",
-        body: "日記を書いてもらうAIを選択します。\n「違いを見る」をタップすると、詳細を確認できます。",
+        title: context.l10n.dcModelTitle,
+        body: context.l10n.dcModelBody,
       ),
       TutorialStep(
         target: _usageKey,
-        title: "トークン使用量",
-        body:
-            "今月の使用量と、使える上限が表示されます。\n"
-            "毎月の無料枠が足りなくなったときは、設定の「ポイント・ゲーム」から、続けて使う方法を確認できます。",
+        title: context.l10n.dcUsageTitle,
+        body: context.l10n.dcUsageBody,
       ),
       TutorialStep(
         target: _photoKey,
-        title: "写真",
-        body:
-            "AIに渡す写真を選びます。この写真をもとにAIが日記を書きます。\n選んだ写真は、AIのサービスに送信されます。\n住所や書類など、個人情報が写っているものは、選ばないでください。\n詳しくは、プライバシーポリシーをご確認ください。",
+        title: context.l10n.dcPhotos,
+        body: context.l10n.dcPhotosBody,
       ),
       TutorialStep(
         target: _sourcesKey,
-        title: "Xの投稿・ひとこと・行動履歴",
-        body:
-            "AIに日記を書いてもらう際に渡すデータを選びます。\n選んだものは、AIのサービスに送信されます。\n行動履歴には、自宅など場所の情報が含まれます。\n個人情報などが載っているものは、選ばないでください。",
+        title: context.l10n.dcSourcesTitle,
+        body: context.l10n.dcSourcesBody,
       ),
       TutorialStep(
         target: _styleKey,
-        title: "書き方",
-        body: "AIに日記を書いてもらう際の書き方を選びます。\nブログ風や箇条書きなどのほかに、自分で指定することもできます。",
+        title: context.l10n.dcStyle,
+        body: context.l10n.dcStyleBody,
         // 縦に長いので、上端に置いて、吹き出しを下に出す
         scrollAlignment: 0,
       ),
       TutorialStep(
         target: _lengthKey,
-        title: "文字数の目安",
-        body: "日記の長さの目安を指定できます。指定しなくても、作成できます。",
+        title: context.l10n.dcLengthTitle,
+        body: context.l10n.dcLengthBody,
       ),
       TutorialStep(
         target: _noteKey,
-        title: "AIに追加で伝えたいこと",
-        body: "その日の出来事や、書き方のこだわりなどを追加でAIに伝えられます。",
+        title: context.l10n.dcNoteTitle,
+        body: context.l10n.dcNoteBody,
         bubbleAbove: true,
       ),
       TutorialStep(
         target: _generateKey,
-        title: "日記を書いてもらう",
-        body: "AIが日記の作成を開始します。\n消費トークンの目安が残り使用可能トークン数を上回っている場合は作成は出来ません。",
+        title: context.l10n.dcGenerateTitle,
+        body: context.l10n.dcGenerateBody,
         bubbleAbove: true,
       ),
     ]);
@@ -189,7 +187,7 @@ class _DiaryAiScreenState extends ConsumerState<DiaryAiScreen> {
                 state.diaryCustom.trim().isEmpty));
 
     return Scaffold(
-      appBar: AppBar(title: Text("${model.label}に書いてもらう")),
+      appBar: AppBar(title: Text(context.l10n.dcWriteWith(model.label))),
       // 画面の下部に、バナー広告を表示する(読み込めたときだけ、白い帯で出る)
       bottomNavigationBar: const SafeArea(child: BannerAdView(band: true)),
       body: ListView(
@@ -198,7 +196,7 @@ class _DiaryAiScreenState extends ConsumerState<DiaryAiScreen> {
         scrollCacheExtent: const ScrollCacheExtent.pixels(6000),
         children: [
           // ---------- いつの日記か
-          const SectionTitle("いつの日記？"),
+          SectionTitle(context.l10n.dcWhichDay),
           AppCard(
             child: Column(
               children: [
@@ -207,8 +205,8 @@ class _DiaryAiScreenState extends ConsumerState<DiaryAiScreen> {
                   key: _dateKey,
                   child: SelectRow(
                     icon: Icons.calendar_today_outlined,
-                    label: "日記の日付",
-                    value: dateWithWeekday(state.startDate),
+                    label: context.l10n.dcDiaryDate,
+                    value: dateWithWeekday(state.startDate, context.language),
                     onTap: () => _selectDiaryDate(context, state),
                   ),
                 ),
@@ -218,12 +216,14 @@ class _DiaryAiScreenState extends ConsumerState<DiaryAiScreen> {
                   key: _periodKey,
                   child: SelectRow(
                     icon: Icons.date_range_outlined,
-                    label: "日記にする期間",
+                    label: context.l10n.dcPeriod,
                     value: state.aiStartDate == state.aiEndDate
-                        ? dateWithWeekday(state.aiStartDate)
+                        ? dateWithWeekday(state.aiStartDate, context.language)
                         : DiaryPeriodText.format(
                             state.aiStartDate,
                             state.aiEndDate,
+                            language: context.language,
+                            l10n: context.l10n,
                           ),
                     onTap: () => _selectPeriod(context, state),
                   ),
@@ -245,7 +245,7 @@ class _DiaryAiScreenState extends ConsumerState<DiaryAiScreen> {
           const SizedBox(height: 24),
 
           // ---------- 日記の材料
-          const SectionTitle("日記の材料", trailing: "使える材料だけが反映されます"),
+          SectionTitle(context.l10n.dcMaterials, trailing: context.l10n.dcMaterialsNote),
           AppCard(
             child: Column(
               children: [
@@ -271,12 +271,12 @@ class _DiaryAiScreenState extends ConsumerState<DiaryAiScreen> {
                     children: [
                       SelectRow(
                         icon: Icons.chat_bubble_outline,
-                        label: "Xの投稿",
+                        label: context.l10n.settingsXSection,
                         value: _selectionText(
                           isLoading: state.isLoadingSources,
                           total: state.posts.length,
                           selected: state.selectedPosts.length,
-                          emptyText: "この日の投稿はありません",
+                          emptyText: context.l10n.dcNoPosts,
                         ),
                         trailing: _loadingOrNull(state.isLoadingSources),
                         enabled: state.posts.isNotEmpty,
@@ -300,12 +300,12 @@ class _DiaryAiScreenState extends ConsumerState<DiaryAiScreen> {
                       const RowDivider(),
                       SelectRow(
                         icon: Icons.edit_note,
-                        label: "ひとことメモ",
+                        label: context.l10n.dcMemos,
                         value: _selectionText(
                           isLoading: state.isLoadingSources,
                           total: state.memos.length,
                           selected: state.selectedMemos.length,
-                          emptyText: "この日のメモはありません",
+                          emptyText: context.l10n.dcNoMemos,
                         ),
                         trailing: _loadingOrNull(state.isLoadingSources),
                         enabled: state.memos.isNotEmpty,
@@ -329,18 +329,18 @@ class _DiaryAiScreenState extends ConsumerState<DiaryAiScreen> {
                       const RowDivider(),
                       SelectRow(
                         icon: Icons.timeline,
-                        label: "行動履歴",
+                        label: context.l10n.homeActivityHistory,
                         value:
                             _selectionText(
                               isLoading: state.isLoadingSources,
                               total: state.timeline.length,
                               selected: state.selectedTimeline.length,
-                              emptyText: "この日の行動履歴はありません",
+                              emptyText: context.l10n.mapNoHistory,
                             ) +
                             // 住所を送るときは、一覧でも分かるようにする
                             (state.timelineAddressStays.isEmpty
                                 ? ""
-                                : "\n住所も送る: ${state.timelineAddressStays.length}件"),
+                                : "\n${context.l10n.dcAddressCount(state.timelineAddressStays.length)}"),
                         trailing: _loadingOrNull(state.isLoadingSources),
                         enabled: state.timeline.isNotEmpty,
                         onTap: () async {
@@ -378,12 +378,12 @@ class _DiaryAiScreenState extends ConsumerState<DiaryAiScreen> {
             key: _styleKey,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SectionTitle("書き方"),
+              SectionTitle(context.l10n.dcStyle),
               StyleRadioList<DiaryStyle>(
                 values: DiaryStyle.values,
                 selected: state.diaryStyle,
-                label: (style) => style.label,
-                description: (style) => style.description,
+                label: (style) => diaryStyleLabel(context, style),
+                description: (style) => diaryStyleDescription(context, style),
                 onSelected: viewModel.setDiaryStyle,
               ),
             ],
@@ -392,8 +392,8 @@ class _DiaryAiScreenState extends ConsumerState<DiaryAiScreen> {
             const SizedBox(height: 16),
             AppTextField(
               controller: _customController,
-              label: "どんな書き方にしたいか",
-              hintText: "例: 食べたものを中心に、です・ます調で、300文字くらいで書いてほしい",
+              label: context.l10n.dcCustomLabel,
+              hintText: context.l10n.dcCustomHint,
               height: 120,
               onChanged: viewModel.setDiaryCustom,
             ),
@@ -415,8 +415,8 @@ class _DiaryAiScreenState extends ConsumerState<DiaryAiScreen> {
           AppTextField(
             key: _noteKey,
             controller: _noteController,
-            label: "${model.label}に追加で伝えたいこと",
-            hintText: "例：楽しかった気持ちを中心に。目次をつけて",
+            label: context.l10n.dcNoteLabel(model.label),
+            hintText: context.l10n.dcNoteHint,
             height: 120,
             onChanged: viewModel.setAiNote,
           ),
@@ -426,7 +426,7 @@ class _DiaryAiScreenState extends ConsumerState<DiaryAiScreen> {
           PrimaryButton(
             key: _generateKey,
             icon: Icons.auto_awesome,
-            label: "${model.label}に日記を書いてもらう",
+            label: context.l10n.dcGenerateWith(model.label),
             // 読み込みが終わるまでは、選択内容が確定しないため押せないようにする
             // 今月の使用量の上限に達している場合も、押せない
             // 「自分で指定」は、書き方を書くまでは押せない
@@ -436,8 +436,10 @@ class _DiaryAiScreenState extends ConsumerState<DiaryAiScreen> {
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
-                "消費トークンの目安 約${formatTokens(_estimate(state))}"
-                "（残り ${formatTokens(usage.remainingTokens)}）",
+                context.l10n.dcEstimate(
+                  formatTokens(_estimate(state)),
+                  formatTokens(usage.remainingTokens),
+                ),
                 textAlign: TextAlign.center,
                 style: const TextStyle(fontSize: 12, color: AppColors.textSub),
               ),
@@ -529,7 +531,7 @@ class _DiaryAiScreenState extends ConsumerState<DiaryAiScreen> {
       ),
       firstDate: dates.first,
       lastDate: dates.last,
-      helpText: "日記にする期間",
+      helpText: context.l10n.dcPeriod,
     );
 
     if (range != null) {
@@ -558,8 +560,8 @@ class _DiaryAiScreenState extends ConsumerState<DiaryAiScreen> {
     required int selected,
     required String emptyText,
   }) {
-    if (isLoading) return "読み込み中…";
+    if (isLoading) return context.l10n.commonLoading;
     if (total == 0) return emptyText;
-    return "$total件中$selected件を選択中";
+    return context.l10n.dcSelectedOf(total, selected);
   }
 }

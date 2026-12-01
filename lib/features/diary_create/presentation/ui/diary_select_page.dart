@@ -6,6 +6,7 @@ import '../../domain/services/summary_text.dart';
 import 'widgets/day_header.dart';
 import 'widgets/month_header.dart';
 import 'widgets/month_filter_bar.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// まとめ日記の材料にする、作成済みの日記を選択する画面
 /// 「確定」で選択した日記の一覧を返す
@@ -85,7 +86,7 @@ class _DiarySelectPageState extends State<DiarySelectPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text("日記 (${selected.length}/${widget.diaries.length})"),
+        title: Text(context.l10n.selDiaries(selected.length, widget.diaries.length)),
         actions: [
           TextButton(
             onPressed: visible.isEmpty
@@ -97,8 +98,8 @@ class _DiarySelectPageState extends State<DiarySelectPage> {
                   },
             child: Text(
               _filter.isActive
-                  ? (isAllSelected ? "表示中を解除" : "表示中を選択")
-                  : (isAllSelected ? "すべて解除" : "すべて選択"),
+                  ? (isAllSelected ? context.l10n.selDeselectShown : context.l10n.selSelectShown)
+                  : (isAllSelected ? context.l10n.selDeselectAll : context.l10n.selSelectAll),
             ),
           ),
         ],
@@ -123,7 +124,7 @@ class _DiarySelectPageState extends State<DiarySelectPage> {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Text(
-                    "日記を${SummaryText.minCount}件以上選んでください",
+                    context.l10n.sdMinCount(SummaryText.minCount),
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
                     ),
@@ -133,8 +134,10 @@ class _DiarySelectPageState extends State<DiarySelectPage> {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Text(
-                    "選んだ日記が長すぎます(${_comma(chars)}文字/"
-                    "上限${_comma(SummaryText.maxChars)}文字)。件数を減らしてください",
+                    context.l10n.selTooLong(
+                      _comma(chars),
+                      _comma(SummaryText.maxChars),
+                    ),
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
                     ),
@@ -146,7 +149,7 @@ class _DiarySelectPageState extends State<DiarySelectPage> {
                   onPressed: isTooLong || isTooFew
                       ? null
                       : () => Navigator.of(context).pop(selected),
-                  child: Text("確定（${selected.length}件）"),
+                  child: Text(context.l10n.selConfirmCount(selected.length)),
                 ),
               ),
             ],
@@ -190,7 +193,7 @@ class _DiarySelectPageState extends State<DiarySelectPage> {
         return CheckboxListTile(
           value: _isSelected(diary),
           title: Text(
-            diary.headline.isEmpty ? "(タイトルなし)" : diary.headline,
+            diary.headline.isEmpty ? context.l10n.selNoTitle : diary.headline,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
