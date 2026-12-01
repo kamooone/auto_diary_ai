@@ -279,6 +279,404 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get inquirySend => '发送';
+
+  @override
+  String get settingsTitle => '设置';
+
+  @override
+  String get settingsPointsGame => '积分・游戏';
+
+  @override
+  String get settingsPointsGameSubtitle => '在游戏中攒下的积分可以兑换成令牌';
+
+  @override
+  String get settingsXSection => 'X帖子';
+
+  @override
+  String get settingsXPostList => 'X帖子列表';
+
+  @override
+  String get settingsXPostListSubtitle => '可以查看、删除已保存的帖子，修改内容或日期时间';
+
+  @override
+  String get settingsXImport => '导入X存档';
+
+  @override
+  String get settingsXImportSubtitle => '从X下载的存档中导入过去的帖子';
+
+  @override
+  String get settingsXImported => '已导入的X帖子';
+
+  @override
+  String get settingsXImportedSubtitle => '可以查看、删除导入的过去帖子，修改内容或日期时间';
+
+  @override
+  String get settingsXRecall => '过去帖子(推文)的通知';
+
+  @override
+  String get settingsXRecallSubtitle => '每天提醒您导入的过去帖子(推文)';
+
+  @override
+  String get settingsLocationPermission => '允许使用位置信息';
+
+  @override
+  String get settingsLocationPermissionSubtitle => '记录行动记录时需要';
+
+  @override
+  String get settingsRecord => '记录行动记录';
+
+  @override
+  String get settingsRecordSubtitle => '仅在开启期间记录位置信息和行动';
+
+  @override
+  String get settingsActivity => '记录交通方式(身体活动)';
+
+  @override
+  String get settingsActivitySubtitle => '记录步行、骑自行车、乘坐交通工具等交通方式';
+
+  @override
+  String get settingsWidget => '在主屏幕上显示行动记录开关按钮';
+
+  @override
+  String get settingsWidgetShown => '已显示在主屏幕上';
+
+  @override
+  String get settingsWidgetSubtitle => '可以直接在主屏幕上开关行动记录';
+
+  @override
+  String get settingsHide => '隐藏';
+
+  @override
+  String get settingsShow => '显示';
+
+  @override
+  String get settingsSupport => '支持';
+
+  @override
+  String get settingsNewReply => '有新的回复';
+
+  @override
+  String get settingsInquirySubtitle => '欢迎反馈故障或提出建议';
+
+  @override
+  String get settingsPrivacySubtitle => '关于收集的信息及其用途';
+
+  @override
+  String get settingsTutorialAgain => '再次查看使用说明';
+
+  @override
+  String get settingsTutorialAgainSubtitle => '再次显示各界面的说明';
+
+  @override
+  String settingsVersion(String version) {
+    return '版本 $version';
+  }
+
+  @override
+  String get settingsTutorialConfirmTitle => '要再次查看\n使用说明吗？';
+
+  @override
+  String get settingsTutorialConfirmMessage =>
+      '回到主页后会开始说明。\n其他界面的说明，在打开各界面时也会再次显示。';
+
+  @override
+  String get settingsTutorialConfirmButton => '查看';
+
+  @override
+  String get settingsRecordFailed => '无法开始记录。请允许使用位置信息';
+
+  @override
+  String get settingsAllowInDeviceSettings => '请在设备设置中允许';
+
+  @override
+  String get settingsChangeInDeviceSettings => '在设备设置中切换';
+
+  @override
+  String get settingsLocationAllowHelp =>
+      '由于未允许使用位置信息，无法开始记录。请在设备设置中打开“权限”→“位置信息”，选择“仅在使用该应用时允许”。\n\n选择“仅在使用该应用时允许”后，即使关闭应用也会继续记录。';
+
+  @override
+  String get settingsLocationRevokeHelp =>
+      '请在设备设置中关闭位置信息权限：将“权限”→“位置信息”设为不允许。关闭后将无法记录行动记录。';
+
+  @override
+  String get commonClose => '关闭';
+
+  @override
+  String get settingsOpenSettings => '打开设置';
+
+  @override
+  String get settingsActivityAllowHelp => '请在设备设置中开启身体活动权限：将“权限”→“身体活动”设为允许。';
+
+  @override
+  String get settingsActivityRevokeHelp =>
+      '请在设备设置中关闭身体活动权限：将“权限”→“身体活动”设为不允许。关闭后仍可使用行动记录，交通方式会根据移动速度推测。';
+
+  @override
+  String get settingsWidgetAddTitle => '请从主屏幕添加';
+
+  @override
+  String get settingsWidgetAddHelp => '长按主屏幕的空白处，从小组件列表中添加本应用的“行动记录”按钮。';
+
+  @override
+  String get settingsWidgetRemoveTitle => '请从主屏幕删除';
+
+  @override
+  String get settingsWidgetRemoveHelp => '长按主屏幕上的行动记录开关按钮，然后选择“删除”。';
+
+  @override
+  String get planAiUsage => 'AI用量';
+
+  @override
+  String get usageQuotaUsedUp => '本月额度已用完。下月初会恢复。';
+
+  @override
+  String get usageQuotaPointsHint => '在游戏中攒积分，并在积分页面兑换成令牌，就能继续使用。';
+
+  @override
+  String get usageSeePoints => '查看积分・令牌';
+
+  @override
+  String get usageNotLoaded => '未能获取本月用量';
+
+  @override
+  String get usageThisMonth => '本月AI用量';
+
+  @override
+  String usageTokens(String used, String limit) {
+    return '$used / $limit 令牌';
+  }
+
+  @override
+  String usageResetsOn(String date) {
+    return '$date重置';
+  }
+
+  @override
+  String usageExchangedTokens(String count) {
+    return '用积分兑换的令牌 剩余 $count';
+  }
+
+  @override
+  String get usageExchangedTokensNote => '(在每月免费额度用完后使用)';
+
+  @override
+  String get aiGeminiFeature => '速度快、令牌消耗少的模型。在用户较多等情况下暂时无法使用时，会稍等片刻后自动重试';
+
+  @override
+  String get aiGeminiWriting =>
+      '倾向于忠实于日记中的事件，不太会添加日记里没有的内容。期间较长时，后半部分的写法可能接近日记原文';
+
+  @override
+  String get aiGeminiData => '发送的日记内容不会用于训练Google的模型(为确认滥用情况，可能会保存一定期间)';
+
+  @override
+  String get aiGptFeature => 'OpenAI的小型模型。不容易弄错日期和事件，预计比Gemini消耗更多令牌';
+
+  @override
+  String get aiGptWriting => '文笔流畅，容易写成前后连贯的文章。可能会加入日记里没有的话，保存前请确认';
+
+  @override
+  String get aiGptData => '发送的日记内容不会用于训练OpenAI的模型(为确认滥用情况，最长可能保存30天)';
+
+  @override
+  String aiModelWritesWith(String model) {
+    return '使用$model书写';
+  }
+
+  @override
+  String get aiDifferenceTitle => 'Gemini与GPT的区别';
+
+  @override
+  String get aiSeePrivacyPolicy => '详情请查看隐私政策';
+
+  @override
+  String get aiFeature => '特点';
+
+  @override
+  String get aiWritingStyle => '写出的文章';
+
+  @override
+  String get aiDataHandling => '发送的日记如何处理';
+
+  @override
+  String get aiChooseAi => '使用的AI';
+
+  @override
+  String get aiSeeDifference => '查看区别';
+
+  @override
+  String get aiBlockedGeneric => '可能包含无法发送给AI的内容(例如询问违法行为或暴力手段的内容)。请检查所选内容。';
+
+  @override
+  String aiBlockedIn(String sources) {
+    return '$sources中可能包含无法发送给AI的内容(例如询问违法行为或暴力手段的内容)。请检查内容。';
+  }
+
+  @override
+  String get aiBlockedJoin => '和';
+
+  @override
+  String get aiBlockedNote => '“补充说明”';
+
+  @override
+  String get aiBlockedCustom => '“写法指定”';
+
+  @override
+  String get aiBlockedMemos => '“随手记”';
+
+  @override
+  String get aiBlockedPosts => '所选的“X帖子”';
+
+  @override
+  String get aiBlockedTimeline => '所选的“行动记录”';
+
+  @override
+  String get aiBlockedDiaries => '所选“日记”的内容';
+
+  @override
+  String get aiBlockedMessage => '发送的“消息”';
+
+  @override
+  String get pointsTitle => '积分・游戏';
+
+  @override
+  String get pointsTutorialBody =>
+      '玩游戏攒下的积分，可以兑换成AI写日记时使用的“令牌”。\n\n在此界面可以与账号关联。';
+
+  @override
+  String get pointsTutorialHelp => '积分和令牌的详细用法，随时可以从界面右上角的“?”查看。';
+
+  @override
+  String get pointsHowTo => '积分和令牌的用法';
+
+  @override
+  String get pointsPlayGames => '玩游戏攒积分';
+
+  @override
+  String get pointsNeedAccount => '攒积分需要账号。';
+
+  @override
+  String get pointsExchangeInfo => '攒下的积分可以兑换成AI写日记时使用的“令牌”。';
+
+  @override
+  String get pointsEarnByPlaying => '玩游戏就能攒积分。';
+
+  @override
+  String get pointsOpenFailed => '无法打开页面';
+
+  @override
+  String get pointsLinked => '已关联账号';
+
+  @override
+  String get pointsBalanceNotLoaded => '未能获取令牌余额';
+
+  @override
+  String pointsBalance(String count) {
+    return '令牌余额：$count';
+  }
+
+  @override
+  String get pointsExchange => '兑换积分';
+
+  @override
+  String get pointsUnlinkDevice => '解除此设备的关联';
+
+  @override
+  String get pointsUnlinkTitle => '要解除关联吗？';
+
+  @override
+  String get pointsUnlinkMessage =>
+      '此设备将无法再使用账号中的令牌。令牌余额会保留在账号中。此设备也会从积分页面的设备列表中消失。';
+
+  @override
+  String get pointsCancelAction => '取消';
+
+  @override
+  String get pointsUnlinkConfirm => '解除';
+
+  @override
+  String get pointsLinkAccount => '关联账号';
+
+  @override
+  String get pointsCodeExpired => '代码已过期。请重新获取。';
+
+  @override
+  String get pointsCodeFailed => '无法获取代码。请检查网络后再试。';
+
+  @override
+  String get pointsStep1 => '用下方按钮获取6位代码';
+
+  @override
+  String get pointsStep2 => '登录积分页面(没有账号则先注册)，输入代码';
+
+  @override
+  String get pointsStep3 => '在确认界面确认是此设备后进行关联';
+
+  @override
+  String get pointsGetCode => '获取代码';
+
+  @override
+  String get pointsOpenPage => '打开积分页面';
+
+  @override
+  String get pointsEnterCode => '请登录积分页面并输入此代码。';
+
+  @override
+  String get pointsCopyCode => '复制代码';
+
+  @override
+  String get pointsCodeValid => '有效期为10分钟。';
+
+  @override
+  String get pointsCodeNote => '关联完成后，此界面会自动切换。请勿输入不是自己获取的代码。';
+
+  @override
+  String get pointsOpenAndLink => '打开积分页面进行关联';
+
+  @override
+  String pointsCodeSemantics(String digits) {
+    return '代码 $digits';
+  }
+
+  @override
+  String get guideStep1Title => '在积分页面注册账号';
+
+  @override
+  String get guideStep1Body => '点“打开积分页面”即可打开积分页面。\n在那里注册账号。';
+
+  @override
+  String get guideStep2Title => '在游戏中攒积分';
+
+  @override
+  String get guideStep2Body => '在本应用开发者制作的游戏中关联同一账号游玩，即可攒积分。\n游戏列表在积分页面上。';
+
+  @override
+  String get guideStep3Title => '将积分兑换成令牌';
+
+  @override
+  String get guideStep3Body => '攒下的积分可以在积分页面兑换成令牌。';
+
+  @override
+  String get guideStep4Title => '在应用中获取代码';
+
+  @override
+  String get guideStep4Body => '在本应用的“积分・游戏”界面点“获取代码”，会显示6位代码。\n代码有效期为10分钟。';
+
+  @override
+  String get guideStep5Title => '在积分页面输入代码';
+
+  @override
+  String get guideStep5Body => '登录积分页面并输入代码后，本应用就会与账号关联。';
+
+  @override
+  String get guideStep6Title => '令牌即可使用';
+
+  @override
+  String get guideStep6Body => '关联后，此界面会显示令牌余额。';
+
+  @override
+  String get guideIntro => '玩游戏就能攒积分。\n攒下的积分可以兑换成AI写日记时使用的“令牌”。\n攒积分需要账号。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -556,4 +954,403 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get inquirySend => '送出';
+
+  @override
+  String get settingsTitle => '設定';
+
+  @override
+  String get settingsPointsGame => '點數・遊戲';
+
+  @override
+  String get settingsPointsGameSubtitle => '在遊戲中累積的點數可以兌換成代幣';
+
+  @override
+  String get settingsXSection => 'X貼文';
+
+  @override
+  String get settingsXPostList => 'X貼文列表';
+
+  @override
+  String get settingsXPostListSubtitle => '可以查看、刪除已儲存的貼文，修改內容或日期時間';
+
+  @override
+  String get settingsXImport => '匯入X封存檔';
+
+  @override
+  String get settingsXImportSubtitle => '從X下載的封存檔中匯入過去的貼文';
+
+  @override
+  String get settingsXImported => '已匯入的X貼文';
+
+  @override
+  String get settingsXImportedSubtitle => '可以查看、刪除匯入的過去貼文，修改內容或日期時間';
+
+  @override
+  String get settingsXRecall => '過去貼文(推文)的通知';
+
+  @override
+  String get settingsXRecallSubtitle => '每天通知您匯入的過去貼文(推文)';
+
+  @override
+  String get settingsLocationPermission => '允許使用位置資訊';
+
+  @override
+  String get settingsLocationPermissionSubtitle => '記錄行動紀錄時需要';
+
+  @override
+  String get settingsRecord => '記錄行動紀錄';
+
+  @override
+  String get settingsRecordSubtitle => '僅在開啟期間記錄位置資訊和行動';
+
+  @override
+  String get settingsActivity => '記錄交通方式(體能活動)';
+
+  @override
+  String get settingsActivitySubtitle => '記錄步行、騎腳踏車、搭乘交通工具等交通方式';
+
+  @override
+  String get settingsWidget => '在主畫面上顯示行動紀錄開關按鈕';
+
+  @override
+  String get settingsWidgetShown => '已顯示在主畫面上';
+
+  @override
+  String get settingsWidgetSubtitle => '可以直接在主畫面上開關行動紀錄';
+
+  @override
+  String get settingsHide => '隱藏';
+
+  @override
+  String get settingsShow => '顯示';
+
+  @override
+  String get settingsSupport => '支援';
+
+  @override
+  String get settingsNewReply => '有新的回覆';
+
+  @override
+  String get settingsInquirySubtitle => '歡迎回報問題或提出建議';
+
+  @override
+  String get settingsPrivacySubtitle => '關於收集的資訊及其用途';
+
+  @override
+  String get settingsTutorialAgain => '再次查看使用說明';
+
+  @override
+  String get settingsTutorialAgainSubtitle => '再次顯示各畫面的說明';
+
+  @override
+  String settingsVersion(String version) {
+    return '版本 $version';
+  }
+
+  @override
+  String get settingsTutorialConfirmTitle => '要再次查看\n使用說明嗎？';
+
+  @override
+  String get settingsTutorialConfirmMessage =>
+      '回到首頁後會開始說明。\n其他畫面的說明，在開啟各畫面時也會再次顯示。';
+
+  @override
+  String get settingsTutorialConfirmButton => '查看';
+
+  @override
+  String get settingsRecordFailed => '無法開始記錄。請允許使用位置資訊';
+
+  @override
+  String get settingsAllowInDeviceSettings => '請在裝置設定中允許';
+
+  @override
+  String get settingsChangeInDeviceSettings => '在裝置設定中切換';
+
+  @override
+  String get settingsLocationAllowHelp =>
+      '由於未允許使用位置資訊，無法開始記錄。請在裝置設定中開啟「權限」→「位置資訊」，選擇「僅在使用該應用程式時允許」。\n\n選擇「僅在使用該應用程式時允許」後，即使關閉應用程式也會繼續記錄。';
+
+  @override
+  String get settingsLocationRevokeHelp =>
+      '請在裝置設定中關閉位置資訊權限：將「權限」→「位置資訊」設為不允許。關閉後將無法記錄行動紀錄。';
+
+  @override
+  String get commonClose => '關閉';
+
+  @override
+  String get settingsOpenSettings => '開啟設定';
+
+  @override
+  String get settingsActivityAllowHelp => '請在裝置設定中開啟體能活動權限：將「權限」→「體能活動」設為允許。';
+
+  @override
+  String get settingsActivityRevokeHelp =>
+      '請在裝置設定中關閉體能活動權限：將「權限」→「體能活動」設為不允許。關閉後仍可使用行動紀錄，交通方式會根據移動速度推測。';
+
+  @override
+  String get settingsWidgetAddTitle => '請從主畫面新增';
+
+  @override
+  String get settingsWidgetAddHelp => '長按主畫面的空白處，從小工具列表中新增本應用程式的「行動紀錄」按鈕。';
+
+  @override
+  String get settingsWidgetRemoveTitle => '請從主畫面刪除';
+
+  @override
+  String get settingsWidgetRemoveHelp => '長按主畫面上的行動紀錄開關按鈕，然後選擇「移除」。';
+
+  @override
+  String get planAiUsage => 'AI用量';
+
+  @override
+  String get usageQuotaUsedUp => '本月額度已用完。下個月初會恢復。';
+
+  @override
+  String get usageQuotaPointsHint => '在遊戲中累積點數，並在點數頁面兌換成代幣，就能繼續使用。';
+
+  @override
+  String get usageSeePoints => '查看點數・代幣';
+
+  @override
+  String get usageNotLoaded => '未能取得本月用量';
+
+  @override
+  String get usageThisMonth => '本月AI用量';
+
+  @override
+  String usageTokens(String used, String limit) {
+    return '$used / $limit 代幣';
+  }
+
+  @override
+  String usageResetsOn(String date) {
+    return '$date重設';
+  }
+
+  @override
+  String usageExchangedTokens(String count) {
+    return '用點數兌換的代幣 剩餘 $count';
+  }
+
+  @override
+  String get usageExchangedTokensNote => '(在每月免費額度用完後使用)';
+
+  @override
+  String get aiGeminiFeature => '速度快、代幣消耗少的模型。在使用者較多等情況下暫時無法使用時，會稍等片刻後自動重試';
+
+  @override
+  String get aiGeminiWriting =>
+      '傾向於忠實於日記中的事件，不太會添加日記裡沒有的內容。期間較長時，後半部分的寫法可能接近日記原文';
+
+  @override
+  String get aiGeminiData => '送出的日記內容不會用於訓練Google的模型(為確認濫用情況，可能會保存一定期間)';
+
+  @override
+  String get aiGptFeature => 'OpenAI的小型模型。不容易弄錯日期和事件，預計比Gemini消耗更多代幣';
+
+  @override
+  String get aiGptWriting => '文筆流暢，容易寫成前後連貫的文章。可能會加入日記裡沒有的話，儲存前請確認';
+
+  @override
+  String get aiGptData => '送出的日記內容不會用於訓練OpenAI的模型(為確認濫用情況，最長可能保存30天)';
+
+  @override
+  String aiModelWritesWith(String model) {
+    return '使用$model書寫';
+  }
+
+  @override
+  String get aiDifferenceTitle => 'Gemini與GPT的差異';
+
+  @override
+  String get aiSeePrivacyPolicy => '詳情請查看隱私權政策';
+
+  @override
+  String get aiFeature => '特色';
+
+  @override
+  String get aiWritingStyle => '寫出的文章';
+
+  @override
+  String get aiDataHandling => '送出的日記如何處理';
+
+  @override
+  String get aiChooseAi => '使用的AI';
+
+  @override
+  String get aiSeeDifference => '查看差異';
+
+  @override
+  String get aiBlockedGeneric => '可能包含無法傳送給AI的內容(例如詢問違法行為或暴力手段的內容)。請檢查所選內容。';
+
+  @override
+  String aiBlockedIn(String sources) {
+    return '$sources中可能包含無法傳送給AI的內容(例如詢問違法行為或暴力手段的內容)。請檢查內容。';
+  }
+
+  @override
+  String get aiBlockedJoin => '和';
+
+  @override
+  String get aiBlockedNote => '「補充說明」';
+
+  @override
+  String get aiBlockedCustom => '「寫法指定」';
+
+  @override
+  String get aiBlockedMemos => '「隨手記」';
+
+  @override
+  String get aiBlockedPosts => '所選的「X貼文」';
+
+  @override
+  String get aiBlockedTimeline => '所選的「行動紀錄」';
+
+  @override
+  String get aiBlockedDiaries => '所選「日記」的內容';
+
+  @override
+  String get aiBlockedMessage => '送出的「訊息」';
+
+  @override
+  String get pointsTitle => '點數・遊戲';
+
+  @override
+  String get pointsTutorialBody =>
+      '玩遊戲累積的點數，可以兌換成AI寫日記時使用的「代幣」。\n\n在此畫面可以與帳號連結。';
+
+  @override
+  String get pointsTutorialHelp => '點數和代幣的詳細用法，隨時可以從畫面右上角的「?」查看。';
+
+  @override
+  String get pointsHowTo => '點數和代幣的用法';
+
+  @override
+  String get pointsPlayGames => '玩遊戲累積點數';
+
+  @override
+  String get pointsNeedAccount => '累積點數需要帳號。';
+
+  @override
+  String get pointsExchangeInfo => '累積的點數可以兌換成AI寫日記時使用的「代幣」。';
+
+  @override
+  String get pointsEarnByPlaying => '玩遊戲就能累積點數。';
+
+  @override
+  String get pointsOpenFailed => '無法開啟頁面';
+
+  @override
+  String get pointsLinked => '已連結帳號';
+
+  @override
+  String get pointsBalanceNotLoaded => '未能取得代幣餘額';
+
+  @override
+  String pointsBalance(String count) {
+    return '代幣餘額：$count';
+  }
+
+  @override
+  String get pointsExchange => '兌換點數';
+
+  @override
+  String get pointsUnlinkDevice => '解除此裝置的連結';
+
+  @override
+  String get pointsUnlinkTitle => '要解除連結嗎？';
+
+  @override
+  String get pointsUnlinkMessage =>
+      '此裝置將無法再使用帳號中的代幣。代幣餘額會保留在帳號中。此裝置也會從點數頁面的裝置列表中消失。';
+
+  @override
+  String get pointsCancelAction => '取消';
+
+  @override
+  String get pointsUnlinkConfirm => '解除';
+
+  @override
+  String get pointsLinkAccount => '連結帳號';
+
+  @override
+  String get pointsCodeExpired => '代碼已過期。請重新取得。';
+
+  @override
+  String get pointsCodeFailed => '無法取得代碼。請檢查網路後再試。';
+
+  @override
+  String get pointsStep1 => '用下方按鈕取得6位數代碼';
+
+  @override
+  String get pointsStep2 => '登入點數頁面(沒有帳號則先註冊)，輸入代碼';
+
+  @override
+  String get pointsStep3 => '在確認畫面確認是此裝置後進行連結';
+
+  @override
+  String get pointsGetCode => '取得代碼';
+
+  @override
+  String get pointsOpenPage => '開啟點數頁面';
+
+  @override
+  String get pointsEnterCode => '請登入點數頁面並輸入此代碼。';
+
+  @override
+  String get pointsCopyCode => '複製代碼';
+
+  @override
+  String get pointsCodeValid => '有效期限為10分鐘。';
+
+  @override
+  String get pointsCodeNote => '連結完成後，此畫面會自動切換。請勿輸入不是自己取得的代碼。';
+
+  @override
+  String get pointsOpenAndLink => '開啟點數頁面進行連結';
+
+  @override
+  String pointsCodeSemantics(String digits) {
+    return '代碼 $digits';
+  }
+
+  @override
+  String get guideStep1Title => '在點數頁面註冊帳號';
+
+  @override
+  String get guideStep1Body => '點「開啟點數頁面」即可開啟點數頁面。\n在那裡註冊帳號。';
+
+  @override
+  String get guideStep2Title => '在遊戲中累積點數';
+
+  @override
+  String get guideStep2Body => '在本應用程式開發者製作的遊戲中連結同一帳號遊玩，即可累積點數。\n遊戲列表在點數頁面上。';
+
+  @override
+  String get guideStep3Title => '將點數兌換成代幣';
+
+  @override
+  String get guideStep3Body => '累積的點數可以在點數頁面兌換成代幣。';
+
+  @override
+  String get guideStep4Title => '在應用程式中取得代碼';
+
+  @override
+  String get guideStep4Body =>
+      '在本應用程式的「點數・遊戲」畫面點「取得代碼」，會顯示6位數代碼。\n代碼有效期限為10分鐘。';
+
+  @override
+  String get guideStep5Title => '在點數頁面輸入代碼';
+
+  @override
+  String get guideStep5Body => '登入點數頁面並輸入代碼後，本應用程式就會與帳號連結。';
+
+  @override
+  String get guideStep6Title => '代幣即可使用';
+
+  @override
+  String get guideStep6Body => '連結後，此畫面會顯示代幣餘額。';
+
+  @override
+  String get guideIntro => '玩遊戲就能累積點數。\n累積的點數可以兌換成AI寫日記時使用的「代幣」。\n累積點數需要帳號。';
 }

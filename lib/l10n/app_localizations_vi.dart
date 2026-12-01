@@ -289,4 +289,443 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get inquirySend => 'Gửi';
+
+  @override
+  String get settingsTitle => 'Cài đặt';
+
+  @override
+  String get settingsPointsGame => 'Điểm & trò chơi';
+
+  @override
+  String get settingsPointsGameSubtitle =>
+      'Điểm tích lũy trong trò chơi có thể đổi thành token';
+
+  @override
+  String get settingsXSection => 'Bài đăng X';
+
+  @override
+  String get settingsXPostList => 'Danh sách bài đăng X';
+
+  @override
+  String get settingsXPostListSubtitle =>
+      'Xem, xóa, sửa nội dung hoặc đổi ngày giờ của các bài đăng đã lưu';
+
+  @override
+  String get settingsXImport => 'Nhập kho lưu trữ X';
+
+  @override
+  String get settingsXImportSubtitle =>
+      'Nhập các bài đăng cũ từ kho lưu trữ đã tải về từ X';
+
+  @override
+  String get settingsXImported => 'Bài đăng X đã nhập';
+
+  @override
+  String get settingsXImportedSubtitle =>
+      'Xem, xóa, sửa nội dung hoặc đổi ngày giờ của các bài đăng cũ đã nhập';
+
+  @override
+  String get settingsXRecall => 'Thông báo bài đăng (tweet) cũ';
+
+  @override
+  String get settingsXRecallSubtitle =>
+      'Mỗi ngày thông báo cho bạn các bài đăng (tweet) cũ đã nhập';
+
+  @override
+  String get settingsLocationPermission => 'Cho phép truy cập vị trí';
+
+  @override
+  String get settingsLocationPermissionSubtitle =>
+      'Cần để ghi lịch sử hoạt động';
+
+  @override
+  String get settingsRecord => 'Ghi lịch sử hoạt động';
+
+  @override
+  String get settingsRecordSubtitle => 'Chỉ ghi vị trí và hoạt động khi bật';
+
+  @override
+  String get settingsActivity =>
+      'Ghi phương tiện di chuyển (hoạt động thể chất)';
+
+  @override
+  String get settingsActivitySubtitle =>
+      'Ghi bạn đi bộ, đạp xe, đi xe hay phương tiện khác';
+
+  @override
+  String get settingsWidget =>
+      'Hiện nút bật/tắt lịch sử hoạt động trên màn hình chính';
+
+  @override
+  String get settingsWidgetShown => 'Đang hiện trên màn hình chính';
+
+  @override
+  String get settingsWidgetSubtitle =>
+      'Bật/tắt ghi hoạt động ngay từ màn hình chính';
+
+  @override
+  String get settingsHide => 'Ẩn';
+
+  @override
+  String get settingsShow => 'Hiện';
+
+  @override
+  String get settingsSupport => 'Hỗ trợ';
+
+  @override
+  String get settingsNewReply => 'Có phản hồi mới';
+
+  @override
+  String get settingsInquirySubtitle => 'Gửi báo lỗi và đề xuất cho chúng tôi';
+
+  @override
+  String get settingsPrivacySubtitle =>
+      'Thông tin chúng tôi thu thập và cách sử dụng';
+
+  @override
+  String get settingsTutorialAgain => 'Xem lại hướng dẫn';
+
+  @override
+  String get settingsTutorialAgainSubtitle =>
+      'Hiện lại phần giải thích của từng màn hình';
+
+  @override
+  String settingsVersion(String version) {
+    return 'Phiên bản $version';
+  }
+
+  @override
+  String get settingsTutorialConfirmTitle => 'Xem lại\nhướng dẫn?';
+
+  @override
+  String get settingsTutorialConfirmMessage =>
+      'Hướng dẫn sẽ bắt đầu khi bạn quay về trang chủ.\nHướng dẫn của các màn hình khác cũng sẽ hiện lại khi bạn mở chúng.';
+
+  @override
+  String get settingsTutorialConfirmButton => 'Xem';
+
+  @override
+  String get settingsRecordFailed =>
+      'Không thể bắt đầu ghi. Vui lòng cho phép truy cập vị trí.';
+
+  @override
+  String get settingsAllowInDeviceSettings =>
+      'Hãy cho phép trong cài đặt thiết bị';
+
+  @override
+  String get settingsChangeInDeviceSettings =>
+      'Thay đổi trong cài đặt thiết bị';
+
+  @override
+  String get settingsLocationAllowHelp =>
+      'Không thể bắt đầu ghi vì chưa cho phép truy cập vị trí. Trong cài đặt thiết bị, mở \"Quyền\" → \"Vị trí\" và chọn \"Chỉ cho phép khi đang dùng ứng dụng\".\n\nKhi chọn tùy chọn này, việc ghi vẫn tiếp tục kể cả khi bạn đóng ứng dụng.';
+
+  @override
+  String get settingsLocationRevokeHelp =>
+      'Hãy tắt quyền vị trí trong cài đặt thiết bị: đặt \"Quyền\" → \"Vị trí\" thành Không cho phép. Khi tắt, lịch sử hoạt động sẽ không được ghi.';
+
+  @override
+  String get commonClose => 'Đóng';
+
+  @override
+  String get settingsOpenSettings => 'Mở cài đặt';
+
+  @override
+  String get settingsActivityAllowHelp =>
+      'Hãy bật quyền hoạt động thể chất trong cài đặt thiết bị: đặt \"Quyền\" → \"Hoạt động thể chất\" thành Cho phép.';
+
+  @override
+  String get settingsActivityRevokeHelp =>
+      'Hãy tắt quyền hoạt động thể chất trong cài đặt thiết bị: đặt \"Quyền\" → \"Hoạt động thể chất\" thành Không cho phép. Khi tắt, bạn vẫn dùng được lịch sử hoạt động; phương tiện di chuyển sẽ được ước đoán từ tốc độ.';
+
+  @override
+  String get settingsWidgetAddTitle => 'Hãy thêm từ màn hình chính';
+
+  @override
+  String get settingsWidgetAddHelp =>
+      'Nhấn giữ vào chỗ trống trên màn hình chính, rồi thêm nút \"Lịch sử hoạt động\" của ứng dụng này từ danh sách tiện ích.';
+
+  @override
+  String get settingsWidgetRemoveTitle => 'Hãy xóa khỏi màn hình chính';
+
+  @override
+  String get settingsWidgetRemoveHelp =>
+      'Nhấn giữ nút bật/tắt lịch sử hoạt động trên màn hình chính rồi chọn \"Xóa\".';
+
+  @override
+  String get planAiUsage => 'Mức dùng AI';
+
+  @override
+  String get usageQuotaUsedUp =>
+      'Bạn đã dùng hết hạn mức tháng này. Hạn mức sẽ được đặt lại vào đầu tháng sau.';
+
+  @override
+  String get usageQuotaPointsHint =>
+      'Tích điểm trong trò chơi rồi đổi thành token ở trang điểm để tiếp tục sử dụng.';
+
+  @override
+  String get usageSeePoints => 'Xem điểm & token';
+
+  @override
+  String get usageNotLoaded => 'Chưa lấy được mức dùng tháng này';
+
+  @override
+  String get usageThisMonth => 'Mức dùng AI tháng này';
+
+  @override
+  String usageTokens(String used, String limit) {
+    return '$used / $limit token';
+  }
+
+  @override
+  String usageResetsOn(String date) {
+    return 'Đặt lại vào $date';
+  }
+
+  @override
+  String usageExchangedTokens(String count) {
+    return 'Token đổi từ điểm: còn $count';
+  }
+
+  @override
+  String get usageExchangedTokensNote =>
+      '(Được dùng sau khi hết hạn mức miễn phí hằng tháng)';
+
+  @override
+  String get aiGeminiFeature =>
+      'Mô hình nhanh, tốn ít token. Nếu tạm thời không dùng được (ví dụ khi có nhiều người dùng), ứng dụng sẽ đợi một chút rồi tự động thử lại.';
+
+  @override
+  String get aiGeminiWriting =>
+      'Có xu hướng bám sát các sự việc trong nhật ký và ít thêm điều không có. Với khoảng thời gian dài, phần sau có thể gần với cách viết trong nhật ký gốc.';
+
+  @override
+  String get aiGeminiData =>
+      'Nội dung nhật ký bạn gửi không được dùng để huấn luyện mô hình của Google (có thể được lưu trong một thời gian để kiểm tra lạm dụng).';
+
+  @override
+  String get aiGptFeature =>
+      'Mô hình nhỏ của OpenAI. Ít nhầm lẫn ngày tháng hay sự việc, và dự kiến tốn nhiều token hơn Gemini.';
+
+  @override
+  String get aiGptWriting =>
+      'Có xu hướng viết trôi chảy, mạch lạc. Có thể thêm một câu không có trong nhật ký, nên hãy kiểm tra trước khi lưu.';
+
+  @override
+  String get aiGptData =>
+      'Nội dung nhật ký bạn gửi không được dùng để huấn luyện mô hình của OpenAI (có thể được lưu tối đa 30 ngày để kiểm tra lạm dụng).';
+
+  @override
+  String aiModelWritesWith(String model) {
+    return 'Viết bằng $model';
+  }
+
+  @override
+  String get aiDifferenceTitle => 'Khác biệt giữa Gemini và GPT';
+
+  @override
+  String get aiSeePrivacyPolicy =>
+      'Xem Chính sách quyền riêng tư để biết chi tiết';
+
+  @override
+  String get aiFeature => 'Đặc điểm';
+
+  @override
+  String get aiWritingStyle => 'Văn bản viết ra';
+
+  @override
+  String get aiDataHandling => 'Cách xử lý nhật ký đã gửi';
+
+  @override
+  String get aiChooseAi => 'AI sử dụng';
+
+  @override
+  String get aiSeeDifference => 'Xem khác biệt';
+
+  @override
+  String get aiBlockedGeneric =>
+      'Nội dung bạn chọn có thể chứa điều không gửi được cho AI (như hỏi cách thực hiện hành vi phạm pháp hay bạo lực). Hãy xem lại nội dung đã chọn.';
+
+  @override
+  String aiBlockedIn(String sources) {
+    return '$sources có thể chứa nội dung không gửi được cho AI (như hỏi cách thực hiện hành vi phạm pháp hay bạo lực). Hãy xem lại nội dung.';
+  }
+
+  @override
+  String get aiBlockedJoin => ' và ';
+
+  @override
+  String get aiBlockedNote => '\"Điều muốn nói thêm\"';
+
+  @override
+  String get aiBlockedCustom => '\"Chỉ định cách viết\"';
+
+  @override
+  String get aiBlockedMemos => '\"Ghi chú\"';
+
+  @override
+  String get aiBlockedPosts => '\"Bài đăng X\" đã chọn';
+
+  @override
+  String get aiBlockedTimeline => '\"Lịch sử hoạt động\" đã chọn';
+
+  @override
+  String get aiBlockedDiaries => 'Nội dung \"nhật ký\" đã chọn';
+
+  @override
+  String get aiBlockedMessage => '\"Tin nhắn\" đã gửi';
+
+  @override
+  String get pointsTitle => 'Điểm & trò chơi';
+
+  @override
+  String get pointsTutorialBody =>
+      'Điểm bạn tích lũy khi chơi trò chơi có thể đổi thành \"token\" mà AI dùng để viết nhật ký.\n\nỞ màn hình này, bạn có thể liên kết với tài khoản.';
+
+  @override
+  String get pointsTutorialHelp =>
+      'Bạn có thể xem chi tiết về điểm và token bất cứ lúc nào từ \"?\" ở góc trên bên phải.';
+
+  @override
+  String get pointsHowTo => 'Cách dùng điểm và token';
+
+  @override
+  String get pointsPlayGames => 'Chơi trò chơi để tích điểm';
+
+  @override
+  String get pointsNeedAccount => 'Bạn cần có tài khoản để tích điểm.';
+
+  @override
+  String get pointsExchangeInfo =>
+      'Điểm tích lũy có thể đổi thành \"token\" mà AI dùng để viết nhật ký.';
+
+  @override
+  String get pointsEarnByPlaying => 'Bạn tích điểm bằng cách chơi trò chơi.';
+
+  @override
+  String get pointsOpenFailed => 'Không thể mở trang';
+
+  @override
+  String get pointsLinked => 'Đã liên kết với tài khoản';
+
+  @override
+  String get pointsBalanceNotLoaded => 'Chưa lấy được số dư token';
+
+  @override
+  String pointsBalance(String count) {
+    return 'Số dư token: $count';
+  }
+
+  @override
+  String get pointsExchange => 'Đổi điểm';
+
+  @override
+  String get pointsUnlinkDevice => 'Hủy liên kết thiết bị này';
+
+  @override
+  String get pointsUnlinkTitle => 'Hủy liên kết?';
+
+  @override
+  String get pointsUnlinkMessage =>
+      'Thiết bị này sẽ không dùng được token của tài khoản nữa. Số dư token vẫn còn trong tài khoản. Thiết bị này cũng sẽ biến mất khỏi danh sách thiết bị trên trang điểm.';
+
+  @override
+  String get pointsCancelAction => 'Hủy';
+
+  @override
+  String get pointsUnlinkConfirm => 'Hủy liên kết';
+
+  @override
+  String get pointsLinkAccount => 'Liên kết với tài khoản';
+
+  @override
+  String get pointsCodeExpired => 'Mã đã hết hạn. Vui lòng lấy mã mới.';
+
+  @override
+  String get pointsCodeFailed =>
+      'Không thể lấy mã. Hãy kiểm tra kết nối và thử lại.';
+
+  @override
+  String get pointsStep1 => 'Lấy mã 6 chữ số bằng nút bên dưới';
+
+  @override
+  String get pointsStep2 =>
+      'Đăng nhập trang điểm (tạo tài khoản nếu chưa có) rồi nhập mã';
+
+  @override
+  String get pointsStep3 =>
+      'Ở màn hình xác nhận, kiểm tra đúng là thiết bị này rồi liên kết';
+
+  @override
+  String get pointsGetCode => 'Lấy mã';
+
+  @override
+  String get pointsOpenPage => 'Mở trang điểm';
+
+  @override
+  String get pointsEnterCode => 'Hãy đăng nhập trang điểm và nhập mã này.';
+
+  @override
+  String get pointsCopyCode => 'Sao chép mã';
+
+  @override
+  String get pointsCodeValid => 'Mã có hiệu lực trong 10 phút. ';
+
+  @override
+  String get pointsCodeNote =>
+      'Màn hình này sẽ tự chuyển khi liên kết xong. Đừng nhập mã không phải do chính bạn lấy.';
+
+  @override
+  String get pointsOpenAndLink => 'Mở trang điểm để liên kết';
+
+  @override
+  String pointsCodeSemantics(String digits) {
+    return 'Mã $digits';
+  }
+
+  @override
+  String get guideStep1Title => 'Tạo tài khoản trên trang điểm';
+
+  @override
+  String get guideStep1Body =>
+      'Nhấn \"Mở trang điểm\" để mở trang.\nTạo tài khoản ở đó.';
+
+  @override
+  String get guideStep2Title => 'Tích điểm trong trò chơi';
+
+  @override
+  String get guideStep2Body =>
+      'Chơi các trò chơi do nhà phát triển ứng dụng này làm, liên kết cùng một tài khoản, để tích điểm.\nDanh sách trò chơi có trên trang điểm.';
+
+  @override
+  String get guideStep3Title => 'Đổi điểm thành token';
+
+  @override
+  String get guideStep3Body =>
+      'Bạn có thể đổi điểm thành token trên trang điểm.';
+
+  @override
+  String get guideStep4Title => 'Lấy mã trong ứng dụng';
+
+  @override
+  String get guideStep4Body =>
+      'Ở màn hình \"Điểm & trò chơi\" của ứng dụng, nhấn \"Lấy mã\" để hiện mã 6 chữ số.\nMã có hiệu lực trong 10 phút.';
+
+  @override
+  String get guideStep5Title => 'Nhập mã trên trang điểm';
+
+  @override
+  String get guideStep5Body =>
+      'Đăng nhập trang điểm và nhập mã để liên kết ứng dụng với tài khoản.';
+
+  @override
+  String get guideStep6Title => 'Bạn có thể dùng token';
+
+  @override
+  String get guideStep6Body =>
+      'Sau khi liên kết, số dư token sẽ hiện trên màn hình này.';
+
+  @override
+  String get guideIntro =>
+      'Bạn tích điểm bằng cách chơi trò chơi.\nĐiểm có thể đổi thành \"token\" mà AI dùng để viết nhật ký.\nBạn cần có tài khoản để tích điểm.';
 }

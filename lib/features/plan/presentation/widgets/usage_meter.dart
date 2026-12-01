@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../domain/entities/usage_info.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
+import 'package:auto_diary_ai/common/format/app_date_format.dart';
 
 /// 今月のAIの使用量を示す
 class UsageMeter extends StatelessWidget {
@@ -15,7 +17,7 @@ class UsageMeter extends StatelessWidget {
 
     if (usage == null) {
       return Text(
-        "今月の使用量を取得できていません",
+        context.l10n.usageNotLoaded,
         style: theme.textTheme.bodySmall,
       );
     }
@@ -27,7 +29,7 @@ class UsageMeter extends StatelessWidget {
       children: [
         Row(
           children: [
-            const Expanded(child: Text("今月のAIの使用量")),
+            Expanded(child: Text(context.l10n.usageThisMonth)),
             Text(
               "$percent%",
               style: theme.textTheme.titleSmall?.copyWith(
@@ -46,19 +48,20 @@ class UsageMeter extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           [
-            "${_number(usage.usedTokens)} / ${_number(usage.limitTokens)} トークン",
-            if (usage.resetsAt != null) "${_date(usage.resetsAt!)}にリセット",
+            context.l10n.usageTokens(_number(usage.usedTokens), _number(usage.limitTokens)),
+            if (usage.resetsAt != null)
+              context.l10n.usageResetsOn(AppDateFormat.md(usage.resetsAt!.toLocal(), context.language)),
           ].join("・"),
           style: theme.textTheme.bodySmall,
         ),
         // ポイントで交換したトークンの残り。毎月の枠を使い切ったあとに使われる
         if (usage.tokenBalance > 0) ...[
           Text(
-            "ポイントで交換したトークン 残り ${_number(usage.tokenBalance)}",
+            context.l10n.usageExchangedTokens(_number(usage.tokenBalance)),
             style: theme.textTheme.bodySmall,
           ),
           Text(
-            "(毎月の無料枠を使い切ったあとに、使われます)",
+            context.l10n.usageExchangedTokensNote,
             style: theme.textTheme.bodySmall,
           ),
         ],
@@ -72,10 +75,5 @@ class UsageMeter extends StatelessWidget {
           RegExp(r'\B(?=(\d{3})+(?!\d))'),
           (_) => ',',
         );
-  }
-
-  static String _date(DateTime date) {
-    final local = date.toLocal();
-    return "${local.month}月${local.day}日";
   }
 }

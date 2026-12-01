@@ -7,6 +7,8 @@ import '../../../plan/domain/entities/usage_info.dart';
 import '../../application/providers/ai_model_provider.dart';
 import '../../domain/entities/ai_model.dart';
 import 'ai_model_selector.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
+import 'package:auto_diary_ai/common/format/app_date_format.dart';
 
 /// 使うAIの選択と、今月のAIの使用量を、1枚にまとめたカード
 ///
@@ -77,18 +79,18 @@ class _ModelPart extends StatelessWidget {
       children: [
         Row(
           children: [
-            const Expanded(
+            Expanded(
               child: Text(
-                '使うAI',
+                context.l10n.aiChooseAi,
                 style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
               ),
             ),
             InkWell(
               onTap: () => showAiModelDifference(context),
-              child: const Padding(
+              child: Padding(
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: Text(
-                  '違いを見る',
+                  context.l10n.aiSeeDifference,
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
@@ -122,7 +124,7 @@ class _ModelPart extends StatelessWidget {
         ),
         const SizedBox(height: AppSizes.space8),
         Text(
-          model.description,
+          context.l10n.aiModelWritesWith(model.modelName),
           style: const TextStyle(fontSize: 12, color: AppColors.textSub),
         ),
       ],
@@ -184,8 +186,8 @@ class _UsagePart extends StatelessWidget {
     final error = Theme.of(context).colorScheme.error;
 
     if (usage == null) {
-      return const Text(
-        '今月の使用量を取得できていません',
+      return Text(
+        context.l10n.usageNotLoaded,
         style: TextStyle(fontSize: 12, color: AppColors.textSub),
       );
     }
@@ -198,9 +200,9 @@ class _UsagePart extends StatelessWidget {
       children: [
         Row(
           children: [
-            const Expanded(
+            Expanded(
               child: Text(
-                '今月のAIの使用量',
+                context.l10n.usageThisMonth,
                 style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
               ),
             ),
@@ -225,19 +227,20 @@ class _UsagePart extends StatelessWidget {
         const SizedBox(height: AppSizes.space8),
         Text(
           [
-            '${_number(usage.usedTokens)} / ${_number(usage.limitTokens)} トークン',
-            if (usage.resetsAt != null) '${_date(usage.resetsAt!)}にリセット',
+            context.l10n.usageTokens(_number(usage.usedTokens), _number(usage.limitTokens)),
+            if (usage.resetsAt != null)
+              context.l10n.usageResetsOn(AppDateFormat.md(usage.resetsAt!.toLocal(), context.language)),
           ].join(' ・ '),
           style: const TextStyle(fontSize: 12, color: AppColors.textSub),
         ),
         // ポイントで交換したトークンの残り。毎月の枠を使い切ったあとに使われる
         if (usage.tokenBalance > 0) ...[
           Text(
-            'ポイントで交換したトークン 残り ${_number(usage.tokenBalance)}',
+            context.l10n.usageExchangedTokens(_number(usage.tokenBalance)),
             style: const TextStyle(fontSize: 12, color: AppColors.textSub),
           ),
-          const Text(
-            '(毎月の無料枠を使い切ったあとに、使われます)',
+          Text(
+            context.l10n.usageExchangedTokensNote,
             style: TextStyle(fontSize: 12, color: AppColors.textSub),
           ),
         ],
@@ -252,10 +255,5 @@ class _UsagePart extends StatelessWidget {
       RegExp(r'\B(?=(\d{3})+(?!\d))'),
       (_) => ',',
     );
-  }
-
-  static String _date(DateTime date) {
-    final local = date.toLocal();
-    return '${local.month}月${local.day}日';
   }
 }

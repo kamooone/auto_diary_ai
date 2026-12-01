@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../app/router/app_routes.dart';
 import '../../domain/entities/plan_availability.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// 今月の枠を使い切ったときの案内
 ///
@@ -46,16 +47,15 @@ class UsageLimitGuidance extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text("今月の枠を使い切りました。来月の初めに、枠が戻ります。", style: error),
+        Text(context.l10n.usageQuotaUsedUp, style: error),
         const SizedBox(height: 4),
         Text(
-          "ゲームでポイントを貯めて、Webでトークンに交換すると、"
-          "続けて使えます。",
+          context.l10n.usageQuotaPointsHint,
           style: Theme.of(context).textTheme.bodySmall,
         ),
         TextButton(
           onPressed: () => context.push(AppRoutes.points),
-          child: const Text("ポイント・トークンを見る"),
+          child: Text(context.l10n.usageSeePoints),
         ),
       ],
     );

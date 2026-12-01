@@ -23,6 +23,7 @@ import '../../../privacy/presentation/ui/privacy_policy_page.dart';
 import '../../../tutorial/application/tutorial_providers.dart';
 import 'widgets/settings_row.dart';
 import '../providers/recording_settings_provider.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 class SettingsPage extends ConsumerStatefulWidget {
   const SettingsPage({super.key});
@@ -65,7 +66,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     final hasUnread = ref.watch(hasUnreadReplyProvider).valueOrNull ?? false;
 
     return Scaffold(
-      appBar: AppBar(title: const Text("設定")),
+      appBar: AppBar(title: Text(context.l10n.settingsTitle)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(
           AppSizes.space16,
@@ -103,8 +104,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
               children: [
                 SettingsRow(
                   icon: Icons.savings_outlined,
-                  title: "ポイント・ゲーム",
-                  subtitle: "ゲームで貯めたポイントは、トークンに交換できます",
+                  title: context.l10n.settingsPointsGame,
+                  subtitle: context.l10n.settingsPointsGameSubtitle,
                   onTap: () => context.push(AppRoutes.points),
                 ),
               ],
@@ -113,35 +114,35 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           const SizedBox(height: AppSizes.space24),
 
           // ---------- Xの投稿
-          const SectionTitle("Xの投稿"),
+          SectionTitle(context.l10n.settingsXSection),
           AppCard(
             child: Column(
               children: [
                 SettingsRow(
                   icon: Icons.format_list_bulleted,
-                  title: "Xの投稿一覧",
-                  subtitle: "保存した投稿の確認、削除、内容の修正、日時の変更ができます",
+                  title: context.l10n.settingsXPostList,
+                  subtitle: context.l10n.settingsXPostListSubtitle,
                   onTap: () => context.push(AppRoutes.sharedPosts),
                 ),
                 const RowDivider(),
                 SettingsRow(
                   icon: Icons.upload_file,
-                  title: "Xのアーカイブを取り込む",
-                  subtitle: "Xからダウンロードしたアーカイブから、過去の投稿を取り込みます",
+                  title: context.l10n.settingsXImport,
+                  subtitle: context.l10n.settingsXImportSubtitle,
                   onTap: () => context.push(AppRoutes.xArchiveImport),
                 ),
                 const RowDivider(),
                 SettingsRow(
                   icon: Icons.history,
-                  title: "取り込んだXの投稿一覧",
-                  subtitle: "取り込んだ過去の投稿の確認、削除、内容の修正、日時の変更ができます",
+                  title: context.l10n.settingsXImported,
+                  subtitle: context.l10n.settingsXImportedSubtitle,
                   onTap: () => context.push(AppRoutes.xArchivePosts),
                 ),
                 const RowDivider(),
                 SettingsRow(
                   icon: Icons.notifications_none,
-                  title: "過去のポスト(ツイート)の通知",
-                  subtitle: "取り込んだ過去のポスト(ツイート)を、毎日お知らせします",
+                  title: context.l10n.settingsXRecall,
+                  subtitle: context.l10n.settingsXRecallSubtitle,
                   onTap: () => context.push(AppRoutes.xArchiveRecallSettings),
                 ),
               ],
@@ -151,14 +152,14 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           // ---------- 行動履歴(オン・オフを切り替えられる端末でだけ表示する)
           if (recording != null && recording.isSupported) ...[
             const SizedBox(height: AppSizes.space24),
-            const SectionTitle("行動履歴"),
+            SectionTitle(context.l10n.homeActivityHistory),
             AppCard(
               child: Column(
                 children: [
                   SettingsRow(
                     icon: Icons.location_on_outlined,
-                    title: "位置情報を許可する",
-                    subtitle: "行動履歴の記録に必要です",
+                    title: context.l10n.settingsLocationPermission,
+                    subtitle: context.l10n.settingsLocationPermissionSubtitle,
                     trailing: Switch(
                       value: recording.isLocationGranted,
                       onChanged: _setLocation,
@@ -168,8 +169,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   const RowDivider(),
                   SettingsRow(
                     icon: Icons.timeline,
-                    title: "行動履歴を記録する",
-                    subtitle: "オンの間だけ、位置情報と行動を記録します",
+                    title: context.l10n.settingsRecord,
+                    subtitle: context.l10n.settingsRecordSubtitle,
                     trailing: Switch(
                       value: recording.isEnabled,
                       onChanged: _setEnabled,
@@ -179,8 +180,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   const RowDivider(),
                   SettingsRow(
                     icon: Icons.directions_walk,
-                    title: "移動手段を記録する(身体活動)",
-                    subtitle: "歩く・自転車・乗り物などの、移動の手段を記録します",
+                    title: context.l10n.settingsActivity,
+                    subtitle: context.l10n.settingsActivitySubtitle,
                     trailing: Switch(
                       value: recording.isActivityGranted,
                       onChanged: _setActivity,
@@ -190,12 +191,12 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   const RowDivider(),
                   SettingsRow(
                     icon: Icons.widgets_outlined,
-                    title: "ホーム画面に、行動履歴の切り替えボタンを表示",
+                    title: context.l10n.settingsWidget,
                     subtitle: recording.isWidgetPinned
-                        ? "ホーム画面に表示しています"
-                        : "行動履歴の記録のオン・オフを、ホーム画面からすぐに切り替えられます",
+                        ? context.l10n.settingsWidgetShown
+                        : context.l10n.settingsWidgetSubtitle,
                     extra: SettingsPillButton(
-                      label: recording.isWidgetPinned ? "非表示にする" : "表示する",
+                      label: recording.isWidgetPinned ? context.l10n.settingsHide : context.l10n.settingsShow,
                       onPressed: () => recording.isWidgetPinned
                           ? _showHowToRemoveWidget()
                           : _addWidget(recording),
@@ -223,14 +224,14 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           const SizedBox(height: AppSizes.space24),
 
           // ---------- サポート
-          const SectionTitle("サポート"),
+          SectionTitle(context.l10n.settingsSupport),
           AppCard(
             child: Column(
               children: [
                 SettingsRow(
                   icon: Icons.mail_outline,
-                  title: "お問い合わせ",
-                  subtitle: hasUnread ? "新しい返信があります" : "不具合のご報告や、ご要望をお送りください",
+                  title: context.l10n.inquiryTitle,
+                  subtitle: hasUnread ? context.l10n.settingsNewReply : context.l10n.settingsInquirySubtitle,
                   trailing: hasUnread ? const Badge(smallSize: 18) : null,
                   onTap: () async {
                     await context.push(AppRoutes.inquiry);
@@ -240,8 +241,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 const RowDivider(),
                 SettingsRow(
                   icon: Icons.privacy_tip_outlined,
-                  title: "プライバシーポリシー",
-                  subtitle: "取得する情報と、使いみちについて",
+                  title: context.l10n.privacyPolicyTitle,
+                  subtitle: context.l10n.settingsPrivacySubtitle,
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(
                       builder: (_) => const PrivacyPolicyPage(),
@@ -251,8 +252,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 const RowDivider(),
                 SettingsRow(
                   icon: Icons.lightbulb_outline,
-                  title: "使い方の説明をもう一度見る",
-                  subtitle: "各画面の説明を、もう一度表示します",
+                  title: context.l10n.settingsTutorialAgain,
+                  subtitle: context.l10n.settingsTutorialAgainSubtitle,
                   onTap: _resetTutorials,
                 ),
               ],
@@ -264,7 +265,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             padding: const EdgeInsets.symmetric(vertical: AppSizes.space24),
             child: Center(
               child: Text(
-                "バージョン ${ref.watch(appVersionProvider).valueOrNull ?? ""}",
+                context.l10n.settingsVersion(ref.watch(appVersionProvider).valueOrNull ?? ""),
                 style: const TextStyle(fontSize: 12, color: AppColors.textSub),
               ),
             ),
@@ -278,9 +279,9 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     final confirmed = await showConfirmDialog(
       context,
       icon: Icons.lightbulb_outline,
-      title: "使い方の説明を\nもう一度見ますか？",
-      message: "ホームに戻ると、説明が始まります。\nほかの画面の説明も、それぞれの画面を開くと、もう一度表示されます。",
-      confirmLabel: "見る",
+      title: context.l10n.settingsTutorialConfirmTitle,
+      message: context.l10n.settingsTutorialConfirmMessage,
+      confirmLabel: context.l10n.settingsTutorialConfirmButton,
     );
     if (confirmed != true || !mounted) return;
 
@@ -293,6 +294,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
 
   Future<void> _setEnabled(bool enabled) async {
     final messenger = ScaffoldMessenger.of(context);
+    final failedText = context.l10n.settingsRecordFailed;
 
     final succeeded = await ref
         .read(recordingSettingsProvider.notifier)
@@ -318,7 +320,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       }
 
       messenger.showSnackBar(
-        const SnackBar(content: Text("記録を開始できませんでした。位置情報を許可してください")),
+        SnackBar(content: Text(failedText)),
       );
     }
   }
@@ -358,24 +360,20 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       context: context,
       builder: (context) => AlertDialog(
         scrollable: true,
-        title: Text(enabled ? "端末の設定で許可してください" : "端末の設定で切り替えます"),
+        title: Text(enabled ? context.l10n.settingsAllowInDeviceSettings : context.l10n.settingsChangeInDeviceSettings),
         content: Text(
           enabled
-              ? "位置情報が許可されていないため、記録を始められません。"
-                    "端末の設定から、「権限」→「位置情報」を開き、「アプリの使用時のみ」を選んでください。\n\n"
-                    "「アプリの使用時のみ」を選ぶと、アプリを閉じていても、記録を続けます。"
-              : "位置情報の許可は、端末の設定から、オフにしてください。"
-                    "「権限」→「位置情報」を、許可しないにします。"
-                    "オフにすると、行動履歴は記録できなくなります。",
+              ? context.l10n.settingsLocationAllowHelp
+              : context.l10n.settingsLocationRevokeHelp,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text("閉じる"),
+            child: Text(context.l10n.commonClose),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text("設定を開く"),
+            child: Text(context.l10n.settingsOpenSettings),
           ),
         ],
       ),
@@ -401,20 +399,20 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       context: context,
       builder: (context) => AlertDialog(
         scrollable: true,
-        title: const Text("端末の設定で切り替えます"),
+        title: Text(context.l10n.settingsChangeInDeviceSettings),
         content: Text(
           enabled
-              ? "身体活動の許可は、端末の設定から、オンにしてください。「権限」→「身体活動」を、許可にします。"
-              : "身体活動の許可は、端末の設定から、オフにしてください。「権限」→「身体活動」を、許可しないにします。オフにしても、行動履歴は使えます。移動の手段は、移動の速さからの目安になります。",
+              ? context.l10n.settingsActivityAllowHelp
+              : context.l10n.settingsActivityRevokeHelp,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text("閉じる"),
+            child: Text(context.l10n.commonClose),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text("設定を開く"),
+            child: Text(context.l10n.settingsOpenSettings),
           ),
         ],
       ),
@@ -435,10 +433,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       context: context,
       builder: (context) => AlertDialog(
         scrollable: true,
-        title: const Text("ホーム画面から追加してください"),
-        content: const Text(
-          "ホーム画面の何もないところを長押しして、ウィジェットの一覧から、このアプリの「行動履歴」のボタンを追加してください。",
-        ),
+        title: Text(context.l10n.settingsWidgetAddTitle),
+        content: Text(context.l10n.settingsWidgetAddHelp),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
@@ -455,8 +451,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       context: context,
       builder: (context) => AlertDialog(
         scrollable: true,
-        title: const Text("ホーム画面から削除してください"),
-        content: const Text("ホーム画面の行動履歴のオン・オフのボタンを長押しして、「削除」を選んでください。"),
+        title: Text(context.l10n.settingsWidgetRemoveTitle),
+        content: Text(context.l10n.settingsWidgetRemoveHelp),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),

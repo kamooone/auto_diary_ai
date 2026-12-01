@@ -13,6 +13,7 @@ import '../../../plan/application/providers/plan_provider.dart';
 import '../../application/providers/device_link_provider.dart';
 import '../../application/providers/pairing_provider.dart';
 import 'points_guide_page.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// Webのアカウント(ポイント・トークン)との紐づけ
 ///
@@ -45,12 +46,10 @@ class _PointsPageState extends ConsumerState<PointsPage> {
         context,
         store: ref.read(tutorialSeenStoreProvider),
         tutorialId: _tutorialId,
-        screenTitle: 'ポイント・ゲーム',
-        screenBody:
-            'ゲームで遊んで貯めたポイントは、AIが日記を書くときに使う「トークン」に交換できます。\n\n'
-            'この画面で、アカウントとの紐づけができます。',
+        screenTitle: context.l10n.pointsTitle,
+        screenBody: context.l10n.pointsTutorialBody,
         helpKey: _helpKey,
-        helpBody: 'ポイントとトークンの、くわしい使い方は、画面の右上の「?」から、いつでも確認できます。',
+        helpBody: context.l10n.pointsTutorialHelp,
       );
     });
   }
@@ -61,11 +60,11 @@ class _PointsPageState extends ConsumerState<PointsPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("ポイント・ゲーム"),
+        title: Text(context.l10n.pointsTitle),
         actions: [
           IconButton(
             key: _helpKey,
-            tooltip: "ポイントとトークンの使い方",
+            tooltip: context.l10n.pointsHowTo,
             icon: const Icon(Icons.help_outline),
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(builder: (_) => const PointsGuidePage()),
@@ -90,7 +89,7 @@ class _PointsPageState extends ConsumerState<PointsPage> {
           Consumer(
             builder: (context, ref, _) => SecondaryButton(
               icon: Icons.sports_esports_outlined,
-              label: "ゲームで遊んで、ポイントを貯める",
+              label: context.l10n.pointsPlayGames,
               onPressed: () => _openWeb(context, ref, games: true),
             ),
           ),
@@ -118,9 +117,9 @@ class _Description extends StatelessWidget {
 
     final paragraphs = [
       // 紐づけ済みの人には、アカウントが必要なことは、もう分かっているので出さない
-      if (!isLinked) "ポイントを貯めるには、アカウントが必要です。",
-      "貯めたポイントは、AIが日記を書くときに使う「トークン」に交換できます。",
-      "ポイントは、ゲームで遊ぶと貯まります。",
+      if (!isLinked) context.l10n.pointsNeedAccount,
+      context.l10n.pointsExchangeInfo,
+      context.l10n.pointsEarnByPlaying,
     ];
 
     return Padding(
@@ -145,6 +144,7 @@ Future<void> _openWeb(
   bool games = false,
 }) async {
   final messenger = ScaffoldMessenger.of(context);
+  final failedText = context.l10n.pointsOpenFailed;
 
   final base = ref.read(pointsWebUrlProvider);
   final opened = await launchUrl(
@@ -153,7 +153,7 @@ Future<void> _openWeb(
   ).catchError((_) => false);
 
   if (!opened) {
-    messenger.showSnackBar(const SnackBar(content: Text("ページを開けませんでした")));
+    messenger.showSnackBar(SnackBar(content: Text(failedText)));
   }
 }
 
@@ -170,12 +170,12 @@ class _LinkedCard extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const _CardHeader(title: "アカウントと紐づけ済み"),
+          _CardHeader(title: context.l10n.pointsLinked),
           const SizedBox(height: AppSizes.space16),
           Text(
             usage == null
-                ? "トークン残高を取得できていません"
-                : "トークン残高: ${_number(usage.tokenBalance)}",
+                ? context.l10n.pointsBalanceNotLoaded
+                : context.l10n.pointsBalance(_number(usage.tokenBalance)),
             style: const TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w700,
@@ -185,12 +185,12 @@ class _LinkedCard extends ConsumerWidget {
           const SizedBox(height: AppSizes.space24),
           PrimaryButton(
             icon: Icons.open_in_new,
-            label: "ポイントを交換する",
+            label: context.l10n.pointsExchange,
             onPressed: () => _openWeb(context, ref),
           ),
           const SizedBox(height: AppSizes.space12),
           SecondaryButton(
-            label: "この端末の紐づけを解除",
+            label: context.l10n.pointsUnlinkDevice,
             onPressed: () => _confirmUnlink(context, ref),
           ),
         ],
@@ -203,20 +203,16 @@ class _LinkedCard extends ConsumerWidget {
       context: context,
       builder: (context) => AlertDialog(
         scrollable: true,
-        title: const Text("紐づけを解除しますか？"),
-        content: const Text(
-          "この端末では、アカウントのトークンを使えなくなります。"
-          "トークンの残高は、アカウントに残ります。"
-          "ポイントのページの端末一覧からも、この端末が消えます。",
-        ),
+        title: Text(context.l10n.pointsUnlinkTitle),
+        content: Text(context.l10n.pointsUnlinkMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text("やめる"),
+            child: Text(context.l10n.pointsCancelAction),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text("解除する"),
+            child: Text(context.l10n.pointsUnlinkConfirm),
           ),
         ],
       ),
@@ -242,7 +238,7 @@ class _PairingCard extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const _CardHeader(title: "アカウントと紐づける"),
+          _CardHeader(title: context.l10n.pointsLinkAccount),
           const SizedBox(height: AppSizes.space16),
           ..._content(context, ref, pairing),
         ],
@@ -264,27 +260,27 @@ class _PairingCard extends ConsumerWidget {
       case PairingPhase.failed:
         return [
           if (pairing.phase == PairingPhase.expired)
-            _message(theme, "コードの有効期限が切れました。もう一度発行してください。"),
+            _message(theme, context.l10n.pointsCodeExpired),
           if (pairing.phase == PairingPhase.failed)
-            _message(theme, "コードを発行できませんでした。通信を確認して、もう一度お試しください。"),
+            _message(theme, context.l10n.pointsCodeFailed),
           // 手順(番号の丸を、点線でつなぐ)
-          const _Steps(
+          _Steps(
             steps: [
-              "下のボタンで、6桁のコードを発行します",
-              "ポイントのページにログイン(アカウントがなければ作成)して、コードを入力します",
-              "確認画面で、この端末であることを確かめて、紐づけます",
+              context.l10n.pointsStep1,
+              context.l10n.pointsStep2,
+              context.l10n.pointsStep3,
             ],
           ),
           const SizedBox(height: AppSizes.space24),
           PrimaryButton(
             icon: Icons.vpn_key_outlined,
-            label: "コードを発行する",
+            label: context.l10n.pointsGetCode,
             onPressed: notifier.start,
           ),
           const SizedBox(height: AppSizes.space12),
           SecondaryButton(
             icon: Icons.open_in_new,
-            label: "ポイントのページを開く",
+            label: context.l10n.pointsOpenPage,
             onPressed: () => _openWeb(context, ref),
           ),
         ];
@@ -296,8 +292,8 @@ class _PairingCard extends ConsumerWidget {
         final code = pairing.session!.code;
 
         return [
-          const Text(
-            "ポイントのページにログインして、このコードを入力してください。",
+          Text(
+            context.l10n.pointsEnterCode,
             style: TextStyle(fontSize: 15, height: 1.8, color: AppColors.text),
           ),
           const SizedBox(height: AppSizes.space16),
@@ -309,7 +305,7 @@ class _PairingCard extends ConsumerWidget {
               width: 200,
               child: SecondaryButton(
                 icon: Icons.copy,
-                label: "コードをコピー",
+                label: context.l10n.pointsCopyCode,
                 onPressed: () => Clipboard.setData(ClipboardData(text: code)),
               ),
             ),
@@ -323,7 +319,7 @@ class _PairingCard extends ConsumerWidget {
               borderRadius: BorderRadius.circular(AppSizes.radius12),
               border: Border.all(color: AppColors.line),
             ),
-            child: const Row(
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
@@ -336,16 +332,14 @@ class _PairingCard extends ConsumerWidget {
                     TextSpan(
                       children: [
                         TextSpan(
-                          text: "有効期限は10分です。",
+                          text: context.l10n.pointsCodeValid,
                           style: TextStyle(
                             fontWeight: FontWeight.w700,
                             color: AppColors.text,
                           ),
                         ),
                         TextSpan(
-                          text:
-                              "紐づけが済むと、この画面が自動で切り替わります。"
-                              "自分で発行したコード以外は、入力しないでください。",
+                          text: context.l10n.pointsCodeNote,
                         ),
                       ],
                     ),
@@ -362,12 +356,12 @@ class _PairingCard extends ConsumerWidget {
           const SizedBox(height: AppSizes.space24),
           PrimaryButton(
             icon: Icons.open_in_new,
-            label: "ポイントのページを開いて紐づける",
+            label: context.l10n.pointsOpenAndLink,
             // 同じ端末なら、コードを入力する手間を省く
             onPressed: () => _openWeb(context, ref, code: code),
           ),
           const SizedBox(height: AppSizes.space12),
-          SecondaryButton(label: "キャンセル", onPressed: notifier.cancel),
+          SecondaryButton(label: context.l10n.commonCancel, onPressed: notifier.cancel),
         ];
     }
   }
@@ -515,7 +509,7 @@ class _CodeBoxes extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'コード ${code.split('').join(' ')}',
+      label: context.l10n.pointsCodeSemantics(code.split('').join(' ')),
       excludeSemantics: true,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,

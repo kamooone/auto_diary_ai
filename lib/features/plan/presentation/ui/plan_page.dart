@@ -7,6 +7,7 @@ import '../../domain/entities/plan_type.dart';
 import '../../domain/repositories/purchase_repository.dart';
 import '../widgets/usage_limit_guidance.dart';
 import '../widgets/usage_meter.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// AIの使用量の確認(有料プランを出す場合は、プランの確認と購入も)
 class PlanPage extends ConsumerStatefulWidget {
@@ -34,7 +35,7 @@ class _PlanPageState extends ConsumerState<PlanPage> {
     final products = ref.watch(planProductsProvider).valueOrNull ?? const [];
 
     return Scaffold(
-      appBar: AppBar(title: Text(paidPlanEnabled ? "プラン" : "AIの使用量")),
+      appBar: AppBar(title: Text(paidPlanEnabled ? "プラン" : context.l10n.planAiUsage)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

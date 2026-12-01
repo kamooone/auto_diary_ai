@@ -1,4 +1,6 @@
 import '../../../plan/domain/entities/usage_info.dart';
+import 'dart:ui';
+import 'package:auto_diary_ai/l10n/app_localizations.dart';
 
 /// 画像アップロード(ai-upload-url)の失敗
 class AiUploadException implements Exception {
@@ -66,28 +68,29 @@ class ContentBlockedException implements Exception {
   ContentBlockedException([this.sources = const []]);
 
   /// 入力の名前 → 案内に出す言い方
-  static const _labels = {
-    'note': '「追加で伝えたいこと」',
-    'customInstruction': '「書き方の指定」',
-    'memosText': '「ひとことメモ」',
-    'postsText': '選んだ「Xの投稿」',
-    'timelineText': '選んだ「行動履歴」',
-    'diariesText': '選んだ「日記」の内容',
-    'message': '送った「メッセージ」',
+  static String? _label(String source, AppLocalizations l10n) => switch (source) {
+    'note' => l10n.aiBlockedNote,
+    'customInstruction' => l10n.aiBlockedCustom,
+    'memosText' => l10n.aiBlockedMemos,
+    'postsText' => l10n.aiBlockedPosts,
+    'timelineText' => l10n.aiBlockedTimeline,
+    'diariesText' => l10n.aiBlockedDiaries,
+    'message' => l10n.aiBlockedMessage,
+    _ => null,
   };
 
-  /// 利用者に見せる案内。どこが問題かが分かるときは、その場所を入れる
-  String get message {
+  /// 利用者に見せる案内(日本語)
+  String get message => messageIn(lookupAppLocalizations(const Locale('ja')));
+
+  /// 利用者に見せる案内([l10n]の言語)。どこが問題かが分かるときは、その場所を入れる
+  String messageIn(AppLocalizations l10n) {
     final labels = [
-      for (final source in sources)
-        if (_labels.containsKey(source)) _labels[source]!,
+      for (final source in sources) ?_label(source, l10n),
     ];
 
-    if (labels.isEmpty) {
-      return 'AIに送れない内容(違法行為や暴力のやり方を求める内容など)が含まれている可能性があります。選んだ内容を見直してください。';
-    }
+    if (labels.isEmpty) return l10n.aiBlockedGeneric;
 
-    return '${labels.join('と')}に、AIに送れない内容(違法行為や暴力のやり方を求める内容など)が含まれている可能性があります。内容を見直してください。';
+    return l10n.aiBlockedIn(labels.join(l10n.aiBlockedJoin));
   }
 
   @override

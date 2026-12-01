@@ -297,4 +297,443 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inquirySend => 'Send';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsPointsGame => 'Points & games';
+
+  @override
+  String get settingsPointsGameSubtitle =>
+      'Points earned in games can be exchanged for tokens';
+
+  @override
+  String get settingsXSection => 'X posts';
+
+  @override
+  String get settingsXPostList => 'X posts';
+
+  @override
+  String get settingsXPostListSubtitle =>
+      'View, delete, and edit saved posts, or change their date and time';
+
+  @override
+  String get settingsXImport => 'Import X archive';
+
+  @override
+  String get settingsXImportSubtitle =>
+      'Import past posts from the archive you downloaded from X';
+
+  @override
+  String get settingsXImported => 'Imported X posts';
+
+  @override
+  String get settingsXImportedSubtitle =>
+      'View, delete, and edit imported past posts, or change their date and time';
+
+  @override
+  String get settingsXRecall => 'Past post (tweet) notifications';
+
+  @override
+  String get settingsXRecallSubtitle =>
+      'Get a daily notification of your imported past posts (tweets)';
+
+  @override
+  String get settingsLocationPermission => 'Allow location access';
+
+  @override
+  String get settingsLocationPermissionSubtitle =>
+      'Required to record your activity history';
+
+  @override
+  String get settingsRecord => 'Record activity history';
+
+  @override
+  String get settingsRecordSubtitle =>
+      'Records your location and activity only while this is on';
+
+  @override
+  String get settingsActivity => 'Record how you travel (physical activity)';
+
+  @override
+  String get settingsActivitySubtitle =>
+      'Records whether you walk, cycle, ride a vehicle, and so on';
+
+  @override
+  String get settingsWidget =>
+      'Show an activity history switch on the home screen';
+
+  @override
+  String get settingsWidgetShown => 'Shown on the home screen';
+
+  @override
+  String get settingsWidgetSubtitle =>
+      'Turn activity recording on or off right from your home screen';
+
+  @override
+  String get settingsHide => 'Hide';
+
+  @override
+  String get settingsShow => 'Show';
+
+  @override
+  String get settingsSupport => 'Support';
+
+  @override
+  String get settingsNewReply => 'You have a new reply';
+
+  @override
+  String get settingsInquirySubtitle => 'Send us bug reports and requests';
+
+  @override
+  String get settingsPrivacySubtitle =>
+      'What information we collect and how we use it';
+
+  @override
+  String get settingsTutorialAgain => 'View the guide again';
+
+  @override
+  String get settingsTutorialAgainSubtitle =>
+      'Shows the explanation of each screen again';
+
+  @override
+  String settingsVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get settingsTutorialConfirmTitle => 'View the guide\nagain?';
+
+  @override
+  String get settingsTutorialConfirmMessage =>
+      'The guide starts when you return to the home screen.\nThe guides for other screens will also show again when you open them.';
+
+  @override
+  String get settingsTutorialConfirmButton => 'View';
+
+  @override
+  String get settingsRecordFailed =>
+      'Couldn\'t start recording. Please allow location access.';
+
+  @override
+  String get settingsAllowInDeviceSettings =>
+      'Allow it in your device settings';
+
+  @override
+  String get settingsChangeInDeviceSettings =>
+      'Change it in your device settings';
+
+  @override
+  String get settingsLocationAllowHelp =>
+      'Recording can\'t start because location access isn\'t allowed. In your device settings, open Permissions → Location and choose \"Allow only while using the app\".\n\nWith \"Allow only while using the app\", recording continues even after you close the app.';
+
+  @override
+  String get settingsLocationRevokeHelp =>
+      'Turn off location access in your device settings: set Permissions → Location to \"Don\'t allow\". When it\'s off, your activity history can\'t be recorded.';
+
+  @override
+  String get commonClose => 'Close';
+
+  @override
+  String get settingsOpenSettings => 'Open settings';
+
+  @override
+  String get settingsActivityAllowHelp =>
+      'Turn on physical activity access in your device settings: set Permissions → Physical activity to \"Allow\".';
+
+  @override
+  String get settingsActivityRevokeHelp =>
+      'Turn off physical activity access in your device settings: set Permissions → Physical activity to \"Don\'t allow\". Your activity history still works when it\'s off; how you traveled will be estimated from your speed.';
+
+  @override
+  String get settingsWidgetAddTitle => 'Add it from your home screen';
+
+  @override
+  String get settingsWidgetAddHelp =>
+      'Long-press an empty spot on your home screen, then add this app\'s \"Activity history\" button from the widget list.';
+
+  @override
+  String get settingsWidgetRemoveTitle => 'Remove it from your home screen';
+
+  @override
+  String get settingsWidgetRemoveHelp =>
+      'Long-press the activity history on/off button on your home screen and choose \"Remove\".';
+
+  @override
+  String get planAiUsage => 'AI usage';
+
+  @override
+  String get usageQuotaUsedUp =>
+      'You\'ve used up this month\'s allowance. It resets at the start of next month.';
+
+  @override
+  String get usageQuotaPointsHint =>
+      'Earn points in games and exchange them for tokens on the points page to keep using it.';
+
+  @override
+  String get usageSeePoints => 'See points & tokens';
+
+  @override
+  String get usageNotLoaded => 'Couldn\'t get this month\'s usage';
+
+  @override
+  String get usageThisMonth => 'AI usage this month';
+
+  @override
+  String usageTokens(String used, String limit) {
+    return '$used / $limit tokens';
+  }
+
+  @override
+  String usageResetsOn(String date) {
+    return 'Resets on $date';
+  }
+
+  @override
+  String usageExchangedTokens(String count) {
+    return 'Tokens from points: $count left';
+  }
+
+  @override
+  String get usageExchangedTokensNote =>
+      '(Used after you\'ve used up the free monthly allowance)';
+
+  @override
+  String get aiGeminiFeature =>
+      'A fast model that uses few tokens. If it\'s temporarily unavailable, for example when many people are using it, the app waits a moment and retries automatically.';
+
+  @override
+  String get aiGeminiWriting =>
+      'Tends to stay faithful to the events in your diary and rarely adds anything that isn\'t there. For long periods, the later part may read close to your original diary text.';
+
+  @override
+  String get aiGeminiData =>
+      'The diary content you send isn\'t used to train Google\'s models (it may be kept for a certain period to check for abuse).';
+
+  @override
+  String get aiGptFeature =>
+      'A small model from OpenAI. It rarely mixes up dates or events, and is expected to use more tokens than Gemini.';
+
+  @override
+  String get aiGptWriting =>
+      'Tends to write smooth, well-connected text. It may add a remark that isn\'t in your diary, so please check before saving.';
+
+  @override
+  String get aiGptData =>
+      'The diary content you send isn\'t used to train OpenAI\'s models (it may be kept for up to 30 days to check for abuse).';
+
+  @override
+  String aiModelWritesWith(String model) {
+    return 'Writes with $model';
+  }
+
+  @override
+  String get aiDifferenceTitle => 'Gemini vs. GPT';
+
+  @override
+  String get aiSeePrivacyPolicy => 'See the Privacy Policy for details';
+
+  @override
+  String get aiFeature => 'Features';
+
+  @override
+  String get aiWritingStyle => 'Writing';
+
+  @override
+  String get aiDataHandling => 'How your diary is handled';
+
+  @override
+  String get aiChooseAi => 'AI to use';
+
+  @override
+  String get aiSeeDifference => 'Compare';
+
+  @override
+  String get aiBlockedGeneric =>
+      'Your selection may include content that can\'t be sent to the AI (such as requests for how to commit illegal or violent acts). Please review what you selected.';
+
+  @override
+  String aiBlockedIn(String sources) {
+    return '$sources may include content that can\'t be sent to the AI (such as requests for how to commit illegal or violent acts). Please review it.';
+  }
+
+  @override
+  String get aiBlockedJoin => ' and ';
+
+  @override
+  String get aiBlockedNote => '\"Anything else to add\"';
+
+  @override
+  String get aiBlockedCustom => '\"Writing instructions\"';
+
+  @override
+  String get aiBlockedMemos => '\"Notes\"';
+
+  @override
+  String get aiBlockedPosts => 'the selected \"X posts\"';
+
+  @override
+  String get aiBlockedTimeline => 'the selected \"activity history\"';
+
+  @override
+  String get aiBlockedDiaries => 'the selected \"diary\" entries';
+
+  @override
+  String get aiBlockedMessage => 'the \"message\" you sent';
+
+  @override
+  String get pointsTitle => 'Points & games';
+
+  @override
+  String get pointsTutorialBody =>
+      'Points you earn by playing games can be exchanged for \"tokens\", which the AI uses to write your diary.\n\nOn this screen, you can link the app to your account.';
+
+  @override
+  String get pointsTutorialHelp =>
+      'You can check the details of points and tokens anytime from \"?\" at the top right.';
+
+  @override
+  String get pointsHowTo => 'How points and tokens work';
+
+  @override
+  String get pointsPlayGames => 'Play games to earn points';
+
+  @override
+  String get pointsNeedAccount => 'You need an account to earn points.';
+
+  @override
+  String get pointsExchangeInfo =>
+      'Points can be exchanged for \"tokens\", which the AI uses to write your diary.';
+
+  @override
+  String get pointsEarnByPlaying => 'You earn points by playing games.';
+
+  @override
+  String get pointsOpenFailed => 'Couldn\'t open the page';
+
+  @override
+  String get pointsLinked => 'Linked to your account';
+
+  @override
+  String get pointsBalanceNotLoaded => 'Couldn\'t get your token balance';
+
+  @override
+  String pointsBalance(String count) {
+    return 'Token balance: $count';
+  }
+
+  @override
+  String get pointsExchange => 'Exchange points';
+
+  @override
+  String get pointsUnlinkDevice => 'Unlink this device';
+
+  @override
+  String get pointsUnlinkTitle => 'Unlink this device?';
+
+  @override
+  String get pointsUnlinkMessage =>
+      'This device will no longer be able to use your account\'s tokens. Your token balance stays in your account. This device will also be removed from the device list on the points page.';
+
+  @override
+  String get pointsCancelAction => 'Cancel';
+
+  @override
+  String get pointsUnlinkConfirm => 'Unlink';
+
+  @override
+  String get pointsLinkAccount => 'Link to your account';
+
+  @override
+  String get pointsCodeExpired => 'The code has expired. Please get a new one.';
+
+  @override
+  String get pointsCodeFailed =>
+      'Couldn\'t get a code. Check your connection and try again.';
+
+  @override
+  String get pointsStep1 => 'Get a 6-digit code with the button below';
+
+  @override
+  String get pointsStep2 =>
+      'Log in to the points page (create an account if you don\'t have one) and enter the code';
+
+  @override
+  String get pointsStep3 =>
+      'On the confirmation screen, check that it\'s this device and link it';
+
+  @override
+  String get pointsGetCode => 'Get code';
+
+  @override
+  String get pointsOpenPage => 'Open the points page';
+
+  @override
+  String get pointsEnterCode =>
+      'Log in to the points page and enter this code.';
+
+  @override
+  String get pointsCopyCode => 'Copy code';
+
+  @override
+  String get pointsCodeValid => 'The code is valid for 10 minutes. ';
+
+  @override
+  String get pointsCodeNote =>
+      'This screen changes automatically once linking is done. Never enter a code you didn\'t get yourself.';
+
+  @override
+  String get pointsOpenAndLink => 'Open the points page and link';
+
+  @override
+  String pointsCodeSemantics(String digits) {
+    return 'Code $digits';
+  }
+
+  @override
+  String get guideStep1Title => 'Create an account on the points page';
+
+  @override
+  String get guideStep1Body =>
+      'Tap \"Open the points page\" to open it.\nCreate an account there.';
+
+  @override
+  String get guideStep2Title => 'Earn points in games';
+
+  @override
+  String get guideStep2Body =>
+      'Play games made by this app\'s developer, linked to the same account, to earn points.\nThe list of games is on the points page.';
+
+  @override
+  String get guideStep3Title => 'Exchange points for tokens';
+
+  @override
+  String get guideStep3Body =>
+      'You can exchange your points for tokens on the points page.';
+
+  @override
+  String get guideStep4Title => 'Get a code in the app';
+
+  @override
+  String get guideStep4Body =>
+      'On this app\'s \"Points & games\" screen, tap \"Get code\" to show a 6-digit code.\nThe code is valid for 10 minutes.';
+
+  @override
+  String get guideStep5Title => 'Enter the code on the points page';
+
+  @override
+  String get guideStep5Body =>
+      'Log in to the points page and enter the code to link this app to your account.';
+
+  @override
+  String get guideStep6Title => 'Your tokens become available';
+
+  @override
+  String get guideStep6Body =>
+      'Once linked, your token balance appears on this screen.';
+
+  @override
+  String get guideIntro =>
+      'You earn points by playing games.\nPoints can be exchanged for \"tokens\", which the AI uses to write your diary.\nYou need an account to earn points.';
 }

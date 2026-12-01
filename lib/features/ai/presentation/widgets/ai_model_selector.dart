@@ -7,12 +7,13 @@ import 'package:auto_diary_ai/common/widgets/app_card.dart';
 import 'package:auto_diary_ai/common/widgets/app_tag.dart';
 import '../../../privacy/presentation/ui/privacy_policy_page.dart';
 import '../../domain/entities/ai_model.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// GeminiとGPTの、使うモデルの名前と特徴を、並べて説明する(下から出るシート)
 void showAiModelDifference(BuildContext context) {
   showAppBottomSheet<void>(
     context,
-    title: "GeminiとGPTの違い",
+    title: context.l10n.aiDifferenceTitle,
     builder: (context) => SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -28,10 +29,10 @@ void showAiModelDifference(BuildContext context) {
                 builder: (_) => const PrivacyPolicyPage(),
               ),
             ),
-            child: const Padding(
+            child: Padding(
               padding: EdgeInsets.symmetric(vertical: AppSizes.space12),
               child: Text(
-                "詳しくは、プライバシーポリシーをご確認ください",
+                context.l10n.aiSeePrivacyPolicy,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 14,
@@ -43,7 +44,7 @@ void showAiModelDifference(BuildContext context) {
           ),
           const SizedBox(height: AppSizes.space8),
           SecondaryButton(
-            label: "閉じる",
+            label: context.l10n.commonClose,
             onPressed: () => Navigator.of(context).pop(),
           ),
         ],
@@ -79,9 +80,9 @@ class _ModelCard extends StatelessWidget {
               AppTag(model.modelName),
             ],
           ),
-          _Item(title: "特徴", body: model.feature),
-          _Item(title: "書き上がる文章", body: model.writing),
-          _Item(title: "送った日記の扱い", body: model.dataNote),
+          _Item(title: context.l10n.aiFeature, body: aiModelFeature(context, model)),
+          _Item(title: context.l10n.aiWritingStyle, body: aiModelWriting(context, model)),
+          _Item(title: context.l10n.aiDataHandling, body: aiModelDataNote(context, model)),
         ],
       ),
     );
@@ -122,3 +123,21 @@ class _Item extends StatelessWidget {
     );
   }
 }
+
+/// モデルの特徴(画面の言語)
+String aiModelFeature(BuildContext context, AiModel model) => switch (model) {
+  AiModel.gemini => context.l10n.aiGeminiFeature,
+  AiModel.gpt => context.l10n.aiGptFeature,
+};
+
+/// 書き上がる文章の傾向(画面の言語)
+String aiModelWriting(BuildContext context, AiModel model) => switch (model) {
+  AiModel.gemini => context.l10n.aiGeminiWriting,
+  AiModel.gpt => context.l10n.aiGptWriting,
+};
+
+/// 送った日記の扱い(画面の言語)
+String aiModelDataNote(BuildContext context, AiModel model) => switch (model) {
+  AiModel.gemini => context.l10n.aiGeminiData,
+  AiModel.gpt => context.l10n.aiGptData,
+};

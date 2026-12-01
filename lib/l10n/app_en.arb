@@ -137,5 +137,192 @@
   "inquiryFromDeveloper": "Reply from the developer",
   "inquiryYou": "You",
   "inquiryHint": "Write your message",
-  "inquirySend": "Send"
+  "inquirySend": "Send",
+  "settingsTitle": "Settings",
+  "settingsPointsGame": "Points & games",
+  "settingsPointsGameSubtitle": "Points earned in games can be exchanged for tokens",
+  "settingsXSection": "X posts",
+  "settingsXPostList": "X posts",
+  "settingsXPostListSubtitle": "View, delete, and edit saved posts, or change their date and time",
+  "settingsXImport": "Import X archive",
+  "settingsXImportSubtitle": "Import past posts from the archive you downloaded from X",
+  "settingsXImported": "Imported X posts",
+  "settingsXImportedSubtitle": "View, delete, and edit imported past posts, or change their date and time",
+  "settingsXRecall": "Past post (tweet) notifications",
+  "settingsXRecallSubtitle": "Get a daily notification of your imported past posts (tweets)",
+  "settingsLocationPermission": "Allow location access",
+  "settingsLocationPermissionSubtitle": "Required to record your activity history",
+  "settingsRecord": "Record activity history",
+  "settingsRecordSubtitle": "Records your location and activity only while this is on",
+  "settingsActivity": "Record how you travel (physical activity)",
+  "settingsActivitySubtitle": "Records whether you walk, cycle, ride a vehicle, and so on",
+  "settingsWidget": "Show an activity history switch on the home screen",
+  "settingsWidgetShown": "Shown on the home screen",
+  "settingsWidgetSubtitle": "Turn activity recording on or off right from your home screen",
+  "settingsHide": "Hide",
+  "settingsShow": "Show",
+  "settingsSupport": "Support",
+  "settingsNewReply": "You have a new reply",
+  "settingsInquirySubtitle": "Send us bug reports and requests",
+  "settingsPrivacySubtitle": "What information we collect and how we use it",
+  "settingsTutorialAgain": "View the guide again",
+  "settingsTutorialAgainSubtitle": "Shows the explanation of each screen again",
+  "settingsVersion": "Version {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTutorialConfirmTitle": "View the guide\nagain?",
+  "settingsTutorialConfirmMessage": "The guide starts when you return to the home screen.\nThe guides for other screens will also show again when you open them.",
+  "settingsTutorialConfirmButton": "View",
+  "settingsRecordFailed": "Couldn't start recording. Please allow location access.",
+  "settingsAllowInDeviceSettings": "Allow it in your device settings",
+  "settingsChangeInDeviceSettings": "Change it in your device settings",
+  "settingsLocationAllowHelp": "Recording can't start because location access isn't allowed. In your device settings, open Permissions → Location and choose \"Allow only while using the app\".\n\nWith \"Allow only while using the app\", recording continues even after you close the app.",
+  "settingsLocationRevokeHelp": "Turn off location access in your device settings: set Permissions → Location to \"Don't allow\". When it's off, your activity history can't be recorded.",
+  "commonClose": "Close",
+  "settingsOpenSettings": "Open settings",
+  "settingsActivityAllowHelp": "Turn on physical activity access in your device settings: set Permissions → Physical activity to \"Allow\".",
+  "settingsActivityRevokeHelp": "Turn off physical activity access in your device settings: set Permissions → Physical activity to \"Don't allow\". Your activity history still works when it's off; how you traveled will be estimated from your speed.",
+  "settingsWidgetAddTitle": "Add it from your home screen",
+  "settingsWidgetAddHelp": "Long-press an empty spot on your home screen, then add this app's \"Activity history\" button from the widget list.",
+  "settingsWidgetRemoveTitle": "Remove it from your home screen",
+  "settingsWidgetRemoveHelp": "Long-press the activity history on/off button on your home screen and choose \"Remove\".",
+  "planAiUsage": "AI usage",
+  "usageQuotaUsedUp": "You've used up this month's allowance. It resets at the start of next month.",
+  "usageQuotaPointsHint": "Earn points in games and exchange them for tokens on the points page to keep using it.",
+  "usageSeePoints": "See points & tokens",
+  "usageNotLoaded": "Couldn't get this month's usage",
+  "usageThisMonth": "AI usage this month",
+  "usageTokens": "{used} / {limit} tokens",
+  "@usageTokens": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "usageResetsOn": "Resets on {date}",
+  "@usageResetsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "usageExchangedTokens": "Tokens from points: {count} left",
+  "@usageExchangedTokens": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "usageExchangedTokensNote": "(Used after you've used up the free monthly allowance)",
+  "aiGeminiFeature": "A fast model that uses few tokens. If it's temporarily unavailable, for example when many people are using it, the app waits a moment and retries automatically.",
+  "aiGeminiWriting": "Tends to stay faithful to the events in your diary and rarely adds anything that isn't there. For long periods, the later part may read close to your original diary text.",
+  "aiGeminiData": "The diary content you send isn't used to train Google's models (it may be kept for a certain period to check for abuse).",
+  "aiGptFeature": "A small model from OpenAI. It rarely mixes up dates or events, and is expected to use more tokens than Gemini.",
+  "aiGptWriting": "Tends to write smooth, well-connected text. It may add a remark that isn't in your diary, so please check before saving.",
+  "aiGptData": "The diary content you send isn't used to train OpenAI's models (it may be kept for up to 30 days to check for abuse).",
+  "aiModelWritesWith": "Writes with {model}",
+  "@aiModelWritesWith": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "aiDifferenceTitle": "Gemini vs. GPT",
+  "aiSeePrivacyPolicy": "See the Privacy Policy for details",
+  "aiFeature": "Features",
+  "aiWritingStyle": "Writing",
+  "aiDataHandling": "How your diary is handled",
+  "aiChooseAi": "AI to use",
+  "aiSeeDifference": "Compare",
+  "aiBlockedGeneric": "Your selection may include content that can't be sent to the AI (such as requests for how to commit illegal or violent acts). Please review what you selected.",
+  "aiBlockedIn": "{sources} may include content that can't be sent to the AI (such as requests for how to commit illegal or violent acts). Please review it.",
+  "@aiBlockedIn": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "aiBlockedJoin": " and ",
+  "@aiBlockedJoin": {
+    "description": "見直す場所を並べるときの区切り"
+  },
+  "aiBlockedNote": "\"Anything else to add\"",
+  "aiBlockedCustom": "\"Writing instructions\"",
+  "aiBlockedMemos": "\"Notes\"",
+  "aiBlockedPosts": "the selected \"X posts\"",
+  "aiBlockedTimeline": "the selected \"activity history\"",
+  "aiBlockedDiaries": "the selected \"diary\" entries",
+  "aiBlockedMessage": "the \"message\" you sent",
+  "pointsTitle": "Points & games",
+  "pointsTutorialBody": "Points you earn by playing games can be exchanged for \"tokens\", which the AI uses to write your diary.\n\nOn this screen, you can link the app to your account.",
+  "pointsTutorialHelp": "You can check the details of points and tokens anytime from \"?\" at the top right.",
+  "pointsHowTo": "How points and tokens work",
+  "pointsPlayGames": "Play games to earn points",
+  "pointsNeedAccount": "You need an account to earn points.",
+  "pointsExchangeInfo": "Points can be exchanged for \"tokens\", which the AI uses to write your diary.",
+  "pointsEarnByPlaying": "You earn points by playing games.",
+  "pointsOpenFailed": "Couldn't open the page",
+  "pointsLinked": "Linked to your account",
+  "pointsBalanceNotLoaded": "Couldn't get your token balance",
+  "pointsBalance": "Token balance: {count}",
+  "@pointsBalance": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "pointsExchange": "Exchange points",
+  "pointsUnlinkDevice": "Unlink this device",
+  "pointsUnlinkTitle": "Unlink this device?",
+  "pointsUnlinkMessage": "This device will no longer be able to use your account's tokens. Your token balance stays in your account. This device will also be removed from the device list on the points page.",
+  "pointsCancelAction": "Cancel",
+  "pointsUnlinkConfirm": "Unlink",
+  "pointsLinkAccount": "Link to your account",
+  "pointsCodeExpired": "The code has expired. Please get a new one.",
+  "pointsCodeFailed": "Couldn't get a code. Check your connection and try again.",
+  "pointsStep1": "Get a 6-digit code with the button below",
+  "pointsStep2": "Log in to the points page (create an account if you don't have one) and enter the code",
+  "pointsStep3": "On the confirmation screen, check that it's this device and link it",
+  "pointsGetCode": "Get code",
+  "pointsOpenPage": "Open the points page",
+  "pointsEnterCode": "Log in to the points page and enter this code.",
+  "pointsCopyCode": "Copy code",
+  "pointsCodeValid": "The code is valid for 10 minutes. ",
+  "pointsCodeNote": "This screen changes automatically once linking is done. Never enter a code you didn't get yourself.",
+  "pointsOpenAndLink": "Open the points page and link",
+  "pointsCodeSemantics": "Code {digits}",
+  "@pointsCodeSemantics": {
+    "placeholders": {
+      "digits": {
+        "type": "String"
+      }
+    }
+  },
+  "guideStep1Title": "Create an account on the points page",
+  "guideStep1Body": "Tap \"Open the points page\" to open it.\nCreate an account there.",
+  "guideStep2Title": "Earn points in games",
+  "guideStep2Body": "Play games made by this app's developer, linked to the same account, to earn points.\nThe list of games is on the points page.",
+  "guideStep3Title": "Exchange points for tokens",
+  "guideStep3Body": "You can exchange your points for tokens on the points page.",
+  "guideStep4Title": "Get a code in the app",
+  "guideStep4Body": "On this app's \"Points & games\" screen, tap \"Get code\" to show a 6-digit code.\nThe code is valid for 10 minutes.",
+  "guideStep5Title": "Enter the code on the points page",
+  "guideStep5Body": "Log in to the points page and enter the code to link this app to your account.",
+  "guideStep6Title": "Your tokens become available",
+  "guideStep6Body": "Once linked, your token balance appears on this screen.",
+  "guideIntro": "You earn points by playing games.\nPoints can be exchanged for \"tokens\", which the AI uses to write your diary.\nYou need an account to earn points."
 }

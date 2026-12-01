@@ -632,6 +632,756 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send'**
   String get inquirySend;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsPointsGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Points & games'**
+  String get settingsPointsGame;
+
+  /// No description provided for @settingsPointsGameSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Points earned in games can be exchanged for tokens'**
+  String get settingsPointsGameSubtitle;
+
+  /// No description provided for @settingsXSection.
+  ///
+  /// In en, this message translates to:
+  /// **'X posts'**
+  String get settingsXSection;
+
+  /// No description provided for @settingsXPostList.
+  ///
+  /// In en, this message translates to:
+  /// **'X posts'**
+  String get settingsXPostList;
+
+  /// No description provided for @settingsXPostListSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'View, delete, and edit saved posts, or change their date and time'**
+  String get settingsXPostListSubtitle;
+
+  /// No description provided for @settingsXImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import X archive'**
+  String get settingsXImport;
+
+  /// No description provided for @settingsXImportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import past posts from the archive you downloaded from X'**
+  String get settingsXImportSubtitle;
+
+  /// No description provided for @settingsXImported.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported X posts'**
+  String get settingsXImported;
+
+  /// No description provided for @settingsXImportedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'View, delete, and edit imported past posts, or change their date and time'**
+  String get settingsXImportedSubtitle;
+
+  /// No description provided for @settingsXRecall.
+  ///
+  /// In en, this message translates to:
+  /// **'Past post (tweet) notifications'**
+  String get settingsXRecall;
+
+  /// No description provided for @settingsXRecallSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a daily notification of your imported past posts (tweets)'**
+  String get settingsXRecallSubtitle;
+
+  /// No description provided for @settingsLocationPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location access'**
+  String get settingsLocationPermission;
+
+  /// No description provided for @settingsLocationPermissionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Required to record your activity history'**
+  String get settingsLocationPermissionSubtitle;
+
+  /// No description provided for @settingsRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record activity history'**
+  String get settingsRecord;
+
+  /// No description provided for @settingsRecordSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Records your location and activity only while this is on'**
+  String get settingsRecordSubtitle;
+
+  /// No description provided for @settingsActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Record how you travel (physical activity)'**
+  String get settingsActivity;
+
+  /// No description provided for @settingsActivitySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Records whether you walk, cycle, ride a vehicle, and so on'**
+  String get settingsActivitySubtitle;
+
+  /// No description provided for @settingsWidget.
+  ///
+  /// In en, this message translates to:
+  /// **'Show an activity history switch on the home screen'**
+  String get settingsWidget;
+
+  /// No description provided for @settingsWidgetShown.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown on the home screen'**
+  String get settingsWidgetShown;
+
+  /// No description provided for @settingsWidgetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn activity recording on or off right from your home screen'**
+  String get settingsWidgetSubtitle;
+
+  /// No description provided for @settingsHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get settingsHide;
+
+  /// No description provided for @settingsShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get settingsShow;
+
+  /// No description provided for @settingsSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get settingsSupport;
+
+  /// No description provided for @settingsNewReply.
+  ///
+  /// In en, this message translates to:
+  /// **'You have a new reply'**
+  String get settingsNewReply;
+
+  /// No description provided for @settingsInquirySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send us bug reports and requests'**
+  String get settingsInquirySubtitle;
+
+  /// No description provided for @settingsPrivacySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What information we collect and how we use it'**
+  String get settingsPrivacySubtitle;
+
+  /// No description provided for @settingsTutorialAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'View the guide again'**
+  String get settingsTutorialAgain;
+
+  /// No description provided for @settingsTutorialAgainSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows the explanation of each screen again'**
+  String get settingsTutorialAgainSubtitle;
+
+  /// No description provided for @settingsVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String settingsVersion(String version);
+
+  /// No description provided for @settingsTutorialConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'View the guide\nagain?'**
+  String get settingsTutorialConfirmTitle;
+
+  /// No description provided for @settingsTutorialConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The guide starts when you return to the home screen.\nThe guides for other screens will also show again when you open them.'**
+  String get settingsTutorialConfirmMessage;
+
+  /// No description provided for @settingsTutorialConfirmButton.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get settingsTutorialConfirmButton;
+
+  /// No description provided for @settingsRecordFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t start recording. Please allow location access.'**
+  String get settingsRecordFailed;
+
+  /// No description provided for @settingsAllowInDeviceSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow it in your device settings'**
+  String get settingsAllowInDeviceSettings;
+
+  /// No description provided for @settingsChangeInDeviceSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Change it in your device settings'**
+  String get settingsChangeInDeviceSettings;
+
+  /// No description provided for @settingsLocationAllowHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording can\'t start because location access isn\'t allowed. In your device settings, open Permissions → Location and choose \"Allow only while using the app\".\n\nWith \"Allow only while using the app\", recording continues even after you close the app.'**
+  String get settingsLocationAllowHelp;
+
+  /// No description provided for @settingsLocationRevokeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off location access in your device settings: set Permissions → Location to \"Don\'t allow\". When it\'s off, your activity history can\'t be recorded.'**
+  String get settingsLocationRevokeHelp;
+
+  /// No description provided for @commonClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get commonClose;
+
+  /// No description provided for @settingsOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get settingsOpenSettings;
+
+  /// No description provided for @settingsActivityAllowHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on physical activity access in your device settings: set Permissions → Physical activity to \"Allow\".'**
+  String get settingsActivityAllowHelp;
+
+  /// No description provided for @settingsActivityRevokeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off physical activity access in your device settings: set Permissions → Physical activity to \"Don\'t allow\". Your activity history still works when it\'s off; how you traveled will be estimated from your speed.'**
+  String get settingsActivityRevokeHelp;
+
+  /// No description provided for @settingsWidgetAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add it from your home screen'**
+  String get settingsWidgetAddTitle;
+
+  /// No description provided for @settingsWidgetAddHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press an empty spot on your home screen, then add this app\'s \"Activity history\" button from the widget list.'**
+  String get settingsWidgetAddHelp;
+
+  /// No description provided for @settingsWidgetRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove it from your home screen'**
+  String get settingsWidgetRemoveTitle;
+
+  /// No description provided for @settingsWidgetRemoveHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press the activity history on/off button on your home screen and choose \"Remove\".'**
+  String get settingsWidgetRemoveHelp;
+
+  /// No description provided for @planAiUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'AI usage'**
+  String get planAiUsage;
+
+  /// No description provided for @usageQuotaUsedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve used up this month\'s allowance. It resets at the start of next month.'**
+  String get usageQuotaUsedUp;
+
+  /// No description provided for @usageQuotaPointsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn points in games and exchange them for tokens on the points page to keep using it.'**
+  String get usageQuotaPointsHint;
+
+  /// No description provided for @usageSeePoints.
+  ///
+  /// In en, this message translates to:
+  /// **'See points & tokens'**
+  String get usageSeePoints;
+
+  /// No description provided for @usageNotLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get this month\'s usage'**
+  String get usageNotLoaded;
+
+  /// No description provided for @usageThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'AI usage this month'**
+  String get usageThisMonth;
+
+  /// No description provided for @usageTokens.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} / {limit} tokens'**
+  String usageTokens(String used, String limit);
+
+  /// No description provided for @usageResetsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Resets on {date}'**
+  String usageResetsOn(String date);
+
+  /// No description provided for @usageExchangedTokens.
+  ///
+  /// In en, this message translates to:
+  /// **'Tokens from points: {count} left'**
+  String usageExchangedTokens(String count);
+
+  /// No description provided for @usageExchangedTokensNote.
+  ///
+  /// In en, this message translates to:
+  /// **'(Used after you\'ve used up the free monthly allowance)'**
+  String get usageExchangedTokensNote;
+
+  /// No description provided for @aiGeminiFeature.
+  ///
+  /// In en, this message translates to:
+  /// **'A fast model that uses few tokens. If it\'s temporarily unavailable, for example when many people are using it, the app waits a moment and retries automatically.'**
+  String get aiGeminiFeature;
+
+  /// No description provided for @aiGeminiWriting.
+  ///
+  /// In en, this message translates to:
+  /// **'Tends to stay faithful to the events in your diary and rarely adds anything that isn\'t there. For long periods, the later part may read close to your original diary text.'**
+  String get aiGeminiWriting;
+
+  /// No description provided for @aiGeminiData.
+  ///
+  /// In en, this message translates to:
+  /// **'The diary content you send isn\'t used to train Google\'s models (it may be kept for a certain period to check for abuse).'**
+  String get aiGeminiData;
+
+  /// No description provided for @aiGptFeature.
+  ///
+  /// In en, this message translates to:
+  /// **'A small model from OpenAI. It rarely mixes up dates or events, and is expected to use more tokens than Gemini.'**
+  String get aiGptFeature;
+
+  /// No description provided for @aiGptWriting.
+  ///
+  /// In en, this message translates to:
+  /// **'Tends to write smooth, well-connected text. It may add a remark that isn\'t in your diary, so please check before saving.'**
+  String get aiGptWriting;
+
+  /// No description provided for @aiGptData.
+  ///
+  /// In en, this message translates to:
+  /// **'The diary content you send isn\'t used to train OpenAI\'s models (it may be kept for up to 30 days to check for abuse).'**
+  String get aiGptData;
+
+  /// No description provided for @aiModelWritesWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Writes with {model}'**
+  String aiModelWritesWith(String model);
+
+  /// No description provided for @aiDifferenceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gemini vs. GPT'**
+  String get aiDifferenceTitle;
+
+  /// No description provided for @aiSeePrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'See the Privacy Policy for details'**
+  String get aiSeePrivacyPolicy;
+
+  /// No description provided for @aiFeature.
+  ///
+  /// In en, this message translates to:
+  /// **'Features'**
+  String get aiFeature;
+
+  /// No description provided for @aiWritingStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing'**
+  String get aiWritingStyle;
+
+  /// No description provided for @aiDataHandling.
+  ///
+  /// In en, this message translates to:
+  /// **'How your diary is handled'**
+  String get aiDataHandling;
+
+  /// No description provided for @aiChooseAi.
+  ///
+  /// In en, this message translates to:
+  /// **'AI to use'**
+  String get aiChooseAi;
+
+  /// No description provided for @aiSeeDifference.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare'**
+  String get aiSeeDifference;
+
+  /// No description provided for @aiBlockedGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Your selection may include content that can\'t be sent to the AI (such as requests for how to commit illegal or violent acts). Please review what you selected.'**
+  String get aiBlockedGeneric;
+
+  /// No description provided for @aiBlockedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{sources} may include content that can\'t be sent to the AI (such as requests for how to commit illegal or violent acts). Please review it.'**
+  String aiBlockedIn(String sources);
+
+  /// 見直す場所を並べるときの区切り
+  ///
+  /// In en, this message translates to:
+  /// **' and '**
+  String get aiBlockedJoin;
+
+  /// No description provided for @aiBlockedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Anything else to add\"'**
+  String get aiBlockedNote;
+
+  /// No description provided for @aiBlockedCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Writing instructions\"'**
+  String get aiBlockedCustom;
+
+  /// No description provided for @aiBlockedMemos.
+  ///
+  /// In en, this message translates to:
+  /// **'\"Notes\"'**
+  String get aiBlockedMemos;
+
+  /// No description provided for @aiBlockedPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'the selected \"X posts\"'**
+  String get aiBlockedPosts;
+
+  /// No description provided for @aiBlockedTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'the selected \"activity history\"'**
+  String get aiBlockedTimeline;
+
+  /// No description provided for @aiBlockedDiaries.
+  ///
+  /// In en, this message translates to:
+  /// **'the selected \"diary\" entries'**
+  String get aiBlockedDiaries;
+
+  /// No description provided for @aiBlockedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'the \"message\" you sent'**
+  String get aiBlockedMessage;
+
+  /// No description provided for @pointsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Points & games'**
+  String get pointsTitle;
+
+  /// No description provided for @pointsTutorialBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Points you earn by playing games can be exchanged for \"tokens\", which the AI uses to write your diary.\n\nOn this screen, you can link the app to your account.'**
+  String get pointsTutorialBody;
+
+  /// No description provided for @pointsTutorialHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'You can check the details of points and tokens anytime from \"?\" at the top right.'**
+  String get pointsTutorialHelp;
+
+  /// No description provided for @pointsHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'How points and tokens work'**
+  String get pointsHowTo;
+
+  /// No description provided for @pointsPlayGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Play games to earn points'**
+  String get pointsPlayGames;
+
+  /// No description provided for @pointsNeedAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'You need an account to earn points.'**
+  String get pointsNeedAccount;
+
+  /// No description provided for @pointsExchangeInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Points can be exchanged for \"tokens\", which the AI uses to write your diary.'**
+  String get pointsExchangeInfo;
+
+  /// No description provided for @pointsEarnByPlaying.
+  ///
+  /// In en, this message translates to:
+  /// **'You earn points by playing games.'**
+  String get pointsEarnByPlaying;
+
+  /// No description provided for @pointsOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the page'**
+  String get pointsOpenFailed;
+
+  /// No description provided for @pointsLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked to your account'**
+  String get pointsLinked;
+
+  /// No description provided for @pointsBalanceNotLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get your token balance'**
+  String get pointsBalanceNotLoaded;
+
+  /// No description provided for @pointsBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Token balance: {count}'**
+  String pointsBalance(String count);
+
+  /// No description provided for @pointsExchange.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange points'**
+  String get pointsExchange;
+
+  /// No description provided for @pointsUnlinkDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink this device'**
+  String get pointsUnlinkDevice;
+
+  /// No description provided for @pointsUnlinkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink this device?'**
+  String get pointsUnlinkTitle;
+
+  /// No description provided for @pointsUnlinkMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This device will no longer be able to use your account\'s tokens. Your token balance stays in your account. This device will also be removed from the device list on the points page.'**
+  String get pointsUnlinkMessage;
+
+  /// No description provided for @pointsCancelAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get pointsCancelAction;
+
+  /// No description provided for @pointsUnlinkConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink'**
+  String get pointsUnlinkConfirm;
+
+  /// No description provided for @pointsLinkAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Link to your account'**
+  String get pointsLinkAccount;
+
+  /// No description provided for @pointsCodeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The code has expired. Please get a new one.'**
+  String get pointsCodeExpired;
+
+  /// No description provided for @pointsCodeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get a code. Check your connection and try again.'**
+  String get pointsCodeFailed;
+
+  /// No description provided for @pointsStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a 6-digit code with the button below'**
+  String get pointsStep1;
+
+  /// No description provided for @pointsStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in to the points page (create an account if you don\'t have one) and enter the code'**
+  String get pointsStep2;
+
+  /// No description provided for @pointsStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'On the confirmation screen, check that it\'s this device and link it'**
+  String get pointsStep3;
+
+  /// No description provided for @pointsGetCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Get code'**
+  String get pointsGetCode;
+
+  /// No description provided for @pointsOpenPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the points page'**
+  String get pointsOpenPage;
+
+  /// No description provided for @pointsEnterCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in to the points page and enter this code.'**
+  String get pointsEnterCode;
+
+  /// No description provided for @pointsCopyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get pointsCopyCode;
+
+  /// No description provided for @pointsCodeValid.
+  ///
+  /// In en, this message translates to:
+  /// **'The code is valid for 10 minutes. '**
+  String get pointsCodeValid;
+
+  /// No description provided for @pointsCodeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This screen changes automatically once linking is done. Never enter a code you didn\'t get yourself.'**
+  String get pointsCodeNote;
+
+  /// No description provided for @pointsOpenAndLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the points page and link'**
+  String get pointsOpenAndLink;
+
+  /// No description provided for @pointsCodeSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Code {digits}'**
+  String pointsCodeSemantics(String digits);
+
+  /// No description provided for @guideStep1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account on the points page'**
+  String get guideStep1Title;
+
+  /// No description provided for @guideStep1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap \"Open the points page\" to open it.\nCreate an account there.'**
+  String get guideStep1Body;
+
+  /// No description provided for @guideStep2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn points in games'**
+  String get guideStep2Title;
+
+  /// No description provided for @guideStep2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Play games made by this app\'s developer, linked to the same account, to earn points.\nThe list of games is on the points page.'**
+  String get guideStep2Body;
+
+  /// No description provided for @guideStep3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange points for tokens'**
+  String get guideStep3Title;
+
+  /// No description provided for @guideStep3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'You can exchange your points for tokens on the points page.'**
+  String get guideStep3Body;
+
+  /// No description provided for @guideStep4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a code in the app'**
+  String get guideStep4Title;
+
+  /// No description provided for @guideStep4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'On this app\'s \"Points & games\" screen, tap \"Get code\" to show a 6-digit code.\nThe code is valid for 10 minutes.'**
+  String get guideStep4Body;
+
+  /// No description provided for @guideStep5Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code on the points page'**
+  String get guideStep5Title;
+
+  /// No description provided for @guideStep5Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in to the points page and enter the code to link this app to your account.'**
+  String get guideStep5Body;
+
+  /// No description provided for @guideStep6Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tokens become available'**
+  String get guideStep6Title;
+
+  /// No description provided for @guideStep6Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Once linked, your token balance appears on this screen.'**
+  String get guideStep6Body;
+
+  /// No description provided for @guideIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'You earn points by playing games.\nPoints can be exchanged for \"tokens\", which the AI uses to write your diary.\nYou need an account to earn points.'**
+  String get guideIntro;
 }
 
 class _AppLocalizationsDelegate
