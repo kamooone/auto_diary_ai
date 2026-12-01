@@ -7,11 +7,20 @@ import '../../features/location/data/services/background_location_service.dart';
 
 class AppInitializer {
   /// 許可のダイアログは、ここでは出さない(許可済みのときだけ、記録を始める)
-  static Future<void> initialize(Isar isar) async {
+  ///
+  /// [notificationTitle]・[notificationContent]は、記録中の通知の文言(アプリの言語)
+  static Future<void> initialize(
+    Isar isar, {
+    String notificationTitle = 'あなたの軌跡',
+    String notificationContent = '位置情報を記録しています',
+  }) async {
     final gps = GpsLocationDataSource();
     final locationGranted = await gps.hasPermission();
 
-    await initializeBackgroundService();
+    await initializeBackgroundService(
+      notificationTitle: notificationTitle,
+      notificationContent: notificationContent,
+    );
 
     // 記録がオフの間は開始しない(オン・オフを切り替えられる端末では、最初はオフ)
     final recordingState = RecordingStateDataSource();

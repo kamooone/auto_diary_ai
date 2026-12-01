@@ -8,6 +8,8 @@ import '../../domain/entities/place_candidate.dart';
 import '../../domain/exceptions/place_search_exception.dart';
 import '../../domain/repositories/place_search_repository.dart';
 import '../datasources/place_candidate_cache.dart';
+import '../../../../core/language/app_language.dart';
+import '../../../../l10n/app_localizations.dart';
 
 /// OpenStreetMap(Overpass API)で周辺の施設を検索する
 class OsmPlaceSearchRepositoryImpl implements PlaceSearchRepository {
@@ -25,6 +27,9 @@ class OsmPlaceSearchRepositoryImpl implements PlaceSearchRepository {
   // 応答がないとき、この時間を過ぎたら次のサーバーにも同時に問い合わせる
   final Duration _hedgeDelay;
 
+  // 施設の名前と種類を書く言語(アプリの言語)
+  final AppLanguage Function() _language;
+
   // 失敗したサーバーと、そのときの時刻(しばらく後回しにする)
   final _failedAt = <Uri, DateTime>{};
 
@@ -34,7 +39,9 @@ class OsmPlaceSearchRepositoryImpl implements PlaceSearchRepository {
     List<Uri>? endpoints,
     Duration timeout = const Duration(seconds: 12),
     Duration hedgeDelay = const Duration(seconds: 4),
+    AppLanguage Function()? language,
   })  : _client = client ?? http.Client(),
+        _language = language ?? (() => AppLanguage.ja),
         _cache = cache ?? MemoryPlaceCandidateCache(),
         _endpoints = endpoints ?? defaultEndpoints,
         _timeout = timeout,
@@ -108,7 +115,7 @@ class OsmPlaceSearchRepositoryImpl implements PlaceSearchRepository {
       final key = _key(coordinate);
       if (results.containsKey(key)) continue;
 
-      final cached = await _cache.get(key);
+      final cached = await _cache.get(_cacheKey(key));
       if (cached != null) {
         results[key] = cached;
       } else if (!missing.any((e) => _key(e) == key)) {
@@ -163,6 +170,30 @@ class OsmPlaceSearchRepositoryImpl implements PlaceSearchRepository {
   }
 
   // 小数第4位(約10m)で丸めた座標をキーにする
+  // 保存のキー。日本語は今までと同じ。ほかの言語は、施設の名前と種類の言語が違うので、言語ごとに分ける
+  String _cacheKey(String key) {
+    final language = _language();
+    return language == AppLanguage.ja ? key : '${language.code}|$key';
+  }
+
+  // 施設の名前の、言語ごとのタグ(name:ja など)。なければ null(name を使う)
+  static String? _localName(Map<String, dynamic> tags, AppLanguage language) {
+    final keys = switch (language) {
+      AppLanguage.ja => ['name:ja'],
+      AppLanguage.zhHans => ['name:zh-Hans', 'name:zh'],
+      AppLanguage.zhHant => ['name:zh-Hant', 'name:zh'],
+      AppLanguage.ptBr => ['name:pt-BR', 'name:pt'],
+      _ => ['name:${language.code}'],
+    };
+
+    for (final key in keys) {
+      final name = tags[key];
+      if (name is String && name.isNotEmpty) return name;
+    }
+
+    return null;
+  }
+
   String _key(Coordinate coordinate) {
     return '${coordinate.latitude.toStringAsFixed(4)},'
         '${coordinate.longitude.toStringAsFixed(4)}';
@@ -210,7 +241,7 @@ class OsmPlaceSearchRepositoryImpl implements PlaceSearchRepository {
       final candidates = _candidates(coordinate, elements);
 
       results[key] = candidates;
-      await _cache.put(key, candidates);
+      await _cache.put(_cacheKey(key), candidates);
     }
   }
 
@@ -400,6 +431,8 @@ class OsmPlaceSearchRepositoryImpl implements PlaceSearchRepository {
     Coordinate coordinate,
     List<Map<String, dynamic>> elements,
   ) {
+    final language = _language();
+    final l10n = lookupAppLocalizations(language.locale);
     final candidates = <PlaceCandidate>[];
     final names = <String>{};
 
@@ -409,13 +442,17 @@ class OsmPlaceSearchRepositoryImpl implements PlaceSearchRepository {
 
       if (_excludedAmenities.contains(tags['amenity'])) continue;
 
-      final rawName = tags['name:ja'] ?? tags['name'];
+      final rawName = _localName(tags, language) ?? tags['name'];
       if (rawName is! String || rawName.isEmpty) continue;
 
-      final category = _category(tags);
+      final categoryKey = _categoryKey(tags);
+      final category =
+          categoryKey == null ? null : _categoryLabel(categoryKey, l10n);
 
-      // 駅は「東京」のように駅名だけが登録されているため「駅」を補う
-      final name = category == '駅' && !rawName.endsWith('駅')
+      // 駅は「東京」のように駅名だけが登録されているため「駅」を補う(日本語のときだけ)
+      final name = language == AppLanguage.ja &&
+              categoryKey == 'Station' &&
+              !rawName.endsWith('駅')
           ? '$rawName駅'
           : rawName;
 
@@ -441,7 +478,7 @@ class OsmPlaceSearchRepositoryImpl implements PlaceSearchRepository {
           name: name,
           category: category,
           distanceMeters: distance,
-          floor: _floor(tags),
+          floor: _floor(tags, language, l10n),
         ),
       );
     }
@@ -455,7 +492,11 @@ class OsmPlaceSearchRepositoryImpl implements PlaceSearchRepository {
   //
   // OSMでは、日本の建物は1階が「1」、地下1階が「-1」と登録されることが多い。
   // 「0」は1階を指すのか判断できないため、表示しない。
-  String? _floor(Map<String, dynamic> tags) {
+  String? _floor(
+    Map<String, dynamic> tags,
+    AppLanguage language,
+    AppLocalizations l10n,
+  ) {
     final raw = tags['level'] ?? tags['addr:floor'];
     if (raw is! String) return null;
 
@@ -471,59 +512,103 @@ class OsmPlaceSearchRepositoryImpl implements PlaceSearchRepository {
     if (levels.any((e) => e < 0) && levels.any((e) => e > 0)) return null;
 
     levels.sort((a, b) => a.abs().compareTo(b.abs()));
-    final numbers = levels.map((e) => e.abs()).join('・');
+    if (language == AppLanguage.ja) {
+      final numbers = levels.map((e) => e.abs()).join('・');
+      return levels.first < 0 ? '地下$numbers階' : '$numbers階';
+    }
 
-    return levels.first < 0 ? '地下$numbers階' : '$numbers階';
+    final numbers = levels.map((e) => e.abs()).join(', ');
+    return levels.first < 0 ? l10n.placeBasement(numbers) : l10n.placeFloor(numbers);
   }
 
-  String? _category(Map<String, dynamic> tags) {
-    if (tags['railway'] != null) return '駅';
+  // 施設の種類(placeCat の後ろの名前。画面の言語の名前は _categoryLabel)
+  String? _categoryKey(Map<String, dynamic> tags) {
+    if (tags['railway'] != null) return 'Station';
 
-    const labels = {
-      'cafe': 'カフェ',
-      'restaurant': 'レストラン',
-      'fast_food': 'ファストフード',
-      'bar': 'バー',
-      'pub': '居酒屋',
-      'convenience': 'コンビニ',
-      'supermarket': 'スーパー',
-      'department_store': 'デパート',
-      'mall': 'ショッピングモール',
-      'bakery': 'パン屋',
-      'books': '書店',
-      'clothes': '衣料品店',
-      'hairdresser': '美容院',
-      'chemist': 'ドラッグストア',
-      'pharmacy': '薬局',
-      'hospital': '病院',
-      'clinic': '診療所',
-      'dentist': '歯科',
-      'school': '学校',
-      'university': '大学',
-      'library': '図書館',
-      'bank': '銀行',
-      'post_office': '郵便局',
-      'cinema': '映画館',
-      'place_of_worship': '寺社・教会',
-      'fuel': 'ガソリンスタンド',
-      'hotel': 'ホテル',
-      'museum': '博物館・美術館',
-      'attraction': '観光スポット',
-      'park': '公園',
-      'fitness_centre': 'ジム',
-      'sports_centre': 'スポーツ施設',
+    const keys = {
+      'cafe': 'Cafe',
+      'restaurant': 'Restaurant',
+      'fast_food': 'FastFood',
+      'bar': 'Bar',
+      'pub': 'Pub',
+      'convenience': 'Convenience',
+      'supermarket': 'Supermarket',
+      'department_store': 'DepartmentStore',
+      'mall': 'Mall',
+      'bakery': 'Bakery',
+      'books': 'Books',
+      'clothes': 'Clothes',
+      'hairdresser': 'Hairdresser',
+      'chemist': 'Chemist',
+      'pharmacy': 'Pharmacy',
+      'hospital': 'Hospital',
+      'clinic': 'Clinic',
+      'dentist': 'Dentist',
+      'school': 'School',
+      'university': 'University',
+      'library': 'Library',
+      'bank': 'Bank',
+      'post_office': 'PostOffice',
+      'cinema': 'Cinema',
+      'place_of_worship': 'Worship',
+      'fuel': 'Fuel',
+      'hotel': 'Hotel',
+      'museum': 'Museum',
+      'attraction': 'Attraction',
+      'park': 'Park',
+      'fitness_centre': 'Gym',
+      'sports_centre': 'Sports',
     };
 
     for (final key in ['amenity', 'shop', 'tourism', 'leisure']) {
-      final label = labels[tags[key]];
-      if (label != null) return label;
+      final category = keys[tags[key]];
+      if (category != null) return category;
     }
 
-    if (tags['shop'] != null) return '店舗';
-    if (tags['office'] != null) return 'オフィス';
+    if (tags['shop'] != null) return 'Shop';
+    if (tags['office'] != null) return 'Office';
 
     return null;
   }
+
+  static String _categoryLabel(String key, AppLocalizations l10n) => switch (key) {
+    'Station' => l10n.placeCatStation,
+    'Cafe' => l10n.placeCatCafe,
+    'Restaurant' => l10n.placeCatRestaurant,
+    'FastFood' => l10n.placeCatFastFood,
+    'Bar' => l10n.placeCatBar,
+    'Pub' => l10n.placeCatPub,
+    'Convenience' => l10n.placeCatConvenience,
+    'Supermarket' => l10n.placeCatSupermarket,
+    'DepartmentStore' => l10n.placeCatDepartmentStore,
+    'Mall' => l10n.placeCatMall,
+    'Bakery' => l10n.placeCatBakery,
+    'Books' => l10n.placeCatBooks,
+    'Clothes' => l10n.placeCatClothes,
+    'Hairdresser' => l10n.placeCatHairdresser,
+    'Chemist' => l10n.placeCatChemist,
+    'Pharmacy' => l10n.placeCatPharmacy,
+    'Hospital' => l10n.placeCatHospital,
+    'Clinic' => l10n.placeCatClinic,
+    'Dentist' => l10n.placeCatDentist,
+    'School' => l10n.placeCatSchool,
+    'University' => l10n.placeCatUniversity,
+    'Library' => l10n.placeCatLibrary,
+    'Bank' => l10n.placeCatBank,
+    'PostOffice' => l10n.placeCatPostOffice,
+    'Cinema' => l10n.placeCatCinema,
+    'Worship' => l10n.placeCatWorship,
+    'Fuel' => l10n.placeCatFuel,
+    'Hotel' => l10n.placeCatHotel,
+    'Museum' => l10n.placeCatMuseum,
+    'Attraction' => l10n.placeCatAttraction,
+    'Park' => l10n.placeCatPark,
+    'Gym' => l10n.placeCatGym,
+    'Sports' => l10n.placeCatSports,
+    'Shop' => l10n.placeCatShop,
+    'Office' => l10n.placeCatOffice,
+    _ => key,
+  };
 
   // 2点間の距離(m)
   double _distance(double lat1, double lng1, double lat2, double lng2) {

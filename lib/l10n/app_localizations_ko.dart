@@ -699,4 +699,464 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get guideIntro =>
       '게임을 하면 포인트가 모입니다.\n모은 포인트는 AI가 일기를 쓸 때 사용하는 「토큰」으로 교환할 수 있습니다.\n포인트를 모으려면 계정이 필요합니다.';
+
+  @override
+  String get shareSaved => '저장했습니다';
+
+  @override
+  String get sharePickDateTime => '날짜와 시간을 선택해 주세요';
+
+  @override
+  String get shareConfirmTitle => '게시물 내용 확인';
+
+  @override
+  String get shareText => '텍스트';
+
+  @override
+  String get shareTextUnavailable => '(가져오지 못했습니다)';
+
+  @override
+  String get sharePickDateTimeButton => '날짜와 시간 선택';
+
+  @override
+  String get shareEditTitle => '게시물 편집';
+
+  @override
+  String get sharePostContent => '게시물 내용';
+
+  @override
+  String get shareDate => '날짜';
+
+  @override
+  String get shareTime => '시간';
+
+  @override
+  String get commonSaveAction => '저장';
+
+  @override
+  String get shareNoFuture => '미래의 날짜와 시간은 지정할 수 없습니다';
+
+  @override
+  String get commonCouldNotSave => '저장하지 못했습니다';
+
+  @override
+  String get commonCouldNotDelete => '삭제하지 못했습니다';
+
+  @override
+  String get shareListTutorialBody =>
+      'X에서 공유해 저장한 게시물을 여기서 확인할 수 있습니다.\n\n내용 수정, 날짜·시간 변경, 삭제도 할 수 있습니다.';
+
+  @override
+  String get shareListTutorialHelp =>
+      'X에서 공유하는 방법은 화면 오른쪽 위의 「?」에서 언제든지 확인할 수 있습니다.';
+
+  @override
+  String get shareHowTo => 'X에서 공유하는 방법';
+
+  @override
+  String get shareLoadFailed => '게시물을 불러올 수 없습니다';
+
+  @override
+  String get shareEmpty => '저장한 X 게시물이 없습니다';
+
+  @override
+  String get shareNoText => '(텍스트 없음)';
+
+  @override
+  String get shareDeleted => '게시물을 삭제했습니다';
+
+  @override
+  String get shareDeleteTitle => '이 게시물을 삭제할까요?';
+
+  @override
+  String get shareGuide1Title => 'X 앱에서 저장하고 싶은 게시물 열기';
+
+  @override
+  String get shareGuide1Body => '일기 재료로 쓰고 싶은 게시물을 X 앱에서 표시합니다.';
+
+  @override
+  String get shareGuide2Title => '게시물의 「공유」 버튼 누르기';
+
+  @override
+  String get shareGuide2Body =>
+      '게시물 아래에 있는 버튼 중 가장 오른쪽에 있는, 다음과 같은 모양의 버튼을 누릅니다.';
+
+  @override
+  String get shareGuide3Title => '공유 대상 목록에서 이 앱 선택하기';
+
+  @override
+  String shareGuide3Body(String appName) {
+    return '공유 대상 목록에서 「$appName」을 선택합니다.\n목록에 없으면 「더보기」 등으로 앱 목록을 펼쳐 주세요.';
+  }
+
+  @override
+  String get shareGuide4Title => '게시물 내용 확인하기';
+
+  @override
+  String get shareGuide4Body =>
+      '이 앱이 열리고 「게시물 내용 확인」이 표시됩니다.\n게시물 본문이 맞는지 확인합니다.';
+
+  @override
+  String get shareGuide5Title => '날짜와 시간 선택하기';
+
+  @override
+  String get shareGuide5Body =>
+      '「날짜와 시간 선택」을 눌러 이 게시물을 언제의 일로 저장할지 선택합니다.\n일기를 쓸 때는 선택한 날짜·시간의 게시물로 사용됩니다.';
+
+  @override
+  String get shareGuide6Title => 'OK를 눌러 저장하기';
+
+  @override
+  String get shareGuide6Body =>
+      '저장한 게시물은 이 「X 게시물 목록」 화면에 표시됩니다.\n여기서 삭제, 내용 수정, 날짜·시간 변경을 할 수 있습니다.';
+
+  @override
+  String get shareGuideIntro => 'X 게시물을 이 앱에 저장해 일기 재료로 쓸 수 있습니다.';
+
+  @override
+  String tlDurationHm(int hours, int minutes) {
+    return '$hours시간 $minutes분';
+  }
+
+  @override
+  String tlDurationM(int minutes) {
+    return '$minutes분';
+  }
+
+  @override
+  String get tlUnknownPlace => '장소 이름을 가져오지 못했습니다';
+
+  @override
+  String tlEstimated(String name) {
+    return '$name(추정)';
+  }
+
+  @override
+  String tlSearchFailed(String name) {
+    return '$name(통신에 실패했습니다)';
+  }
+
+  @override
+  String tlNotFound(String name) {
+    return '$name(가져오지 못했습니다. 직접 등록할 수도 있습니다)';
+  }
+
+  @override
+  String get tlMove => '이동';
+
+  @override
+  String tlMoveBy(String mode) {
+    return '$mode(으)로 이동';
+  }
+
+  @override
+  String tlMoveByEstimated(String mode) {
+    return '$mode(으)로 이동(추정)';
+  }
+
+  @override
+  String tlAbout(String distance) {
+    return '약 $distance';
+  }
+
+  @override
+  String get tlRecordingOff => '행동 기록 꺼짐';
+
+  @override
+  String get transportWalk => '도보';
+
+  @override
+  String get transportBicycle => '자전거';
+
+  @override
+  String get transportVehicle => '탈것';
+
+  @override
+  String get transportCar => '자동차';
+
+  @override
+  String get transportBus => '버스';
+
+  @override
+  String get transportTrain => '전철';
+
+  @override
+  String get transportOther => '기타';
+
+  @override
+  String get permLater => '나중에';
+
+  @override
+  String get activityPermTitle => '신체 활동 허용에 대해';
+
+  @override
+  String get activityPermBody =>
+      '행동 기록에 「걷는 중」「자전거를 타는 중」「탈것을 타는 중」 등 이동 수단을 자동으로 기록하기 위해 기기의 「신체 활동」 정보를 사용합니다.\n\n이어서 표시되는 확인 창에서 「허용」을 선택해 주세요.\n\n허용하지 않아도 행동 기록은 쓸 수 있습니다. 그 경우 이동 수단은 이동 속도로 추정합니다.';
+
+  @override
+  String get locationPermTitle => '위치 정보 이용에 대해';
+
+  @override
+  String get locationPermBody =>
+      '「행동 기록하기」를 켜 둔 동안에는 앱을 닫아도 백그라운드에서 위치 정보를 가져옵니다.\n\n가져온 위치 정보는 머문 장소와 이동의 기록(행동 기록)을 만드는 데 사용하며, 기기 안에 저장합니다. 행동 기록은 「AI에게 일기 쓰기 맡기기」의 재료로 쓸 수 있습니다.\n\n행동 기록은 당신이 재료로 선택해 AI에게 일기를 맡길 때만 AI 서비스로 보냅니다. 선택하지 않으면 보내지 않습니다.\n\n기록 중에는 알림에 「위치 정보를 기록하고 있습니다」라고 표시합니다. 설정에서 언제든지 끌 수 있습니다.\n\n이어서 표시되는 확인 창에서 위치 정보를 허용해 주세요.\n・「앱 사용 중에만 허용」을 선택하면 앱을 닫아도 기록이 계속됩니다.\n・앱을 열지 않았을 때는 가져오지 않기를 원하면 「이번만 허용」을 선택해 주세요(앱을 닫으면 기록이 멈춥니다).';
+
+  @override
+  String get permAgreeContinue => '동의하고 계속';
+
+  @override
+  String get recordStartTitle => '행동 기록을 기록할까요?';
+
+  @override
+  String get recordStartBody =>
+      '켜면 머문 장소와 이동의 기록(행동 기록)을 기기 안에 저장합니다. 앱을 닫아도 기록이 계속됩니다(허용할 때 「앱 사용 중에만 허용」을 선택한 경우).\n\n기록 중에는 알림에 「위치 정보를 기록하고 있습니다」라고 표시합니다. 설정의 「행동 기록하기」에서 언제든지 끌 수 있습니다.\n\n「나중에」를 선택하면 기록하지 않습니다. 설정에서 언제든지 켤 수 있습니다.';
+
+  @override
+  String get recordTurnOn => '기록 켜기';
+
+  @override
+  String get notifRecording => '위치 정보를 기록하고 있습니다';
+
+  @override
+  String placeFloor(String floors) {
+    return '$floors층';
+  }
+
+  @override
+  String placeBasement(String floors) {
+    return '지하 $floors층';
+  }
+
+  @override
+  String get placeCatStation => '역';
+
+  @override
+  String get placeCatCafe => '카페';
+
+  @override
+  String get placeCatRestaurant => '레스토랑';
+
+  @override
+  String get placeCatFastFood => '패스트푸드';
+
+  @override
+  String get placeCatBar => '바';
+
+  @override
+  String get placeCatPub => '주점';
+
+  @override
+  String get placeCatConvenience => '편의점';
+
+  @override
+  String get placeCatSupermarket => '슈퍼마켓';
+
+  @override
+  String get placeCatDepartmentStore => '백화점';
+
+  @override
+  String get placeCatMall => '쇼핑몰';
+
+  @override
+  String get placeCatBakery => '빵집';
+
+  @override
+  String get placeCatBooks => '서점';
+
+  @override
+  String get placeCatClothes => '옷가게';
+
+  @override
+  String get placeCatHairdresser => '미용실';
+
+  @override
+  String get placeCatChemist => '드럭스토어';
+
+  @override
+  String get placeCatPharmacy => '약국';
+
+  @override
+  String get placeCatHospital => '병원';
+
+  @override
+  String get placeCatClinic => '의원';
+
+  @override
+  String get placeCatDentist => '치과';
+
+  @override
+  String get placeCatSchool => '학교';
+
+  @override
+  String get placeCatUniversity => '대학교';
+
+  @override
+  String get placeCatLibrary => '도서관';
+
+  @override
+  String get placeCatBank => '은행';
+
+  @override
+  String get placeCatPostOffice => '우체국';
+
+  @override
+  String get placeCatCinema => '영화관';
+
+  @override
+  String get placeCatWorship => '종교 시설';
+
+  @override
+  String get placeCatFuel => '주유소';
+
+  @override
+  String get placeCatHotel => '호텔';
+
+  @override
+  String get placeCatMuseum => '박물관・미술관';
+
+  @override
+  String get placeCatAttraction => '관광 명소';
+
+  @override
+  String get placeCatPark => '공원';
+
+  @override
+  String get placeCatGym => '헬스장';
+
+  @override
+  String get placeCatSports => '스포츠 시설';
+
+  @override
+  String get placeCatShop => '가게';
+
+  @override
+  String get placeCatOffice => '사무실';
+
+  @override
+  String get mapWidgetAskTitle => '홈 화면에 버튼을 표시할까요?';
+
+  @override
+  String get mapWidgetAskBody =>
+      '행동 기록을 켜고 끄는 버튼을 홈 화면에 표시할 수 있습니다.\n표시하면 바로 전환할 수 있습니다.\n\n나중에 설정 화면에서도 표시할 수 있습니다.';
+
+  @override
+  String get mapDontShow => '표시 안 함';
+
+  @override
+  String get mapTutorialBody =>
+      '지도에 현재 위치와 선택한 날의 이동 궤적이 표시됩니다.\n※행동 기록을 가져오려면 위치 정보 허용이 필요합니다.';
+
+  @override
+  String get mapTimeline => '타임라인';
+
+  @override
+  String get mapTimelineTutorialBody =>
+      '그날의 머묾과 이동이 나열됩니다.\n행동 기록은 정확하지 않을 수 있으니, 연필 버튼으로 장소 이름이나 이동 수단을 고칠 수 있습니다.\n이 타임라인 정보는 AI에게 일기를 맡길 때 사용할 수 있습니다.';
+
+  @override
+  String mapStayNumber(int number) {
+    return '$number번째 머묾';
+  }
+
+  @override
+  String get mapNoHistory => '이날의 행동 기록이 없습니다';
+
+  @override
+  String get mapDeleteStayTitle => '이 머묾을 삭제할까요?';
+
+  @override
+  String get mapDeleteMoveTitle => '이 이동을 삭제할까요?';
+
+  @override
+  String get mapDeleteMessage => '그 시간대의 위치 정보 데이터도 기기에서 삭제됩니다. 되돌릴 수 없습니다.';
+
+  @override
+  String get mapEditTransport => '이동 수단 편집';
+
+  @override
+  String get mapEditPlace => '장소 편집';
+
+  @override
+  String get mapPlacesLoading => '방문한 장소를 가져오고 있습니다. 잠시 기다려 주세요';
+
+  @override
+  String get mapChoosePlace => '방문한 장소 선택';
+
+  @override
+  String get mapNotInList => '이 중에 없음';
+
+  @override
+  String mapKeepName(String name) {
+    return '「$name」 그대로 두기';
+  }
+
+  @override
+  String get mapEnterManually => '직접 입력';
+
+  @override
+  String get mapResetAuto => '자동으로 되돌리기';
+
+  @override
+  String get mapOsmCredit => '시설 정보: © OpenStreetMap contributors';
+
+  @override
+  String get mapConnectionFailed => '통신에 실패했습니다';
+
+  @override
+  String get mapPlacesFailedBody =>
+      '방문한 장소를 가져오지 못했습니다.\n통신 가능한 상태에서 다시 가져와 주세요.';
+
+  @override
+  String get mapRetry => '다시 가져오기';
+
+  @override
+  String get mapRegisterTitle => '이 장소로 등록할까요?';
+
+  @override
+  String mapRegisterRenameBody(String name) {
+    return '등록하면 등록된 이름을 「$name」(으)로 바꿉니다.\n등록하지 않으면 이번 머묾만 「$name」(으)로 합니다.';
+  }
+
+  @override
+  String mapRegisterNewBody(String name) {
+    return '다음부터도 이 장소를 방문하면 「$name」(으)로 표시합니다.\n등록하지 않으면 이번 머묾만 「$name」(으)로 하고, 다음부터는 방문한 장소를 가져옵니다.';
+  }
+
+  @override
+  String get commonNo => '아니요';
+
+  @override
+  String get commonYes => '예';
+
+  @override
+  String get mapChooseTransport => '이동 수단 선택';
+
+  @override
+  String get mapWriteOwnText => '문장 직접 입력';
+
+  @override
+  String get mapTransportExample => '예: ○○ 씨의 차로 이동';
+
+  @override
+  String get mapResetEstimate => '자동 추정으로 되돌리기';
+
+  @override
+  String get mapEditMoveText => '이동 설명 편집';
+
+  @override
+  String get mapEditPlaceName => '장소 이름 편집';
+
+  @override
+  String get mapPlaceExample => '예: 집, ○○ 카페';
+
+  @override
+  String get mapPreviousDay => '이전 날';
+
+  @override
+  String get mapNextDay => '다음 날';
+
+  @override
+  String get mapPlacesFetching => '방문한 장소를 가져오는 중…';
+
+  @override
+  String get mapSomePlacesFailed => '방문한 장소 일부를 가져오지 못했습니다';
 }

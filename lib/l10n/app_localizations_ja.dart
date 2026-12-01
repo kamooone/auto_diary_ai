@@ -693,4 +693,461 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get guideIntro =>
       'ゲームで遊ぶとポイントが貯まります。\n貯めたポイントは、AIが日記を書くときに使う「トークン」に交換できます。\nポイントを貯めるには、アカウントが必要です。';
+
+  @override
+  String get shareSaved => '保存しました';
+
+  @override
+  String get sharePickDateTime => '日時を選択してください';
+
+  @override
+  String get shareConfirmTitle => '投稿内容の確認';
+
+  @override
+  String get shareText => 'テキスト';
+
+  @override
+  String get shareTextUnavailable => '(取得できませんでした)';
+
+  @override
+  String get sharePickDateTimeButton => '日時を選択';
+
+  @override
+  String get shareEditTitle => '投稿を編集';
+
+  @override
+  String get sharePostContent => '投稿の内容';
+
+  @override
+  String get shareDate => '日付';
+
+  @override
+  String get shareTime => '時刻';
+
+  @override
+  String get commonSaveAction => '保存する';
+
+  @override
+  String get shareNoFuture => '未来の日時は指定できません';
+
+  @override
+  String get commonCouldNotSave => '保存できませんでした';
+
+  @override
+  String get commonCouldNotDelete => '削除できませんでした';
+
+  @override
+  String get shareListTutorialBody =>
+      'Xから共有して保存した投稿を、ここで確認できます。\n\n内容の修正、日時の変更、削除もできます。';
+
+  @override
+  String get shareListTutorialHelp => 'Xから共有するしかたは、画面の右上の「?」から、いつでも確認できます。';
+
+  @override
+  String get shareHowTo => 'Xから共有する方法';
+
+  @override
+  String get shareLoadFailed => '投稿を読み込めませんでした';
+
+  @override
+  String get shareEmpty => '保存したXの投稿はありません';
+
+  @override
+  String get shareNoText => '(テキストなし)';
+
+  @override
+  String get shareDeleted => '投稿を削除しました';
+
+  @override
+  String get shareDeleteTitle => 'この投稿を削除しますか？';
+
+  @override
+  String get shareGuide1Title => 'Xのアプリで、保存したい投稿を開く';
+
+  @override
+  String get shareGuide1Body => '日記の材料にしたい投稿を、Xのアプリで表示します。';
+
+  @override
+  String get shareGuide2Title => '投稿の「共有」ボタンを押す';
+
+  @override
+  String get shareGuide2Body => '投稿の下に並ぶボタンの、いちばん右にある、次のような形のボタンを押します。';
+
+  @override
+  String get shareGuide3Title => '共有先の一覧から、このアプリを選ぶ';
+
+  @override
+  String shareGuide3Body(String appName) {
+    return '共有先の一覧から、「$appName」を選びます。\n一覧に見つからないときは、「もっと見る」などで、アプリの一覧を広げてください。';
+  }
+
+  @override
+  String get shareGuide4Title => '投稿の内容を確認する';
+
+  @override
+  String get shareGuide4Body =>
+      'このアプリが開いて、「投稿内容の確認」が表示されます。\n投稿の本文が合っているかを確認します。';
+
+  @override
+  String get shareGuide5Title => '日時を選ぶ';
+
+  @override
+  String get shareGuide5Body =>
+      '「日時を選択」を押して、この投稿を、いつのこととして保存するかを選びます。\n日記を作成するときは、選んだ日時の投稿として使われます。';
+
+  @override
+  String get shareGuide6Title => 'OKを押して保存する';
+
+  @override
+  String get shareGuide6Body =>
+      '保存した投稿は、この「Xの投稿一覧」の画面に表示されます。\nここから、削除や、内容の修正、日時の変更ができます。';
+
+  @override
+  String get shareGuideIntro => 'Xの投稿を、このアプリに保存して、日記の材料にできます。';
+
+  @override
+  String tlDurationHm(int hours, int minutes) {
+    return '$hours時間$minutes分';
+  }
+
+  @override
+  String tlDurationM(int minutes) {
+    return '$minutes分';
+  }
+
+  @override
+  String get tlUnknownPlace => '場所名を取得できませんでした';
+
+  @override
+  String tlEstimated(String name) {
+    return '$name（推定）';
+  }
+
+  @override
+  String tlSearchFailed(String name) {
+    return '$name（通信に失敗しました。）';
+  }
+
+  @override
+  String tlNotFound(String name) {
+    return '$name（取得できませんでした。手動で登録することも可能です。）';
+  }
+
+  @override
+  String get tlMove => '移動';
+
+  @override
+  String tlMoveBy(String mode) {
+    return '$modeで移動';
+  }
+
+  @override
+  String tlMoveByEstimated(String mode) {
+    return '$modeで移動（推定）';
+  }
+
+  @override
+  String tlAbout(String distance) {
+    return '約$distance';
+  }
+
+  @override
+  String get tlRecordingOff => '行動履歴の記録オフ';
+
+  @override
+  String get transportWalk => '徒歩';
+
+  @override
+  String get transportBicycle => '自転車';
+
+  @override
+  String get transportVehicle => '乗り物';
+
+  @override
+  String get transportCar => '車';
+
+  @override
+  String get transportBus => 'バス';
+
+  @override
+  String get transportTrain => '電車';
+
+  @override
+  String get transportOther => 'その他';
+
+  @override
+  String get permLater => 'あとで';
+
+  @override
+  String get activityPermTitle => '身体活動の許可について';
+
+  @override
+  String get activityPermBody =>
+      '行動履歴に、「歩いている」「自転車に乗っている」「乗り物に乗っている」など、移動の手段を自動で記録するために、端末の「身体活動」の情報を使います。\n\nこのあとに表示される確認で、「許可」を選んでください。\n\n許可しなくても、行動履歴は使えます。その場合、移動の手段は、移動の速さからの目安になります。';
+
+  @override
+  String get locationPermTitle => '位置情報の利用について';
+
+  @override
+  String get locationPermBody =>
+      '「行動履歴を記録する」をオンにしている間、アプリを閉じていても、バックグラウンドで位置情報を取得します。\n\n取得した位置情報は、滞在した場所や移動の記録(行動履歴)を作るために使い、端末の中に保存します。行動履歴は、「AIに日記を書いてもらう」ときの材料として、使うことができます。\n\n行動履歴は、あなたが材料に選んで、AIに日記を書いてもらうときだけ、AIのサービスに送ります。選ばなければ、送りません。\n\n記録中は、通知に「位置情報を記録しています」と表示します。設定で、いつでもオフにできます。\n\nこのあとに表示される確認で、位置情報を許可してください。\n・「アプリの使用時のみ」を選ぶと、アプリを閉じていても、記録を続けます。\n・アプリを開いていないときは取得したくない場合は、「今回のみ」を選んでください(アプリを閉じると、記録は止まります)。';
+
+  @override
+  String get permAgreeContinue => '同意して続ける';
+
+  @override
+  String get recordStartTitle => '行動履歴を記録しますか？';
+
+  @override
+  String get recordStartBody =>
+      'オンにすると、滞在した場所や移動の記録(行動履歴)を、端末の中に保存します。アプリを閉じていても、記録を続けます(許可で「アプリの使用時のみ」を選んだとき)。\n\n記録中は、通知に「位置情報を記録しています」と表示します。設定の「行動履歴を記録する」で、いつでもオフにできます。\n\n「あとで」を選んだときは、記録しません。設定から、いつでもオンにできます。';
+
+  @override
+  String get recordTurnOn => '記録をオンにする';
+
+  @override
+  String get notifRecording => '位置情報を記録しています';
+
+  @override
+  String placeFloor(String floors) {
+    return '$floors階';
+  }
+
+  @override
+  String placeBasement(String floors) {
+    return '地下$floors階';
+  }
+
+  @override
+  String get placeCatStation => '駅';
+
+  @override
+  String get placeCatCafe => 'カフェ';
+
+  @override
+  String get placeCatRestaurant => 'レストラン';
+
+  @override
+  String get placeCatFastFood => 'ファストフード';
+
+  @override
+  String get placeCatBar => 'バー';
+
+  @override
+  String get placeCatPub => '居酒屋';
+
+  @override
+  String get placeCatConvenience => 'コンビニ';
+
+  @override
+  String get placeCatSupermarket => 'スーパー';
+
+  @override
+  String get placeCatDepartmentStore => 'デパート';
+
+  @override
+  String get placeCatMall => 'ショッピングモール';
+
+  @override
+  String get placeCatBakery => 'パン屋';
+
+  @override
+  String get placeCatBooks => '書店';
+
+  @override
+  String get placeCatClothes => '衣料品店';
+
+  @override
+  String get placeCatHairdresser => '美容院';
+
+  @override
+  String get placeCatChemist => 'ドラッグストア';
+
+  @override
+  String get placeCatPharmacy => '薬局';
+
+  @override
+  String get placeCatHospital => '病院';
+
+  @override
+  String get placeCatClinic => '診療所';
+
+  @override
+  String get placeCatDentist => '歯科';
+
+  @override
+  String get placeCatSchool => '学校';
+
+  @override
+  String get placeCatUniversity => '大学';
+
+  @override
+  String get placeCatLibrary => '図書館';
+
+  @override
+  String get placeCatBank => '銀行';
+
+  @override
+  String get placeCatPostOffice => '郵便局';
+
+  @override
+  String get placeCatCinema => '映画館';
+
+  @override
+  String get placeCatWorship => '寺社・教会';
+
+  @override
+  String get placeCatFuel => 'ガソリンスタンド';
+
+  @override
+  String get placeCatHotel => 'ホテル';
+
+  @override
+  String get placeCatMuseum => '博物館・美術館';
+
+  @override
+  String get placeCatAttraction => '観光スポット';
+
+  @override
+  String get placeCatPark => '公園';
+
+  @override
+  String get placeCatGym => 'ジム';
+
+  @override
+  String get placeCatSports => 'スポーツ施設';
+
+  @override
+  String get placeCatShop => '店舗';
+
+  @override
+  String get placeCatOffice => 'オフィス';
+
+  @override
+  String get mapWidgetAskTitle => 'ホーム画面にボタンを表示しますか？';
+
+  @override
+  String get mapWidgetAskBody =>
+      '行動履歴のオン・オフを切り替えるボタンを、ホーム画面に表示できます。\n表示すると、オン・オフの切り替えがすぐにできます。\n\nあとから設定画面でも表示できます。';
+
+  @override
+  String get mapDontShow => '表示しない';
+
+  @override
+  String get mapTutorialBody =>
+      '地図に、現在地と、選んだ日の移動の軌跡が表示されます。\n※行動履歴を取得するには位置情報取得の許可が必要です。';
+
+  @override
+  String get mapTimeline => 'タイムライン';
+
+  @override
+  String get mapTimelineTutorialBody =>
+      'その日の滞在と移動が並びます。\n行動履歴の内容は正確ではないので、鉛筆のボタンで場所の名前や移動手段を直すことができます。\nこのタイムラインの情報はAIに日記を作成してもらうときに使用することができます。';
+
+  @override
+  String mapStayNumber(int number) {
+    return '$number番目の滞在';
+  }
+
+  @override
+  String get mapNoHistory => 'この日の行動履歴はありません';
+
+  @override
+  String get mapDeleteStayTitle => 'この滞在を削除しますか?';
+
+  @override
+  String get mapDeleteMoveTitle => 'この移動を削除しますか?';
+
+  @override
+  String get mapDeleteMessage => 'その時間帯の位置情報のデータも、端末から削除されます。元に戻せません。';
+
+  @override
+  String get mapEditTransport => '移動手段を編集';
+
+  @override
+  String get mapEditPlace => '場所を編集';
+
+  @override
+  String get mapPlacesLoading => '訪れた場所を取得しています。しばらくお待ちください';
+
+  @override
+  String get mapChoosePlace => '訪れた場所を選択';
+
+  @override
+  String get mapNotInList => 'この中にない';
+
+  @override
+  String mapKeepName(String name) {
+    return '「$name」のままにする';
+  }
+
+  @override
+  String get mapEnterManually => '自分で入力';
+
+  @override
+  String get mapResetAuto => '自動に戻す';
+
+  @override
+  String get mapOsmCredit => '施設情報: © OpenStreetMap contributors';
+
+  @override
+  String get mapConnectionFailed => '通信に失敗しました';
+
+  @override
+  String get mapPlacesFailedBody => '訪れた場所を取得できませんでした。\n通信できる状態で、もう一度取得してください。';
+
+  @override
+  String get mapRetry => '再取得';
+
+  @override
+  String get mapRegisterTitle => 'この場所として登録しますか？';
+
+  @override
+  String mapRegisterRenameBody(String name) {
+    return '登録すると、登録している名前を「$name」に変更します。\n登録しない場合は、この滞在だけ「$name」にします。';
+  }
+
+  @override
+  String mapRegisterNewBody(String name) {
+    return '次回以降も、この場所を訪れたときは「$name」と表示します。\n登録しない場合は、この滞在だけ「$name」にして、次回以降は訪れた場所を取得します。';
+  }
+
+  @override
+  String get commonNo => 'いいえ';
+
+  @override
+  String get commonYes => 'はい';
+
+  @override
+  String get mapChooseTransport => '移動手段を選択';
+
+  @override
+  String get mapWriteOwnText => '文を自分で入力';
+
+  @override
+  String get mapTransportExample => '例: 〇〇さんの車で移動';
+
+  @override
+  String get mapResetEstimate => '自動推定に戻す';
+
+  @override
+  String get mapEditMoveText => '移動の説明を編集';
+
+  @override
+  String get mapEditPlaceName => '場所名を編集';
+
+  @override
+  String get mapPlaceExample => '例: 自宅、〇〇カフェ';
+
+  @override
+  String get mapPreviousDay => '前の日';
+
+  @override
+  String get mapNextDay => '次の日';
+
+  @override
+  String get mapPlacesFetching => '訪れた場所を取得しています…';
+
+  @override
+  String get mapSomePlacesFailed => '一部の訪れた場所を取得できませんでした';
 }

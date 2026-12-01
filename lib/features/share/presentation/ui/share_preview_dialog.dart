@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 class SharePreviewDialog extends StatefulWidget {
   final String url;
@@ -49,7 +50,7 @@ class _SharePreviewDialogState extends State<SharePreviewDialog> {
     if (_selectedDate == null) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('日時を選択してください')));
+      ).showSnackBar(SnackBar(content: Text(context.l10n.sharePickDateTime)));
       return;
     }
 
@@ -61,19 +62,19 @@ class _SharePreviewDialogState extends State<SharePreviewDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       scrollable: true,
-      title: const Text('投稿内容の確認'),
+      title: Text(context.l10n.shareConfirmTitle),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('テキスト', style: TextStyle(fontWeight: FontWeight.bold)),
-          Text(widget.text.isEmpty ? '(取得できませんでした)' : widget.text),
+          Text(context.l10n.shareText, style: const TextStyle(fontWeight: FontWeight.bold)),
+          Text(widget.text.isEmpty ? context.l10n.shareTextUnavailable : widget.text),
           const SizedBox(height: 20),
 
           ElevatedButton(
             onPressed: _pickDateTime,
             child: Text(
-              _selectedDate == null ? '日時を選択' : _selectedDate.toString(),
+              _selectedDate == null ? context.l10n.sharePickDateTimeButton : _selectedDate.toString(),
             ),
           ),
         ],
@@ -81,7 +82,7 @@ class _SharePreviewDialogState extends State<SharePreviewDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('キャンセル'),
+          child: Text(context.l10n.commonCancel),
         ),
         ElevatedButton(onPressed: _onConfirm, child: const Text('OK')),
       ],

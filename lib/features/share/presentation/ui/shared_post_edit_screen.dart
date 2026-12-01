@@ -8,6 +8,7 @@ import '../../application/providers/share_providers.dart';
 import '../../domain/entities/shared_post.dart';
 import '../formatters/shared_post_format.dart';
 import 'shared_post_list_screen.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// Xの投稿の内容と日時を修正する画面
 /// 修正または削除した場合は、trueを返して閉じる
@@ -48,11 +49,11 @@ class _SharedPostEditScreenState extends ConsumerState<SharedPostEditScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("投稿を編集"),
+        title: Text(context.l10n.shareEditTitle),
         actions: [
           IconButton(
             icon: const Icon(Icons.delete_outline),
-            tooltip: "削除",
+            tooltip: context.l10n.commonDelete,
             onPressed: _isSaving ? null : _delete,
           ),
         ],
@@ -62,8 +63,8 @@ class _SharedPostEditScreenState extends ConsumerState<SharedPostEditScreen> {
         children: [
           TextField(
             controller: _textController,
-            decoration: const InputDecoration(
-              labelText: "投稿の内容",
+            decoration: InputDecoration(
+              labelText: context.l10n.sharePostContent,
               border: OutlineInputBorder(),
               alignLabelWithHint: true,
             ),
@@ -78,15 +79,15 @@ class _SharedPostEditScreenState extends ConsumerState<SharedPostEditScreen> {
               children: [
                 ListTile(
                   leading: const Icon(Icons.calendar_today),
-                  title: const Text("日付"),
-                  subtitle: Text(SharedPostFormat.date(_receivedAt)),
+                  title: Text(context.l10n.shareDate),
+                  subtitle: Text(SharedPostFormat.date(_receivedAt, context.language)),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: _pickDate,
                 ),
                 const Divider(height: 1),
                 ListTile(
                   leading: const Icon(Icons.access_time),
-                  title: const Text("時刻"),
+                  title: Text(context.l10n.shareTime),
                   subtitle: Text(SharedPostFormat.time(_receivedAt)),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: _pickTime,
@@ -118,7 +119,7 @@ class _SharedPostEditScreenState extends ConsumerState<SharedPostEditScreen> {
           child: ElevatedButton.icon(
             onPressed: _isChanged && !_isSaving ? _save : null,
             icon: const Icon(Icons.save),
-            label: const Text("保存する"),
+            label: Text(context.l10n.commonSaveAction),
           ),
         ),
       ),
@@ -163,10 +164,11 @@ class _SharedPostEditScreenState extends ConsumerState<SharedPostEditScreen> {
   Future<void> _save() async {
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
+    final l10n = context.l10n;
 
     if (_receivedAt.isAfter(DateTime.now())) {
       messenger.showSnackBar(
-        const SnackBar(content: Text("未来の日時は指定できません")),
+        SnackBar(content: Text(l10n.shareNoFuture)),
       );
       return;
     }
@@ -186,7 +188,7 @@ class _SharedPostEditScreenState extends ConsumerState<SharedPostEditScreen> {
       if (!mounted) return;
       setState(() => _isSaving = false);
       messenger.showSnackBar(
-        const SnackBar(content: Text("保存できませんでした")),
+        SnackBar(content: Text(l10n.commonCouldNotSave)),
       );
     }
   }
@@ -194,6 +196,7 @@ class _SharedPostEditScreenState extends ConsumerState<SharedPostEditScreen> {
   Future<void> _delete() async {
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
+    final l10n = context.l10n;
 
     final confirmed = await confirmDeleteSharedPost(context, widget.post);
     if (!confirmed) return;
@@ -207,7 +210,7 @@ class _SharedPostEditScreenState extends ConsumerState<SharedPostEditScreen> {
       if (!mounted) return;
       setState(() => _isSaving = false);
       messenger.showSnackBar(
-        const SnackBar(content: Text("削除できませんでした")),
+        SnackBar(content: Text(l10n.commonCouldNotDelete)),
       );
     }
   }

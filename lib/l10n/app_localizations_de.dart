@@ -748,4 +748,470 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get guideIntro =>
       'Durch Spielen sammeln Sie Punkte.\nPunkte lassen sich gegen „Tokens“ tauschen, die die KI zum Schreiben Ihres Tagebuchs nutzt.\nZum Punktesammeln brauchen Sie ein Konto.';
+
+  @override
+  String get shareSaved => 'Gespeichert';
+
+  @override
+  String get sharePickDateTime => 'Bitte Datum und Uhrzeit wählen';
+
+  @override
+  String get shareConfirmTitle => 'Beitrag prüfen';
+
+  @override
+  String get shareText => 'Text';
+
+  @override
+  String get shareTextUnavailable => '(Konnte nicht abgerufen werden)';
+
+  @override
+  String get sharePickDateTimeButton => 'Datum und Uhrzeit wählen';
+
+  @override
+  String get shareEditTitle => 'Beitrag bearbeiten';
+
+  @override
+  String get sharePostContent => 'Beitragstext';
+
+  @override
+  String get shareDate => 'Datum';
+
+  @override
+  String get shareTime => 'Uhrzeit';
+
+  @override
+  String get commonSaveAction => 'Speichern';
+
+  @override
+  String get shareNoFuture => 'Ein Zeitpunkt in der Zukunft ist nicht möglich';
+
+  @override
+  String get commonCouldNotSave => 'Konnte nicht gespeichert werden';
+
+  @override
+  String get commonCouldNotDelete => 'Konnte nicht gelöscht werden';
+
+  @override
+  String get shareListTutorialBody =>
+      'Hier sehen Sie Beiträge, die Sie aus X geteilt und gespeichert haben.\n\nSie können sie auch bearbeiten, Datum und Uhrzeit ändern oder löschen.';
+
+  @override
+  String get shareListTutorialHelp =>
+      'Wie Sie aus X teilen, sehen Sie jederzeit über „?“ oben rechts.';
+
+  @override
+  String get shareHowTo => 'So teilen Sie aus X';
+
+  @override
+  String get shareLoadFailed => 'Beiträge konnten nicht geladen werden';
+
+  @override
+  String get shareEmpty => 'Keine gespeicherten X-Beiträge';
+
+  @override
+  String get shareNoText => '(Kein Text)';
+
+  @override
+  String get shareDeleted => 'Beitrag gelöscht';
+
+  @override
+  String get shareDeleteTitle => 'Diesen Beitrag löschen?';
+
+  @override
+  String get shareGuide1Title =>
+      'Öffnen Sie in der X-App den Beitrag, den Sie speichern möchten';
+
+  @override
+  String get shareGuide1Body =>
+      'Zeigen Sie in der X-App den Beitrag an, den Sie fürs Tagebuch nutzen möchten.';
+
+  @override
+  String get shareGuide2Title => 'Tippen Sie beim Beitrag auf „Teilen“';
+
+  @override
+  String get shareGuide2Body =>
+      'Tippen Sie unter dem Beitrag auf die Taste ganz rechts, die so aussieht.';
+
+  @override
+  String get shareGuide3Title => 'Wählen Sie diese App in der Teilen-Liste';
+
+  @override
+  String shareGuide3Body(String appName) {
+    return 'Wählen Sie „$appName“ in der Teilen-Liste.\nWenn Sie die App nicht finden, erweitern Sie die Liste z. B. über „Mehr“.';
+  }
+
+  @override
+  String get shareGuide4Title => 'Beitrag prüfen';
+
+  @override
+  String get shareGuide4Body =>
+      'Diese App öffnet sich und zeigt „Beitrag prüfen“.\nPrüfen Sie, ob der Text stimmt.';
+
+  @override
+  String get shareGuide5Title => 'Datum und Uhrzeit wählen';
+
+  @override
+  String get shareGuide5Body =>
+      'Tippen Sie auf „Datum und Uhrzeit wählen“ und legen Sie fest, wann der Beitrag gespeichert wird.\nBeim Tagebuchschreiben wird er als Beitrag dieses Zeitpunkts verwendet.';
+
+  @override
+  String get shareGuide6Title => 'Zum Speichern auf OK tippen';
+
+  @override
+  String get shareGuide6Body =>
+      'Gespeicherte Beiträge erscheinen auf diesem Bildschirm „X-Beiträge“.\nHier können Sie sie löschen, bearbeiten oder Datum und Uhrzeit ändern.';
+
+  @override
+  String get shareGuideIntro =>
+      'Speichern Sie X-Beiträge in dieser App und nutzen Sie sie als Material für Ihr Tagebuch.';
+
+  @override
+  String tlDurationHm(int hours, int minutes) {
+    return '$hours Std. $minutes Min.';
+  }
+
+  @override
+  String tlDurationM(int minutes) {
+    return '$minutes Min.';
+  }
+
+  @override
+  String get tlUnknownPlace => 'Ortsname konnte nicht abgerufen werden';
+
+  @override
+  String tlEstimated(String name) {
+    return '$name (geschätzt)';
+  }
+
+  @override
+  String tlSearchFailed(String name) {
+    return '$name (Verbindung fehlgeschlagen)';
+  }
+
+  @override
+  String tlNotFound(String name) {
+    return '$name (nicht gefunden; Sie können ihn auch selbst eintragen)';
+  }
+
+  @override
+  String get tlMove => 'Fortbewegung';
+
+  @override
+  String tlMoveBy(String mode) {
+    return 'Fortbewegung: $mode';
+  }
+
+  @override
+  String tlMoveByEstimated(String mode) {
+    return 'Fortbewegung: $mode (geschätzt)';
+  }
+
+  @override
+  String tlAbout(String distance) {
+    return 'etwa $distance';
+  }
+
+  @override
+  String get tlRecordingOff => 'Aufzeichnung aus';
+
+  @override
+  String get transportWalk => 'zu Fuß';
+
+  @override
+  String get transportBicycle => 'Fahrrad';
+
+  @override
+  String get transportVehicle => 'Fahrzeug';
+
+  @override
+  String get transportCar => 'Auto';
+
+  @override
+  String get transportBus => 'Bus';
+
+  @override
+  String get transportTrain => 'Zug';
+
+  @override
+  String get transportOther => 'Sonstiges';
+
+  @override
+  String get permLater => 'Später';
+
+  @override
+  String get activityPermTitle => 'Zugriff auf körperliche Aktivität';
+
+  @override
+  String get activityPermBody =>
+      'Um automatisch aufzuzeichnen, wie Sie unterwegs sind (zu Fuß, mit dem Rad, mit einem Fahrzeug usw.), nutzt die App die Informationen zur „körperlichen Aktivität“ Ihres Geräts.\n\nBitte wählen Sie in der folgenden Abfrage „Zulassen“.\n\nDer Aktivitätsverlauf funktioniert auch ohne diese Berechtigung. Die Fortbewegungsart wird dann anhand der Geschwindigkeit geschätzt.';
+
+  @override
+  String get locationPermTitle => 'Zur Nutzung des Standorts';
+
+  @override
+  String get locationPermBody =>
+      'Solange „Aktivitätsverlauf aufzeichnen“ aktiviert ist, ermittelt die App Ihren Standort im Hintergrund, auch wenn die App geschlossen ist.\n\nDer Standort wird verwendet, um aufzuzeichnen, wo Sie sich aufgehalten haben und wie Sie sich bewegt haben (Aktivitätsverlauf), und wird auf Ihrem Gerät gespeichert. Den Verlauf können Sie als Material verwenden, wenn die KI Ihr Tagebuch schreibt.\n\nDer Verlauf wird nur an den KI-Dienst gesendet, wenn Sie ihn als Material auswählen und die KI Ihr Tagebuch schreiben lassen. Ohne Auswahl wird nichts gesendet.\n\nWährend der Aufzeichnung zeigt eine Benachrichtigung „Standort wird aufgezeichnet“. Sie können dies jederzeit in den Einstellungen ausschalten.\n\nBitte erlauben Sie in der folgenden Abfrage den Standortzugriff.\n• Mit „Während der Nutzung der App“ läuft die Aufzeichnung auch nach dem Schließen der App weiter.\n• Wenn Ihr Standort nicht ermittelt werden soll, während die App nicht geöffnet ist, wählen Sie „Nur dieses Mal“ (die Aufzeichnung stoppt beim Schließen der App).';
+
+  @override
+  String get permAgreeContinue => 'Zustimmen und fortfahren';
+
+  @override
+  String get recordStartTitle => 'Aktivitätsverlauf aufzeichnen?';
+
+  @override
+  String get recordStartBody =>
+      'Wenn aktiviert, wird aufgezeichnet, wo Sie sich aufgehalten und wie Sie sich bewegt haben (Aktivitätsverlauf), und auf Ihrem Gerät gespeichert. Die Aufzeichnung läuft auch bei geschlossener App weiter (wenn Sie beim Zulassen „Während der Nutzung der App“ gewählt haben).\n\nWährend der Aufzeichnung zeigt eine Benachrichtigung „Standort wird aufgezeichnet“. Sie können dies jederzeit unter „Aktivitätsverlauf aufzeichnen“ in den Einstellungen ausschalten.\n\nMit „Später“ wird nichts aufgezeichnet. Sie können es jederzeit in den Einstellungen einschalten.';
+
+  @override
+  String get recordTurnOn => 'Aufzeichnung einschalten';
+
+  @override
+  String get notifRecording => 'Standort wird aufgezeichnet';
+
+  @override
+  String placeFloor(String floors) {
+    return '$floors. OG';
+  }
+
+  @override
+  String placeBasement(String floors) {
+    return '$floors. UG';
+  }
+
+  @override
+  String get placeCatStation => 'Bahnhof';
+
+  @override
+  String get placeCatCafe => 'Café';
+
+  @override
+  String get placeCatRestaurant => 'Restaurant';
+
+  @override
+  String get placeCatFastFood => 'Schnellimbiss';
+
+  @override
+  String get placeCatBar => 'Bar';
+
+  @override
+  String get placeCatPub => 'Kneipe';
+
+  @override
+  String get placeCatConvenience => 'Späti';
+
+  @override
+  String get placeCatSupermarket => 'Supermarkt';
+
+  @override
+  String get placeCatDepartmentStore => 'Kaufhaus';
+
+  @override
+  String get placeCatMall => 'Einkaufszentrum';
+
+  @override
+  String get placeCatBakery => 'Bäckerei';
+
+  @override
+  String get placeCatBooks => 'Buchhandlung';
+
+  @override
+  String get placeCatClothes => 'Bekleidungsgeschäft';
+
+  @override
+  String get placeCatHairdresser => 'Friseur';
+
+  @override
+  String get placeCatChemist => 'Drogerie';
+
+  @override
+  String get placeCatPharmacy => 'Apotheke';
+
+  @override
+  String get placeCatHospital => 'Krankenhaus';
+
+  @override
+  String get placeCatClinic => 'Arztpraxis';
+
+  @override
+  String get placeCatDentist => 'Zahnarzt';
+
+  @override
+  String get placeCatSchool => 'Schule';
+
+  @override
+  String get placeCatUniversity => 'Universität';
+
+  @override
+  String get placeCatLibrary => 'Bibliothek';
+
+  @override
+  String get placeCatBank => 'Bank';
+
+  @override
+  String get placeCatPostOffice => 'Post';
+
+  @override
+  String get placeCatCinema => 'Kino';
+
+  @override
+  String get placeCatWorship => 'Gotteshaus';
+
+  @override
+  String get placeCatFuel => 'Tankstelle';
+
+  @override
+  String get placeCatHotel => 'Hotel';
+
+  @override
+  String get placeCatMuseum => 'Museum';
+
+  @override
+  String get placeCatAttraction => 'Sehenswürdigkeit';
+
+  @override
+  String get placeCatPark => 'Park';
+
+  @override
+  String get placeCatGym => 'Fitnessstudio';
+
+  @override
+  String get placeCatSports => 'Sportzentrum';
+
+  @override
+  String get placeCatShop => 'Geschäft';
+
+  @override
+  String get placeCatOffice => 'Büro';
+
+  @override
+  String get mapWidgetAskTitle => 'Taste auf dem Startbildschirm anzeigen?';
+
+  @override
+  String get mapWidgetAskBody =>
+      'Sie können auf dem Startbildschirm eine Taste zum Ein- und Ausschalten der Aufzeichnung anzeigen.\nDamit schalten Sie sofort um.\n\nSie können sie auch später in den Einstellungen hinzufügen.';
+
+  @override
+  String get mapDontShow => 'Nicht anzeigen';
+
+  @override
+  String get mapTutorialBody =>
+      'Die Karte zeigt Ihren aktuellen Standort und Ihre Route am gewählten Tag.\n* Zum Aufzeichnen des Aktivitätsverlaufs ist der Standortzugriff erforderlich.';
+
+  @override
+  String get mapTimeline => 'Zeitleiste';
+
+  @override
+  String get mapTimelineTutorialBody =>
+      'Hier werden die Aufenthalte und Wege des Tages aufgelistet.\nDer Verlauf ist nicht immer genau, daher können Sie Ortsnamen und Fortbewegungsart mit der Stift-Taste korrigieren.\nDiese Zeitleiste können Sie verwenden, wenn die KI Ihr Tagebuch schreibt.';
+
+  @override
+  String mapStayNumber(int number) {
+    return 'Aufenthalt $number';
+  }
+
+  @override
+  String get mapNoHistory => 'Kein Aktivitätsverlauf für diesen Tag';
+
+  @override
+  String get mapDeleteStayTitle => 'Diesen Aufenthalt löschen?';
+
+  @override
+  String get mapDeleteMoveTitle => 'Diesen Weg löschen?';
+
+  @override
+  String get mapDeleteMessage =>
+      'Die Standortdaten dieses Zeitraums werden ebenfalls vom Gerät gelöscht. Das kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get mapEditTransport => 'Fortbewegungsart bearbeiten';
+
+  @override
+  String get mapEditPlace => 'Ort bearbeiten';
+
+  @override
+  String get mapPlacesLoading =>
+      'Besuchte Orte werden abgerufen. Bitte warten.';
+
+  @override
+  String get mapChoosePlace => 'Besuchten Ort wählen';
+
+  @override
+  String get mapNotInList => 'Nicht in der Liste';
+
+  @override
+  String mapKeepName(String name) {
+    return '„$name“ beibehalten';
+  }
+
+  @override
+  String get mapEnterManually => 'Selbst eingeben';
+
+  @override
+  String get mapResetAuto => 'Zurück zu automatisch';
+
+  @override
+  String get mapOsmCredit => 'Ortsdaten: © OpenStreetMap contributors';
+
+  @override
+  String get mapConnectionFailed => 'Verbindung fehlgeschlagen';
+
+  @override
+  String get mapPlacesFailedBody =>
+      'Besuchte Orte konnten nicht abgerufen werden.\nBitte versuchen Sie es mit Internetverbindung erneut.';
+
+  @override
+  String get mapRetry => 'Erneut abrufen';
+
+  @override
+  String get mapRegisterTitle => 'Diesen Ort eintragen?';
+
+  @override
+  String mapRegisterRenameBody(String name) {
+    return 'Wenn Sie ihn eintragen, wird der gespeicherte Name zu „$name“.\nSonst heißt nur dieser Aufenthalt „$name“.';
+  }
+
+  @override
+  String mapRegisterNewBody(String name) {
+    return 'Ab jetzt wird bei jedem Besuch dieses Ortes „$name“ angezeigt.\nSonst heißt nur dieser Aufenthalt „$name“, und beim nächsten Mal wird der Ort neu ermittelt.';
+  }
+
+  @override
+  String get commonNo => 'Nein';
+
+  @override
+  String get commonYes => 'Ja';
+
+  @override
+  String get mapChooseTransport => 'Fortbewegungsart wählen';
+
+  @override
+  String get mapWriteOwnText => 'Eigene Beschreibung schreiben';
+
+  @override
+  String get mapTransportExample => 'z. B. Mit Annas Auto gefahren';
+
+  @override
+  String get mapResetEstimate => 'Zurück zur automatischen Schätzung';
+
+  @override
+  String get mapEditMoveText => 'Wegbeschreibung bearbeiten';
+
+  @override
+  String get mapEditPlaceName => 'Ortsnamen bearbeiten';
+
+  @override
+  String get mapPlaceExample => 'z. B. Zuhause, Café Blau';
+
+  @override
+  String get mapPreviousDay => 'Vorheriger Tag';
+
+  @override
+  String get mapNextDay => 'Nächster Tag';
+
+  @override
+  String get mapPlacesFetching => 'Besuchte Orte werden abgerufen…';
+
+  @override
+  String get mapSomePlacesFailed =>
+      'Einige besuchte Orte konnten nicht abgerufen werden';
 }

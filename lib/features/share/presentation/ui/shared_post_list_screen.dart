@@ -18,6 +18,7 @@ import '../../domain/entities/shared_post.dart';
 import '../formatters/shared_post_format.dart';
 import 'shared_post_edit_screen.dart';
 import 'x_share_guide_page.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// 保存したXの投稿の一覧(設定画面から開く)
 /// 投稿の削除、内容の修正、日時の変更ができる
@@ -46,12 +47,10 @@ class _SharedPostListScreenState extends ConsumerState<SharedPostListScreen> {
         context,
         store: ref.read(tutorialSeenStoreProvider),
         tutorialId: _tutorialId,
-        screenTitle: 'Xの投稿一覧',
-        screenBody:
-            'Xから共有して保存した投稿を、ここで確認できます。\n\n'
-            '内容の修正、日時の変更、削除もできます。',
+        screenTitle: context.l10n.settingsXPostList,
+        screenBody: context.l10n.shareListTutorialBody,
         helpKey: _helpKey,
-        helpBody: 'Xから共有するしかたは、画面の右上の「?」から、いつでも確認できます。',
+        helpBody: context.l10n.shareListTutorialHelp,
       );
     });
   }
@@ -62,12 +61,12 @@ class _SharedPostListScreenState extends ConsumerState<SharedPostListScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Xの投稿一覧"),
+        title: Text(context.l10n.settingsXPostList),
         actions: [
           // 投稿が1件もないときも、保存のしかたを確認できるようにする
           IconButton(
             key: _helpKey,
-            tooltip: "Xから共有する方法",
+            tooltip: context.l10n.shareHowTo,
             icon: const Icon(Icons.help_outline),
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(builder: (_) => const XShareGuidePage()),
@@ -78,10 +77,10 @@ class _SharedPostListScreenState extends ConsumerState<SharedPostListScreen> {
       bottomNavigationBar: const SafeArea(child: BannerAdView(band: true)),
       body: posts.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, _) => const Center(child: Text("投稿を読み込めませんでした")),
+        error: (error, _) => Center(child: Text(context.l10n.shareLoadFailed)),
         data: (posts) {
           if (posts.isEmpty) {
-            return const Center(child: Text("保存したXの投稿はありません"));
+            return Center(child: Text(context.l10n.shareEmpty));
           }
 
           return _PostList(posts: posts);
@@ -154,7 +153,7 @@ class _PostListState extends ConsumerState<_PostList> {
               AppSizes.space8,
             ),
             child: Text(
-              SharedPostFormat.date(row),
+              SharedPostFormat.date(row, context.language),
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
@@ -198,7 +197,7 @@ class _PostListState extends ConsumerState<_PostList> {
                         ),
                         IconActionButton(
                           icon: Icons.delete_outline,
-                          label: "削除",
+                          label: context.l10n.commonDelete,
                           onPressed: () => _confirmDelete(context, ref, post),
                         ),
                       ],
@@ -206,7 +205,7 @@ class _PostListState extends ConsumerState<_PostList> {
                     Padding(
                       padding: const EdgeInsets.only(right: AppSizes.space8),
                       child: Text(
-                        post.text.isEmpty ? "(テキストなし)" : post.text,
+                        post.text.isEmpty ? context.l10n.shareNoText : post.text,
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
@@ -259,6 +258,7 @@ class _PostListState extends ConsumerState<_PostList> {
     SharedPost post,
   ) async {
     final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
 
     final confirmed = await confirmDeleteSharedPost(context, post);
     if (!confirmed) return;
@@ -266,9 +266,9 @@ class _PostListState extends ConsumerState<_PostList> {
     try {
       await ref.read(deleteSharedPostUseCaseProvider).execute(post);
       ref.invalidate(allSharedPostsProvider);
-      messenger.showSnackBar(const SnackBar(content: Text("投稿を削除しました")));
+      messenger.showSnackBar(SnackBar(content: Text(l10n.shareDeleted)));
     } catch (_) {
-      messenger.showSnackBar(const SnackBar(content: Text("削除できませんでした")));
+      messenger.showSnackBar(SnackBar(content: Text(l10n.commonCouldNotDelete)));
     }
   }
 }
@@ -282,20 +282,20 @@ Future<bool> confirmDeleteSharedPost(
     context: context,
     builder: (context) => AlertDialog(
       scrollable: true,
-      title: const Text("この投稿を削除しますか？"),
+      title: Text(context.l10n.shareDeleteTitle),
       content: Text(
-        post.text.isEmpty ? "(テキストなし)" : post.text,
+        post.text.isEmpty ? context.l10n.shareNoText : post.text,
         maxLines: 4,
         overflow: TextOverflow.ellipsis,
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text("キャンセル"),
+          child: Text(context.l10n.commonCancel),
         ),
         TextButton(
           onPressed: () => Navigator.of(context).pop(true),
-          child: const Text("削除"),
+          child: Text(context.l10n.commonDelete),
         ),
       ],
     ),

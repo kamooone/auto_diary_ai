@@ -677,6 +677,460 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get guideIntro => '玩游戏就能攒积分。\n攒下的积分可以兑换成AI写日记时使用的“令牌”。\n攒积分需要账号。';
+
+  @override
+  String get shareSaved => '已保存';
+
+  @override
+  String get sharePickDateTime => '请选择日期时间';
+
+  @override
+  String get shareConfirmTitle => '确认帖子内容';
+
+  @override
+  String get shareText => '文本';
+
+  @override
+  String get shareTextUnavailable => '(未能获取)';
+
+  @override
+  String get sharePickDateTimeButton => '选择日期时间';
+
+  @override
+  String get shareEditTitle => '编辑帖子';
+
+  @override
+  String get sharePostContent => '帖子内容';
+
+  @override
+  String get shareDate => '日期';
+
+  @override
+  String get shareTime => '时间';
+
+  @override
+  String get commonSaveAction => '保存';
+
+  @override
+  String get shareNoFuture => '不能指定未来的日期时间';
+
+  @override
+  String get commonCouldNotSave => '无法保存';
+
+  @override
+  String get commonCouldNotDelete => '无法删除';
+
+  @override
+  String get shareListTutorialBody =>
+      '可以在这里查看从X分享并保存的帖子。\n\n也可以修改内容、更改日期时间或删除。';
+
+  @override
+  String get shareListTutorialHelp => '从X分享的方法，随时可以从界面右上角的“?”查看。';
+
+  @override
+  String get shareHowTo => '从X分享的方法';
+
+  @override
+  String get shareLoadFailed => '无法加载帖子';
+
+  @override
+  String get shareEmpty => '没有已保存的X帖子';
+
+  @override
+  String get shareNoText => '(无文本)';
+
+  @override
+  String get shareDeleted => '已删除帖子';
+
+  @override
+  String get shareDeleteTitle => '要删除这条帖子吗？';
+
+  @override
+  String get shareGuide1Title => '在X应用中打开想保存的帖子';
+
+  @override
+  String get shareGuide1Body => '在X应用中显示想作为日记素材的帖子。';
+
+  @override
+  String get shareGuide2Title => '点帖子的“分享”按钮';
+
+  @override
+  String get shareGuide2Body => '在帖子下方的一排按钮中，点最右边这个形状的按钮。';
+
+  @override
+  String get shareGuide3Title => '从分享列表中选择本应用';
+
+  @override
+  String shareGuide3Body(String appName) {
+    return '从分享列表中选择“$appName”。\n如果找不到，请用“更多”等展开应用列表。';
+  }
+
+  @override
+  String get shareGuide4Title => '确认帖子内容';
+
+  @override
+  String get shareGuide4Body => '本应用打开后会显示“确认帖子内容”。\n确认帖子正文是否正确。';
+
+  @override
+  String get shareGuide5Title => '选择日期时间';
+
+  @override
+  String get shareGuide5Body =>
+      '点“选择日期时间”，选择把这条帖子保存为何时的内容。\n写日记时，会作为所选日期时间的帖子使用。';
+
+  @override
+  String get shareGuide6Title => '点OK保存';
+
+  @override
+  String get shareGuide6Body => '保存的帖子会显示在“X帖子列表”界面。\n可以在这里删除、修改内容或更改日期时间。';
+
+  @override
+  String get shareGuideIntro => '可以把X帖子保存到本应用，作为日记素材。';
+
+  @override
+  String tlDurationHm(int hours, int minutes) {
+    return '$hours小时$minutes分钟';
+  }
+
+  @override
+  String tlDurationM(int minutes) {
+    return '$minutes分钟';
+  }
+
+  @override
+  String get tlUnknownPlace => '未能获取地点名称';
+
+  @override
+  String tlEstimated(String name) {
+    return '$name(推测)';
+  }
+
+  @override
+  String tlSearchFailed(String name) {
+    return '$name(网络连接失败)';
+  }
+
+  @override
+  String tlNotFound(String name) {
+    return '$name(未能获取，也可以手动登记)';
+  }
+
+  @override
+  String get tlMove => '移动';
+
+  @override
+  String tlMoveBy(String mode) {
+    return '$mode移动';
+  }
+
+  @override
+  String tlMoveByEstimated(String mode) {
+    return '$mode移动(推测)';
+  }
+
+  @override
+  String tlAbout(String distance) {
+    return '约$distance';
+  }
+
+  @override
+  String get tlRecordingOff => '行动记录已关闭';
+
+  @override
+  String get transportWalk => '步行';
+
+  @override
+  String get transportBicycle => '自行车';
+
+  @override
+  String get transportVehicle => '交通工具';
+
+  @override
+  String get transportCar => '汽车';
+
+  @override
+  String get transportBus => '公交车';
+
+  @override
+  String get transportTrain => '电车';
+
+  @override
+  String get transportOther => '其他';
+
+  @override
+  String get permLater => '以后再说';
+
+  @override
+  String get activityPermTitle => '关于身体活动权限';
+
+  @override
+  String get activityPermBody =>
+      '为了在行动记录中自动记录“步行”“骑自行车”“乘坐交通工具”等交通方式，会使用设备的“身体活动”信息。\n\n请在接下来显示的确认中选择“允许”。\n\n不允许也可以使用行动记录。此时交通方式会根据移动速度推测。';
+
+  @override
+  String get locationPermTitle => '关于位置信息的使用';
+
+  @override
+  String get locationPermBody =>
+      '开启“记录行动记录”期间，即使关闭应用，也会在后台获取位置信息。\n\n获取的位置信息用于生成停留地点和移动的记录(行动记录)，并保存在设备中。行动记录可作为“让AI写日记”时的素材使用。\n\n只有当您选择行动记录作为素材并让AI写日记时，才会发送给AI服务。不选择就不会发送。\n\n记录期间，通知中会显示“正在记录位置信息”。可以随时在设置中关闭。\n\n请在接下来显示的确认中允许使用位置信息。\n・选择“仅在使用该应用时允许”，即使关闭应用也会继续记录。\n・如果不想在未打开应用时获取，请选择“仅限这一次”(关闭应用后记录会停止)。';
+
+  @override
+  String get permAgreeContinue => '同意并继续';
+
+  @override
+  String get recordStartTitle => '要记录行动记录吗？';
+
+  @override
+  String get recordStartBody =>
+      '开启后，会把停留地点和移动的记录(行动记录)保存在设备中。即使关闭应用也会继续记录(授权时选择了“仅在使用该应用时允许”的情况下)。\n\n记录期间，通知中会显示“正在记录位置信息”。可以随时在设置的“记录行动记录”中关闭。\n\n选择“以后再说”则不会记录。可以随时在设置中开启。';
+
+  @override
+  String get recordTurnOn => '开启记录';
+
+  @override
+  String get notifRecording => '正在记录位置信息';
+
+  @override
+  String placeFloor(String floors) {
+    return '$floors楼';
+  }
+
+  @override
+  String placeBasement(String floors) {
+    return '地下$floors楼';
+  }
+
+  @override
+  String get placeCatStation => '车站';
+
+  @override
+  String get placeCatCafe => '咖啡店';
+
+  @override
+  String get placeCatRestaurant => '餐厅';
+
+  @override
+  String get placeCatFastFood => '快餐';
+
+  @override
+  String get placeCatBar => '酒吧';
+
+  @override
+  String get placeCatPub => '居酒屋';
+
+  @override
+  String get placeCatConvenience => '便利店';
+
+  @override
+  String get placeCatSupermarket => '超市';
+
+  @override
+  String get placeCatDepartmentStore => '百货商店';
+
+  @override
+  String get placeCatMall => '购物中心';
+
+  @override
+  String get placeCatBakery => '面包店';
+
+  @override
+  String get placeCatBooks => '书店';
+
+  @override
+  String get placeCatClothes => '服装店';
+
+  @override
+  String get placeCatHairdresser => '美发店';
+
+  @override
+  String get placeCatChemist => '药妆店';
+
+  @override
+  String get placeCatPharmacy => '药店';
+
+  @override
+  String get placeCatHospital => '医院';
+
+  @override
+  String get placeCatClinic => '诊所';
+
+  @override
+  String get placeCatDentist => '牙科';
+
+  @override
+  String get placeCatSchool => '学校';
+
+  @override
+  String get placeCatUniversity => '大学';
+
+  @override
+  String get placeCatLibrary => '图书馆';
+
+  @override
+  String get placeCatBank => '银行';
+
+  @override
+  String get placeCatPostOffice => '邮局';
+
+  @override
+  String get placeCatCinema => '电影院';
+
+  @override
+  String get placeCatWorship => '宗教场所';
+
+  @override
+  String get placeCatFuel => '加油站';
+
+  @override
+  String get placeCatHotel => '酒店';
+
+  @override
+  String get placeCatMuseum => '博物馆・美术馆';
+
+  @override
+  String get placeCatAttraction => '景点';
+
+  @override
+  String get placeCatPark => '公园';
+
+  @override
+  String get placeCatGym => '健身房';
+
+  @override
+  String get placeCatSports => '体育设施';
+
+  @override
+  String get placeCatShop => '商店';
+
+  @override
+  String get placeCatOffice => '办公室';
+
+  @override
+  String get mapWidgetAskTitle => '要在主屏幕上显示按钮吗？';
+
+  @override
+  String get mapWidgetAskBody =>
+      '可以在主屏幕上显示开关行动记录的按钮。\n显示后可以随时快速切换。\n\n之后也可以在设置界面中显示。';
+
+  @override
+  String get mapDontShow => '不显示';
+
+  @override
+  String get mapTutorialBody => '地图上会显示当前位置和所选日期的移动轨迹。\n※记录行动记录需要允许获取位置信息。';
+
+  @override
+  String get mapTimeline => '时间线';
+
+  @override
+  String get mapTimelineTutorialBody =>
+      '这里会列出当天的停留和移动。\n行动记录不一定准确，可以用铅笔按钮修改地点名称和交通方式。\n此时间线的信息可以在让AI写日记时使用。';
+
+  @override
+  String mapStayNumber(int number) {
+    return '第$number个停留';
+  }
+
+  @override
+  String get mapNoHistory => '这一天没有行动记录';
+
+  @override
+  String get mapDeleteStayTitle => '要删除这个停留吗？';
+
+  @override
+  String get mapDeleteMoveTitle => '要删除这个移动吗？';
+
+  @override
+  String get mapDeleteMessage => '该时间段的位置信息数据也会从设备中删除。无法恢复。';
+
+  @override
+  String get mapEditTransport => '编辑交通方式';
+
+  @override
+  String get mapEditPlace => '编辑地点';
+
+  @override
+  String get mapPlacesLoading => '正在获取到访的地点，请稍候';
+
+  @override
+  String get mapChoosePlace => '选择到访的地点';
+
+  @override
+  String get mapNotInList => '列表中没有';
+
+  @override
+  String mapKeepName(String name) {
+    return '保留“$name”';
+  }
+
+  @override
+  String get mapEnterManually => '自己输入';
+
+  @override
+  String get mapResetAuto => '恢复自动';
+
+  @override
+  String get mapOsmCredit => '设施信息：© OpenStreetMap contributors';
+
+  @override
+  String get mapConnectionFailed => '网络连接失败';
+
+  @override
+  String get mapPlacesFailedBody => '未能获取到访的地点。\n请在可以联网时重新获取。';
+
+  @override
+  String get mapRetry => '重新获取';
+
+  @override
+  String get mapRegisterTitle => '要登记为这个地点吗？';
+
+  @override
+  String mapRegisterRenameBody(String name) {
+    return '登记后，已登记的名称会改为“$name”。\n不登记则只把这次停留设为“$name”。';
+  }
+
+  @override
+  String mapRegisterNewBody(String name) {
+    return '以后再到访这个地点时，也会显示为“$name”。\n不登记则只把这次停留设为“$name”，以后会重新获取到访的地点。';
+  }
+
+  @override
+  String get commonNo => '否';
+
+  @override
+  String get commonYes => '是';
+
+  @override
+  String get mapChooseTransport => '选择交通方式';
+
+  @override
+  String get mapWriteOwnText => '自己输入说明';
+
+  @override
+  String get mapTransportExample => '例：坐〇〇的车';
+
+  @override
+  String get mapResetEstimate => '恢复自动推测';
+
+  @override
+  String get mapEditMoveText => '编辑移动说明';
+
+  @override
+  String get mapEditPlaceName => '编辑地点名称';
+
+  @override
+  String get mapPlaceExample => '例：家、〇〇咖啡店';
+
+  @override
+  String get mapPreviousDay => '前一天';
+
+  @override
+  String get mapNextDay => '后一天';
+
+  @override
+  String get mapPlacesFetching => '正在获取到访的地点…';
+
+  @override
+  String get mapSomePlacesFailed => '部分到访的地点未能获取';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1353,4 +1807,458 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get guideIntro => '玩遊戲就能累積點數。\n累積的點數可以兌換成AI寫日記時使用的「代幣」。\n累積點數需要帳號。';
+
+  @override
+  String get shareSaved => '已儲存';
+
+  @override
+  String get sharePickDateTime => '請選擇日期時間';
+
+  @override
+  String get shareConfirmTitle => '確認貼文內容';
+
+  @override
+  String get shareText => '文字';
+
+  @override
+  String get shareTextUnavailable => '(未能取得)';
+
+  @override
+  String get sharePickDateTimeButton => '選擇日期時間';
+
+  @override
+  String get shareEditTitle => '編輯貼文';
+
+  @override
+  String get sharePostContent => '貼文內容';
+
+  @override
+  String get shareDate => '日期';
+
+  @override
+  String get shareTime => '時間';
+
+  @override
+  String get commonSaveAction => '儲存';
+
+  @override
+  String get shareNoFuture => '不能指定未來的日期時間';
+
+  @override
+  String get commonCouldNotSave => '無法儲存';
+
+  @override
+  String get commonCouldNotDelete => '無法刪除';
+
+  @override
+  String get shareListTutorialBody =>
+      '可以在這裡查看從X分享並儲存的貼文。\n\n也可以修改內容、變更日期時間或刪除。';
+
+  @override
+  String get shareListTutorialHelp => '從X分享的方法，隨時可以從畫面右上角的「?」查看。';
+
+  @override
+  String get shareHowTo => '從X分享的方法';
+
+  @override
+  String get shareLoadFailed => '無法載入貼文';
+
+  @override
+  String get shareEmpty => '沒有已儲存的X貼文';
+
+  @override
+  String get shareNoText => '(無文字)';
+
+  @override
+  String get shareDeleted => '已刪除貼文';
+
+  @override
+  String get shareDeleteTitle => '要刪除這則貼文嗎？';
+
+  @override
+  String get shareGuide1Title => '在X應用程式中開啟想儲存的貼文';
+
+  @override
+  String get shareGuide1Body => '在X應用程式中顯示想作為日記素材的貼文。';
+
+  @override
+  String get shareGuide2Title => '點貼文的「分享」按鈕';
+
+  @override
+  String get shareGuide2Body => '在貼文下方的一排按鈕中，點最右邊這個形狀的按鈕。';
+
+  @override
+  String get shareGuide3Title => '從分享列表中選擇本應用程式';
+
+  @override
+  String shareGuide3Body(String appName) {
+    return '從分享列表中選擇「$appName」。\n如果找不到，請用「更多」等展開應用程式列表。';
+  }
+
+  @override
+  String get shareGuide4Title => '確認貼文內容';
+
+  @override
+  String get shareGuide4Body => '本應用程式開啟後會顯示「確認貼文內容」。\n確認貼文內文是否正確。';
+
+  @override
+  String get shareGuide5Title => '選擇日期時間';
+
+  @override
+  String get shareGuide5Body =>
+      '點「選擇日期時間」，選擇把這則貼文儲存為何時的內容。\n寫日記時，會作為所選日期時間的貼文使用。';
+
+  @override
+  String get shareGuide6Title => '點OK儲存';
+
+  @override
+  String get shareGuide6Body => '儲存的貼文會顯示在「X貼文列表」畫面。\n可以在這裡刪除、修改內容或變更日期時間。';
+
+  @override
+  String get shareGuideIntro => '可以把X貼文儲存到本應用程式，作為日記素材。';
+
+  @override
+  String tlDurationHm(int hours, int minutes) {
+    return '$hours小時$minutes分鐘';
+  }
+
+  @override
+  String tlDurationM(int minutes) {
+    return '$minutes分鐘';
+  }
+
+  @override
+  String get tlUnknownPlace => '未能取得地點名稱';
+
+  @override
+  String tlEstimated(String name) {
+    return '$name(推測)';
+  }
+
+  @override
+  String tlSearchFailed(String name) {
+    return '$name(網路連線失敗)';
+  }
+
+  @override
+  String tlNotFound(String name) {
+    return '$name(未能取得，也可以手動登記)';
+  }
+
+  @override
+  String get tlMove => '移動';
+
+  @override
+  String tlMoveBy(String mode) {
+    return '$mode移動';
+  }
+
+  @override
+  String tlMoveByEstimated(String mode) {
+    return '$mode移動(推測)';
+  }
+
+  @override
+  String tlAbout(String distance) {
+    return '約$distance';
+  }
+
+  @override
+  String get tlRecordingOff => '行動紀錄已關閉';
+
+  @override
+  String get transportWalk => '步行';
+
+  @override
+  String get transportBicycle => '腳踏車';
+
+  @override
+  String get transportVehicle => '交通工具';
+
+  @override
+  String get transportCar => '汽車';
+
+  @override
+  String get transportBus => '公車';
+
+  @override
+  String get transportTrain => '電車';
+
+  @override
+  String get transportOther => '其他';
+
+  @override
+  String get permLater => '以後再說';
+
+  @override
+  String get activityPermTitle => '關於體能活動權限';
+
+  @override
+  String get activityPermBody =>
+      '為了在行動紀錄中自動記錄「步行」「騎腳踏車」「搭乘交通工具」等交通方式，會使用裝置的「體能活動」資訊。\n\n請在接下來顯示的確認中選擇「允許」。\n\n不允許也可以使用行動紀錄。此時交通方式會根據移動速度推測。';
+
+  @override
+  String get locationPermTitle => '關於位置資訊的使用';
+
+  @override
+  String get locationPermBody =>
+      '開啟「記錄行動紀錄」期間，即使關閉應用程式，也會在背景取得位置資訊。\n\n取得的位置資訊用於產生停留地點和移動的紀錄(行動紀錄)，並儲存在裝置中。行動紀錄可作為「讓AI寫日記」時的素材使用。\n\n只有當您選擇行動紀錄作為素材並讓AI寫日記時，才會傳送給AI服務。不選擇就不會傳送。\n\n記錄期間，通知中會顯示「正在記錄位置資訊」。可以隨時在設定中關閉。\n\n請在接下來顯示的確認中允許使用位置資訊。\n・選擇「僅在使用該應用程式時允許」，即使關閉應用程式也會繼續記錄。\n・如果不想在未開啟應用程式時取得，請選擇「僅限這一次」(關閉應用程式後記錄會停止)。';
+
+  @override
+  String get permAgreeContinue => '同意並繼續';
+
+  @override
+  String get recordStartTitle => '要記錄行動紀錄嗎？';
+
+  @override
+  String get recordStartBody =>
+      '開啟後，會把停留地點和移動的紀錄(行動紀錄)儲存在裝置中。即使關閉應用程式也會繼續記錄(授權時選擇了「僅在使用該應用程式時允許」的情況下)。\n\n記錄期間，通知中會顯示「正在記錄位置資訊」。可以隨時在設定的「記錄行動紀錄」中關閉。\n\n選擇「以後再說」則不會記錄。可以隨時在設定中開啟。';
+
+  @override
+  String get recordTurnOn => '開啟記錄';
+
+  @override
+  String get notifRecording => '正在記錄位置資訊';
+
+  @override
+  String placeFloor(String floors) {
+    return '$floors樓';
+  }
+
+  @override
+  String placeBasement(String floors) {
+    return '地下$floors樓';
+  }
+
+  @override
+  String get placeCatStation => '車站';
+
+  @override
+  String get placeCatCafe => '咖啡廳';
+
+  @override
+  String get placeCatRestaurant => '餐廳';
+
+  @override
+  String get placeCatFastFood => '速食';
+
+  @override
+  String get placeCatBar => '酒吧';
+
+  @override
+  String get placeCatPub => '居酒屋';
+
+  @override
+  String get placeCatConvenience => '便利商店';
+
+  @override
+  String get placeCatSupermarket => '超市';
+
+  @override
+  String get placeCatDepartmentStore => '百貨公司';
+
+  @override
+  String get placeCatMall => '購物中心';
+
+  @override
+  String get placeCatBakery => '麵包店';
+
+  @override
+  String get placeCatBooks => '書店';
+
+  @override
+  String get placeCatClothes => '服飾店';
+
+  @override
+  String get placeCatHairdresser => '美髮店';
+
+  @override
+  String get placeCatChemist => '藥妝店';
+
+  @override
+  String get placeCatPharmacy => '藥局';
+
+  @override
+  String get placeCatHospital => '醫院';
+
+  @override
+  String get placeCatClinic => '診所';
+
+  @override
+  String get placeCatDentist => '牙科';
+
+  @override
+  String get placeCatSchool => '學校';
+
+  @override
+  String get placeCatUniversity => '大學';
+
+  @override
+  String get placeCatLibrary => '圖書館';
+
+  @override
+  String get placeCatBank => '銀行';
+
+  @override
+  String get placeCatPostOffice => '郵局';
+
+  @override
+  String get placeCatCinema => '電影院';
+
+  @override
+  String get placeCatWorship => '宗教場所';
+
+  @override
+  String get placeCatFuel => '加油站';
+
+  @override
+  String get placeCatHotel => '飯店';
+
+  @override
+  String get placeCatMuseum => '博物館・美術館';
+
+  @override
+  String get placeCatAttraction => '景點';
+
+  @override
+  String get placeCatPark => '公園';
+
+  @override
+  String get placeCatGym => '健身房';
+
+  @override
+  String get placeCatSports => '體育設施';
+
+  @override
+  String get placeCatShop => '商店';
+
+  @override
+  String get placeCatOffice => '辦公室';
+
+  @override
+  String get mapWidgetAskTitle => '要在主畫面上顯示按鈕嗎？';
+
+  @override
+  String get mapWidgetAskBody =>
+      '可以在主畫面上顯示開關行動紀錄的按鈕。\n顯示後可以隨時快速切換。\n\n之後也可以在設定畫面中顯示。';
+
+  @override
+  String get mapDontShow => '不顯示';
+
+  @override
+  String get mapTutorialBody => '地圖上會顯示目前位置和所選日期的移動軌跡。\n※記錄行動紀錄需要允許取得位置資訊。';
+
+  @override
+  String get mapTimeline => '時間軸';
+
+  @override
+  String get mapTimelineTutorialBody =>
+      '這裡會列出當天的停留和移動。\n行動紀錄不一定準確，可以用鉛筆按鈕修改地點名稱和交通方式。\n此時間軸的資訊可以在讓AI寫日記時使用。';
+
+  @override
+  String mapStayNumber(int number) {
+    return '第$number個停留';
+  }
+
+  @override
+  String get mapNoHistory => '這一天沒有行動紀錄';
+
+  @override
+  String get mapDeleteStayTitle => '要刪除這個停留嗎？';
+
+  @override
+  String get mapDeleteMoveTitle => '要刪除這個移動嗎？';
+
+  @override
+  String get mapDeleteMessage => '該時段的位置資訊資料也會從裝置中刪除。無法復原。';
+
+  @override
+  String get mapEditTransport => '編輯交通方式';
+
+  @override
+  String get mapEditPlace => '編輯地點';
+
+  @override
+  String get mapPlacesLoading => '正在取得造訪的地點，請稍候';
+
+  @override
+  String get mapChoosePlace => '選擇造訪的地點';
+
+  @override
+  String get mapNotInList => '列表中沒有';
+
+  @override
+  String mapKeepName(String name) {
+    return '保留「$name」';
+  }
+
+  @override
+  String get mapEnterManually => '自行輸入';
+
+  @override
+  String get mapResetAuto => '恢復自動';
+
+  @override
+  String get mapOsmCredit => '設施資訊：© OpenStreetMap contributors';
+
+  @override
+  String get mapConnectionFailed => '網路連線失敗';
+
+  @override
+  String get mapPlacesFailedBody => '未能取得造訪的地點。\n請在可以連網時重新取得。';
+
+  @override
+  String get mapRetry => '重新取得';
+
+  @override
+  String get mapRegisterTitle => '要登記為這個地點嗎？';
+
+  @override
+  String mapRegisterRenameBody(String name) {
+    return '登記後，已登記的名稱會改為「$name」。\n不登記則只把這次停留設為「$name」。';
+  }
+
+  @override
+  String mapRegisterNewBody(String name) {
+    return '以後再造訪這個地點時，也會顯示為「$name」。\n不登記則只把這次停留設為「$name」，以後會重新取得造訪的地點。';
+  }
+
+  @override
+  String get commonNo => '否';
+
+  @override
+  String get commonYes => '是';
+
+  @override
+  String get mapChooseTransport => '選擇交通方式';
+
+  @override
+  String get mapWriteOwnText => '自行輸入說明';
+
+  @override
+  String get mapTransportExample => '例：坐〇〇的車';
+
+  @override
+  String get mapResetEstimate => '恢復自動推測';
+
+  @override
+  String get mapEditMoveText => '編輯移動說明';
+
+  @override
+  String get mapEditPlaceName => '編輯地點名稱';
+
+  @override
+  String get mapPlaceExample => '例：家、〇〇咖啡廳';
+
+  @override
+  String get mapPreviousDay => '前一天';
+
+  @override
+  String get mapNextDay => '後一天';
+
+  @override
+  String get mapPlacesFetching => '正在取得造訪的地點…';
+
+  @override
+  String get mapSomePlacesFailed => '部分造訪的地點未能取得';
 }

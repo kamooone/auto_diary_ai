@@ -726,4 +726,468 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get guideIntro =>
       'गेम खेलने पर पॉइंट मिलते हैं।\nजमा पॉइंट को \"टोकन\" से बदला जा सकता है, जिनसे AI डायरी लिखता है।\nपॉइंट जमा करने के लिए अकाउंट चाहिए।';
+
+  @override
+  String get shareSaved => 'सेव हो गया';
+
+  @override
+  String get sharePickDateTime => 'कृपया तारीख़ और समय चुनें';
+
+  @override
+  String get shareConfirmTitle => 'पोस्ट जाँचें';
+
+  @override
+  String get shareText => 'टेक्स्ट';
+
+  @override
+  String get shareTextUnavailable => '(नहीं मिल सका)';
+
+  @override
+  String get sharePickDateTimeButton => 'तारीख़ और समय चुनें';
+
+  @override
+  String get shareEditTitle => 'पोस्ट संपादित करें';
+
+  @override
+  String get sharePostContent => 'पोस्ट का टेक्स्ट';
+
+  @override
+  String get shareDate => 'तारीख़';
+
+  @override
+  String get shareTime => 'समय';
+
+  @override
+  String get commonSaveAction => 'सेव करें';
+
+  @override
+  String get shareNoFuture => 'भविष्य की तारीख़ और समय नहीं चुना जा सकता';
+
+  @override
+  String get commonCouldNotSave => 'सेव नहीं हो सका';
+
+  @override
+  String get commonCouldNotDelete => 'हटाया नहीं जा सका';
+
+  @override
+  String get shareListTutorialBody =>
+      'X से शेयर करके सेव की गई पोस्ट यहाँ दिखती हैं।\n\nआप उन्हें बदल सकते हैं, तारीख़-समय बदल सकते हैं या हटा सकते हैं।';
+
+  @override
+  String get shareListTutorialHelp =>
+      'X से शेयर करने का तरीका ऊपर दाईं ओर \"?\" से कभी भी देखें।';
+
+  @override
+  String get shareHowTo => 'X से शेयर कैसे करें';
+
+  @override
+  String get shareLoadFailed => 'पोस्ट लोड नहीं हो सकीं';
+
+  @override
+  String get shareEmpty => 'कोई सेव की गई X पोस्ट नहीं';
+
+  @override
+  String get shareNoText => '(कोई टेक्स्ट नहीं)';
+
+  @override
+  String get shareDeleted => 'पोस्ट हटा दी गई';
+
+  @override
+  String get shareDeleteTitle => 'क्या यह पोस्ट हटानी है?';
+
+  @override
+  String get shareGuide1Title => 'X ऐप में वह पोस्ट खोलें जिसे सेव करना है';
+
+  @override
+  String get shareGuide1Body =>
+      'जिस पोस्ट को डायरी की सामग्री बनाना है, उसे X ऐप में खोलें।';
+
+  @override
+  String get shareGuide2Title => 'पोस्ट का \"शेयर\" बटन दबाएँ';
+
+  @override
+  String get shareGuide2Body =>
+      'पोस्ट के नीचे के बटनों में सबसे दाईं ओर वाला, इस आकार का बटन दबाएँ।';
+
+  @override
+  String get shareGuide3Title => 'शेयर की सूची से यह ऐप चुनें';
+
+  @override
+  String shareGuide3Body(String appName) {
+    return 'शेयर की सूची से \"$appName\" चुनें।\nन मिले तो \"और देखें\" जैसे विकल्प से ऐप की सूची बढ़ाएँ।';
+  }
+
+  @override
+  String get shareGuide4Title => 'पोस्ट जाँचें';
+
+  @override
+  String get shareGuide4Body =>
+      'यह ऐप खुलकर \"पोस्ट जाँचें\" दिखाएगा।\nदेखें कि पोस्ट का टेक्स्ट सही है।';
+
+  @override
+  String get shareGuide5Title => 'तारीख़ और समय चुनें';
+
+  @override
+  String get shareGuide5Body =>
+      '\"तारीख़ और समय चुनें\" दबाकर चुनें कि यह पोस्ट किस समय की मानी जाए।\nडायरी लिखते समय यह उसी तारीख़-समय की पोस्ट मानी जाएगी।';
+
+  @override
+  String get shareGuide6Title => 'सेव करने के लिए OK दबाएँ';
+
+  @override
+  String get shareGuide6Body =>
+      'सेव की गई पोस्ट इस \"X पोस्ट की सूची\" स्क्रीन पर दिखती हैं।\nयहाँ से आप उन्हें हटा, बदल या उनकी तारीख़-समय बदल सकते हैं।';
+
+  @override
+  String get shareGuideIntro =>
+      'X पोस्ट को इस ऐप में सेव करके डायरी की सामग्री बनाएँ।';
+
+  @override
+  String tlDurationHm(int hours, int minutes) {
+    return '$hours घं $minutes मि';
+  }
+
+  @override
+  String tlDurationM(int minutes) {
+    return '$minutes मि';
+  }
+
+  @override
+  String get tlUnknownPlace => 'जगह का नाम नहीं मिल सका';
+
+  @override
+  String tlEstimated(String name) {
+    return '$name (अनुमानित)';
+  }
+
+  @override
+  String tlSearchFailed(String name) {
+    return '$name (कनेक्शन विफल)';
+  }
+
+  @override
+  String tlNotFound(String name) {
+    return '$name (नहीं मिला; आप इसे खुद भी जोड़ सकते हैं)';
+  }
+
+  @override
+  String get tlMove => 'आवाजाही';
+
+  @override
+  String tlMoveBy(String mode) {
+    return '$mode से आवाजाही';
+  }
+
+  @override
+  String tlMoveByEstimated(String mode) {
+    return '$mode से आवाजाही (अनुमानित)';
+  }
+
+  @override
+  String tlAbout(String distance) {
+    return 'लगभग $distance';
+  }
+
+  @override
+  String get tlRecordingOff => 'गतिविधि रिकॉर्डिंग बंद';
+
+  @override
+  String get transportWalk => 'पैदल';
+
+  @override
+  String get transportBicycle => 'साइकिल';
+
+  @override
+  String get transportVehicle => 'वाहन';
+
+  @override
+  String get transportCar => 'कार';
+
+  @override
+  String get transportBus => 'बस';
+
+  @override
+  String get transportTrain => 'ट्रेन';
+
+  @override
+  String get transportOther => 'अन्य';
+
+  @override
+  String get permLater => 'बाद में';
+
+  @override
+  String get activityPermTitle => 'शारीरिक गतिविधि की अनुमति के बारे में';
+
+  @override
+  String get activityPermBody =>
+      'पैदल, साइकिल, वाहन जैसे यात्रा के तरीके अपने-आप रिकॉर्ड करने के लिए ऐप डिवाइस की \"शारीरिक गतिविधि\" जानकारी इस्तेमाल करता है।\n\nआगे दिखने वाली पुष्टि में \"अनुमति दें\" चुनें।\n\nअनुमति न देने पर भी गतिविधि इतिहास इस्तेमाल कर सकते हैं। तब यात्रा का तरीका रफ़्तार से अनुमानित होगा।';
+
+  @override
+  String get locationPermTitle => 'लोकेशन के इस्तेमाल के बारे में';
+
+  @override
+  String get locationPermBody =>
+      '\"गतिविधि इतिहास रिकॉर्ड करें\" चालू रहने तक, ऐप बंद होने पर भी बैकग्राउंड में लोकेशन ली जाती है।\n\nली गई लोकेशन से आपके ठहरने की जगहों और आवाजाही का रिकॉर्ड (गतिविधि इतिहास) बनता है, जो डिवाइस में ही सेव होता है। AI से डायरी लिखवाते समय इसे सामग्री के रूप में इस्तेमाल कर सकते हैं।\n\nगतिविधि इतिहास AI सेवा को तभी भेजा जाता है, जब आप इसे सामग्री के रूप में चुनकर AI से डायरी लिखवाते हैं। न चुनें तो नहीं भेजा जाता।\n\nरिकॉर्डिंग के दौरान सूचना में \"आपकी लोकेशन रिकॉर्ड हो रही है\" दिखता है। सेटिंग्स में इसे कभी भी बंद कर सकते हैं।\n\nआगे दिखने वाली पुष्टि में लोकेशन की अनुमति दें।\n• \"ऐप इस्तेमाल करते समय\" चुनने पर ऐप बंद करने के बाद भी रिकॉर्डिंग जारी रहती है।\n• अगर ऐप न खुला हो तब लोकेशन नहीं लेनी है, तो \"सिर्फ़ इस बार\" चुनें (ऐप बंद करने पर रिकॉर्डिंग रुक जाएगी)।';
+
+  @override
+  String get permAgreeContinue => 'सहमत होकर आगे बढ़ें';
+
+  @override
+  String get recordStartTitle => 'क्या गतिविधि इतिहास रिकॉर्ड करना है?';
+
+  @override
+  String get recordStartBody =>
+      'चालू करने पर आपके ठहरने की जगहों और आवाजाही का रिकॉर्ड (गतिविधि इतिहास) डिवाइस में सेव होता है। ऐप बंद होने पर भी रिकॉर्डिंग जारी रहती है (अगर अनुमति देते समय \"ऐप इस्तेमाल करते समय\" चुना हो)।\n\nरिकॉर्डिंग के दौरान सूचना में \"आपकी लोकेशन रिकॉर्ड हो रही है\" दिखता है। सेटिंग्स में \"गतिविधि इतिहास रिकॉर्ड करें\" से इसे कभी भी बंद कर सकते हैं।\n\n\"बाद में\" चुनने पर कुछ रिकॉर्ड नहीं होगा। सेटिंग्स से इसे कभी भी चालू कर सकते हैं।';
+
+  @override
+  String get recordTurnOn => 'रिकॉर्डिंग चालू करें';
+
+  @override
+  String get notifRecording => 'आपकी लोकेशन रिकॉर्ड हो रही है';
+
+  @override
+  String placeFloor(String floors) {
+    return 'मंज़िल $floors';
+  }
+
+  @override
+  String placeBasement(String floors) {
+    return 'बेसमेंट $floors';
+  }
+
+  @override
+  String get placeCatStation => 'स्टेशन';
+
+  @override
+  String get placeCatCafe => 'कैफ़े';
+
+  @override
+  String get placeCatRestaurant => 'रेस्टोरेंट';
+
+  @override
+  String get placeCatFastFood => 'फ़ास्ट फ़ूड';
+
+  @override
+  String get placeCatBar => 'बार';
+
+  @override
+  String get placeCatPub => 'पब';
+
+  @override
+  String get placeCatConvenience => 'सुविधा स्टोर';
+
+  @override
+  String get placeCatSupermarket => 'सुपरमार्केट';
+
+  @override
+  String get placeCatDepartmentStore => 'डिपार्टमेंट स्टोर';
+
+  @override
+  String get placeCatMall => 'शॉपिंग मॉल';
+
+  @override
+  String get placeCatBakery => 'बेकरी';
+
+  @override
+  String get placeCatBooks => 'किताबों की दुकान';
+
+  @override
+  String get placeCatClothes => 'कपड़ों की दुकान';
+
+  @override
+  String get placeCatHairdresser => 'हेयर सैलून';
+
+  @override
+  String get placeCatChemist => 'दवा की दुकान';
+
+  @override
+  String get placeCatPharmacy => 'फ़ार्मेसी';
+
+  @override
+  String get placeCatHospital => 'अस्पताल';
+
+  @override
+  String get placeCatClinic => 'क्लिनिक';
+
+  @override
+  String get placeCatDentist => 'डेंटिस्ट';
+
+  @override
+  String get placeCatSchool => 'स्कूल';
+
+  @override
+  String get placeCatUniversity => 'विश्वविद्यालय';
+
+  @override
+  String get placeCatLibrary => 'पुस्तकालय';
+
+  @override
+  String get placeCatBank => 'बैंक';
+
+  @override
+  String get placeCatPostOffice => 'डाकघर';
+
+  @override
+  String get placeCatCinema => 'सिनेमाघर';
+
+  @override
+  String get placeCatWorship => 'पूजा स्थल';
+
+  @override
+  String get placeCatFuel => 'पेट्रोल पंप';
+
+  @override
+  String get placeCatHotel => 'होटल';
+
+  @override
+  String get placeCatMuseum => 'संग्रहालय';
+
+  @override
+  String get placeCatAttraction => 'पर्यटन स्थल';
+
+  @override
+  String get placeCatPark => 'पार्क';
+
+  @override
+  String get placeCatGym => 'जिम';
+
+  @override
+  String get placeCatSports => 'खेल केंद्र';
+
+  @override
+  String get placeCatShop => 'दुकान';
+
+  @override
+  String get placeCatOffice => 'दफ़्तर';
+
+  @override
+  String get mapWidgetAskTitle => 'होम स्क्रीन पर बटन दिखाना है?';
+
+  @override
+  String get mapWidgetAskBody =>
+      'होम स्क्रीन पर रिकॉर्डिंग चालू/बंद करने का बटन दिखा सकते हैं।\nइससे तुरंत बदल सकते हैं।\n\nबाद में सेटिंग्स से भी जोड़ सकते हैं।';
+
+  @override
+  String get mapDontShow => 'न दिखाएँ';
+
+  @override
+  String get mapTutorialBody =>
+      'मैप पर आपकी मौजूदा लोकेशन और चुने गए दिन का रास्ता दिखता है।\n* गतिविधि इतिहास रिकॉर्ड करने के लिए लोकेशन की अनुमति ज़रूरी है।';
+
+  @override
+  String get mapTimeline => 'टाइमलाइन';
+
+  @override
+  String get mapTimelineTutorialBody =>
+      'यहाँ उस दिन के ठहराव और आवाजाही दिखती है।\nगतिविधि इतिहास हमेशा सही नहीं होता, इसलिए पेंसिल बटन से जगह का नाम और यात्रा का तरीका ठीक कर सकते हैं।\nAI से डायरी लिखवाते समय इस टाइमलाइन की जानकारी इस्तेमाल हो सकती है।';
+
+  @override
+  String mapStayNumber(int number) {
+    return 'ठहराव $number';
+  }
+
+  @override
+  String get mapNoHistory => 'इस दिन का कोई गतिविधि इतिहास नहीं';
+
+  @override
+  String get mapDeleteStayTitle => 'क्या यह ठहराव हटाना है?';
+
+  @override
+  String get mapDeleteMoveTitle => 'क्या यह आवाजाही हटानी है?';
+
+  @override
+  String get mapDeleteMessage =>
+      'उस समय का लोकेशन डेटा भी डिवाइस से हट जाएगा। इसे वापस नहीं लाया जा सकता।';
+
+  @override
+  String get mapEditTransport => 'यात्रा का तरीका बदलें';
+
+  @override
+  String get mapEditPlace => 'जगह बदलें';
+
+  @override
+  String get mapPlacesLoading =>
+      'आपकी गई जगहें लाई जा रही हैं। कृपया इंतज़ार करें।';
+
+  @override
+  String get mapChoosePlace => 'गई हुई जगह चुनें';
+
+  @override
+  String get mapNotInList => 'इस सूची में नहीं';
+
+  @override
+  String mapKeepName(String name) {
+    return '\"$name\" ही रखें';
+  }
+
+  @override
+  String get mapEnterManually => 'खुद लिखें';
+
+  @override
+  String get mapResetAuto => 'अपने-आप पर लौटें';
+
+  @override
+  String get mapOsmCredit => 'जगह की जानकारी: © OpenStreetMap contributors';
+
+  @override
+  String get mapConnectionFailed => 'कनेक्शन विफल';
+
+  @override
+  String get mapPlacesFailedBody =>
+      'गई हुई जगहें नहीं मिल सकीं।\nइंटरनेट चालू होने पर फिर कोशिश करें।';
+
+  @override
+  String get mapRetry => 'फिर से लाएँ';
+
+  @override
+  String get mapRegisterTitle => 'क्या यह जगह दर्ज करनी है?';
+
+  @override
+  String mapRegisterRenameBody(String name) {
+    return 'दर्ज करने पर सेव किया नाम \"$name\" हो जाएगा।\nदर्ज न करने पर सिर्फ़ यही ठहराव \"$name\" होगा।';
+  }
+
+  @override
+  String mapRegisterNewBody(String name) {
+    return 'अब से जब भी आप यहाँ आएँगे, \"$name\" दिखेगा।\nदर्ज न करने पर सिर्फ़ यही ठहराव \"$name\" होगा, और अगली बार जगह फिर से खोजी जाएगी।';
+  }
+
+  @override
+  String get commonNo => 'नहीं';
+
+  @override
+  String get commonYes => 'हाँ';
+
+  @override
+  String get mapChooseTransport => 'यात्रा का तरीका चुनें';
+
+  @override
+  String get mapWriteOwnText => 'अपना विवरण लिखें';
+
+  @override
+  String get mapTransportExample => 'उदा.: राहुल की कार से गए';
+
+  @override
+  String get mapResetEstimate => 'अपने-आप अनुमान पर लौटें';
+
+  @override
+  String get mapEditMoveText => 'आवाजाही का विवरण बदलें';
+
+  @override
+  String get mapEditPlaceName => 'जगह का नाम बदलें';
+
+  @override
+  String get mapPlaceExample => 'उदा.: घर, ब्लू कैफ़े';
+
+  @override
+  String get mapPreviousDay => 'पिछला दिन';
+
+  @override
+  String get mapNextDay => 'अगला दिन';
+
+  @override
+  String get mapPlacesFetching => 'गई हुई जगहें लाई जा रही हैं…';
+
+  @override
+  String get mapSomePlacesFailed => 'कुछ गई हुई जगहें नहीं मिल सकीं';
 }

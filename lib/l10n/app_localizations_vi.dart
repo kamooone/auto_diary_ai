@@ -728,4 +728,468 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get guideIntro =>
       'Bạn tích điểm bằng cách chơi trò chơi.\nĐiểm có thể đổi thành \"token\" mà AI dùng để viết nhật ký.\nBạn cần có tài khoản để tích điểm.';
+
+  @override
+  String get shareSaved => 'Đã lưu';
+
+  @override
+  String get sharePickDateTime => 'Vui lòng chọn ngày giờ';
+
+  @override
+  String get shareConfirmTitle => 'Kiểm tra bài đăng';
+
+  @override
+  String get shareText => 'Văn bản';
+
+  @override
+  String get shareTextUnavailable => '(Không lấy được)';
+
+  @override
+  String get sharePickDateTimeButton => 'Chọn ngày giờ';
+
+  @override
+  String get shareEditTitle => 'Sửa bài đăng';
+
+  @override
+  String get sharePostContent => 'Nội dung bài đăng';
+
+  @override
+  String get shareDate => 'Ngày';
+
+  @override
+  String get shareTime => 'Giờ';
+
+  @override
+  String get commonSaveAction => 'Lưu';
+
+  @override
+  String get shareNoFuture => 'Không thể chọn ngày giờ trong tương lai';
+
+  @override
+  String get commonCouldNotSave => 'Không thể lưu';
+
+  @override
+  String get commonCouldNotDelete => 'Không thể xóa';
+
+  @override
+  String get shareListTutorialBody =>
+      'Các bài đăng bạn chia sẻ từ X và đã lưu sẽ hiện ở đây.\n\nBạn cũng có thể sửa nội dung, đổi ngày giờ hoặc xóa.';
+
+  @override
+  String get shareListTutorialHelp =>
+      'Bạn có thể xem cách chia sẻ từ X bất cứ lúc nào từ \"?\" ở góc trên bên phải.';
+
+  @override
+  String get shareHowTo => 'Cách chia sẻ từ X';
+
+  @override
+  String get shareLoadFailed => 'Không thể tải bài đăng';
+
+  @override
+  String get shareEmpty => 'Chưa có bài đăng X nào được lưu';
+
+  @override
+  String get shareNoText => '(Không có văn bản)';
+
+  @override
+  String get shareDeleted => 'Đã xóa bài đăng';
+
+  @override
+  String get shareDeleteTitle => 'Xóa bài đăng này?';
+
+  @override
+  String get shareGuide1Title => 'Mở bài đăng muốn lưu trong ứng dụng X';
+
+  @override
+  String get shareGuide1Body =>
+      'Hiển thị bài đăng bạn muốn dùng làm tư liệu nhật ký trong ứng dụng X.';
+
+  @override
+  String get shareGuide2Title => 'Nhấn nút \"Chia sẻ\" của bài đăng';
+
+  @override
+  String get shareGuide2Body =>
+      'Trong các nút bên dưới bài đăng, nhấn nút ngoài cùng bên phải có hình như sau.';
+
+  @override
+  String get shareGuide3Title => 'Chọn ứng dụng này trong danh sách chia sẻ';
+
+  @override
+  String shareGuide3Body(String appName) {
+    return 'Chọn \"$appName\" trong danh sách chia sẻ.\nNếu không thấy, hãy mở rộng danh sách ứng dụng bằng \"Thêm\" hoặc tương tự.';
+  }
+
+  @override
+  String get shareGuide4Title => 'Kiểm tra nội dung bài đăng';
+
+  @override
+  String get shareGuide4Body =>
+      'Ứng dụng này mở ra và hiện \"Kiểm tra bài đăng\".\nHãy kiểm tra nội dung bài đăng có đúng không.';
+
+  @override
+  String get shareGuide5Title => 'Chọn ngày giờ';
+
+  @override
+  String get shareGuide5Body =>
+      'Nhấn \"Chọn ngày giờ\" để chọn thời điểm lưu bài đăng này.\nKhi viết nhật ký, bài đăng sẽ được dùng theo ngày giờ đã chọn.';
+
+  @override
+  String get shareGuide6Title => 'Nhấn OK để lưu';
+
+  @override
+  String get shareGuide6Body =>
+      'Bài đăng đã lưu sẽ hiện ở màn hình \"Danh sách bài đăng X\".\nTại đây bạn có thể xóa, sửa nội dung hoặc đổi ngày giờ.';
+
+  @override
+  String get shareGuideIntro =>
+      'Lưu bài đăng X vào ứng dụng này để làm tư liệu nhật ký.';
+
+  @override
+  String tlDurationHm(int hours, int minutes) {
+    return '$hours giờ $minutes phút';
+  }
+
+  @override
+  String tlDurationM(int minutes) {
+    return '$minutes phút';
+  }
+
+  @override
+  String get tlUnknownPlace => 'Không lấy được tên địa điểm';
+
+  @override
+  String tlEstimated(String name) {
+    return '$name (ước đoán)';
+  }
+
+  @override
+  String tlSearchFailed(String name) {
+    return '$name (kết nối thất bại)';
+  }
+
+  @override
+  String tlNotFound(String name) {
+    return '$name (không tìm thấy; bạn có thể tự thêm)';
+  }
+
+  @override
+  String get tlMove => 'Di chuyển';
+
+  @override
+  String tlMoveBy(String mode) {
+    return 'Di chuyển bằng $mode';
+  }
+
+  @override
+  String tlMoveByEstimated(String mode) {
+    return 'Di chuyển bằng $mode (ước đoán)';
+  }
+
+  @override
+  String tlAbout(String distance) {
+    return 'khoảng $distance';
+  }
+
+  @override
+  String get tlRecordingOff => 'Tắt ghi hoạt động';
+
+  @override
+  String get transportWalk => 'đi bộ';
+
+  @override
+  String get transportBicycle => 'xe đạp';
+
+  @override
+  String get transportVehicle => 'phương tiện';
+
+  @override
+  String get transportCar => 'ô tô';
+
+  @override
+  String get transportBus => 'xe buýt';
+
+  @override
+  String get transportTrain => 'tàu';
+
+  @override
+  String get transportOther => 'khác';
+
+  @override
+  String get permLater => 'Để sau';
+
+  @override
+  String get activityPermTitle => 'Về quyền hoạt động thể chất';
+
+  @override
+  String get activityPermBody =>
+      'Để tự động ghi phương tiện di chuyển như đi bộ, đạp xe hay đi xe, ứng dụng dùng thông tin \"hoạt động thể chất\" của thiết bị.\n\nHãy chọn \"Cho phép\" ở hộp xác nhận hiện ra tiếp theo.\n\nBạn vẫn dùng được lịch sử hoạt động nếu không cho phép. Khi đó, phương tiện di chuyển sẽ được ước đoán từ tốc độ.';
+
+  @override
+  String get locationPermTitle => 'Về việc sử dụng vị trí';
+
+  @override
+  String get locationPermBody =>
+      'Khi bật \"Ghi lịch sử hoạt động\", ứng dụng sẽ lấy vị trí ở chế độ nền, kể cả khi đã đóng ứng dụng.\n\nVị trí được dùng để tạo bản ghi nơi bạn dừng chân và di chuyển (lịch sử hoạt động), và được lưu trên thiết bị. Lịch sử hoạt động có thể dùng làm tư liệu khi nhờ AI viết nhật ký.\n\nLịch sử hoạt động chỉ được gửi cho dịch vụ AI khi bạn chọn nó làm tư liệu và nhờ AI viết nhật ký. Nếu không chọn thì sẽ không gửi.\n\nKhi đang ghi, thông báo sẽ hiện \"Đang ghi vị trí\". Bạn có thể tắt bất cứ lúc nào trong Cài đặt.\n\nHãy cho phép truy cập vị trí ở hộp xác nhận hiện ra tiếp theo.\n• Chọn \"Trong khi dùng ứng dụng\" thì việc ghi vẫn tiếp tục kể cả khi đóng ứng dụng.\n• Nếu không muốn lấy vị trí khi không mở ứng dụng, hãy chọn \"Chỉ lần này\" (đóng ứng dụng thì việc ghi sẽ dừng).';
+
+  @override
+  String get permAgreeContinue => 'Đồng ý và tiếp tục';
+
+  @override
+  String get recordStartTitle => 'Ghi lịch sử hoạt động?';
+
+  @override
+  String get recordStartBody =>
+      'Khi bật, bản ghi nơi bạn dừng chân và di chuyển (lịch sử hoạt động) sẽ được lưu trên thiết bị. Việc ghi vẫn tiếp tục khi đóng ứng dụng (nếu bạn chọn \"Trong khi dùng ứng dụng\" khi cấp quyền).\n\nKhi đang ghi, thông báo sẽ hiện \"Đang ghi vị trí\". Bạn có thể tắt bất cứ lúc nào bằng \"Ghi lịch sử hoạt động\" trong Cài đặt.\n\nNếu chọn \"Để sau\", sẽ không ghi gì. Bạn có thể bật bất cứ lúc nào trong Cài đặt.';
+
+  @override
+  String get recordTurnOn => 'Bật ghi';
+
+  @override
+  String get notifRecording => 'Đang ghi vị trí';
+
+  @override
+  String placeFloor(String floors) {
+    return 'Tầng $floors';
+  }
+
+  @override
+  String placeBasement(String floors) {
+    return 'Tầng hầm $floors';
+  }
+
+  @override
+  String get placeCatStation => 'Ga';
+
+  @override
+  String get placeCatCafe => 'Quán cà phê';
+
+  @override
+  String get placeCatRestaurant => 'Nhà hàng';
+
+  @override
+  String get placeCatFastFood => 'Đồ ăn nhanh';
+
+  @override
+  String get placeCatBar => 'Quán bar';
+
+  @override
+  String get placeCatPub => 'Quán nhậu';
+
+  @override
+  String get placeCatConvenience => 'Cửa hàng tiện lợi';
+
+  @override
+  String get placeCatSupermarket => 'Siêu thị';
+
+  @override
+  String get placeCatDepartmentStore => 'Trung tâm thương mại';
+
+  @override
+  String get placeCatMall => 'Trung tâm mua sắm';
+
+  @override
+  String get placeCatBakery => 'Tiệm bánh';
+
+  @override
+  String get placeCatBooks => 'Hiệu sách';
+
+  @override
+  String get placeCatClothes => 'Cửa hàng quần áo';
+
+  @override
+  String get placeCatHairdresser => 'Tiệm làm tóc';
+
+  @override
+  String get placeCatChemist => 'Cửa hàng mỹ phẩm và thuốc';
+
+  @override
+  String get placeCatPharmacy => 'Nhà thuốc';
+
+  @override
+  String get placeCatHospital => 'Bệnh viện';
+
+  @override
+  String get placeCatClinic => 'Phòng khám';
+
+  @override
+  String get placeCatDentist => 'Nha khoa';
+
+  @override
+  String get placeCatSchool => 'Trường học';
+
+  @override
+  String get placeCatUniversity => 'Trường đại học';
+
+  @override
+  String get placeCatLibrary => 'Thư viện';
+
+  @override
+  String get placeCatBank => 'Ngân hàng';
+
+  @override
+  String get placeCatPostOffice => 'Bưu điện';
+
+  @override
+  String get placeCatCinema => 'Rạp chiếu phim';
+
+  @override
+  String get placeCatWorship => 'Nơi thờ tự';
+
+  @override
+  String get placeCatFuel => 'Cây xăng';
+
+  @override
+  String get placeCatHotel => 'Khách sạn';
+
+  @override
+  String get placeCatMuseum => 'Bảo tàng';
+
+  @override
+  String get placeCatAttraction => 'Điểm tham quan';
+
+  @override
+  String get placeCatPark => 'Công viên';
+
+  @override
+  String get placeCatGym => 'Phòng gym';
+
+  @override
+  String get placeCatSports => 'Trung tâm thể thao';
+
+  @override
+  String get placeCatShop => 'Cửa hàng';
+
+  @override
+  String get placeCatOffice => 'Văn phòng';
+
+  @override
+  String get mapWidgetAskTitle => 'Hiện nút trên màn hình chính?';
+
+  @override
+  String get mapWidgetAskBody =>
+      'Bạn có thể hiện nút bật/tắt ghi hoạt động trên màn hình chính.\nKhi hiện, bạn có thể chuyển ngay.\n\nBạn cũng có thể thêm sau trong Cài đặt.';
+
+  @override
+  String get mapDontShow => 'Không hiện';
+
+  @override
+  String get mapTutorialBody =>
+      'Bản đồ hiện vị trí hiện tại và quãng đường bạn đi trong ngày đã chọn.\n* Cần cho phép truy cập vị trí để ghi lịch sử hoạt động.';
+
+  @override
+  String get mapTimeline => 'Dòng thời gian';
+
+  @override
+  String get mapTimelineTutorialBody =>
+      'Các lần dừng chân và di chuyển trong ngày được liệt kê ở đây.\nLịch sử hoạt động không phải lúc nào cũng chính xác, nên bạn có thể sửa tên địa điểm và phương tiện bằng nút bút chì.\nThông tin dòng thời gian này có thể dùng khi nhờ AI viết nhật ký.';
+
+  @override
+  String mapStayNumber(int number) {
+    return 'Lần dừng chân thứ $number';
+  }
+
+  @override
+  String get mapNoHistory => 'Không có lịch sử hoạt động ngày này';
+
+  @override
+  String get mapDeleteStayTitle => 'Xóa lần dừng chân này?';
+
+  @override
+  String get mapDeleteMoveTitle => 'Xóa lần di chuyển này?';
+
+  @override
+  String get mapDeleteMessage =>
+      'Dữ liệu vị trí của khoảng thời gian đó cũng sẽ bị xóa khỏi thiết bị. Không thể hoàn tác.';
+
+  @override
+  String get mapEditTransport => 'Sửa phương tiện';
+
+  @override
+  String get mapEditPlace => 'Sửa địa điểm';
+
+  @override
+  String get mapPlacesLoading =>
+      'Đang lấy các địa điểm bạn đã ghé. Vui lòng đợi.';
+
+  @override
+  String get mapChoosePlace => 'Chọn địa điểm đã ghé';
+
+  @override
+  String get mapNotInList => 'Không có trong danh sách';
+
+  @override
+  String mapKeepName(String name) {
+    return 'Giữ \"$name\"';
+  }
+
+  @override
+  String get mapEnterManually => 'Tự nhập';
+
+  @override
+  String get mapResetAuto => 'Trở về tự động';
+
+  @override
+  String get mapOsmCredit => 'Dữ liệu địa điểm: © OpenStreetMap contributors';
+
+  @override
+  String get mapConnectionFailed => 'Kết nối thất bại';
+
+  @override
+  String get mapPlacesFailedBody =>
+      'Không lấy được các địa điểm đã ghé.\nHãy thử lại khi có kết nối mạng.';
+
+  @override
+  String get mapRetry => 'Thử lại';
+
+  @override
+  String get mapRegisterTitle => 'Đăng ký địa điểm này?';
+
+  @override
+  String mapRegisterRenameBody(String name) {
+    return 'Nếu đăng ký, tên đã lưu sẽ đổi thành \"$name\".\nNếu không, chỉ lần dừng chân này là \"$name\".';
+  }
+
+  @override
+  String mapRegisterNewBody(String name) {
+    return 'Từ nay, mỗi khi bạn đến nơi này sẽ hiện \"$name\".\nNếu không, chỉ lần dừng chân này là \"$name\" và lần sau sẽ tìm lại địa điểm.';
+  }
+
+  @override
+  String get commonNo => 'Không';
+
+  @override
+  String get commonYes => 'Có';
+
+  @override
+  String get mapChooseTransport => 'Chọn phương tiện';
+
+  @override
+  String get mapWriteOwnText => 'Tự viết mô tả';
+
+  @override
+  String get mapTransportExample => 'VD: Đi xe của anh A';
+
+  @override
+  String get mapResetEstimate => 'Trở về ước đoán tự động';
+
+  @override
+  String get mapEditMoveText => 'Sửa mô tả di chuyển';
+
+  @override
+  String get mapEditPlaceName => 'Sửa tên địa điểm';
+
+  @override
+  String get mapPlaceExample => 'VD: Nhà, quán cà phê A';
+
+  @override
+  String get mapPreviousDay => 'Ngày trước';
+
+  @override
+  String get mapNextDay => 'Ngày sau';
+
+  @override
+  String get mapPlacesFetching => 'Đang lấy các địa điểm đã ghé…';
+
+  @override
+  String get mapSomePlacesFailed => 'Không lấy được một số địa điểm đã ghé';
 }

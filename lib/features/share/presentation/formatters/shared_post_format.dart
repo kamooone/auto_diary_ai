@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:auto_diary_ai/common/format/app_date_format.dart';
+import 'package:auto_diary_ai/core/language/app_language.dart';
 
 /// Xの投稿の日時の表示と編集
 class SharedPostFormat {
@@ -6,8 +8,10 @@ class SharedPostFormat {
 
   static const _weekdays = ['月', '火', '水', '木', '金', '土', '日'];
 
-  /// 「2026年1月1日（木）」の形
-  static String date(DateTime date) {
+  /// 「2026年1月1日（木）」の形(日本語)。ほかの言語は、その言語の書き方
+  static String date(DateTime date, [AppLanguage language = AppLanguage.ja]) {
+    if (language != AppLanguage.ja) return AppDateFormat.ymdWeekday(date, language);
+
     return "${date.year}年${date.month}月${date.day}日"
         "（${_weekdays[date.weekday - 1]}）";
   }

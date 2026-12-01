@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:receive_sharing_intent/receive_sharing_intent.dart';
 import '../../application/providers/share_providers.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 class ShareInitializer extends ConsumerStatefulWidget {
   final Widget child;
@@ -59,16 +60,16 @@ class _ShareInitializerState extends ConsumerState<ShareInitializer> {
         if (!mounted) return;
 
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('保存しました'),
+          SnackBar(
+            content: Text(context.l10n.shareSaved),
           ),
         );
       } catch (e) {
         if (!mounted) return;
 
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('保存に失敗しました'),
+          SnackBar(
+            content: Text(context.l10n.commonSaveFailed),
           ),
         );
       }

@@ -1382,6 +1382,840 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You earn points by playing games.\nPoints can be exchanged for \"tokens\", which the AI uses to write your diary.\nYou need an account to earn points.'**
   String get guideIntro;
+
+  /// No description provided for @shareSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get shareSaved;
+
+  /// No description provided for @sharePickDateTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose a date and time'**
+  String get sharePickDateTime;
+
+  /// No description provided for @shareConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the post'**
+  String get shareConfirmTitle;
+
+  /// No description provided for @shareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get shareText;
+
+  /// No description provided for @shareTextUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'(Couldn\'t get the text)'**
+  String get shareTextUnavailable;
+
+  /// No description provided for @sharePickDateTimeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose date and time'**
+  String get sharePickDateTimeButton;
+
+  /// No description provided for @shareEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit post'**
+  String get shareEditTitle;
+
+  /// No description provided for @sharePostContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Post text'**
+  String get sharePostContent;
+
+  /// No description provided for @shareDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get shareDate;
+
+  /// No description provided for @shareTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get shareTime;
+
+  /// No description provided for @commonSaveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get commonSaveAction;
+
+  /// No description provided for @shareNoFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t choose a future date and time'**
+  String get shareNoFuture;
+
+  /// No description provided for @commonCouldNotSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save'**
+  String get commonCouldNotSave;
+
+  /// No description provided for @commonCouldNotDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete'**
+  String get commonCouldNotDelete;
+
+  /// No description provided for @shareListTutorialBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts you shared from X and saved appear here.\n\nYou can also edit them, change their date and time, or delete them.'**
+  String get shareListTutorialBody;
+
+  /// No description provided for @shareListTutorialHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'You can check how to share from X anytime from \"?\" at the top right.'**
+  String get shareListTutorialHelp;
+
+  /// No description provided for @shareHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'How to share from X'**
+  String get shareHowTo;
+
+  /// No description provided for @shareLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load posts'**
+  String get shareLoadFailed;
+
+  /// No description provided for @shareEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved X posts'**
+  String get shareEmpty;
+
+  /// No description provided for @shareNoText.
+  ///
+  /// In en, this message translates to:
+  /// **'(No text)'**
+  String get shareNoText;
+
+  /// No description provided for @shareDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Post deleted'**
+  String get shareDeleted;
+
+  /// No description provided for @shareDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this post?'**
+  String get shareDeleteTitle;
+
+  /// No description provided for @shareGuide1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the post you want to save in the X app'**
+  String get shareGuide1Title;
+
+  /// No description provided for @shareGuide1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the post you want to use for your diary in the X app.'**
+  String get shareGuide1Body;
+
+  /// No description provided for @shareGuide2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the post\'s \"Share\" button'**
+  String get shareGuide2Title;
+
+  /// No description provided for @shareGuide2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Of the buttons under the post, tap the rightmost one, which looks like this.'**
+  String get shareGuide2Body;
+
+  /// No description provided for @shareGuide3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose this app from the share list'**
+  String get shareGuide3Title;
+
+  /// appName は、端末の共有先の一覧に出るアプリの名前(今は日本語の「あなたの軌跡」だけ)
+  ///
+  /// In en, this message translates to:
+  /// **'Choose \"{appName}\" from the share list.\nIf you can\'t find it, expand the app list with \"More\" or a similar option.'**
+  String shareGuide3Body(String appName);
+
+  /// No description provided for @shareGuide4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the post'**
+  String get shareGuide4Title;
+
+  /// No description provided for @shareGuide4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'This app opens and shows \"Check the post\".\nMake sure the text of the post is correct.'**
+  String get shareGuide4Body;
+
+  /// No description provided for @shareGuide5Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the date and time'**
+  String get shareGuide5Title;
+
+  /// No description provided for @shareGuide5Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap \"Choose date and time\" and choose when this post should be saved as.\nWhen you write a diary, it\'s used as a post from that date and time.'**
+  String get shareGuide5Body;
+
+  /// No description provided for @shareGuide6Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap OK to save'**
+  String get shareGuide6Title;
+
+  /// No description provided for @shareGuide6Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved posts appear on this \"X posts\" screen.\nFrom here you can delete them, edit them, or change their date and time.'**
+  String get shareGuide6Body;
+
+  /// No description provided for @shareGuideIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Save X posts in this app and use them as material for your diary.'**
+  String get shareGuideIntro;
+
+  /// No description provided for @tlDurationHm.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String tlDurationHm(int hours, int minutes);
+
+  /// No description provided for @tlDurationM.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String tlDurationM(int minutes);
+
+  /// No description provided for @tlUnknownPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get the place name'**
+  String get tlUnknownPlace;
+
+  /// No description provided for @tlEstimated.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (estimated)'**
+  String tlEstimated(String name);
+
+  /// No description provided for @tlSearchFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (connection failed)'**
+  String tlSearchFailed(String name);
+
+  /// No description provided for @tlNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (not found; you can also add it yourself)'**
+  String tlNotFound(String name);
+
+  /// No description provided for @tlMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get tlMove;
+
+  /// No description provided for @tlMoveBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved by {mode}'**
+  String tlMoveBy(String mode);
+
+  /// No description provided for @tlMoveByEstimated.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved by {mode} (estimated)'**
+  String tlMoveByEstimated(String mode);
+
+  /// No description provided for @tlAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'about {distance}'**
+  String tlAbout(String distance);
+
+  /// No description provided for @tlRecordingOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity recording off'**
+  String get tlRecordingOff;
+
+  /// No description provided for @transportWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'walking'**
+  String get transportWalk;
+
+  /// No description provided for @transportBicycle.
+  ///
+  /// In en, this message translates to:
+  /// **'bicycle'**
+  String get transportBicycle;
+
+  /// No description provided for @transportVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'vehicle'**
+  String get transportVehicle;
+
+  /// No description provided for @transportCar.
+  ///
+  /// In en, this message translates to:
+  /// **'car'**
+  String get transportCar;
+
+  /// No description provided for @transportBus.
+  ///
+  /// In en, this message translates to:
+  /// **'bus'**
+  String get transportBus;
+
+  /// No description provided for @transportTrain.
+  ///
+  /// In en, this message translates to:
+  /// **'train'**
+  String get transportTrain;
+
+  /// No description provided for @transportOther.
+  ///
+  /// In en, this message translates to:
+  /// **'other'**
+  String get transportOther;
+
+  /// No description provided for @permLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get permLater;
+
+  /// No description provided for @activityPermTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About physical activity access'**
+  String get activityPermTitle;
+
+  /// No description provided for @activityPermBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To automatically record how you travel, such as walking, cycling, or riding a vehicle, the app uses your device\'s \"physical activity\" information.\n\nPlease choose \"Allow\" in the prompt that appears next.\n\nYou can use the activity history without allowing it. In that case, how you traveled will be estimated from your speed.'**
+  String get activityPermBody;
+
+  /// No description provided for @locationPermTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About location use'**
+  String get locationPermTitle;
+
+  /// No description provided for @locationPermBody.
+  ///
+  /// In en, this message translates to:
+  /// **'While \"Record activity history\" is on, the app gets your location in the background, even when the app is closed.\n\nYour location is used to create a record of the places you stayed and how you moved (activity history), and is stored on your device. The activity history can be used as material when you have the AI write your diary.\n\nThe activity history is sent to the AI service only when you choose it as material and have the AI write your diary. If you don\'t choose it, it isn\'t sent.\n\nWhile recording, a notification shows \"Recording your location\". You can turn it off anytime in Settings.\n\nPlease allow location access in the prompt that appears next.\n• If you choose \"While using the app\", recording continues even after you close the app.\n• If you don\'t want your location collected while the app isn\'t open, choose \"Only this time\" (recording stops when you close the app).'**
+  String get locationPermBody;
+
+  /// No description provided for @permAgreeContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree and continue'**
+  String get permAgreeContinue;
+
+  /// No description provided for @recordStartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record your activity history?'**
+  String get recordStartTitle;
+
+  /// No description provided for @recordStartBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When it\'s on, a record of the places you stayed and how you moved (activity history) is saved on your device. Recording continues even when the app is closed (if you chose \"While using the app\" when allowing access).\n\nWhile recording, a notification shows \"Recording your location\". You can turn it off anytime with \"Record activity history\" in Settings.\n\nIf you choose \"Later\", nothing is recorded. You can turn it on anytime in Settings.'**
+  String get recordStartBody;
+
+  /// No description provided for @recordTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on recording'**
+  String get recordTurnOn;
+
+  /// No description provided for @notifRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording your location'**
+  String get notifRecording;
+
+  /// 建物の階(地上)。floors は「2」や「1・2」
+  ///
+  /// In en, this message translates to:
+  /// **'Floor {floors}'**
+  String placeFloor(String floors);
+
+  /// 建物の階(地下)
+  ///
+  /// In en, this message translates to:
+  /// **'Basement {floors}'**
+  String placeBasement(String floors);
+
+  /// No description provided for @placeCatStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Station'**
+  String get placeCatStation;
+
+  /// No description provided for @placeCatCafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Café'**
+  String get placeCatCafe;
+
+  /// No description provided for @placeCatRestaurant.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant'**
+  String get placeCatRestaurant;
+
+  /// No description provided for @placeCatFastFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast food'**
+  String get placeCatFastFood;
+
+  /// No description provided for @placeCatBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Bar'**
+  String get placeCatBar;
+
+  /// No description provided for @placeCatPub.
+  ///
+  /// In en, this message translates to:
+  /// **'Pub'**
+  String get placeCatPub;
+
+  /// No description provided for @placeCatConvenience.
+  ///
+  /// In en, this message translates to:
+  /// **'Convenience store'**
+  String get placeCatConvenience;
+
+  /// No description provided for @placeCatSupermarket.
+  ///
+  /// In en, this message translates to:
+  /// **'Supermarket'**
+  String get placeCatSupermarket;
+
+  /// No description provided for @placeCatDepartmentStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Department store'**
+  String get placeCatDepartmentStore;
+
+  /// No description provided for @placeCatMall.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping mall'**
+  String get placeCatMall;
+
+  /// No description provided for @placeCatBakery.
+  ///
+  /// In en, this message translates to:
+  /// **'Bakery'**
+  String get placeCatBakery;
+
+  /// No description provided for @placeCatBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookstore'**
+  String get placeCatBooks;
+
+  /// No description provided for @placeCatClothes.
+  ///
+  /// In en, this message translates to:
+  /// **'Clothing store'**
+  String get placeCatClothes;
+
+  /// No description provided for @placeCatHairdresser.
+  ///
+  /// In en, this message translates to:
+  /// **'Hair salon'**
+  String get placeCatHairdresser;
+
+  /// No description provided for @placeCatChemist.
+  ///
+  /// In en, this message translates to:
+  /// **'Drugstore'**
+  String get placeCatChemist;
+
+  /// No description provided for @placeCatPharmacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmacy'**
+  String get placeCatPharmacy;
+
+  /// No description provided for @placeCatHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital'**
+  String get placeCatHospital;
+
+  /// No description provided for @placeCatClinic.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinic'**
+  String get placeCatClinic;
+
+  /// No description provided for @placeCatDentist.
+  ///
+  /// In en, this message translates to:
+  /// **'Dentist'**
+  String get placeCatDentist;
+
+  /// No description provided for @placeCatSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'School'**
+  String get placeCatSchool;
+
+  /// No description provided for @placeCatUniversity.
+  ///
+  /// In en, this message translates to:
+  /// **'University'**
+  String get placeCatUniversity;
+
+  /// No description provided for @placeCatLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get placeCatLibrary;
+
+  /// No description provided for @placeCatBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank'**
+  String get placeCatBank;
+
+  /// No description provided for @placeCatPostOffice.
+  ///
+  /// In en, this message translates to:
+  /// **'Post office'**
+  String get placeCatPostOffice;
+
+  /// No description provided for @placeCatCinema.
+  ///
+  /// In en, this message translates to:
+  /// **'Cinema'**
+  String get placeCatCinema;
+
+  /// No description provided for @placeCatWorship.
+  ///
+  /// In en, this message translates to:
+  /// **'Place of worship'**
+  String get placeCatWorship;
+
+  /// No description provided for @placeCatFuel.
+  ///
+  /// In en, this message translates to:
+  /// **'Gas station'**
+  String get placeCatFuel;
+
+  /// No description provided for @placeCatHotel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hotel'**
+  String get placeCatHotel;
+
+  /// No description provided for @placeCatMuseum.
+  ///
+  /// In en, this message translates to:
+  /// **'Museum'**
+  String get placeCatMuseum;
+
+  /// No description provided for @placeCatAttraction.
+  ///
+  /// In en, this message translates to:
+  /// **'Attraction'**
+  String get placeCatAttraction;
+
+  /// No description provided for @placeCatPark.
+  ///
+  /// In en, this message translates to:
+  /// **'Park'**
+  String get placeCatPark;
+
+  /// No description provided for @placeCatGym.
+  ///
+  /// In en, this message translates to:
+  /// **'Gym'**
+  String get placeCatGym;
+
+  /// No description provided for @placeCatSports.
+  ///
+  /// In en, this message translates to:
+  /// **'Sports center'**
+  String get placeCatSports;
+
+  /// No description provided for @placeCatShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get placeCatShop;
+
+  /// No description provided for @placeCatOffice.
+  ///
+  /// In en, this message translates to:
+  /// **'Office'**
+  String get placeCatOffice;
+
+  /// No description provided for @mapWidgetAskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show a button on the home screen?'**
+  String get mapWidgetAskTitle;
+
+  /// No description provided for @mapWidgetAskBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can show a button on your home screen to turn activity recording on or off.\nWith it, you can switch it right away.\n\nYou can also add it later from Settings.'**
+  String get mapWidgetAskBody;
+
+  /// No description provided for @mapDontShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t show'**
+  String get mapDontShow;
+
+  /// No description provided for @mapTutorialBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The map shows your current location and the route you took on the selected day.\n* Location access is required to record your activity history.'**
+  String get mapTutorialBody;
+
+  /// No description provided for @mapTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeline'**
+  String get mapTimeline;
+
+  /// No description provided for @mapTimelineTutorialBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The day\'s stays and moves are listed here.\nThe activity history isn\'t always accurate, so you can fix place names and how you traveled with the pencil button.\nThis timeline can be used when you have the AI write your diary.'**
+  String get mapTimelineTutorialBody;
+
+  /// No description provided for @mapStayNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay {number}'**
+  String mapStayNumber(int number);
+
+  /// No description provided for @mapNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity history for this day'**
+  String get mapNoHistory;
+
+  /// No description provided for @mapDeleteStayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this stay?'**
+  String get mapDeleteStayTitle;
+
+  /// No description provided for @mapDeleteMoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this move?'**
+  String get mapDeleteMoveTitle;
+
+  /// No description provided for @mapDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The location data for that time will also be deleted from your device. This can\'t be undone.'**
+  String get mapDeleteMessage;
+
+  /// No description provided for @mapEditTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit how you traveled'**
+  String get mapEditTransport;
+
+  /// No description provided for @mapEditPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit place'**
+  String get mapEditPlace;
+
+  /// No description provided for @mapPlacesLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting the places you visited. Please wait.'**
+  String get mapPlacesLoading;
+
+  /// No description provided for @mapChoosePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the place you visited'**
+  String get mapChoosePlace;
+
+  /// No description provided for @mapNotInList.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in this list'**
+  String get mapNotInList;
+
+  /// No description provided for @mapKeepName.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep \"{name}\"'**
+  String mapKeepName(String name);
+
+  /// No description provided for @mapEnterManually.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter it yourself'**
+  String get mapEnterManually;
+
+  /// No description provided for @mapResetAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to automatic'**
+  String get mapResetAuto;
+
+  /// No description provided for @mapOsmCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Place data: © OpenStreetMap contributors'**
+  String get mapOsmCredit;
+
+  /// No description provided for @mapConnectionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection failed'**
+  String get mapConnectionFailed;
+
+  /// No description provided for @mapPlacesFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get the places you visited.\nPlease try again when you\'re online.'**
+  String get mapPlacesFailedBody;
+
+  /// No description provided for @mapRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get mapRetry;
+
+  /// No description provided for @mapRegisterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Register this place?'**
+  String get mapRegisterTitle;
+
+  /// No description provided for @mapRegisterRenameBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you register it, the saved name will change to \"{name}\".\nIf not, only this stay will be \"{name}\".'**
+  String mapRegisterRenameBody(String name);
+
+  /// No description provided for @mapRegisterNewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'From now on, \"{name}\" will be shown whenever you visit this place.\nIf not, only this stay will be \"{name}\", and next time the place will be looked up again.'**
+  String mapRegisterNewBody(String name);
+
+  /// No description provided for @commonNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get commonNo;
+
+  /// No description provided for @commonYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get commonYes;
+
+  /// No description provided for @mapChooseTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how you traveled'**
+  String get mapChooseTransport;
+
+  /// No description provided for @mapWriteOwnText.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your own description'**
+  String get mapWriteOwnText;
+
+  /// No description provided for @mapTransportExample.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Rode in Alex\'s car'**
+  String get mapTransportExample;
+
+  /// No description provided for @mapResetEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to automatic estimate'**
+  String get mapResetEstimate;
+
+  /// No description provided for @mapEditMoveText.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the move description'**
+  String get mapEditMoveText;
+
+  /// No description provided for @mapEditPlaceName.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit place name'**
+  String get mapEditPlaceName;
+
+  /// No description provided for @mapPlaceExample.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Home, Blue Café'**
+  String get mapPlaceExample;
+
+  /// No description provided for @mapPreviousDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous day'**
+  String get mapPreviousDay;
+
+  /// No description provided for @mapNextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get mapNextDay;
+
+  /// No description provided for @mapPlacesFetching.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting the places you visited…'**
+  String get mapPlacesFetching;
+
+  /// No description provided for @mapSomePlacesFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Some places you visited couldn\'t be found'**
+  String get mapSomePlacesFailed;
 }
 
 class _AppLocalizationsDelegate

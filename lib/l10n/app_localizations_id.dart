@@ -732,4 +732,470 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get guideIntro =>
       'Poin didapat dengan bermain game.\nPoin dapat ditukar dengan \"token\" yang dipakai AI untuk menulis buku harian.\nAnda perlu akun untuk mengumpulkan poin.';
+
+  @override
+  String get shareSaved => 'Tersimpan';
+
+  @override
+  String get sharePickDateTime => 'Silakan pilih tanggal dan waktu';
+
+  @override
+  String get shareConfirmTitle => 'Periksa postingan';
+
+  @override
+  String get shareText => 'Teks';
+
+  @override
+  String get shareTextUnavailable => '(Tidak dapat diambil)';
+
+  @override
+  String get sharePickDateTimeButton => 'Pilih tanggal dan waktu';
+
+  @override
+  String get shareEditTitle => 'Edit postingan';
+
+  @override
+  String get sharePostContent => 'Isi postingan';
+
+  @override
+  String get shareDate => 'Tanggal';
+
+  @override
+  String get shareTime => 'Waktu';
+
+  @override
+  String get commonSaveAction => 'Simpan';
+
+  @override
+  String get shareNoFuture => 'Tidak dapat memilih waktu di masa depan';
+
+  @override
+  String get commonCouldNotSave => 'Tidak dapat menyimpan';
+
+  @override
+  String get commonCouldNotDelete => 'Tidak dapat menghapus';
+
+  @override
+  String get shareListTutorialBody =>
+      'Postingan yang Anda bagikan dari X dan simpan muncul di sini.\n\nAnda juga dapat mengedit, mengubah tanggal dan waktu, atau menghapusnya.';
+
+  @override
+  String get shareListTutorialHelp =>
+      'Cara berbagi dari X bisa dilihat kapan saja dari \"?\" di kanan atas.';
+
+  @override
+  String get shareHowTo => 'Cara berbagi dari X';
+
+  @override
+  String get shareLoadFailed => 'Tidak dapat memuat postingan';
+
+  @override
+  String get shareEmpty => 'Tidak ada postingan X yang disimpan';
+
+  @override
+  String get shareNoText => '(Tanpa teks)';
+
+  @override
+  String get shareDeleted => 'Postingan dihapus';
+
+  @override
+  String get shareDeleteTitle => 'Hapus postingan ini?';
+
+  @override
+  String get shareGuide1Title =>
+      'Buka postingan yang ingin disimpan di aplikasi X';
+
+  @override
+  String get shareGuide1Body =>
+      'Tampilkan postingan yang ingin dijadikan bahan buku harian di aplikasi X.';
+
+  @override
+  String get shareGuide2Title => 'Ketuk tombol \"Bagikan\" pada postingan';
+
+  @override
+  String get shareGuide2Body =>
+      'Dari tombol di bawah postingan, ketuk yang paling kanan dengan bentuk seperti ini.';
+
+  @override
+  String get shareGuide3Title => 'Pilih aplikasi ini dari daftar berbagi';
+
+  @override
+  String shareGuide3Body(String appName) {
+    return 'Pilih \"$appName\" dari daftar berbagi.\nJika tidak ada, perluas daftar aplikasi dengan \"Lainnya\" atau pilihan serupa.';
+  }
+
+  @override
+  String get shareGuide4Title => 'Periksa isi postingan';
+
+  @override
+  String get shareGuide4Body =>
+      'Aplikasi ini terbuka dan menampilkan \"Periksa postingan\".\nPastikan teks postingannya benar.';
+
+  @override
+  String get shareGuide5Title => 'Pilih tanggal dan waktu';
+
+  @override
+  String get shareGuide5Body =>
+      'Ketuk \"Pilih tanggal dan waktu\" lalu pilih kapan postingan ini disimpan.\nSaat menulis buku harian, postingan dipakai sesuai waktu yang dipilih.';
+
+  @override
+  String get shareGuide6Title => 'Ketuk OK untuk menyimpan';
+
+  @override
+  String get shareGuide6Body =>
+      'Postingan yang disimpan muncul di layar \"Daftar postingan X\".\nDari sini Anda bisa menghapus, mengedit, atau mengubah tanggal dan waktunya.';
+
+  @override
+  String get shareGuideIntro =>
+      'Simpan postingan X di aplikasi ini dan jadikan bahan buku harian.';
+
+  @override
+  String tlDurationHm(int hours, int minutes) {
+    return '$hours jam $minutes mnt';
+  }
+
+  @override
+  String tlDurationM(int minutes) {
+    return '$minutes mnt';
+  }
+
+  @override
+  String get tlUnknownPlace => 'Tidak dapat mengambil nama tempat';
+
+  @override
+  String tlEstimated(String name) {
+    return '$name (perkiraan)';
+  }
+
+  @override
+  String tlSearchFailed(String name) {
+    return '$name (koneksi gagal)';
+  }
+
+  @override
+  String tlNotFound(String name) {
+    return '$name (tidak ditemukan; Anda juga bisa menambahkannya sendiri)';
+  }
+
+  @override
+  String get tlMove => 'Perpindahan';
+
+  @override
+  String tlMoveBy(String mode) {
+    return 'Berpindah: $mode';
+  }
+
+  @override
+  String tlMoveByEstimated(String mode) {
+    return 'Berpindah: $mode (perkiraan)';
+  }
+
+  @override
+  String tlAbout(String distance) {
+    return 'sekitar $distance';
+  }
+
+  @override
+  String get tlRecordingOff => 'Pencatatan aktivitas mati';
+
+  @override
+  String get transportWalk => 'jalan kaki';
+
+  @override
+  String get transportBicycle => 'sepeda';
+
+  @override
+  String get transportVehicle => 'kendaraan';
+
+  @override
+  String get transportCar => 'mobil';
+
+  @override
+  String get transportBus => 'bus';
+
+  @override
+  String get transportTrain => 'kereta';
+
+  @override
+  String get transportOther => 'lainnya';
+
+  @override
+  String get permLater => 'Nanti';
+
+  @override
+  String get activityPermTitle => 'Tentang akses aktivitas fisik';
+
+  @override
+  String get activityPermBody =>
+      'Untuk mencatat cara bepergian secara otomatis, seperti berjalan, bersepeda, atau naik kendaraan, aplikasi memakai informasi \"aktivitas fisik\" perangkat.\n\nPilih \"Izinkan\" pada konfirmasi berikutnya.\n\nRiwayat aktivitas tetap bisa dipakai tanpa izin ini. Dalam hal itu, cara bepergian diperkirakan dari kecepatan.';
+
+  @override
+  String get locationPermTitle => 'Tentang penggunaan lokasi';
+
+  @override
+  String get locationPermBody =>
+      'Selama \"Catat riwayat aktivitas\" aktif, aplikasi mengambil lokasi di latar belakang, meskipun aplikasi ditutup.\n\nLokasi dipakai untuk membuat catatan tempat singgah dan perpindahan (riwayat aktivitas), dan disimpan di perangkat. Riwayat aktivitas bisa dipakai sebagai bahan saat meminta AI menulis buku harian.\n\nRiwayat aktivitas hanya dikirim ke layanan AI saat Anda memilihnya sebagai bahan dan meminta AI menulis buku harian. Jika tidak dipilih, tidak dikirim.\n\nSelama pencatatan, notifikasi menampilkan \"Mencatat lokasi Anda\". Anda dapat mematikannya kapan saja di Pengaturan.\n\nIzinkan akses lokasi pada konfirmasi berikutnya.\n• Jika memilih \"Saat aplikasi digunakan\", pencatatan tetap berjalan meskipun aplikasi ditutup.\n• Jika tidak ingin lokasi diambil saat aplikasi tidak dibuka, pilih \"Hanya kali ini\" (pencatatan berhenti saat aplikasi ditutup).';
+
+  @override
+  String get permAgreeContinue => 'Setuju dan lanjutkan';
+
+  @override
+  String get recordStartTitle => 'Catat riwayat aktivitas?';
+
+  @override
+  String get recordStartBody =>
+      'Jika diaktifkan, catatan tempat singgah dan perpindahan (riwayat aktivitas) disimpan di perangkat. Pencatatan tetap berjalan meskipun aplikasi ditutup (jika Anda memilih \"Saat aplikasi digunakan\" saat memberi izin).\n\nSelama pencatatan, notifikasi menampilkan \"Mencatat lokasi Anda\". Anda dapat mematikannya kapan saja lewat \"Catat riwayat aktivitas\" di Pengaturan.\n\nJika memilih \"Nanti\", tidak ada yang dicatat. Anda dapat mengaktifkannya kapan saja di Pengaturan.';
+
+  @override
+  String get recordTurnOn => 'Aktifkan pencatatan';
+
+  @override
+  String get notifRecording => 'Mencatat lokasi Anda';
+
+  @override
+  String placeFloor(String floors) {
+    return 'Lantai $floors';
+  }
+
+  @override
+  String placeBasement(String floors) {
+    return 'Basemen $floors';
+  }
+
+  @override
+  String get placeCatStation => 'Stasiun';
+
+  @override
+  String get placeCatCafe => 'Kafe';
+
+  @override
+  String get placeCatRestaurant => 'Restoran';
+
+  @override
+  String get placeCatFastFood => 'Makanan cepat saji';
+
+  @override
+  String get placeCatBar => 'Bar';
+
+  @override
+  String get placeCatPub => 'Pub';
+
+  @override
+  String get placeCatConvenience => 'Minimarket';
+
+  @override
+  String get placeCatSupermarket => 'Supermarket';
+
+  @override
+  String get placeCatDepartmentStore => 'Department store';
+
+  @override
+  String get placeCatMall => 'Mal';
+
+  @override
+  String get placeCatBakery => 'Toko roti';
+
+  @override
+  String get placeCatBooks => 'Toko buku';
+
+  @override
+  String get placeCatClothes => 'Toko pakaian';
+
+  @override
+  String get placeCatHairdresser => 'Salon rambut';
+
+  @override
+  String get placeCatChemist => 'Toko obat';
+
+  @override
+  String get placeCatPharmacy => 'Apotek';
+
+  @override
+  String get placeCatHospital => 'Rumah sakit';
+
+  @override
+  String get placeCatClinic => 'Klinik';
+
+  @override
+  String get placeCatDentist => 'Dokter gigi';
+
+  @override
+  String get placeCatSchool => 'Sekolah';
+
+  @override
+  String get placeCatUniversity => 'Universitas';
+
+  @override
+  String get placeCatLibrary => 'Perpustakaan';
+
+  @override
+  String get placeCatBank => 'Bank';
+
+  @override
+  String get placeCatPostOffice => 'Kantor pos';
+
+  @override
+  String get placeCatCinema => 'Bioskop';
+
+  @override
+  String get placeCatWorship => 'Tempat ibadah';
+
+  @override
+  String get placeCatFuel => 'SPBU';
+
+  @override
+  String get placeCatHotel => 'Hotel';
+
+  @override
+  String get placeCatMuseum => 'Museum';
+
+  @override
+  String get placeCatAttraction => 'Tempat wisata';
+
+  @override
+  String get placeCatPark => 'Taman';
+
+  @override
+  String get placeCatGym => 'Pusat kebugaran';
+
+  @override
+  String get placeCatSports => 'Pusat olahraga';
+
+  @override
+  String get placeCatShop => 'Toko';
+
+  @override
+  String get placeCatOffice => 'Kantor';
+
+  @override
+  String get mapWidgetAskTitle => 'Tampilkan tombol di layar utama?';
+
+  @override
+  String get mapWidgetAskBody =>
+      'Anda dapat menampilkan tombol untuk menyalakan atau mematikan pencatatan di layar utama.\nDengan itu, Anda bisa mengubahnya langsung.\n\nAnda juga bisa menambahkannya nanti dari Pengaturan.';
+
+  @override
+  String get mapDontShow => 'Jangan tampilkan';
+
+  @override
+  String get mapTutorialBody =>
+      'Peta menampilkan lokasi saat ini dan rute pada hari yang dipilih.\n* Izin lokasi diperlukan untuk mencatat riwayat aktivitas.';
+
+  @override
+  String get mapTimeline => 'Linimasa';
+
+  @override
+  String get mapTimelineTutorialBody =>
+      'Di sini tercantum tempat singgah dan perpindahan hari itu.\nRiwayat aktivitas tidak selalu akurat, jadi Anda bisa memperbaiki nama tempat dan cara bepergian dengan tombol pensil.\nInformasi linimasa ini bisa dipakai saat meminta AI menulis buku harian.';
+
+  @override
+  String mapStayNumber(int number) {
+    return 'Singgah ke-$number';
+  }
+
+  @override
+  String get mapNoHistory => 'Tidak ada riwayat aktivitas hari ini';
+
+  @override
+  String get mapDeleteStayTitle => 'Hapus singgah ini?';
+
+  @override
+  String get mapDeleteMoveTitle => 'Hapus perpindahan ini?';
+
+  @override
+  String get mapDeleteMessage =>
+      'Data lokasi pada waktu itu juga akan dihapus dari perangkat. Tidak dapat dibatalkan.';
+
+  @override
+  String get mapEditTransport => 'Edit cara bepergian';
+
+  @override
+  String get mapEditPlace => 'Edit tempat';
+
+  @override
+  String get mapPlacesLoading =>
+      'Sedang mengambil tempat yang dikunjungi. Mohon tunggu.';
+
+  @override
+  String get mapChoosePlace => 'Pilih tempat yang dikunjungi';
+
+  @override
+  String get mapNotInList => 'Tidak ada di daftar';
+
+  @override
+  String mapKeepName(String name) {
+    return 'Tetap \"$name\"';
+  }
+
+  @override
+  String get mapEnterManually => 'Ketik sendiri';
+
+  @override
+  String get mapResetAuto => 'Kembali ke otomatis';
+
+  @override
+  String get mapOsmCredit => 'Data tempat: © OpenStreetMap contributors';
+
+  @override
+  String get mapConnectionFailed => 'Koneksi gagal';
+
+  @override
+  String get mapPlacesFailedBody =>
+      'Tidak dapat mengambil tempat yang dikunjungi.\nCoba lagi saat terhubung ke internet.';
+
+  @override
+  String get mapRetry => 'Coba lagi';
+
+  @override
+  String get mapRegisterTitle => 'Daftarkan tempat ini?';
+
+  @override
+  String mapRegisterRenameBody(String name) {
+    return 'Jika didaftarkan, nama yang tersimpan berubah menjadi \"$name\".\nJika tidak, hanya singgah ini yang menjadi \"$name\".';
+  }
+
+  @override
+  String mapRegisterNewBody(String name) {
+    return 'Mulai sekarang, \"$name\" akan ditampilkan setiap kali Anda mengunjungi tempat ini.\nJika tidak, hanya singgah ini yang menjadi \"$name\", dan lain kali tempat akan dicari lagi.';
+  }
+
+  @override
+  String get commonNo => 'Tidak';
+
+  @override
+  String get commonYes => 'Ya';
+
+  @override
+  String get mapChooseTransport => 'Pilih cara bepergian';
+
+  @override
+  String get mapWriteOwnText => 'Tulis deskripsi sendiri';
+
+  @override
+  String get mapTransportExample => 'Contoh: Naik mobil Budi';
+
+  @override
+  String get mapResetEstimate => 'Kembali ke perkiraan otomatis';
+
+  @override
+  String get mapEditMoveText => 'Edit deskripsi perpindahan';
+
+  @override
+  String get mapEditPlaceName => 'Edit nama tempat';
+
+  @override
+  String get mapPlaceExample => 'Contoh: Rumah, Kafe Biru';
+
+  @override
+  String get mapPreviousDay => 'Hari sebelumnya';
+
+  @override
+  String get mapNextDay => 'Hari berikutnya';
+
+  @override
+  String get mapPlacesFetching => 'Mengambil tempat yang dikunjungi…';
+
+  @override
+  String get mapSomePlacesFailed =>
+      'Beberapa tempat yang dikunjungi tidak dapat diambil';
 }

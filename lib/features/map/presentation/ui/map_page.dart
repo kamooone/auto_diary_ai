@@ -20,6 +20,7 @@ import '../../../tutorial/presentation/tutorial_runner.dart';
 import '../providers/map_provider.dart';
 import '../viewmodel/map_view_model.dart' show MapState;
 import 'widgets/timeline_sheet.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 class MapPage extends ConsumerStatefulWidget {
   const MapPage({super.key});
@@ -73,20 +74,16 @@ class _MapPageState extends ConsumerState<MapPage> {
       context: context,
       builder: (context) => AlertDialog(
         scrollable: true,
-        title: const Text("ホーム画面にボタンを表示しますか？"),
-        content: const Text(
-          "行動履歴のオン・オフを切り替えるボタンを、ホーム画面に表示できます。\n"
-          "表示すると、オン・オフの切り替えがすぐにできます。\n\n"
-          "あとから設定画面でも表示できます。",
-        ),
+        title: Text(context.l10n.mapWidgetAskTitle),
+        content: Text(context.l10n.mapWidgetAskBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text("表示しない"),
+            child: Text(context.l10n.mapDontShow),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text("表示する"),
+            child: Text(context.l10n.settingsShow),
           ),
         ],
       ),
@@ -177,16 +174,15 @@ class _MapPageState extends ConsumerState<MapPage> {
     if (!mounted) return;
 
     await showTutorial(context, [
-      const TutorialStep.intro(
-        title: "行動履歴",
-        body: "地図に、現在地と、選んだ日の移動の軌跡が表示されます。\n※行動履歴を取得するには位置情報取得の許可が必要です。",
+      TutorialStep.intro(
+        title: context.l10n.homeActivityHistory,
+        body: context.l10n.mapTutorialBody,
       ),
       TutorialStep(
         target: _timelineKey,
-        title: "タイムライン",
+        title: context.l10n.mapTimeline,
         bubbleAbove: true,
-        body:
-            "その日の滞在と移動が並びます。\n行動履歴の内容は正確ではないので、鉛筆のボタンで場所の名前や移動手段を直すことができます。\nこのタイムラインの情報はAIに日記を作成してもらうときに使用することができます。",
+        body: context.l10n.mapTimelineTutorialBody,
       ),
     ]);
 
@@ -322,11 +318,11 @@ class _MapPageState extends ConsumerState<MapPage> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: '戻る',
+          tooltip: context.l10n.commonBack,
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.of(context).maybePop(),
         ),
-        title: const Text("行動履歴"),
+        title: Text(context.l10n.homeActivityHistory),
       ),
       // シートの高さに合わせて、地図の上の部品(出典など)を、シートの少し上に置く
       body: LayoutBuilder(
@@ -564,7 +560,7 @@ class _StayMarker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: '$number番目の滞在',
+      label: context.l10n.mapStayNumber(number),
       excludeSemantics: true,
       child: Container(
         alignment: Alignment.center,

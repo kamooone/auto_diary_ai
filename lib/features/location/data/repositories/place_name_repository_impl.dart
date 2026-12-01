@@ -6,13 +6,22 @@ import 'package:isar_community/isar.dart';
 import '../../../../core/logging/app_log.dart';
 import '../../domain/repositories/place_name_repository.dart';
 import '../models/place_name_cache.dart';
+import '../../../../core/language/app_language.dart';
 
 class PlaceNameRepositoryImpl implements PlaceNameRepository {
   final Isar isar;
 
-  PlaceNameRepositoryImpl(this.isar);
+  PlaceNameRepositoryImpl(this.isar, {AppLanguage Function()? language})
+    : _language = language ?? (() => AppLanguage.ja);
 
-  static const _locale = Locale('ja', 'JP');
+  /// 地名を書く言語(アプリの言語)
+  final AppLanguage Function() _language;
+
+  // 地名を問い合わせる言語。日本語は今までと同じ
+  Locale get _locale {
+    final language = _language();
+    return language == AppLanguage.ja ? const Locale('ja', 'JP') : language.locale;
+  }
 
   // 地名の変更を反映するため、古い結果は取り直す
   static const _maxAge = Duration(days: 180);
@@ -30,8 +39,13 @@ class PlaceNameRepositoryImpl implements PlaceNameRepository {
 
   @override
   Future<String?> getPlaceName(double latitude, double longitude) {
-    // 小数第4位(約10m)で丸めた座標をキーにする
-    final key = '${latitude.toStringAsFixed(4)},${longitude.toStringAsFixed(4)}';
+    // 小数第4位(約10m)で丸めた座標をキーにする。日本語以外は、言語ごとに分ける
+    final language = _language();
+    final coordinate =
+        '${latitude.toStringAsFixed(4)},${longitude.toStringAsFixed(4)}';
+    final key = language == AppLanguage.ja
+        ? coordinate
+        : '${language.code}|$coordinate';
 
     final inMemory = _memory[key];
     if (inMemory != null) return Future.value(inMemory);
@@ -59,7 +73,7 @@ class PlaceNameRepositoryImpl implements PlaceNameRepository {
         return null;
       }
 
-      final name = _format(placemarks.first);
+      final name = _format(placemarks.first, _language());
       if (name == null) return null;
 
       AppLog.add('地名', '$key: 端末に問い合わせ ${stopwatch.elapsedMilliseconds}ms');
@@ -100,16 +114,23 @@ class PlaceNameRepositoryImpl implements PlaceNameRepository {
     });
   }
 
-  // 「都道府県 + 市区町村 + 町名」の形にまとめる
-  String? _format(geocoding.Placemark placemark) {
+  // 「都道府県 + 市区町村 + 町名」の形にまとめる。
+  // 日本語・中国語は区切らずに大きい順、韓国語は空白で大きい順、ほかの言語は「, 」で小さい順
+  String? _format(geocoding.Placemark placemark, AppLanguage language) {
     final parts = <String>[];
-
-    for (final part in [
+    final bigFirst = [
       placemark.administrativeArea,
       placemark.locality,
       placemark.subLocality,
       placemark.thoroughfare,
-    ]) {
+    ];
+    final ordered = switch (language) {
+      AppLanguage.ja || AppLanguage.zhHans || AppLanguage.zhHant || AppLanguage.ko =>
+        bigFirst,
+      _ => bigFirst.reversed.toList(),
+    };
+
+    for (final part in ordered) {
       if (part != null && part.isNotEmpty && !parts.contains(part)) {
         parts.add(part);
       }
@@ -120,6 +141,10 @@ class PlaceNameRepositoryImpl implements PlaceNameRepository {
       return (name == null || name.isEmpty) ? null : name;
     }
 
-    return parts.join();
+    return parts.join(switch (language) {
+      AppLanguage.ja || AppLanguage.zhHans || AppLanguage.zhHant => '',
+      AppLanguage.ko => ' ',
+      _ => ', ',
+    });
   }
 }

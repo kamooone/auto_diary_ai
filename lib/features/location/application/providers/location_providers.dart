@@ -28,6 +28,7 @@ import '../../domain/usecases/start_location_tracking_usecase.dart';
 import '../../domain/usecases/delete_timeline_item_usecase.dart';
 import '../../domain/usecases/update_move_transport_usecase.dart';
 import '../../domain/usecases/update_stay_place_name_usecase.dart';
+import '../../../../core/language/app_language_provider.dart';
 
 ///--------------------------------------
 /// DataSources
@@ -76,6 +77,8 @@ Provider<PlaceNameRepository>((ref) {
 
   return PlaceNameRepositoryImpl(
     ref.watch(isarProvider),
+    // 地名は、アプリの言語で書く
+    language: () => ref.read(appLanguageProvider),
   );
 
 });
@@ -88,6 +91,8 @@ Provider<PlaceSearchRepository>((ref) {
     cache: IsarPlaceCandidateCache(
       ref.watch(isarProvider),
     ),
+    // 施設の名前と種類は、アプリの言語で書く
+    language: () => ref.read(appLanguageProvider),
   );
 
 });

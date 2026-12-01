@@ -324,5 +324,255 @@
   "guideStep5Body": "Log in to the points page and enter the code to link this app to your account.",
   "guideStep6Title": "Your tokens become available",
   "guideStep6Body": "Once linked, your token balance appears on this screen.",
-  "guideIntro": "You earn points by playing games.\nPoints can be exchanged for \"tokens\", which the AI uses to write your diary.\nYou need an account to earn points."
+  "guideIntro": "You earn points by playing games.\nPoints can be exchanged for \"tokens\", which the AI uses to write your diary.\nYou need an account to earn points.",
+  "shareSaved": "Saved",
+  "sharePickDateTime": "Please choose a date and time",
+  "shareConfirmTitle": "Check the post",
+  "shareText": "Text",
+  "shareTextUnavailable": "(Couldn't get the text)",
+  "sharePickDateTimeButton": "Choose date and time",
+  "shareEditTitle": "Edit post",
+  "sharePostContent": "Post text",
+  "shareDate": "Date",
+  "shareTime": "Time",
+  "commonSaveAction": "Save",
+  "shareNoFuture": "You can't choose a future date and time",
+  "commonCouldNotSave": "Couldn't save",
+  "commonCouldNotDelete": "Couldn't delete",
+  "shareListTutorialBody": "Posts you shared from X and saved appear here.\n\nYou can also edit them, change their date and time, or delete them.",
+  "shareListTutorialHelp": "You can check how to share from X anytime from \"?\" at the top right.",
+  "shareHowTo": "How to share from X",
+  "shareLoadFailed": "Couldn't load posts",
+  "shareEmpty": "No saved X posts",
+  "shareNoText": "(No text)",
+  "shareDeleted": "Post deleted",
+  "shareDeleteTitle": "Delete this post?",
+  "shareGuide1Title": "Open the post you want to save in the X app",
+  "shareGuide1Body": "Show the post you want to use for your diary in the X app.",
+  "shareGuide2Title": "Tap the post's \"Share\" button",
+  "shareGuide2Body": "Of the buttons under the post, tap the rightmost one, which looks like this.",
+  "shareGuide3Title": "Choose this app from the share list",
+  "shareGuide3Body": "Choose \"{appName}\" from the share list.\nIf you can't find it, expand the app list with \"More\" or a similar option.",
+  "shareGuide4Title": "Check the post",
+  "shareGuide4Body": "This app opens and shows \"Check the post\".\nMake sure the text of the post is correct.",
+  "shareGuide5Title": "Choose the date and time",
+  "shareGuide5Body": "Tap \"Choose date and time\" and choose when this post should be saved as.\nWhen you write a diary, it's used as a post from that date and time.",
+  "shareGuide6Title": "Tap OK to save",
+  "shareGuide6Body": "Saved posts appear on this \"X posts\" screen.\nFrom here you can delete them, edit them, or change their date and time.",
+  "shareGuideIntro": "Save X posts in this app and use them as material for your diary.",
+  "@shareGuide3Body": {
+    "description": "appName は、端末の共有先の一覧に出るアプリの名前(今は日本語の「あなたの軌跡」だけ)",
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "tlDurationHm": "{hours} h {minutes} min",
+  "@tlDurationHm": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "tlDurationM": "{minutes} min",
+  "@tlDurationM": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "tlUnknownPlace": "Couldn't get the place name",
+  "tlEstimated": "{name} (estimated)",
+  "@tlEstimated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tlSearchFailed": "{name} (connection failed)",
+  "@tlSearchFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tlNotFound": "{name} (not found; you can also add it yourself)",
+  "@tlNotFound": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tlMove": "Move",
+  "tlMoveBy": "Moved by {mode}",
+  "@tlMoveBy": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "tlMoveByEstimated": "Moved by {mode} (estimated)",
+  "@tlMoveByEstimated": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "tlAbout": "about {distance}",
+  "@tlAbout": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "tlRecordingOff": "Activity recording off",
+  "transportWalk": "walking",
+  "transportBicycle": "bicycle",
+  "transportVehicle": "vehicle",
+  "transportCar": "car",
+  "transportBus": "bus",
+  "transportTrain": "train",
+  "transportOther": "other",
+  "permLater": "Later",
+  "activityPermTitle": "About physical activity access",
+  "activityPermBody": "To automatically record how you travel, such as walking, cycling, or riding a vehicle, the app uses your device's \"physical activity\" information.\n\nPlease choose \"Allow\" in the prompt that appears next.\n\nYou can use the activity history without allowing it. In that case, how you traveled will be estimated from your speed.",
+  "locationPermTitle": "About location use",
+  "locationPermBody": "While \"Record activity history\" is on, the app gets your location in the background, even when the app is closed.\n\nYour location is used to create a record of the places you stayed and how you moved (activity history), and is stored on your device. The activity history can be used as material when you have the AI write your diary.\n\nThe activity history is sent to the AI service only when you choose it as material and have the AI write your diary. If you don't choose it, it isn't sent.\n\nWhile recording, a notification shows \"Recording your location\". You can turn it off anytime in Settings.\n\nPlease allow location access in the prompt that appears next.\n• If you choose \"While using the app\", recording continues even after you close the app.\n• If you don't want your location collected while the app isn't open, choose \"Only this time\" (recording stops when you close the app).",
+  "permAgreeContinue": "Agree and continue",
+  "recordStartTitle": "Record your activity history?",
+  "recordStartBody": "When it's on, a record of the places you stayed and how you moved (activity history) is saved on your device. Recording continues even when the app is closed (if you chose \"While using the app\" when allowing access).\n\nWhile recording, a notification shows \"Recording your location\". You can turn it off anytime with \"Record activity history\" in Settings.\n\nIf you choose \"Later\", nothing is recorded. You can turn it on anytime in Settings.",
+  "recordTurnOn": "Turn on recording",
+  "notifRecording": "Recording your location",
+  "placeFloor": "Floor {floors}",
+  "@placeFloor": {
+    "description": "建物の階(地上)。floors は「2」や「1・2」",
+    "placeholders": {
+      "floors": {
+        "type": "String"
+      }
+    }
+  },
+  "placeBasement": "Basement {floors}",
+  "@placeBasement": {
+    "description": "建物の階(地下)",
+    "placeholders": {
+      "floors": {
+        "type": "String"
+      }
+    }
+  },
+  "placeCatStation": "Station",
+  "placeCatCafe": "Café",
+  "placeCatRestaurant": "Restaurant",
+  "placeCatFastFood": "Fast food",
+  "placeCatBar": "Bar",
+  "placeCatPub": "Pub",
+  "placeCatConvenience": "Convenience store",
+  "placeCatSupermarket": "Supermarket",
+  "placeCatDepartmentStore": "Department store",
+  "placeCatMall": "Shopping mall",
+  "placeCatBakery": "Bakery",
+  "placeCatBooks": "Bookstore",
+  "placeCatClothes": "Clothing store",
+  "placeCatHairdresser": "Hair salon",
+  "placeCatChemist": "Drugstore",
+  "placeCatPharmacy": "Pharmacy",
+  "placeCatHospital": "Hospital",
+  "placeCatClinic": "Clinic",
+  "placeCatDentist": "Dentist",
+  "placeCatSchool": "School",
+  "placeCatUniversity": "University",
+  "placeCatLibrary": "Library",
+  "placeCatBank": "Bank",
+  "placeCatPostOffice": "Post office",
+  "placeCatCinema": "Cinema",
+  "placeCatWorship": "Place of worship",
+  "placeCatFuel": "Gas station",
+  "placeCatHotel": "Hotel",
+  "placeCatMuseum": "Museum",
+  "placeCatAttraction": "Attraction",
+  "placeCatPark": "Park",
+  "placeCatGym": "Gym",
+  "placeCatSports": "Sports center",
+  "placeCatShop": "Shop",
+  "placeCatOffice": "Office",
+  "mapWidgetAskTitle": "Show a button on the home screen?",
+  "mapWidgetAskBody": "You can show a button on your home screen to turn activity recording on or off.\nWith it, you can switch it right away.\n\nYou can also add it later from Settings.",
+  "mapDontShow": "Don't show",
+  "mapTutorialBody": "The map shows your current location and the route you took on the selected day.\n* Location access is required to record your activity history.",
+  "mapTimeline": "Timeline",
+  "mapTimelineTutorialBody": "The day's stays and moves are listed here.\nThe activity history isn't always accurate, so you can fix place names and how you traveled with the pencil button.\nThis timeline can be used when you have the AI write your diary.",
+  "mapStayNumber": "Stay {number}",
+  "@mapStayNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "mapNoHistory": "No activity history for this day",
+  "mapDeleteStayTitle": "Delete this stay?",
+  "mapDeleteMoveTitle": "Delete this move?",
+  "mapDeleteMessage": "The location data for that time will also be deleted from your device. This can't be undone.",
+  "mapEditTransport": "Edit how you traveled",
+  "mapEditPlace": "Edit place",
+  "mapPlacesLoading": "Getting the places you visited. Please wait.",
+  "mapChoosePlace": "Choose the place you visited",
+  "mapNotInList": "Not in this list",
+  "mapKeepName": "Keep \"{name}\"",
+  "@mapKeepName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapEnterManually": "Enter it yourself",
+  "mapResetAuto": "Back to automatic",
+  "mapOsmCredit": "Place data: © OpenStreetMap contributors",
+  "mapConnectionFailed": "Connection failed",
+  "mapPlacesFailedBody": "Couldn't get the places you visited.\nPlease try again when you're online.",
+  "mapRetry": "Retry",
+  "mapRegisterTitle": "Register this place?",
+  "mapRegisterRenameBody": "If you register it, the saved name will change to \"{name}\".\nIf not, only this stay will be \"{name}\".",
+  "@mapRegisterRenameBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapRegisterNewBody": "From now on, \"{name}\" will be shown whenever you visit this place.\nIf not, only this stay will be \"{name}\", and next time the place will be looked up again.",
+  "@mapRegisterNewBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "commonNo": "No",
+  "commonYes": "Yes",
+  "mapChooseTransport": "Choose how you traveled",
+  "mapWriteOwnText": "Write your own description",
+  "mapTransportExample": "e.g. Rode in Alex's car",
+  "mapResetEstimate": "Back to automatic estimate",
+  "mapEditMoveText": "Edit the move description",
+  "mapEditPlaceName": "Edit place name",
+  "mapPlaceExample": "e.g. Home, Blue Café",
+  "mapPreviousDay": "Previous day",
+  "mapNextDay": "Next day",
+  "mapPlacesFetching": "Getting the places you visited…",
+  "mapSomePlacesFailed": "Some places you visited couldn't be found"
 }

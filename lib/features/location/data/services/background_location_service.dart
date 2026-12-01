@@ -9,7 +9,11 @@ import '../datasources/ios_location_recorder_datasource.dart';
 import '../datasources/isar_location_datasource.dart';
 import '../../../../core/database/background_isar.dart';
 
-Future<void> initializeBackgroundService() async {
+/// [notificationTitle]・[notificationContent]は、記録中の通知の文言(アプリの言語)
+Future<void> initializeBackgroundService({
+  String notificationTitle = 'あなたの軌跡',
+  String notificationContent = '位置情報を記録しています',
+}) async {
   final service = FlutterBackgroundService();
 
   await service.configure(
@@ -23,8 +27,8 @@ Future<void> initializeBackgroundService() async {
       foregroundServiceNotificationId: 100,
       // Android14以上はフォアグラウンドサービスの種別指定が必須
       foregroundServiceTypes: [AndroidForegroundType.location],
-      initialNotificationTitle: 'あなたの軌跡',
-      initialNotificationContent: '位置情報を記録しています',
+      initialNotificationTitle: notificationTitle,
+      initialNotificationContent: notificationContent,
     ),
     iosConfiguration: IosConfiguration(
       autoStart: false,

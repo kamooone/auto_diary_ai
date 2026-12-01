@@ -11,6 +11,7 @@ import 'features/x_archive/application/services/x_archive_recall_notifier.dart';
 import 'app/theme/theme_util.dart';
 import 'features/inquiry/application/providers/inquiry_providers.dart';
 import 'l10n/app_localizations.dart';
+import 'core/language/app_language.dart';
 
 class App extends ConsumerStatefulWidget {
   const App({super.key});
@@ -38,7 +39,16 @@ class _AppState extends ConsumerState<App> {
 
   Future<void> _startRecording() async {
     try {
-      await AppInitializer.initialize(ref.read(isarProvider));
+      // 記録中の通知の文言は、アプリの言語にする(設定の読み込みを待つ)
+      final saved = await ref.read(appLanguageSettingProvider.notifier).loadSaved();
+      final AppLanguage language = saved ?? ref.read(appLanguageProvider);
+      final l10n = lookupAppLocalizations(language.locale);
+
+      await AppInitializer.initialize(
+        ref.read(isarProvider),
+        notificationTitle: l10n.appTitle,
+        notificationContent: l10n.notifRecording,
+      );
     } catch (e) {
       debugPrint('記録を始められませんでした: $e');
     }

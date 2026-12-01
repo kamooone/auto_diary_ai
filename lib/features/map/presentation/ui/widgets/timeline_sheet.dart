@@ -6,6 +6,9 @@ import '../../../../location/domain/entities/place_candidate.dart';
 import '../../../../location/domain/entities/timeline_item.dart';
 import '../../../../location/domain/entities/transport_mode.dart';
 import '../../../../location/presentation/formatters/timeline_formatter.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
+import 'package:auto_diary_ai/common/format/app_date_format.dart';
+import 'package:auto_diary_ai/core/language/app_language.dart';
 
 /// 1日の行動(滞在した場所と移動)を時系列で表示するシート
 class TimelineSheet extends StatelessWidget {
@@ -154,12 +157,12 @@ class TimelineSheet extends StatelessWidget {
                       ),
                     ),
                   if (items.isEmpty && !isLoading)
-                    const SliverToBoxAdapter(
+                    SliverToBoxAdapter(
                       child: Padding(
                         padding: EdgeInsets.all(24),
                         child: Center(
                           child: Text(
-                            "この日の行動履歴はありません",
+                            context.l10n.mapNoHistory,
                             style: TextStyle(color: AppColors.textSub),
                           ),
                         ),
@@ -207,7 +210,7 @@ class TimelineSheet extends StatelessWidget {
         isFirst: isFirst,
         isLast: isLast,
         node: Semantics(
-          label: '$stayNumber番目の滞在',
+          label: context.l10n.mapStayNumber(stayNumber ?? 0),
           container: true,
           excludeSemantics: true,
           child: Container(
@@ -254,8 +257,8 @@ class TimelineSheet extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                TimelineFormatter.recordingOffTitle,
+              Text(
+                TimelineFormatter.recordingOff(context.l10n),
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
@@ -263,7 +266,7 @@ class TimelineSheet extends StatelessWidget {
                 ),
               ),
               Text(
-                "$time（${TimelineFormatter.duration(item.duration)}）",
+                "$time（${TimelineFormatter.duration(item.duration, context.l10n)}）",
                 style: const TextStyle(
                   fontSize: 12,
                   color: AppColors.textSub,
@@ -295,7 +298,7 @@ class TimelineSheet extends StatelessWidget {
   // 削除のボタン(ごみ箱。40x40)
   Widget _deleteButton(BuildContext context, TimelineItem item) {
     return IconButton(
-      tooltip: "削除",
+      tooltip: context.l10n.commonDelete,
       onPressed: () => _confirmDelete(context, item),
       style: IconButton.styleFrom(
         fixedSize: const Size(40, 40),
@@ -317,16 +320,16 @@ class TimelineSheet extends StatelessWidget {
       context: context,
       builder: (context) => AlertDialog(
         scrollable: true,
-        title: Text(isStay ? "この滞在を削除しますか?" : "この移動を削除しますか?"),
-        content: const Text("その時間帯の位置情報のデータも、端末から削除されます。元に戻せません。"),
+        title: Text(isStay ? context.l10n.mapDeleteStayTitle : context.l10n.mapDeleteMoveTitle),
+        content: Text(context.l10n.mapDeleteMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text("キャンセル"),
+            child: Text(context.l10n.commonCancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text("削除する"),
+            child: Text(context.l10n.commonDeleteAction),
           ),
         ],
       ),
@@ -378,7 +381,7 @@ class TimelineSheet extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        TimelineFormatter.moveName(move),
+                        TimelineFormatter.moveName(move, context.l10n),
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
@@ -386,8 +389,8 @@ class TimelineSheet extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        "約${TimelineFormatter.distance(move.distanceMeters)}"
-                        " ・ $time（${TimelineFormatter.duration(move.duration)}）",
+                        "${context.l10n.tlAbout(TimelineFormatter.distance(move.distanceMeters))}"
+                        " ・ $time（${TimelineFormatter.duration(move.duration, context.l10n)}）",
                         style: const TextStyle(
                           fontSize: 12,
                           color: AppColors.textSub,
@@ -398,7 +401,7 @@ class TimelineSheet extends StatelessWidget {
                   ),
                 ),
                 _editButton(
-                  tooltip: "移動手段を編集",
+                  tooltip: context.l10n.mapEditTransport,
                   onPressed: () => _editTransport(context, move),
                 ),
                 _deleteButton(context, move),
@@ -449,6 +452,7 @@ class TimelineSheet extends StatelessWidget {
                           TimelineFormatter.stayTitle(
                             stay,
                             showNotFound: !isLoading,
+                            l10n: context.l10n,
                           ),
                           style: const TextStyle(
                             fontSize: 16,
@@ -485,7 +489,7 @@ class TimelineSheet extends StatelessWidget {
                               child: Center(
                                 widthFactor: 1,
                                 child: Text(
-                                  TimelineFormatter.duration(stay.duration),
+                                  TimelineFormatter.duration(stay.duration, context.l10n),
                                   style: const TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w700,
@@ -511,7 +515,7 @@ class TimelineSheet extends StatelessWidget {
                     ),
                   ),
                   _editButton(
-                    tooltip: "場所を編集",
+                    tooltip: context.l10n.mapEditPlace,
                     onPressed: () => _editPlace(context, stay, candidates),
                   ),
                   _deleteButton(context, stay),
@@ -533,7 +537,7 @@ class TimelineSheet extends StatelessWidget {
     // 取得が終わるまでは、訪れた場所がないのか、まだ分からないのか区別できない
     if (isLoading) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("訪れた場所を取得しています。しばらくお待ちください")),
+        SnackBar(content: Text(context.l10n.mapPlacesLoading)),
       );
       return;
     }
@@ -557,9 +561,9 @@ class TimelineSheet extends StatelessWidget {
           child: ListView(
             shrinkWrap: true,
             children: [
-              const ListTile(
+              ListTile(
                 title: Text(
-                  "訪れた場所を選択",
+                  context.l10n.mapChoosePlace,
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
               ),
@@ -571,8 +575,8 @@ class TimelineSheet extends StatelessWidget {
                     [
                       if (candidate.category != null) candidate.category!,
                       if (candidate.floor != null) candidate.floor!,
-                      "約${candidate.distanceMeters.round()}m",
-                    ].join("・"),
+                      context.l10n.tlAbout("${candidate.distanceMeters.round()}m"),
+                    ].join(context.language == AppLanguage.ja ? "・" : " · "),
                   ),
                   onTap: () => Navigator.of(
                     context,
@@ -582,29 +586,29 @@ class TimelineSheet extends StatelessWidget {
               if (!stay.isPlaceNameEdited && stay.placeName != null)
                 ListTile(
                   leading: const Icon(Icons.location_on_outlined),
-                  title: const Text("この中にない"),
-                  subtitle: Text("「${stay.placeName}」のままにする"),
+                  title: Text(context.l10n.mapNotInList),
+                  subtitle: Text(context.l10n.mapKeepName(stay.placeName!)),
                   onTap: () => Navigator.of(
                     context,
                   ).pop(_PlaceChoice.name(stay.placeName!)),
                 ),
               ListTile(
                 leading: const Icon(Icons.edit),
-                title: const Text("自分で入力"),
+                title: Text(context.l10n.mapEnterManually),
                 onTap: () =>
                     Navigator.of(context).pop(const _PlaceChoice.manual()),
               ),
               if (stay.isPlaceNameEdited)
                 ListTile(
                   leading: const Icon(Icons.clear),
-                  title: const Text("自動に戻す"),
+                  title: Text(context.l10n.mapResetAuto),
                   onTap: () =>
                       Navigator.of(context).pop(const _PlaceChoice.reset()),
                 ),
               Padding(
                 padding: const EdgeInsets.all(12),
                 child: Text(
-                  "施設情報: © OpenStreetMap contributors",
+                  context.l10n.mapOsmCredit,
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               ),
@@ -639,11 +643,8 @@ class TimelineSheet extends StatelessWidget {
       context: context,
       builder: (context) => AlertDialog(
         scrollable: true,
-        title: const Text("通信に失敗しました"),
-        content: const Text(
-          "訪れた場所を取得できませんでした。\n"
-          "通信できる状態で、もう一度取得してください。",
-        ),
+        title: Text(context.l10n.mapConnectionFailed),
+        content: Text(context.l10n.mapPlacesFailedBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
@@ -651,7 +652,7 @@ class TimelineSheet extends StatelessWidget {
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text("再取得"),
+            child: Text(context.l10n.mapRetry),
           ),
         ],
       ),
@@ -692,23 +693,20 @@ class TimelineSheet extends StatelessWidget {
       barrierDismissible: false,
       builder: (context) => AlertDialog(
         scrollable: true,
-        title: const Text("この場所として登録しますか？"),
+        title: Text(context.l10n.mapRegisterTitle),
         content: Text(
           stay.isPlaceRegistered
-              ? "登録すると、登録している名前を「$placeName」に変更します。\n"
-                    "登録しない場合は、この滞在だけ「$placeName」にします。"
-              : "次回以降も、この場所を訪れたときは「$placeName」と表示します。\n"
-                    "登録しない場合は、この滞在だけ「$placeName」にして、"
-                    "次回以降は訪れた場所を取得します。",
+              ? context.l10n.mapRegisterRenameBody(placeName)
+              : context.l10n.mapRegisterNewBody(placeName),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text("いいえ"),
+            child: Text(context.l10n.commonNo),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text("はい"),
+            child: Text(context.l10n.commonYes),
           ),
         ],
       ),
@@ -725,16 +723,16 @@ class TimelineSheet extends StatelessWidget {
           child: ListView(
             shrinkWrap: true,
             children: [
-              const ListTile(
+              ListTile(
                 title: Text(
-                  "移動手段を選択",
+                  context.l10n.mapChooseTransport,
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
               ),
               for (final mode in TransportMode.values)
                 ListTile(
                   leading: Icon(TimelineFormatter.transportIcon(mode)),
-                  title: Text(mode.label),
+                  title: Text(TimelineFormatter.transportLabel(mode, context.l10n)),
                   trailing: move.transport == mode
                       ? const Icon(Icons.check)
                       : null,
@@ -743,14 +741,14 @@ class TimelineSheet extends StatelessWidget {
                 ),
               ListTile(
                 leading: const Icon(Icons.edit),
-                title: const Text("文を自分で入力"),
-                subtitle: const Text("例: 〇〇さんの車で移動"),
+                title: Text(context.l10n.mapWriteOwnText),
+                subtitle: Text(context.l10n.mapTransportExample),
                 onTap: () =>
                     Navigator.of(context).pop(const _TransportResult.text()),
               ),
               ListTile(
                 leading: const Icon(Icons.clear),
-                title: const Text("自動推定に戻す"),
+                title: Text(context.l10n.mapResetEstimate),
                 onTap: () =>
                     Navigator.of(context).pop(const _TransportResult.reset()),
               ),
@@ -778,11 +776,15 @@ class TimelineSheet extends StatelessWidget {
     final text = await showDialog<String>(
       context: context,
       builder: (context) => _TextDialog(
-        title: "移動の説明を編集",
-        hintText: "例: 〇〇さんの車で移動",
+        title: context.l10n.mapEditMoveText,
+        hintText: context.l10n.mapTransportExample,
         initialText:
             move.transportText ??
-            (transport == null ? "" : "${transport.label}で移動"),
+            (transport == null
+                ? ""
+                : context.l10n.tlMoveBy(
+                    TimelineFormatter.transportLabel(transport, context.l10n),
+                  )),
       ),
     );
 
@@ -866,11 +868,11 @@ class _TextDialogState extends State<_TextDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text("キャンセル"),
+          child: Text(context.l10n.commonCancel),
         ),
         ElevatedButton(
           onPressed: () => Navigator.of(context).pop(_controller.text),
-          child: const Text("保存"),
+          child: Text(context.l10n.commonSave),
         ),
       ],
     );
@@ -901,27 +903,27 @@ class _PlaceNameDialogState extends State<_PlaceNameDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       scrollable: true,
-      title: const Text("場所名を編集"),
+      title: Text(context.l10n.mapEditPlaceName),
       content: TextField(
         controller: _controller,
         autofocus: true,
-        decoration: const InputDecoration(hintText: "例: 自宅、〇〇カフェ"),
+        decoration: InputDecoration(hintText: context.l10n.mapPlaceExample),
       ),
       actions: [
         if (widget.stay.isPlaceNameEdited)
           TextButton(
             onPressed: () =>
                 Navigator.of(context).pop(const _PlaceNameResult(null)),
-            child: const Text("自動に戻す"),
+            child: Text(context.l10n.mapResetAuto),
           ),
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text("キャンセル"),
+          child: Text(context.l10n.commonCancel),
         ),
         ElevatedButton(
           onPressed: () =>
               Navigator.of(context).pop(_PlaceNameResult(_controller.text)),
-          child: const Text("保存"),
+          child: Text(context.l10n.commonSave),
         ),
       ],
     );
@@ -1084,7 +1086,6 @@ class _DateHeaderDelegate extends SliverPersistentHeaderDelegate {
 
   // つまみ(上の余白10 + 4 + 下12)と、日付の切り替え(40)と、下の余白(12)
   static const _height = 80.0;
-  static const _weekdays = ["月", "火", "水", "木", "金", "土", "日"];
 
   @override
   double get minExtent => _height;
@@ -1098,7 +1099,8 @@ class _DateHeaderDelegate extends SliverPersistentHeaderDelegate {
     double shrinkOffset,
     bool overlapsContent,
   ) {
-    final weekday = _weekdays[date.weekday - 1];
+    final language = context.language;
+    final weekday = AppDateFormat.weekdayShort(date, language);
 
     return Material(
       color: AppColors.pageBackground,
@@ -1114,7 +1116,7 @@ class _DateHeaderDelegate extends SliverPersistentHeaderDelegate {
                   RoundNavButton(
                     size: 40,
                     icon: Icons.chevron_left,
-                    tooltip: "前の日",
+                    tooltip: context.l10n.mapPreviousDay,
                     onPressed: canGoToPreviousDay ? onPreviousDay : null,
                   ),
                   Expanded(
@@ -1131,7 +1133,7 @@ class _DateHeaderDelegate extends SliverPersistentHeaderDelegate {
                           textBaseline: TextBaseline.alphabetic,
                           children: [
                             Text(
-                              "${date.year}年",
+                              AppDateFormat.year(date.year, language),
                               style: const TextStyle(
                                 fontSize: 13,
                                 color: AppColors.textSub,
@@ -1139,7 +1141,7 @@ class _DateHeaderDelegate extends SliverPersistentHeaderDelegate {
                             ),
                             const SizedBox(width: AppSizes.space4),
                             Text(
-                              "${date.month}月${date.day}日",
+                              AppDateFormat.md(date, language),
                               style: const TextStyle(
                                 fontSize: 20,
                                 fontWeight: FontWeight.w700,
@@ -1148,7 +1150,7 @@ class _DateHeaderDelegate extends SliverPersistentHeaderDelegate {
                             ),
                             const SizedBox(width: AppSizes.space4),
                             Text(
-                              "（$weekday）",
+                              language == AppLanguage.ja ? "（$weekday）" : "($weekday)",
                               style: const TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,
@@ -1168,7 +1170,7 @@ class _DateHeaderDelegate extends SliverPersistentHeaderDelegate {
                   RoundNavButton(
                     size: 40,
                     icon: Icons.chevron_right,
-                    tooltip: "次の日",
+                    tooltip: context.l10n.mapNextDay,
                     onPressed: canGoToNextDay ? onNextDay : null,
                   ),
                 ],
@@ -1203,7 +1205,7 @@ class _LoadingIndicator extends StatelessWidget {
             child: CircularProgressIndicator(strokeWidth: 2),
           ),
           const SizedBox(width: 12),
-          Text("訪れた場所を取得しています…", style: Theme.of(context).textTheme.bodySmall),
+          Text(context.l10n.mapPlacesFetching, style: Theme.of(context).textTheme.bodySmall),
         ],
       ),
     );
@@ -1225,11 +1227,11 @@ class _PlaceSearchFailedNotice extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: Text(
-              "一部の訪れた場所を取得できませんでした",
+              context.l10n.mapSomePlacesFailed,
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
-          TextButton(onPressed: onRetry, child: const Text("再取得")),
+          TextButton(onPressed: onRetry, child: Text(context.l10n.mapRetry)),
         ],
       ),
     );

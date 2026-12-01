@@ -736,4 +736,468 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guideIntro =>
       'You earn points by playing games.\nPoints can be exchanged for \"tokens\", which the AI uses to write your diary.\nYou need an account to earn points.';
+
+  @override
+  String get shareSaved => 'Saved';
+
+  @override
+  String get sharePickDateTime => 'Please choose a date and time';
+
+  @override
+  String get shareConfirmTitle => 'Check the post';
+
+  @override
+  String get shareText => 'Text';
+
+  @override
+  String get shareTextUnavailable => '(Couldn\'t get the text)';
+
+  @override
+  String get sharePickDateTimeButton => 'Choose date and time';
+
+  @override
+  String get shareEditTitle => 'Edit post';
+
+  @override
+  String get sharePostContent => 'Post text';
+
+  @override
+  String get shareDate => 'Date';
+
+  @override
+  String get shareTime => 'Time';
+
+  @override
+  String get commonSaveAction => 'Save';
+
+  @override
+  String get shareNoFuture => 'You can\'t choose a future date and time';
+
+  @override
+  String get commonCouldNotSave => 'Couldn\'t save';
+
+  @override
+  String get commonCouldNotDelete => 'Couldn\'t delete';
+
+  @override
+  String get shareListTutorialBody =>
+      'Posts you shared from X and saved appear here.\n\nYou can also edit them, change their date and time, or delete them.';
+
+  @override
+  String get shareListTutorialHelp =>
+      'You can check how to share from X anytime from \"?\" at the top right.';
+
+  @override
+  String get shareHowTo => 'How to share from X';
+
+  @override
+  String get shareLoadFailed => 'Couldn\'t load posts';
+
+  @override
+  String get shareEmpty => 'No saved X posts';
+
+  @override
+  String get shareNoText => '(No text)';
+
+  @override
+  String get shareDeleted => 'Post deleted';
+
+  @override
+  String get shareDeleteTitle => 'Delete this post?';
+
+  @override
+  String get shareGuide1Title => 'Open the post you want to save in the X app';
+
+  @override
+  String get shareGuide1Body =>
+      'Show the post you want to use for your diary in the X app.';
+
+  @override
+  String get shareGuide2Title => 'Tap the post\'s \"Share\" button';
+
+  @override
+  String get shareGuide2Body =>
+      'Of the buttons under the post, tap the rightmost one, which looks like this.';
+
+  @override
+  String get shareGuide3Title => 'Choose this app from the share list';
+
+  @override
+  String shareGuide3Body(String appName) {
+    return 'Choose \"$appName\" from the share list.\nIf you can\'t find it, expand the app list with \"More\" or a similar option.';
+  }
+
+  @override
+  String get shareGuide4Title => 'Check the post';
+
+  @override
+  String get shareGuide4Body =>
+      'This app opens and shows \"Check the post\".\nMake sure the text of the post is correct.';
+
+  @override
+  String get shareGuide5Title => 'Choose the date and time';
+
+  @override
+  String get shareGuide5Body =>
+      'Tap \"Choose date and time\" and choose when this post should be saved as.\nWhen you write a diary, it\'s used as a post from that date and time.';
+
+  @override
+  String get shareGuide6Title => 'Tap OK to save';
+
+  @override
+  String get shareGuide6Body =>
+      'Saved posts appear on this \"X posts\" screen.\nFrom here you can delete them, edit them, or change their date and time.';
+
+  @override
+  String get shareGuideIntro =>
+      'Save X posts in this app and use them as material for your diary.';
+
+  @override
+  String tlDurationHm(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String tlDurationM(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get tlUnknownPlace => 'Couldn\'t get the place name';
+
+  @override
+  String tlEstimated(String name) {
+    return '$name (estimated)';
+  }
+
+  @override
+  String tlSearchFailed(String name) {
+    return '$name (connection failed)';
+  }
+
+  @override
+  String tlNotFound(String name) {
+    return '$name (not found; you can also add it yourself)';
+  }
+
+  @override
+  String get tlMove => 'Move';
+
+  @override
+  String tlMoveBy(String mode) {
+    return 'Moved by $mode';
+  }
+
+  @override
+  String tlMoveByEstimated(String mode) {
+    return 'Moved by $mode (estimated)';
+  }
+
+  @override
+  String tlAbout(String distance) {
+    return 'about $distance';
+  }
+
+  @override
+  String get tlRecordingOff => 'Activity recording off';
+
+  @override
+  String get transportWalk => 'walking';
+
+  @override
+  String get transportBicycle => 'bicycle';
+
+  @override
+  String get transportVehicle => 'vehicle';
+
+  @override
+  String get transportCar => 'car';
+
+  @override
+  String get transportBus => 'bus';
+
+  @override
+  String get transportTrain => 'train';
+
+  @override
+  String get transportOther => 'other';
+
+  @override
+  String get permLater => 'Later';
+
+  @override
+  String get activityPermTitle => 'About physical activity access';
+
+  @override
+  String get activityPermBody =>
+      'To automatically record how you travel, such as walking, cycling, or riding a vehicle, the app uses your device\'s \"physical activity\" information.\n\nPlease choose \"Allow\" in the prompt that appears next.\n\nYou can use the activity history without allowing it. In that case, how you traveled will be estimated from your speed.';
+
+  @override
+  String get locationPermTitle => 'About location use';
+
+  @override
+  String get locationPermBody =>
+      'While \"Record activity history\" is on, the app gets your location in the background, even when the app is closed.\n\nYour location is used to create a record of the places you stayed and how you moved (activity history), and is stored on your device. The activity history can be used as material when you have the AI write your diary.\n\nThe activity history is sent to the AI service only when you choose it as material and have the AI write your diary. If you don\'t choose it, it isn\'t sent.\n\nWhile recording, a notification shows \"Recording your location\". You can turn it off anytime in Settings.\n\nPlease allow location access in the prompt that appears next.\n• If you choose \"While using the app\", recording continues even after you close the app.\n• If you don\'t want your location collected while the app isn\'t open, choose \"Only this time\" (recording stops when you close the app).';
+
+  @override
+  String get permAgreeContinue => 'Agree and continue';
+
+  @override
+  String get recordStartTitle => 'Record your activity history?';
+
+  @override
+  String get recordStartBody =>
+      'When it\'s on, a record of the places you stayed and how you moved (activity history) is saved on your device. Recording continues even when the app is closed (if you chose \"While using the app\" when allowing access).\n\nWhile recording, a notification shows \"Recording your location\". You can turn it off anytime with \"Record activity history\" in Settings.\n\nIf you choose \"Later\", nothing is recorded. You can turn it on anytime in Settings.';
+
+  @override
+  String get recordTurnOn => 'Turn on recording';
+
+  @override
+  String get notifRecording => 'Recording your location';
+
+  @override
+  String placeFloor(String floors) {
+    return 'Floor $floors';
+  }
+
+  @override
+  String placeBasement(String floors) {
+    return 'Basement $floors';
+  }
+
+  @override
+  String get placeCatStation => 'Station';
+
+  @override
+  String get placeCatCafe => 'Café';
+
+  @override
+  String get placeCatRestaurant => 'Restaurant';
+
+  @override
+  String get placeCatFastFood => 'Fast food';
+
+  @override
+  String get placeCatBar => 'Bar';
+
+  @override
+  String get placeCatPub => 'Pub';
+
+  @override
+  String get placeCatConvenience => 'Convenience store';
+
+  @override
+  String get placeCatSupermarket => 'Supermarket';
+
+  @override
+  String get placeCatDepartmentStore => 'Department store';
+
+  @override
+  String get placeCatMall => 'Shopping mall';
+
+  @override
+  String get placeCatBakery => 'Bakery';
+
+  @override
+  String get placeCatBooks => 'Bookstore';
+
+  @override
+  String get placeCatClothes => 'Clothing store';
+
+  @override
+  String get placeCatHairdresser => 'Hair salon';
+
+  @override
+  String get placeCatChemist => 'Drugstore';
+
+  @override
+  String get placeCatPharmacy => 'Pharmacy';
+
+  @override
+  String get placeCatHospital => 'Hospital';
+
+  @override
+  String get placeCatClinic => 'Clinic';
+
+  @override
+  String get placeCatDentist => 'Dentist';
+
+  @override
+  String get placeCatSchool => 'School';
+
+  @override
+  String get placeCatUniversity => 'University';
+
+  @override
+  String get placeCatLibrary => 'Library';
+
+  @override
+  String get placeCatBank => 'Bank';
+
+  @override
+  String get placeCatPostOffice => 'Post office';
+
+  @override
+  String get placeCatCinema => 'Cinema';
+
+  @override
+  String get placeCatWorship => 'Place of worship';
+
+  @override
+  String get placeCatFuel => 'Gas station';
+
+  @override
+  String get placeCatHotel => 'Hotel';
+
+  @override
+  String get placeCatMuseum => 'Museum';
+
+  @override
+  String get placeCatAttraction => 'Attraction';
+
+  @override
+  String get placeCatPark => 'Park';
+
+  @override
+  String get placeCatGym => 'Gym';
+
+  @override
+  String get placeCatSports => 'Sports center';
+
+  @override
+  String get placeCatShop => 'Shop';
+
+  @override
+  String get placeCatOffice => 'Office';
+
+  @override
+  String get mapWidgetAskTitle => 'Show a button on the home screen?';
+
+  @override
+  String get mapWidgetAskBody =>
+      'You can show a button on your home screen to turn activity recording on or off.\nWith it, you can switch it right away.\n\nYou can also add it later from Settings.';
+
+  @override
+  String get mapDontShow => 'Don\'t show';
+
+  @override
+  String get mapTutorialBody =>
+      'The map shows your current location and the route you took on the selected day.\n* Location access is required to record your activity history.';
+
+  @override
+  String get mapTimeline => 'Timeline';
+
+  @override
+  String get mapTimelineTutorialBody =>
+      'The day\'s stays and moves are listed here.\nThe activity history isn\'t always accurate, so you can fix place names and how you traveled with the pencil button.\nThis timeline can be used when you have the AI write your diary.';
+
+  @override
+  String mapStayNumber(int number) {
+    return 'Stay $number';
+  }
+
+  @override
+  String get mapNoHistory => 'No activity history for this day';
+
+  @override
+  String get mapDeleteStayTitle => 'Delete this stay?';
+
+  @override
+  String get mapDeleteMoveTitle => 'Delete this move?';
+
+  @override
+  String get mapDeleteMessage =>
+      'The location data for that time will also be deleted from your device. This can\'t be undone.';
+
+  @override
+  String get mapEditTransport => 'Edit how you traveled';
+
+  @override
+  String get mapEditPlace => 'Edit place';
+
+  @override
+  String get mapPlacesLoading => 'Getting the places you visited. Please wait.';
+
+  @override
+  String get mapChoosePlace => 'Choose the place you visited';
+
+  @override
+  String get mapNotInList => 'Not in this list';
+
+  @override
+  String mapKeepName(String name) {
+    return 'Keep \"$name\"';
+  }
+
+  @override
+  String get mapEnterManually => 'Enter it yourself';
+
+  @override
+  String get mapResetAuto => 'Back to automatic';
+
+  @override
+  String get mapOsmCredit => 'Place data: © OpenStreetMap contributors';
+
+  @override
+  String get mapConnectionFailed => 'Connection failed';
+
+  @override
+  String get mapPlacesFailedBody =>
+      'Couldn\'t get the places you visited.\nPlease try again when you\'re online.';
+
+  @override
+  String get mapRetry => 'Retry';
+
+  @override
+  String get mapRegisterTitle => 'Register this place?';
+
+  @override
+  String mapRegisterRenameBody(String name) {
+    return 'If you register it, the saved name will change to \"$name\".\nIf not, only this stay will be \"$name\".';
+  }
+
+  @override
+  String mapRegisterNewBody(String name) {
+    return 'From now on, \"$name\" will be shown whenever you visit this place.\nIf not, only this stay will be \"$name\", and next time the place will be looked up again.';
+  }
+
+  @override
+  String get commonNo => 'No';
+
+  @override
+  String get commonYes => 'Yes';
+
+  @override
+  String get mapChooseTransport => 'Choose how you traveled';
+
+  @override
+  String get mapWriteOwnText => 'Write your own description';
+
+  @override
+  String get mapTransportExample => 'e.g. Rode in Alex\'s car';
+
+  @override
+  String get mapResetEstimate => 'Back to automatic estimate';
+
+  @override
+  String get mapEditMoveText => 'Edit the move description';
+
+  @override
+  String get mapEditPlaceName => 'Edit place name';
+
+  @override
+  String get mapPlaceExample => 'e.g. Home, Blue Café';
+
+  @override
+  String get mapPreviousDay => 'Previous day';
+
+  @override
+  String get mapNextDay => 'Next day';
+
+  @override
+  String get mapPlacesFetching => 'Getting the places you visited…';
+
+  @override
+  String get mapSomePlacesFailed =>
+      'Some places you visited couldn\'t be found';
 }

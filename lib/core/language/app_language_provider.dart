@@ -43,6 +43,21 @@ class AppLanguageSettingNotifier extends Notifier<AppLanguage?> {
     return File('${dir.path}/app_language.json');
   }
 
+  /// 保存した言語(まだ選んでいないとき・読めないときは null)
+  ///
+  /// 起動してすぐ、画面の外で言語が要るとき(記録中の通知の文言)に使う。
+  Future<AppLanguage?> loadSaved() async {
+    try {
+      final file = await _file();
+      if (!await file.exists()) return null;
+
+      final data = jsonDecode(await file.readAsString());
+      return AppLanguage.fromName(data is Map ? data['language'] : null);
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> _load() async {
     try {
       final file = await _file();
