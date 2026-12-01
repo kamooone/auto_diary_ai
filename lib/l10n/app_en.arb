@@ -2,7 +2,7 @@
   "@@locale": "en",
   "appTitle": "Your Trail",
   "languageQualityNoticeTitle": "Please note",
-  "languageQualityNoticeBody": "The developer of this app is Japanese, so we cannot guarantee the quality of the text the AI writes in English. You can change the language in Settings, under \"言語 / Language\".",
+  "languageQualityNoticeBody": "The developer of this app is Japanese, so we cannot guarantee the quality of the text the AI writes in English. You can change the language in Settings, under \"Language\".",
   "languageQualityNoticeOk": "OK",
   "@languageQualityNoticeTitle": {
     "description": "AIの文章の品質を保証できないことを伝えるダイアログの題名(日本語以外を選んだ人に、1回だけ出す)"
@@ -1202,5 +1202,9 @@
   "errUpload": "Couldn't upload the photos",
   "errGenerate": "Couldn't write it",
   "errTimeoutSend": "It took too long and couldn't be sent. Please wait a bit and try again.",
-  "errSend": "Couldn't send"
+  "errSend": "Couldn't send",
+  "settingsLanguage": "Language",
+  "@settingsLanguage": {
+    "description": "設定の言語の項目の題名"
+  }
 }

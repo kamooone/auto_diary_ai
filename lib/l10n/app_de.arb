@@ -2,7 +2,7 @@
   "@@locale": "de",
   "appTitle": "Deine Spur",
   "languageQualityNoticeTitle": "Hinweis",
-  "languageQualityNoticeBody": "Der Entwickler dieser App ist Japaner. Daher können wir die Qualität der Texte, die die KI auf Deutsch schreibt, nicht garantieren. Sie können die Sprache in den Einstellungen unter „言語 / Language“ ändern.",
+  "languageQualityNoticeBody": "Der Entwickler dieser App ist Japaner. Daher können wir die Qualität der Texte, die die KI auf Deutsch schreibt, nicht garantieren. Sie können die Sprache in den Einstellungen unter „Sprache“ ändern.",
   "languageQualityNoticeOk": "OK",
   "commonCancel": "Abbrechen",
   "commonPreviousMonth": "Vorheriger Monat",
@@ -588,5 +588,6 @@
   "errUpload": "Fotos konnten nicht hochgeladen werden",
   "errGenerate": "Erstellen fehlgeschlagen",
   "errTimeoutSend": "Es hat zu lange gedauert. Bitte später erneut versuchen.",
-  "errSend": "Senden fehlgeschlagen"
+  "errSend": "Senden fehlgeschlagen",
+  "settingsLanguage": "Sprache"
 }

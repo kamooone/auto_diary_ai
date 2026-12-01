@@ -68,6 +68,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     if (hasChosen || !mounted) return;
 
     await showLanguagePicker(context, ref, required: true);
+
+    // 選んだ言語が画面に反映されるまで待つ(待たないと、このあとのチュートリアルが前の言語の文言になる)
+    await WidgetsBinding.instance.endOfFrame;
   }
 
   // 紹介のあと、作成ボタン、下のタブ、画面の上の部品の順に、1つずつ説明する(初めて表示したときだけ)

@@ -2,7 +2,7 @@
   "@@locale": "id",
   "appTitle": "Jejakmu",
   "languageQualityNoticeTitle": "Perhatian",
-  "languageQualityNoticeBody": "Pengembang aplikasi ini adalah orang Jepang, jadi kami tidak dapat menjamin kualitas teks yang ditulis AI dalam bahasa Indonesia. Anda dapat mengubah bahasa di Pengaturan, pada \"言語 / Language\".",
+  "languageQualityNoticeBody": "Pengembang aplikasi ini adalah orang Jepang, jadi kami tidak dapat menjamin kualitas teks yang ditulis AI dalam bahasa Indonesia. Anda dapat mengubah bahasa di Pengaturan, pada \"Bahasa\".",
   "languageQualityNoticeOk": "OK",
   "commonCancel": "Batal",
   "commonPreviousMonth": "Bulan sebelumnya",
@@ -588,5 +588,6 @@
   "errUpload": "Gagal mengunggah foto",
   "errGenerate": "Gagal membuat",
   "errTimeoutSend": "Terlalu lama sehingga gagal dikirim. Tunggu sebentar lalu coba lagi.",
-  "errSend": "Gagal mengirim"
+  "errSend": "Gagal mengirim",
+  "settingsLanguage": "Bahasa"
 }

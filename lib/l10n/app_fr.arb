@@ -2,7 +2,7 @@
   "@@locale": "fr",
   "appTitle": "Ton parcours",
   "languageQualityNoticeTitle": "Remarque",
-  "languageQualityNoticeBody": "Le développeur de cette application est japonais : nous ne pouvons donc pas garantir la qualité des textes que l'IA écrit en français. Vous pouvez changer de langue dans les Réglages, sous « 言語 / Language ».",
+  "languageQualityNoticeBody": "Le développeur de cette application est japonais : nous ne pouvons donc pas garantir la qualité des textes que l'IA écrit en français. Vous pouvez changer de langue dans les Réglages, sous « Langue ».",
   "languageQualityNoticeOk": "OK",
   "commonCancel": "Annuler",
   "commonPreviousMonth": "Mois précédent",
@@ -588,5 +588,6 @@
   "errUpload": "Échec de l'envoi des photos",
   "errGenerate": "Échec de la rédaction",
   "errTimeoutSend": "Cela a pris trop de temps. Réessayez un peu plus tard.",
-  "errSend": "Échec de l'envoi"
+  "errSend": "Échec de l'envoi",
+  "settingsLanguage": "Langue"
 }

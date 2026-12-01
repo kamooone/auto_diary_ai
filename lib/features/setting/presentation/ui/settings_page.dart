@@ -211,12 +211,12 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           ],
           const SizedBox(height: AppSizes.space24),
 
-          // ---------- 言語(日本語が読めない人も見つけられるよう、英語も添える)
-          const SectionTitle("言語 / Language"),
+          // ---------- 言語(選んでいる言語で表示する)
+          SectionTitle(context.l10n.settingsLanguage),
           AppCard(
             child: SettingsRow(
               icon: Icons.language,
-              title: "言語 / Language",
+              title: context.l10n.settingsLanguage,
               subtitle: ref.watch(appLanguageProvider).label,
               onTap: () => showLanguagePicker(context, ref),
             ),

@@ -16,7 +16,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageQualityNoticeBody =>
-      'The developer of this app is Japanese, so we cannot guarantee the quality of the text the AI writes in English. You can change the language in Settings, under \"言語 / Language\".';
+      'The developer of this app is Japanese, so we cannot guarantee the quality of the text the AI writes in English. You can change the language in Settings, under \"Language\".';
 
   @override
   String get languageQualityNoticeOk => 'OK';
@@ -2090,4 +2090,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errSend => 'Couldn\'t send';
+
+  @override
+  String get settingsLanguage => 'Language';
 }

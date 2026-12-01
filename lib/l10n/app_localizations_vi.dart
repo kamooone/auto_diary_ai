@@ -16,7 +16,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get languageQualityNoticeBody =>
-      'Nhà phát triển ứng dụng này là người Nhật, nên chúng tôi không thể đảm bảo chất lượng văn bản mà AI viết bằng tiếng Việt. Bạn có thể đổi ngôn ngữ trong Cài đặt, mục \"言語 / Language\".';
+      'Nhà phát triển ứng dụng này là người Nhật, nên chúng tôi không thể đảm bảo chất lượng văn bản mà AI viết bằng tiếng Việt. Bạn có thể đổi ngôn ngữ trong Cài đặt, mục \"Ngôn ngữ\".';
 
   @override
   String get languageQualityNoticeOk => 'OK';
@@ -2060,4 +2060,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get errSend => 'Gửi thất bại';
+
+  @override
+  String get settingsLanguage => 'Ngôn ngữ';
 }

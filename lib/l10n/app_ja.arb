@@ -2,7 +2,7 @@
   "@@locale": "ja",
   "appTitle": "あなたの軌跡",
   "languageQualityNoticeTitle": "ご注意",
-  "languageQualityNoticeBody": "このアプリの開発者は日本人のため、日本語以外の言語では、AIが書く文章の品質を保証できません。言語は、設定の「言語 / Language」から変えられます。",
+  "languageQualityNoticeBody": "このアプリの開発者は日本人のため、日本語以外の言語では、AIが書く文章の品質を保証できません。言語は、設定の「言語」から変えられます。",
   "languageQualityNoticeOk": "OK",
   "commonCancel": "キャンセル",
   "commonPreviousMonth": "前の月",
@@ -588,5 +588,6 @@
   "errUpload": "写真のアップロードに失敗しました",
   "errGenerate": "生成に失敗しました",
   "errTimeoutSend": "時間がかかりすぎて、送信できませんでした。少し時間をおいて、もう一度お試しください",
-  "errSend": "送信に失敗しました"
+  "errSend": "送信に失敗しました",
+  "settingsLanguage": "言語"
 }

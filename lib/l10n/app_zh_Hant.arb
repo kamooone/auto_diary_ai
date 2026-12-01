@@ -2,7 +2,7 @@
   "@@locale": "zh_Hant",
   "appTitle": "你的軌跡",
   "languageQualityNoticeTitle": "請注意",
-  "languageQualityNoticeBody": "本應用程式的開發者是日本人，因此無法保證 AI 以繁體中文寫出的文字品質。您可以在設定的「言語 / Language」中變更語言。",
+  "languageQualityNoticeBody": "本應用程式的開發者是日本人，因此無法保證 AI 以繁體中文寫出的文字品質。您可以在設定的「語言」中變更語言。",
   "languageQualityNoticeOk": "好",
   "commonCancel": "取消",
   "commonPreviousMonth": "上個月",
@@ -588,5 +588,6 @@
   "errUpload": "照片上傳失敗",
   "errGenerate": "生成失敗",
   "errTimeoutSend": "耗時過長，未能傳送。請稍後再試",
-  "errSend": "傳送失敗"
+  "errSend": "傳送失敗",
+  "settingsLanguage": "語言"
 }

@@ -132,7 +132,7 @@ abstract class AppLocalizations {
   /// そのダイアログの本文。その言語の名前を入れる
   ///
   /// In en, this message translates to:
-  /// **'The developer of this app is Japanese, so we cannot guarantee the quality of the text the AI writes in English. You can change the language in Settings, under \"言語 / Language\".'**
+  /// **'The developer of this app is Japanese, so we cannot guarantee the quality of the text the AI writes in English. You can change the language in Settings, under \"Language\".'**
   String get languageQualityNoticeBody;
 
   /// そのダイアログを閉じるボタン
@@ -3650,6 +3650,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t send'**
   String get errSend;
+
+  /// 設定の言語の項目の題名
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
 }
 
 class _AppLocalizationsDelegate

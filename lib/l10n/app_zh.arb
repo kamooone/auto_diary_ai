@@ -2,7 +2,7 @@
   "@@locale": "zh",
   "appTitle": "你的轨迹",
   "languageQualityNoticeTitle": "请注意",
-  "languageQualityNoticeBody": "本应用的开发者是日本人，因此无法保证 AI 用简体中文写出的文字质量。您可以在设置的“言語 / Language”中更改语言。",
+  "languageQualityNoticeBody": "本应用的开发者是日本人，因此无法保证 AI 用简体中文写出的文字质量。您可以在设置的“语言”中更改语言。",
   "languageQualityNoticeOk": "好",
   "commonCancel": "取消",
   "commonPreviousMonth": "上个月",
@@ -588,5 +588,6 @@
   "errUpload": "照片上传失败",
   "errGenerate": "生成失败",
   "errTimeoutSend": "耗时过长，未能发送。请稍后再试",
-  "errSend": "发送失败"
+  "errSend": "发送失败",
+  "settingsLanguage": "语言"
 }

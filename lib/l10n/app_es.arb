@@ -2,7 +2,7 @@
   "@@locale": "es",
   "appTitle": "Tu trayectoria",
   "languageQualityNoticeTitle": "Aviso",
-  "languageQualityNoticeBody": "El desarrollador de esta app es japonés, por lo que no podemos garantizar la calidad de los textos que la IA escribe en español. Puedes cambiar el idioma en Ajustes, en \"言語 / Language\".",
+  "languageQualityNoticeBody": "El desarrollador de esta app es japonés, por lo que no podemos garantizar la calidad de los textos que la IA escribe en español. Puedes cambiar el idioma en Ajustes, en \"Idioma\".",
   "languageQualityNoticeOk": "Aceptar",
   "commonCancel": "Cancelar",
   "commonPreviousMonth": "Mes anterior",
@@ -588,5 +588,6 @@
   "errUpload": "No se pudieron subir las fotos",
   "errGenerate": "No se pudo crear",
   "errTimeoutSend": "Tardó demasiado y no se pudo enviar. Espera un poco e inténtalo de nuevo.",
-  "errSend": "No se pudo enviar"
+  "errSend": "No se pudo enviar",
+  "settingsLanguage": "Idioma"
 }

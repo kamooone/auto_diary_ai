@@ -16,7 +16,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get languageQualityNoticeBody =>
-      'Der Entwickler dieser App ist Japaner. Daher können wir die Qualität der Texte, die die KI auf Deutsch schreibt, nicht garantieren. Sie können die Sprache in den Einstellungen unter „言語 / Language“ ändern.';
+      'Der Entwickler dieser App ist Japaner. Daher können wir die Qualität der Texte, die die KI auf Deutsch schreibt, nicht garantieren. Sie können die Sprache in den Einstellungen unter „Sprache“ ändern.';
 
   @override
   String get languageQualityNoticeOk => 'OK';
@@ -2111,4 +2111,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get errSend => 'Senden fehlgeschlagen';
+
+  @override
+  String get settingsLanguage => 'Sprache';
 }

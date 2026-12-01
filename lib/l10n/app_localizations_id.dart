@@ -16,7 +16,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get languageQualityNoticeBody =>
-      'Pengembang aplikasi ini adalah orang Jepang, jadi kami tidak dapat menjamin kualitas teks yang ditulis AI dalam bahasa Indonesia. Anda dapat mengubah bahasa di Pengaturan, pada \"言語 / Language\".';
+      'Pengembang aplikasi ini adalah orang Jepang, jadi kami tidak dapat menjamin kualitas teks yang ditulis AI dalam bahasa Indonesia. Anda dapat mengubah bahasa di Pengaturan, pada \"Bahasa\".';
 
   @override
   String get languageQualityNoticeOk => 'OK';
@@ -2069,4 +2069,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get errSend => 'Gagal mengirim';
+
+  @override
+  String get settingsLanguage => 'Bahasa';
 }

@@ -16,7 +16,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get languageQualityNoticeBody =>
-      'このアプリの開発者は日本人のため、日本語以外の言語では、AIが書く文章の品質を保証できません。言語は、設定の「言語 / Language」から変えられます。';
+      'このアプリの開発者は日本人のため、日本語以外の言語では、AIが書く文章の品質を保証できません。言語は、設定の「言語」から変えられます。';
 
   @override
   String get languageQualityNoticeOk => 'OK';
@@ -1982,4 +1982,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get errSend => '送信に失敗しました';
+
+  @override
+  String get settingsLanguage => '言語';
 }

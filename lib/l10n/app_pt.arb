@@ -2,7 +2,7 @@
   "@@locale": "pt",
   "appTitle": "Sua trajetória",
   "languageQualityNoticeTitle": "Atenção",
-  "languageQualityNoticeBody": "O desenvolvedor deste app é japonês, por isso não podemos garantir a qualidade dos textos que a IA escreve em português. Você pode mudar o idioma em Configurações, em \"言語 / Language\".",
+  "languageQualityNoticeBody": "O desenvolvedor deste app é japonês, por isso não podemos garantir a qualidade dos textos que a IA escreve em português. Você pode mudar o idioma em Configurações, em \"Idioma\".",
   "languageQualityNoticeOk": "OK",
   "commonCancel": "Cancelar",
   "commonPreviousMonth": "Mês anterior",
@@ -588,5 +588,6 @@
   "errUpload": "Falha ao enviar as fotos",
   "errGenerate": "Não foi possível criar",
   "errTimeoutSend": "Demorou demais e não foi possível enviar. Espere um pouco e tente de novo.",
-  "errSend": "Falha ao enviar"
+  "errSend": "Falha ao enviar",
+  "settingsLanguage": "Idioma"
 }

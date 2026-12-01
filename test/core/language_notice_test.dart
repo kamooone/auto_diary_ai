@@ -94,7 +94,8 @@ void main() {
       for (final language in AppLanguage.values) {
         final l10n = await AppLocalizations.delegate.load(language.locale);
         expect(l10n.languageQualityNoticeTitle, isNotEmpty, reason: language.name);
-        expect(l10n.languageQualityNoticeBody, contains('言語 / Language'), reason: language.name);
+        // 設定の項目の名前(その言語のもの)を案内する
+        expect(l10n.languageQualityNoticeBody, contains(l10n.settingsLanguage), reason: language.name);
         expect(l10n.languageQualityNoticeOk, isNotEmpty, reason: language.name);
       }
     });

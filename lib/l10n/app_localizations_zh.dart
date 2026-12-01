@@ -16,7 +16,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get languageQualityNoticeBody =>
-      '本应用的开发者是日本人，因此无法保证 AI 用简体中文写出的文字质量。您可以在设置的“言語 / Language”中更改语言。';
+      '本应用的开发者是日本人，因此无法保证 AI 用简体中文写出的文字质量。您可以在设置的“语言”中更改语言。';
 
   @override
   String get languageQualityNoticeOk => '好';
@@ -1947,6 +1947,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get errSend => '发送失败';
+
+  @override
+  String get settingsLanguage => '语言';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1961,7 +1964,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get languageQualityNoticeBody =>
-      '本應用程式的開發者是日本人，因此無法保證 AI 以繁體中文寫出的文字品質。您可以在設定的「言語 / Language」中變更語言。';
+      '本應用程式的開發者是日本人，因此無法保證 AI 以繁體中文寫出的文字品質。您可以在設定的「語言」中變更語言。';
 
   @override
   String get languageQualityNoticeOk => '好';
@@ -3894,4 +3897,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get errSend => '傳送失敗';
+
+  @override
+  String get settingsLanguage => '語言';
 }

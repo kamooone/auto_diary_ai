@@ -2,7 +2,7 @@
   "@@locale": "vi",
   "appTitle": "Hành trình của bạn",
   "languageQualityNoticeTitle": "Lưu ý",
-  "languageQualityNoticeBody": "Nhà phát triển ứng dụng này là người Nhật, nên chúng tôi không thể đảm bảo chất lượng văn bản mà AI viết bằng tiếng Việt. Bạn có thể đổi ngôn ngữ trong Cài đặt, mục \"言語 / Language\".",
+  "languageQualityNoticeBody": "Nhà phát triển ứng dụng này là người Nhật, nên chúng tôi không thể đảm bảo chất lượng văn bản mà AI viết bằng tiếng Việt. Bạn có thể đổi ngôn ngữ trong Cài đặt, mục \"Ngôn ngữ\".",
   "languageQualityNoticeOk": "OK",
   "commonCancel": "Hủy",
   "commonPreviousMonth": "Tháng trước",
@@ -588,5 +588,6 @@
   "errUpload": "Tải ảnh lên thất bại",
   "errGenerate": "Tạo thất bại",
   "errTimeoutSend": "Mất quá nhiều thời gian nên không thể gửi. Hãy đợi một chút rồi thử lại.",
-  "errSend": "Gửi thất bại"
+  "errSend": "Gửi thất bại",
+  "settingsLanguage": "Ngôn ngữ"
 }
