@@ -9,6 +9,9 @@ import '../../../diary_create/domain/entities/photo.dart';
 import '../../../diary_create/presentation/ui/widgets/photo_selection_card.dart';
 import '../../application/providers/memo_providers.dart';
 import '../../domain/entities/memo.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
+import 'package:auto_diary_ai/common/format/app_date_format.dart';
+import 'package:auto_diary_ai/core/language/app_language.dart';
 
 /// ひとことメモを追加・修正する、下から出るシート
 ///
@@ -58,6 +61,11 @@ class _MemoEditDialogState extends ConsumerState<_MemoEditDialog> {
   static String _two(int n) => n.toString().padLeft(2, '0');
 
   String get _dateText {
+    final language = context.language;
+    if (language != AppLanguage.ja) {
+      return '${AppDateFormat.ymdWeekday(_createdAt, language)} ${AppDateFormat.hm(_createdAt)}';
+    }
+
     const weekdays = ['月', '火', '水', '木', '金', '土', '日'];
     return "${_createdAt.year}/${_createdAt.month}/${_createdAt.day}"
         "（${weekdays[_createdAt.weekday - 1]}） "
@@ -121,7 +129,7 @@ class _MemoEditDialogState extends ConsumerState<_MemoEditDialog> {
 
       if (!mounted) return;
       setState(() => _isSaving = false);
-      messenger.showSnackBar(const SnackBar(content: Text("保存に失敗しました")));
+      messenger.showSnackBar(SnackBar(content: Text(context.l10n.commonSaveFailed)));
       return;
     }
 
@@ -168,7 +176,7 @@ class _MemoEditDialogState extends ConsumerState<_MemoEditDialog> {
                   horizontal: AppSizes.space8,
                 ),
                 child: Text(
-                  isEditing ? "ひとことメモを修正" : "ひとことメモを追加",
+                  isEditing ? context.l10n.memoEditTitle : context.l10n.homeAddMemo,
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
@@ -191,8 +199,8 @@ class _MemoEditDialogState extends ConsumerState<_MemoEditDialog> {
                   textAlignVertical: TextAlignVertical.top,
                   keyboardType: TextInputType.multiline,
                   style: const TextStyle(fontSize: 16, color: AppColors.text),
-                  decoration: const InputDecoration(
-                    hintText: "今日のできごとや気持ちを、ひとこと",
+                  decoration: InputDecoration(
+                    hintText: context.l10n.memoHint,
                     hintStyle: TextStyle(
                       fontSize: 16,
                       color: AppColors.mutedText,
@@ -228,13 +236,13 @@ class _MemoEditDialogState extends ConsumerState<_MemoEditDialog> {
                   children: [
                     SelectRow(
                       icon: Icons.schedule,
-                      label: "記録する日時",
+                      label: context.l10n.memoDateTimeLabel,
                       value: _dateText,
                       onTap: _pickDateTime,
-                      trailing: const Padding(
+                      trailing: Padding(
                         padding: EdgeInsets.only(right: AppSizes.space4),
                         child: Text(
-                          "変更",
+                          context.l10n.commonChange,
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
@@ -261,7 +269,7 @@ class _MemoEditDialogState extends ConsumerState<_MemoEditDialog> {
                     child: SizedBox(
                       height: 52,
                       child: SecondaryButton(
-                        label: "キャンセル",
+                        label: context.l10n.commonCancel,
                         onPressed: () => Navigator.of(context).pop(),
                       ),
                     ),
@@ -269,7 +277,7 @@ class _MemoEditDialogState extends ConsumerState<_MemoEditDialog> {
                   const SizedBox(width: AppSizes.space12),
                   Expanded(
                     child: PrimaryButton(
-                      label: isEditing ? "保存" : "追加する",
+                      label: isEditing ? context.l10n.commonSave : context.l10n.memoAdd,
                       onPressed: canSave ? _save : null,
                     ),
                   ),

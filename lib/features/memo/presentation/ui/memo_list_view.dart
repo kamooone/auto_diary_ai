@@ -13,6 +13,8 @@ import '../../domain/entities/memo.dart';
 import '../../domain/services/memo_filter.dart';
 import '../../domain/services/memo_timeline.dart';
 import 'memo_edit_dialog.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
+import 'package:auto_diary_ai/common/format/app_date_format.dart';
 
 /// ホーム画面の「ひとこと」タブ。ひとことメモを、新しい順に並べる
 ///
@@ -60,13 +62,13 @@ class _MemoListViewState extends ConsumerState<MemoListView> {
 
     return memos.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, _) => const Center(child: Text("読み込めませんでした")),
+      error: (e, _) => Center(child: Text(context.l10n.commonLoadFailed)),
       data: (memos) {
         if (memos.isEmpty) {
-          return const Center(
+          return Center(
             child: SingleChildScrollView(
               child: TrailIllustration(
-                message: "まだひとことメモがありません\n右下のボタンから追加できます",
+                message: context.l10n.memoEmpty,
               ),
             ),
           );
@@ -106,8 +108,8 @@ class _MemoListViewState extends ConsumerState<MemoListView> {
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
               child: TextField(
                 key: const Key('memoSearch'),
-                decoration: const InputDecoration(
-                  hintText: "メモを検索",
+                decoration: InputDecoration(
+                  hintText: context.l10n.memoSearchHint,
                   prefixIcon: Icon(Icons.search),
                   isDense: true,
                   border: OutlineInputBorder(),
@@ -144,9 +146,9 @@ class _MemoListViewState extends ConsumerState<MemoListView> {
   Widget _searchResult(List<Memo> memos) {
     final shown = MemoFilter.apply(memos, query: _query);
     if (shown.isEmpty) {
-      return const Center(
+      return Center(
         child: Text(
-          "条件に合うメモがありません",
+          context.l10n.memoNoMatch,
           style: TextStyle(color: AppColors.textSub),
         ),
       );
@@ -158,9 +160,9 @@ class _MemoListViewState extends ConsumerState<MemoListView> {
   Widget _monthPage(List<Memo> items) {
     if (items.isEmpty) {
       return ListView(
-        padding: const EdgeInsets.only(bottom: 96),
-        children: const [
-          TrailIllustration(message: "この月は、まだひとことがありません\n右下のボタンから追加できます"),
+        padding: EdgeInsets.only(bottom: 96),
+        children: [
+          TrailIllustration(message: context.l10n.memoEmptyThisMonth),
         ],
       );
     }
@@ -201,7 +203,7 @@ class _MemoTimeline extends StatelessWidget {
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    '${t.year}年${t.month}月',
+                    AppDateFormat.ym(t, context.language),
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w400,
@@ -238,16 +240,16 @@ class _MemoCard extends ConsumerWidget {
       context: context,
       builder: (context) => AlertDialog(
         scrollable: true,
-        title: const Text("このメモを削除しますか？"),
-        content: const Text("削除したメモは、元に戻せません。"),
+        title: Text(context.l10n.memoDeleteTitle),
+        content: Text(context.l10n.memoDeleteMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text("キャンセル"),
+            child: Text(context.l10n.commonCancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text("削除する"),
+            child: Text(context.l10n.commonDeleteAction),
           ),
         ],
       ),
@@ -279,7 +281,7 @@ class _MemoCard extends ConsumerWidget {
         child: InkWell(
           onTap: () => showMemoEditDialog(context, memo: memo),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(
+            padding: EdgeInsets.fromLTRB(
               AppSizes.space16,
               AppSizes.space4,
               AppSizes.space4,
@@ -293,7 +295,7 @@ class _MemoCard extends ConsumerWidget {
                     Expanded(
                       child: Text(
                         time,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w400,
                           color: AppColors.textSub,
@@ -301,8 +303,8 @@ class _MemoCard extends ConsumerWidget {
                       ),
                     ),
                     PopupMenuButton<String>(
-                      tooltip: "メニュー",
-                      icon: const Icon(
+                      tooltip: context.l10n.homeMenu,
+                      icon: Icon(
                         Icons.more_vert,
                         color: AppColors.chevron,
                       ),
@@ -313,9 +315,9 @@ class _MemoCard extends ConsumerWidget {
                           _delete(context, ref);
                         }
                       },
-                      itemBuilder: (context) => const [
-                        PopupMenuItem(value: 'edit', child: Text("修正")),
-                        PopupMenuItem(value: 'delete', child: Text("削除")),
+                      itemBuilder: (context) => [
+                        PopupMenuItem(value: 'edit', child: Text(context.l10n.memoEditAction)),
+                        PopupMenuItem(value: 'delete', child: Text(context.l10n.commonDelete)),
                       ],
                     ),
                   ],

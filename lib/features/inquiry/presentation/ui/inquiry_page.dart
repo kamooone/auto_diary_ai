@@ -9,6 +9,9 @@ import '../../domain/entities/inquiry_category.dart';
 import '../../domain/entities/inquiry_exception.dart';
 import '../../domain/entities/inquiry_limits.dart';
 import '../../domain/entities/inquiry_message.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
+import 'package:auto_diary_ai/common/format/app_date_format.dart';
+import 'package:auto_diary_ai/core/language/app_language.dart';
 
 /// お問い合わせの画面。送った内容と、開発者からの返信が、時刻順に並ぶ
 class InquiryPage extends ConsumerStatefulWidget {
@@ -54,14 +57,14 @@ class _InquiryPageState extends ConsumerState<InquiryPage> {
       setState(() => _isSending = false);
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text("送信しました。ありがとうございます")));
+      ).showSnackBar(SnackBar(content: Text(context.l10n.inquirySent)));
     } on InquiryException catch (e) {
       if (!mounted) return;
       setState(() {
         _isSending = false;
         _error = e.reason == InquiryFailure.tooMany
-            ? "送れる件数の上限に達しました。しばらくたってから、もう一度お試しください"
-            : "送信できませんでした。通信を確認して、もう一度お試しください";
+            ? context.l10n.inquiryTooMany
+            : context.l10n.inquirySendFailed;
       });
     }
   }
@@ -88,7 +91,7 @@ class _InquiryPageState extends ConsumerState<InquiryPage> {
     });
 
     return Scaffold(
-      appBar: AppBar(title: const Text("お問い合わせ")),
+      appBar: AppBar(title: Text(context.l10n.inquiryTitle)),
       bottomNavigationBar: const SafeArea(
         child: BannerAdView(band: true, hideWithKeyboard: true),
       ),
@@ -103,7 +106,7 @@ class _InquiryPageState extends ConsumerState<InquiryPage> {
                 child: messages.when(
                   loading: () =>
                       const Center(child: CircularProgressIndicator()),
-                  error: (_, _) => const Center(child: Text("やり取りを読み込めませんでした")),
+                  error: (_, _) => Center(child: Text(context.l10n.inquiryLoadFailed)),
                   data: (list) => _MessageList(messages: list),
                 ),
               ),
@@ -141,7 +144,7 @@ class _MessageList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (messages.isEmpty) {
-      return const Padding(
+      return Padding(
         padding: EdgeInsets.all(24),
         child: Center(
           child: Text(
@@ -150,10 +153,7 @@ class _MessageList extends StatelessWidget {
               height: 1.8,
               color: AppColors.textSub,
             ),
-            "不具合のご報告や、ご要望をお送りください。\n\n"
-            "いただいた内容は、改善に役立てます。\n"
-            "返信がある場合は、この画面に表示されます"
-            "(アプリを削除すると、やり取りは見られなくなります)。",
+            context.l10n.inquiryIntro,
           ),
         ),
       );
@@ -172,9 +172,9 @@ class _Bubble extends StatelessWidget {
 
   final InquiryMessage message;
 
-  static String _time(DateTime t) {
+  static String _time(DateTime t, AppLanguage language) {
     final minute = t.minute.toString().padLeft(2, '0');
-    return "${t.month}月${t.day}日 ${t.hour}:$minute";
+    return "${AppDateFormat.md(t, language)} ${t.hour}:$minute";
   }
 
   @override
@@ -208,8 +208,8 @@ class _Bubble extends StatelessWidget {
               children: [
                 Text(
                   fromDeveloper
-                      ? "開発者からの返信"
-                      : "あなた${category == null ? "" : " ・ ${category.label}"}",
+                      ? context.l10n.inquiryFromDeveloper
+                      : "${context.l10n.inquiryYou}${category == null ? "" : " ・ ${inquiryCategoryLabel(context, category)}"}",
                   style: const TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
@@ -229,7 +229,7 @@ class _Bubble extends StatelessWidget {
                 Align(
                   alignment: Alignment.centerRight,
                   child: Text(
-                    _time(message.createdAt),
+                    _time(message.createdAt, context.language),
                     style: const TextStyle(
                       fontSize: 11,
                       color: AppColors.textSub,
@@ -289,7 +289,7 @@ class _Form extends StatelessWidget {
             children: [
               for (final value in InquiryCategory.values)
                 _CategoryButton(
-                  label: value.label,
+                  label: inquiryCategoryLabel(context, value),
                   selected: value == category,
                   onTap: () => onCategoryChanged(value),
                 ),
@@ -311,7 +311,7 @@ class _Form extends StatelessWidget {
                     onChanged: (_) => onTextChanged(),
                     style: const TextStyle(fontSize: 15, color: AppColors.text),
                     decoration: InputDecoration(
-                      hintText: "内容を書いてください",
+                      hintText: context.l10n.inquiryHint,
                       hintStyle: const TextStyle(
                         fontSize: 15,
                         color: AppColors.mutedText,
@@ -326,7 +326,7 @@ class _Form extends StatelessWidget {
               const SizedBox(width: AppSizes.space12),
               // 送信(押せるときは濃いオレンジ、押せないときはうすい色)
               Semantics(
-                label: '送信',
+                label: context.l10n.inquirySend,
                 button: true,
                 excludeSemantics: true,
                 child: Material(
@@ -448,3 +448,11 @@ class _CategoryButton extends StatelessWidget {
     );
   }
 }
+
+/// 問い合わせの種類の、画面に出す名前
+String inquiryCategoryLabel(BuildContext context, InquiryCategory category) =>
+    switch (category) {
+      InquiryCategory.bug => context.l10n.inquiryCategoryBug,
+      InquiryCategory.request => context.l10n.inquiryCategoryRequest,
+      InquiryCategory.other => context.l10n.inquiryCategoryOther,
+    };

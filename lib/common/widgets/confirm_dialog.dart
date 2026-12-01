@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:auto_diary_ai/common/constants/app_colors.dart';
 import 'package:auto_diary_ai/common/constants/app_sizes.dart';
 import 'app_buttons.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// 短い確認のダイアログ。上に丸いアイコン、タイトル、説明、下に2つのボタン
 ///
@@ -12,7 +13,7 @@ Future<bool?> showConfirmDialog(
   required IconData icon,
   required String title,
   required String message,
-  String cancelLabel = 'キャンセル',
+  String? cancelLabel,
   required String confirmLabel,
 }) {
   return showDialog<bool>(
@@ -62,7 +63,7 @@ Future<bool?> showConfirmDialog(
                 children: [
                   Expanded(
                     child: SecondaryButton(
-                      label: cancelLabel,
+                      label: cancelLabel ?? context.l10n.commonCancel,
                       onPressed: () => Navigator.of(context).pop(false),
                     ),
                   ),

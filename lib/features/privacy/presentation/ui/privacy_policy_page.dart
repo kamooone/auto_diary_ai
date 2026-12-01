@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/widgets/app_card.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// プライバシーポリシーの画面
 ///
@@ -20,12 +21,12 @@ class PrivacyPolicyPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('プライバシーポリシー')),
+      appBar: AppBar(title: Text(context.l10n.privacyPolicyTitle)),
       body: FutureBuilder<String>(
         future: (loader ?? () => rootBundle.loadString(assetPath))(),
         builder: (context, snapshot) {
           if (snapshot.hasError) {
-            return const Center(child: Text('読み込めませんでした'));
+            return Center(child: Text(context.l10n.commonLoadFailed));
           }
           final text = snapshot.data;
           if (text == null) {

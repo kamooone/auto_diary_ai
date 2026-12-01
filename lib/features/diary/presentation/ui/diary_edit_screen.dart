@@ -4,6 +4,8 @@ import '../../../diary_create/domain/entities/photo.dart';
 import '../../../diary_create/presentation/ui/widgets/photo_selection_card.dart';
 import '../../application/providers/diary_providers.dart';
 import '../../domain/entities/diary.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
+import 'package:auto_diary_ai/common/format/app_date_format.dart';
 
 /// 保存した日記のタイトル・本文・写真を編集する画面
 class DiaryEditScreen extends ConsumerStatefulWidget {
@@ -36,6 +38,7 @@ class _DiaryEditScreenState extends ConsumerState<DiaryEditScreen> {
   Future<void> _save() async {
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
+    final l10n = context.l10n;
     final diary = widget.diary;
 
     try {
@@ -55,13 +58,13 @@ class _DiaryEditScreenState extends ConsumerState<DiaryEditScreen> {
       debugPrint(e.toString());
 
       messenger.showSnackBar(
-        const SnackBar(content: Text("保存に失敗しました")),
+        SnackBar(content: Text(l10n.commonSaveFailed)),
       );
       return;
     }
 
     messenger.showSnackBar(
-      const SnackBar(content: Text("日記を更新しました")),
+      SnackBar(content: Text(l10n.diaryUpdated)),
     );
     navigator.pop();
   }
@@ -71,27 +74,27 @@ class _DiaryEditScreenState extends ConsumerState<DiaryEditScreen> {
     final date = widget.diary.date;
 
     return Scaffold(
-      appBar: AppBar(title: const Text("日記を編集")),
+      appBar: AppBar(title: Text(context.l10n.diaryEditTitle)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Text(
-            "${date.year}年${date.month}月${date.day}日の日記",
+            context.l10n.diaryOfDate(AppDateFormat.ymd(date, context.language)),
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: 12),
           TextField(
             controller: _titleController,
-            decoration: const InputDecoration(
-              labelText: "タイトル",
+            decoration: InputDecoration(
+              labelText: context.l10n.diaryTitleLabel,
               border: OutlineInputBorder(),
             ),
           ),
           const SizedBox(height: 8),
           TextField(
             controller: _contentController,
-            decoration: const InputDecoration(
-              labelText: "本文",
+            decoration: InputDecoration(
+              labelText: context.l10n.diaryBodyLabel,
               border: OutlineInputBorder(),
               alignLabelWithHint: true,
             ),
@@ -120,7 +123,7 @@ class _DiaryEditScreenState extends ConsumerState<DiaryEditScreen> {
               return ElevatedButton.icon(
                 onPressed: value.text.trim().isEmpty ? null : _save,
                 icon: const Icon(Icons.save),
-                label: const Text("変更を保存する"),
+                label: Text(context.l10n.diarySaveChanges),
               );
             },
           ),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/tutorial_seen_store.dart';
 import '../domain/tutorial_step.dart';
 import 'tutorial_runner.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// 右上に「?」アイコンがある画面の、初めて表示したときだけのチュートリアル
 ///
@@ -27,7 +28,7 @@ Future<void> showHelpIconTutorialOnce(
     TutorialStep.intro(title: screenTitle, body: screenBody),
     TutorialStep(
       target: helpKey,
-      title: '使い方は「?」で確認できます',
+      title: context.l10n.tutorialHelpIconTitle,
       body: helpBody,
       circle: true,
     ),

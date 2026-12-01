@@ -12,5 +12,130 @@
   },
   "@languageQualityNoticeOk": {
     "description": "そのダイアログを閉じるボタン"
-  }
+  },
+  "commonCancel": "Cancel",
+  "commonPreviousMonth": "Previous month",
+  "commonNextMonth": "Next month",
+  "commonPreviousYear": "Previous year",
+  "commonNextYear": "Next year",
+  "commonRecorded": "Recorded",
+  "@commonRecorded": {
+    "description": "月の上の「記録 ○日」の「記録」"
+  },
+  "commonDayCount": "{count, plural, =1{1 day} other{{count} days}}",
+  "@commonDayCount": {
+    "description": "日数",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonLoadFailed": "Couldn't load",
+  "tutorialBack": "Back",
+  "tutorialNext": "Next",
+  "tutorialDone": "Done",
+  "tutorialHelpIconTitle": "Tap \"?\" to see how to use this screen",
+  "privacyPolicyTitle": "Privacy Policy",
+  "homeTutorialWelcomeTitle": "Thank you for installing the app",
+  "homeTutorialWelcomeBody": "This app makes it easy to gather material for your diary, such as your activity record, photos, and notes, so you can write a diary with little effort.\n\nWe'll now briefly explain each feature, one by one.",
+  "homeTutorialCreateTitle": "Create button",
+  "homeTutorialCreateBody": "On the Diary tab, it opens the diary screen; on the Notes tab, it opens the note screen.",
+  "homeTutorialDiaryTabTitle": "Diary tab",
+  "homeTutorialDiaryTabBody": "Your diary entries appear here.",
+  "homeTutorialMemoTabTitle": "Notes tab",
+  "homeTutorialMemoTabBody": "Jot down passing thoughts whenever you like. They also become material when you write your diary.",
+  "homeCalendar": "Calendar",
+  "homeTutorialCalendarBody": "See your diary entries on a calendar.",
+  "homeActivityHistory": "Activity history",
+  "homeTutorialHistoryBody": "See your activity record on a map and a timeline.",
+  "homeMenu": "Menu",
+  "homeTutorialMenuBody": "Opens screens such as Settings and Contact us.",
+  "homeMap": "Map",
+  "homeTabDiary": "Diary",
+  "homeTabMemo": "Notes",
+  "homeNoDiaries": "No diary entries yet\nUse the button at the bottom right to write one",
+  "homeNoDiariesThisMonth": "No diary entries this month yet\nUse the button at the bottom right to write one",
+  "homeTrailMessage": "Each day you write\nslowly becomes your trail",
+  "homeMonthStart": "Start of {month}",
+  "@homeMonthStart": {
+    "description": "月の名前(1月 / January)",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCreateDiary": "Create diary",
+  "homeWriteDiary": "Write diary",
+  "homeAddMemo": "Add a note",
+  "calendarTutorialBody": "Days with a diary entry show its title.\nTap a day to see its entries.\nIf a day has several, the number is shown, like \"+1\".",
+  "commonBack": "Back",
+  "calendarToday": "Today",
+  "calendarDiariesOfDay": "Diary for {date} ({count})",
+  "@calendarDiariesOfDay": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarMoreCount": "{count} more",
+  "@calendarMoreCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonEdit": "Edit",
+  "commonDelete": "Delete",
+  "diaryWrittenByAi": "Written by AI",
+  "diaryWrittenByMe": "Written by me",
+  "diaryDeleteTitle": "Delete this diary entry?",
+  "diaryDeleteMessage": "Deleted entries can't be restored.",
+  "commonSaveFailed": "Couldn't save",
+  "diaryUpdated": "Diary entry updated",
+  "diaryEditTitle": "Edit diary",
+  "diaryOfDate": "Diary for {date}",
+  "@diaryOfDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "diaryTitleLabel": "Title",
+  "diaryBodyLabel": "Text",
+  "diarySaveChanges": "Save changes",
+  "memoEditTitle": "Edit note",
+  "memoHint": "A few words about today's events or feelings",
+  "memoDateTimeLabel": "Date and time",
+  "commonChange": "Change",
+  "commonSave": "Save",
+  "memoAdd": "Add",
+  "memoEmpty": "No notes yet\nUse the button at the bottom right to add one",
+  "memoSearchHint": "Search notes",
+  "memoNoMatch": "No matching notes",
+  "memoEmptyThisMonth": "No notes this month yet\nUse the button at the bottom right to add one",
+  "memoDeleteTitle": "Delete this note?",
+  "memoDeleteMessage": "Deleted notes can't be restored.",
+  "commonDeleteAction": "Delete",
+  "memoEditAction": "Edit",
+  "inquiryCategoryBug": "Bug",
+  "inquiryCategoryRequest": "Request",
+  "inquiryCategoryOther": "Other",
+  "inquirySent": "Sent. Thank you!",
+  "inquiryTooMany": "You've reached the sending limit. Please try again later.",
+  "inquirySendFailed": "Couldn't send. Check your connection and try again.",
+  "inquiryTitle": "Contact us",
+  "inquiryLoadFailed": "Couldn't load the messages",
+  "inquiryIntro": "Send us bug reports and requests.\n\nWe use what you send to improve the app.\nIf we reply, it will appear on this screen (if you delete the app, you will no longer be able to see the messages).\nThe developer is Japanese, so replies may be in simple English or Japanese.",
+  "inquiryFromDeveloper": "Reply from the developer",
+  "inquiryYou": "You",
+  "inquiryHint": "Write your message",
+  "inquirySend": "Send"
 }

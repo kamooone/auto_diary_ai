@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:auto_diary_ai/common/constants/app_colors.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
+import 'package:auto_diary_ai/common/format/app_date_format.dart';
 
 /// タイムラインの、日付の列の幅
 const kTimelineDateWidth = 48.0;
@@ -68,8 +70,6 @@ class _DateLabel extends StatelessWidget {
 
   final DateTime date;
 
-  static const _weekdays = ['月', '火', '水', '木', '金', '土', '日'];
-
   @override
   Widget build(BuildContext context) {
     final weekday = date.weekday;
@@ -91,7 +91,7 @@ class _DateLabel extends StatelessWidget {
           ),
         ),
         Text(
-          _weekdays[weekday - 1],
+          AppDateFormat.weekdayShort(date, context.language),
           style: TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w400,

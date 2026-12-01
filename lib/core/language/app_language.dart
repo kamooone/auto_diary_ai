@@ -38,6 +38,22 @@ enum AppLanguage {
   /// 画面の言語
   final Locale locale;
 
+  /// 日付の書き方に使う、intl の言語のコード(DateFormat)
+  String get intlLocale => switch (this) {
+    ja => 'ja',
+    en => 'en',
+    zhHans => 'zh',
+    zhHant => 'zh_TW',
+    ko => 'ko',
+    vi => 'vi',
+    ptBr => 'pt_BR',
+    es => 'es',
+    id => 'id',
+    hi => 'hi',
+    de => 'de',
+    fr => 'fr',
+  };
+
   /// 文字数で長さを数える言語(中国語・韓国語・日本語)。ほかは単語数
   bool get countsChars =>
       this == ja || this == zhHans || this == zhHant || this == ko;

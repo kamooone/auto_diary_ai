@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:auto_diary_ai/common/constants/app_colors.dart';
 import 'package:auto_diary_ai/common/constants/app_sizes.dart';
 import 'month_picker_sheet.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
+import 'package:auto_diary_ai/common/format/app_date_format.dart';
 
 /// 月の切り替え(ホーム画面と、カレンダー画面で、共通で使う)
 ///
@@ -57,7 +59,7 @@ class MonthBar extends StatelessWidget {
                 key: const Key('homePreviousMonth'),
                 size: compact ? 40 : 48,
                 icon: Icons.chevron_left,
-                tooltip: '前の月',
+                tooltip: context.l10n.commonPreviousMonth,
                 onPressed: older == null ? null : () => onChanged(older),
               ),
               Expanded(
@@ -89,7 +91,7 @@ class MonthBar extends StatelessWidget {
                         textBaseline: TextBaseline.alphabetic,
                         children: [
                           Text(
-                            '$year年',
+                            AppDateFormat.year(year, context.language),
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w400,
@@ -100,7 +102,7 @@ class MonthBar extends StatelessWidget {
                           ),
                           const SizedBox(width: AppSizes.space4),
                           Text(
-                            '$month月',
+                            AppDateFormat.month(month, context.language),
                             style: TextStyle(
                               fontSize: compact ? 24 : 26,
                               // ホームは、普通の太さ。カレンダーは、太字
@@ -128,7 +130,7 @@ class MonthBar extends StatelessWidget {
                 key: const Key('homeNextMonth'),
                 size: compact ? 40 : 48,
                 icon: Icons.chevron_right,
-                tooltip: '次の月',
+                tooltip: context.l10n.commonNextMonth,
                 onPressed: newer == null ? null : () => onChanged(newer),
               ),
             ],
@@ -150,9 +152,9 @@ class MonthBar extends StatelessWidget {
                     color: AppColors.textSub,
                   ),
                   children: [
-                    const TextSpan(text: '記録 '),
+                    TextSpan(text: '${context.l10n.commonRecorded} '),
                     TextSpan(
-                      text: '$recordedDays日',
+                      text: context.l10n.commonDayCount(recordedDays!),
                       style: const TextStyle(
                         fontWeight: FontWeight.w800,
                         color: AppColors.navyDark,

@@ -5,6 +5,7 @@ import 'dart:ui';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../l10n/app_localizations.dart';
 import 'app_language.dart';
 
 /// 設定で選んだ言語(nullは「端末の設定に合わせる」。初めはnull)
@@ -84,3 +85,8 @@ class AppLanguageSettingNotifier extends Notifier<AppLanguage?> {
     }
   }
 }
+
+/// 画面の外(ViewModel・通知など、BuildContext がない場所)で使う文言。アプリの言語のもの
+final l10nProvider = Provider<AppLocalizations>(
+  (ref) => lookupAppLocalizations(ref.watch(appLanguageProvider).locale),
+);

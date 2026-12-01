@@ -4,6 +4,7 @@ import 'package:auto_diary_ai/common/constants/app_sizes.dart';
 import 'package:auto_diary_ai/features/diary/domain/entities/diary.dart';
 import 'package:auto_diary_ai/features/diary_create/domain/entities/photo.dart';
 import 'package:auto_diary_ai/features/diary_create/presentation/ui/widgets/photo_thumbnail.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// 曜日の色(列は、日曜が0、土曜が6)
 Color calendarWeekdayColor(int column) {
@@ -203,7 +204,7 @@ class MoreChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'ほかに$count件',
+      label: context.l10n.calendarMoreCount(count),
       excludeSemantics: true,
       child: Container(
         height: 16,

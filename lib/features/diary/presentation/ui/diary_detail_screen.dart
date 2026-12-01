@@ -5,6 +5,8 @@ import '../../../diary_create/presentation/ui/widgets/photo_thumbnail.dart';
 import '../../application/providers/diary_providers.dart';
 import '../../domain/entities/diary.dart';
 import 'diary_edit_screen.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
+import 'package:auto_diary_ai/common/format/app_date_format.dart';
 
 /// 保存した日記を表示する画面
 class DiaryDetailScreen extends ConsumerWidget {
@@ -29,11 +31,11 @@ class DiaryDetailScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text("${date.year}年${date.month}月${date.day}日"),
+        title: Text(AppDateFormat.ymd(date, context.language)),
         actions: [
           IconButton(
             icon: const Icon(Icons.edit),
-            tooltip: "編集",
+            tooltip: context.l10n.commonEdit,
             onPressed: () {
               Navigator.of(context).push(
                 MaterialPageRoute(
@@ -44,7 +46,7 @@ class DiaryDetailScreen extends ConsumerWidget {
           ),
           IconButton(
             icon: const Icon(Icons.delete_outline),
-            tooltip: "削除",
+            tooltip: context.l10n.commonDelete,
             onPressed: () => _confirmDelete(context, ref),
           ),
         ],
@@ -57,7 +59,7 @@ class DiaryDetailScreen extends ConsumerWidget {
             const SizedBox(height: 4),
           ],
           Text(
-            diary.isAiGenerated ? "AIが書いた日記" : "自分で書いた日記",
+            diary.isAiGenerated ? context.l10n.diaryWrittenByAi : context.l10n.diaryWrittenByMe,
             style: Theme.of(context).textTheme.bodySmall,
           ),
           const SizedBox(height: 12),
@@ -101,16 +103,16 @@ class DiaryDetailScreen extends ConsumerWidget {
       builder: (context) {
         return AlertDialog(
           scrollable: true,
-          title: const Text("日記を削除しますか？"),
-          content: const Text("削除した日記は元に戻せません。"),
+          title: Text(context.l10n.diaryDeleteTitle),
+          content: Text(context.l10n.diaryDeleteMessage),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),
-              child: const Text("キャンセル"),
+              child: Text(context.l10n.commonCancel),
             ),
             TextButton(
               onPressed: () => Navigator.of(context).pop(true),
-              child: const Text("削除"),
+              child: Text(context.l10n.commonDelete),
             ),
           ],
         );

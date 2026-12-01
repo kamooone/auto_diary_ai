@@ -9,6 +9,8 @@ import 'package:auto_diary_ai/features/diary_create/presentation/ui/widgets/phot
 import 'package:auto_diary_ai/features/home/domain/services/timeline_entries.dart';
 import 'package:auto_diary_ai/common/widgets/timeline_row.dart';
 import 'trail_illustration.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
+import 'package:auto_diary_ai/common/format/app_date_format.dart';
 
 /// ホーム画面の、日記の一覧(月ごとのページ。左に日付、縦の点線、右にカード)
 class DiaryTimelineView extends StatelessWidget {
@@ -81,8 +83,8 @@ class _MonthPage extends StatelessWidget {
     if (items.isEmpty) {
       return ListView(
         padding: const EdgeInsets.only(bottom: 96),
-        children: const [
-          TrailIllustration(message: 'この月は、まだ日記がありません\n右下のボタンから日記を作成できます'),
+        children: [
+          TrailIllustration(message: context.l10n.homeNoDiariesThisMonth),
         ],
       );
     }
@@ -125,7 +127,7 @@ class _MonthPage extends StatelessWidget {
             );
           }
           if (index == entries.length) return _Footer(month: month);
-          return const TrailIllustration(message: '書いた日が、少しずつ\nあなたの軌跡になっていきます');
+          return TrailIllustration(message: context.l10n.homeTrailMessage);
         },
       ),
     );
@@ -265,7 +267,7 @@ class _Footer extends StatelessWidget {
             ),
           ),
           Text(
-            '$month月のはじまり',
+            context.l10n.homeMonthStart(AppDateFormat.month(month, context.language)),
             style: const TextStyle(fontSize: 12, color: AppColors.textSub),
           ),
         ],

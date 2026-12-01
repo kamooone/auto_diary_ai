@@ -12,6 +12,8 @@ import '../../../tutorial/domain/tutorial_step.dart';
 import '../../../tutorial/presentation/tutorial_runner.dart';
 import '../../domain/services/month_grid.dart';
 import 'widgets/calendar_day_cell.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
+import 'package:auto_diary_ai/common/format/app_date_format.dart';
 
 /// 日記を書いた日が分かるカレンダー
 ///
@@ -34,8 +36,6 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
 
   // この画面のチュートリアルの印(見たかどうかを覚えるときの名前)
   static const _tutorialId = 'calendar';
-
-  static const _weekdays = ['日', '月', '火', '水', '木', '金', '土'];
 
   // 日付のマス
   static const _sidePadding = 12.0;
@@ -61,10 +61,10 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     await showTutorial(context, [
       TutorialStep(
         target: _calendarKey,
-        title: "カレンダー",
+        title: context.l10n.homeCalendar,
         bubbleCenter: true,
         body:
-            "日記がある日に、日記のタイトルが表示されます。\nタップすると、その日の日記を確認できます。\n同じ日に複数あるときは、「+1」のように件数が表示されます。",
+            context.l10n.calendarTutorialBody,
       ),
     ]);
 
@@ -103,12 +103,12 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          tooltip: '戻る',
+          tooltip: context.l10n.commonBack,
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.of(context).maybePop(),
         ),
-        title: const Text(
-          'カレンダー',
+        title: Text(
+          context.l10n.homeCalendar,
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w700,
@@ -124,7 +124,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
               disabledForegroundColor: AppColors.white.withValues(alpha: 0.5),
               minimumSize: const Size(44, 44),
             ),
-            child: const Text('今日'),
+            child: Text(context.l10n.calendarToday),
           ),
         ],
       ),
@@ -182,7 +182,8 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
             if (i > 0) const SizedBox(width: _gap),
             Expanded(
               child: Text(
-                _weekdays[i],
+                // 2023年1月1日は日曜日(日曜日から並べる)
+                AppDateFormat.weekdayShort(DateTime(2023, 1, 1 + i), context.language),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 12,
@@ -285,7 +286,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
             Padding(
               padding: const EdgeInsets.all(16),
               child: Text(
-                "${day.year}年${day.month}月${day.day}日の日記(${diaries.length}件)",
+                context.l10n.calendarDiariesOfDay(AppDateFormat.ymd(day, context.language), diaries.length),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),

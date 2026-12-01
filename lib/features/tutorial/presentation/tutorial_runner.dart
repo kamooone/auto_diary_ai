@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 
 import '../domain/tutorial_step.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// スポットライト式のチュートリアルを出して、最後まで見終わったら完了する
 ///
@@ -199,10 +200,10 @@ class TutorialBubble extends StatelessWidget {
                 ),
                 const Spacer(),
                 if (!isFirst)
-                  TextButton(onPressed: onPrevious, child: const Text('戻る')),
+                  TextButton(onPressed: onPrevious, child: Text(context.l10n.tutorialBack)),
                 FilledButton(
                   onPressed: onNext,
-                  child: Text(isLast ? '完了' : '次へ'),
+                  child: Text(isLast ? context.l10n.tutorialDone : context.l10n.tutorialNext),
                 ),
               ],
             ),

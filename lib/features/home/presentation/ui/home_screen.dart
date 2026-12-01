@@ -78,46 +78,44 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     await showTutorial(context, [
       // 最初に、どんなアプリかを説明する
-      const TutorialStep.intro(
-        title: "アプリをインストールしていただき、ありがとうございます",
-        body:
-            "このアプリでは、行動の記録や写真、メモなど、日記の材料を簡単に集められるので、手軽に日記を作成できます。\n\n"
-            "これから機能を一つ一つ簡単に説明しますのでご覧ください。",
+      TutorialStep.intro(
+        title: context.l10n.homeTutorialWelcomeTitle,
+        body: context.l10n.homeTutorialWelcomeBody,
       ),
       TutorialStep(
         target: _createKey,
-        title: "作成ボタン",
-        body: "日記タブでは日記作成画面に、ひとことタブではひとこと作成画面に移ります。",
+        title: context.l10n.homeTutorialCreateTitle,
+        body: context.l10n.homeTutorialCreateBody,
         bubbleAbove: true,
       ),
       TutorialStep(
         target: _diaryTabKey,
-        title: "日記タブ",
-        body: "作成した日記が、ここに表示されます。",
+        title: context.l10n.homeTutorialDiaryTabTitle,
+        body: context.l10n.homeTutorialDiaryTabBody,
         bubbleAbove: true,
       ),
       TutorialStep(
         target: _memoTabKey,
-        title: "ひとことタブ",
-        body: "ふと思ったことなどを、気軽に残せます。日記を作成するときの材料にもなります。",
+        title: context.l10n.homeTutorialMemoTabTitle,
+        body: context.l10n.homeTutorialMemoTabBody,
         bubbleAbove: true,
       ),
       TutorialStep(
         target: _calendarKey,
-        title: "カレンダー",
-        body: "作成した日記を、カレンダーで確認できます。",
+        title: context.l10n.homeCalendar,
+        body: context.l10n.homeTutorialCalendarBody,
         circle: true,
       ),
       TutorialStep(
         target: _mapKey,
-        title: "行動履歴",
-        body: "地図とタイムラインで、行動の記録を確認できます。",
+        title: context.l10n.homeActivityHistory,
+        body: context.l10n.homeTutorialHistoryBody,
         circle: true,
       ),
       TutorialStep(
         target: _menuKey,
-        title: "メニュー",
-        body: "設定やお問い合わせなどの画面に移ります。",
+        title: context.l10n.homeMenu,
+        body: context.l10n.homeTutorialMenuBody,
         circle: true,
       ),
     ]);
@@ -160,7 +158,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         IconButton(
           key: _calendarKey,
           icon: const Icon(Icons.calendar_month_outlined),
-          tooltip: "カレンダー",
+          tooltip: context.l10n.homeCalendar,
           onPressed: () {
             context.push(AppRoutes.calendar);
           },
@@ -168,7 +166,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         IconButton(
           key: _mapKey,
           icon: const Icon(Icons.map_outlined),
-          tooltip: "地図",
+          tooltip: context.l10n.homeMap,
           onPressed: () async {
             // 地図を表示する直前に、広告を表示する
             await ref.read(adPolicyProvider).beforeMap();
@@ -179,7 +177,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ),
         IconButton(
           key: _menuKey,
-          tooltip: "メニュー",
+          tooltip: context.l10n.homeMenu,
           // お問い合わせに、新しい返信があるときは、印を付ける
           icon: Badge(
             // 小さすぎて気づきにくいので、標準(6)の3倍にする
@@ -228,13 +226,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   key: _diaryTabKey,
                   icon: Icon(Icons.menu_book_outlined),
                   selectedIcon: Icon(Icons.menu_book),
-                  label: "日記",
+                  label: context.l10n.homeTabDiary,
                 ),
                 NavigationDestination(
                   key: _memoTabKey,
                   icon: Icon(Icons.edit_note_outlined),
                   selectedIcon: Icon(Icons.edit_note),
-                  label: "ひとこと",
+                  label: context.l10n.homeTabMemo,
                 ),
               ],
             ),
@@ -255,10 +253,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       children: [
         // 月の切り替えは、選択中の月が一覧に反映されてから表示する
         if (state.months.isEmpty)
-          const Center(
+          Center(
             child: SingleChildScrollView(
               child: TrailIllustration(
-                message: "まだ日記がありません\n右下のボタンから日記を作成できます",
+                message: context.l10n.homeNoDiaries,
               ),
             ),
           )
@@ -288,8 +286,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           child: HomeFab(
             key: _createKey,
             heroTag: 'diary',
-            tooltip: '日記作成',
-            label: '日記を書く',
+            tooltip: context.l10n.homeCreateDiary,
+            label: context.l10n.homeWriteDiary,
             onPressed: () {
               context.push(AppRoutes.diaryCreate);
             },
@@ -316,8 +314,8 @@ class _MemoTab extends StatelessWidget {
           bottom: 16,
           child: HomeFab(
             heroTag: 'memo',
-            tooltip: 'ひとことメモを追加',
-            label: 'ひとこと',
+            tooltip: context.l10n.homeAddMemo,
+            label: context.l10n.homeTabMemo,
             onPressed: () => showMemoEditDialog(context),
           ),
         ),

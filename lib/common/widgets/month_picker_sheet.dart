@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:auto_diary_ai/common/constants/app_colors.dart';
 import 'package:auto_diary_ai/common/constants/app_sizes.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
+import 'package:auto_diary_ai/common/format/app_date_format.dart';
 
 /// 年月を選ぶシートを出す。選んだ月(「2026-10」の形)を返す。選ばずに閉じたら、null
 ///
@@ -74,7 +76,7 @@ class _MonthPickerSheetState extends State<_MonthPickerSheet> {
               children: [
                 IconButton(
                   key: const Key('sheetPreviousYear'),
-                  tooltip: '前の年',
+                  tooltip: context.l10n.commonPreviousYear,
                   onPressed: olderYear == null
                       ? null
                       : () => setState(() => _year = olderYear),
@@ -83,7 +85,7 @@ class _MonthPickerSheetState extends State<_MonthPickerSheet> {
                 ),
                 Expanded(
                   child: Text(
-                    '$_year年',
+                    AppDateFormat.year(_year, context.language),
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontSize: 20,
@@ -94,7 +96,7 @@ class _MonthPickerSheetState extends State<_MonthPickerSheet> {
                 ),
                 IconButton(
                   key: const Key('sheetNextYear'),
-                  tooltip: '次の年',
+                  tooltip: context.l10n.commonNextYear,
                   onPressed: newerYear == null
                       ? null
                       : () => setState(() => _year = newerYear),
@@ -140,7 +142,7 @@ class _MonthPickerSheetState extends State<_MonthPickerSheet> {
         onTap: enabled ? () => Navigator.of(context).pop(key) : null,
         child: Center(
           child: Text(
-            '$month月',
+            AppDateFormat.monthShort(month, context.language),
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w400,

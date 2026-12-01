@@ -13,6 +13,7 @@ import 'features/ads/application/ads_provider.dart';
 import 'features/ads/data/admob_ad_gateway.dart';
 import 'features/location/data/datasources/isar_location_datasource.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 void main() async {
 
@@ -22,6 +23,9 @@ void main() async {
 
     // .env読み込み
     await dotenv.load(fileName: ".env");
+
+    // 日付の書き方(言語ごと)を使えるようにする(端末の中のデータを読むだけ)
+    await initializeDateFormatting();
 
     // アプリのドキュメントディレクトリを取得
     // DBファイルなど永続データを保存するための安全なアプリ専用領域
