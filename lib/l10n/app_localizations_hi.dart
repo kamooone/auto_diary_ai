@@ -1190,4 +1190,266 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mapSomePlacesFailed => 'कुछ गई हुई जगहें नहीं मिल सकीं';
+
+  @override
+  String get xRecallNotifTitle => 'आपकी पुरानी पोस्ट (ट्वीट)';
+
+  @override
+  String get xRecallNotifBody =>
+      'आपने पहले ऐसी पोस्ट (ट्वीट) की थी। देखने के लिए टैप करें।';
+
+  @override
+  String get xRecallChannel => 'पुरानी पोस्ट (ट्वीट)';
+
+  @override
+  String get xFilterYear => 'साल';
+
+  @override
+  String get xFilterMonth => 'महीना';
+
+  @override
+  String get xFilterDay => 'दिन';
+
+  @override
+  String get xFilterAll => 'सभी';
+
+  @override
+  String xDayNumber(int day) {
+    return '$day';
+  }
+
+  @override
+  String get xSearchHint => 'पोस्ट खोजें';
+
+  @override
+  String get xGuide1Title => 'X पर अपना आर्काइव मँगाएँ';
+
+  @override
+  String get xGuide1Body =>
+      'X पर \"सेटिंग्स और गोपनीयता\" → \"आपका अकाउंट\" → \"अपने डेटा का आर्काइव डाउनलोड करें\" खोलें।\nपहचान की पुष्टि करके आर्काइव मँगाएँ।';
+
+  @override
+  String get xGuide2Title => 'तैयार होने तक इंतज़ार करें';
+
+  @override
+  String get xGuide2Body =>
+      'आर्काइव तैयार होने में एक दिन या उससे ज़्यादा लग सकता है।\nतैयार होने पर X सूचना या ईमेल भेजेगा।';
+
+  @override
+  String get xGuide3Title => 'आर्काइव डाउनलोड करें';
+
+  @override
+  String get xGuide3Body =>
+      'उसी स्क्रीन से आर्काइव (ZIP फ़ाइल) डाउनलोड करें।\nपोस्ट ज़्यादा हों तो फ़ाइल बड़ी होगी। डेटा और ख़ाली जगह का ध्यान रखें।';
+
+  @override
+  String get xGuide4Title => 'ZIP फ़ाइल से सिर्फ़ tweets.js निकालें';
+
+  @override
+  String get xGuide4Body =>
+      'डिवाइस के फ़ाइल ऐप वगैरह से डाउनलोड की गई ZIP फ़ाइल खोलें और \"data\" फ़ोल्डर से सिर्फ़ \"tweets.js\" निकालें।\nबाकी फ़ाइलें काम नहीं आतीं। सब कुछ निकालने में काफ़ी समय लग सकता है, इसलिए सिर्फ़ \"tweets.js\" निकालें।';
+
+  @override
+  String get xGuide5Title => 'इस ऐप में tweets.js चुनें';
+
+  @override
+  String get xGuide5Body =>
+      '\"X आर्काइव इंपोर्ट करें\" स्क्रीन पर \"tweets.js चुनें\" दबाकर निकाली गई \"tweets.js\" चुनें।';
+
+  @override
+  String get xGuide6Title => 'इंपोर्ट करने के साल चुनें';
+
+  @override
+  String get xGuide6Body =>
+      'मिली पोस्ट की संख्या हर साल के हिसाब से दिखती है।\nसाल चुनकर \"इंपोर्ट करें\" दबाएँ।\nएक ही पोस्ट दोबारा इंपोर्ट करने पर दोहराव नहीं होगा।';
+
+  @override
+  String get xGuideTitle => 'आर्काइव कैसे इंपोर्ट करें';
+
+  @override
+  String get xGuideIntro =>
+      'X पर आप अपनी पुरानी पोस्ट वाली फ़ाइल (आर्काइव) डाउनलोड कर सकते हैं।\nइसे इस ऐप में इंपोर्ट करके पुरानी पोस्ट को डायरी की सामग्री बना सकते हैं।';
+
+  @override
+  String get xGuideNote => 'X की स्क्रीन के नाम और तरीके बदल सकते हैं।';
+
+  @override
+  String get xImportTutorialBody =>
+      'X से डाउनलोड की गई पुरानी पोस्ट (ट्वीट) की फ़ाइल इस ऐप में इंपोर्ट करें।\n\nइंपोर्ट की गई पोस्ट डायरी की सामग्री और रोज़ की सूचनाओं में काम आती हैं।';
+
+  @override
+  String get xImportTutorialHelp =>
+      'आर्काइव इंपोर्ट करने का तरीका ऊपर दाईं ओर \"?\" से कभी भी देखें।';
+
+  @override
+  String get xNoPostsFound => 'कोई पोस्ट नहीं मिली। कृपया tweets.js चुनें।';
+
+  @override
+  String get xBadFormat => 'यह tweets.js फ़ाइल नहीं है। कृपया फ़ाइल जाँचें।';
+
+  @override
+  String xReadFailed(String error) {
+    return 'फ़ाइल पढ़ी नहीं जा सकी: $error';
+  }
+
+  @override
+  String xImported(int added, int skipped, String date) {
+    return '$added पोस्ट इंपोर्ट हुईं (पहले से होने के कारण छोड़ी गईं: $skipped)\nडायरी की अवधि $date से चुन सकते हैं';
+  }
+
+  @override
+  String xImportFailed(String error) {
+    return 'इंपोर्ट नहीं हो सका: $error';
+  }
+
+  @override
+  String get xChooseIn => 'X से डाउनलोड किए आर्काइव में से ';
+
+  @override
+  String get xChooseAfter => 'चुनें।';
+
+  @override
+  String get xChooseFile => 'tweets.js चुनें';
+
+  @override
+  String get xSeeHowTo => 'इंपोर्ट का तरीका देखें';
+
+  @override
+  String get xLoadingLarge => 'लोड हो रहा है… (बड़ी फ़ाइलों में समय लगता है)';
+
+  @override
+  String xFoundPosts(int count) {
+    return '$count पोस्ट मिलीं। इंपोर्ट करने के साल चुनें।';
+  }
+
+  @override
+  String xCount(int count) {
+    return '$count';
+  }
+
+  @override
+  String xImportCount(int count) {
+    return '$count पोस्ट इंपोर्ट करें';
+  }
+
+  @override
+  String xProgress(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get xDeletePostTitle => 'क्या यह पोस्ट हटानी है?';
+
+  @override
+  String get xDeletePostBody =>
+      'सिर्फ़ ऐप में इंपोर्ट की गई कॉपी हटेगी। X पर पोस्ट बनी रहेगी।';
+
+  @override
+  String get xPost => 'पोस्ट';
+
+  @override
+  String get xNoText => '(कोई टेक्स्ट नहीं)';
+
+  @override
+  String get xPhotoCandidates =>
+      'फ़ोटो पोस्ट की तारीख़-समय से खोजे गए सुझाव हैं। ग़लत हों तो फिर से चुनें।';
+
+  @override
+  String get xPhotosChosen => 'ये आपकी चुनी हुई फ़ोटो हैं।';
+
+  @override
+  String get xResetPhotos => 'अपने-आप सुझावों पर लौटें';
+
+  @override
+  String get xReply => 'जवाब';
+
+  @override
+  String xReplyTo(String name) {
+    return '@$name को जवाब';
+  }
+
+  @override
+  String get xRetweet => 'रीपोस्ट';
+
+  @override
+  String get xQuote => 'कोट';
+
+  @override
+  String xImages(int count) {
+    return '$count इमेज';
+  }
+
+  @override
+  String get xHasVideo => 'वीडियो है';
+
+  @override
+  String get xDeleteAllTitle => 'क्या इंपोर्ट की गई सभी पोस्ट हटानी हैं?';
+
+  @override
+  String get xDeleteAllBody =>
+      'सिर्फ़ ऐप में इंपोर्ट की गई कॉपियाँ हटेंगी। X की पोस्ट और आर्काइव फ़ाइल बनी रहेंगी।';
+
+  @override
+  String get xDeleteAllConfirm => 'हटाएँ';
+
+  @override
+  String get xDeleteAll => 'सब हटाएँ';
+
+  @override
+  String get xCountUnit => '';
+
+  @override
+  String get xNoImported => 'कोई इंपोर्ट की गई पोस्ट नहीं';
+
+  @override
+  String get xNoMatch => 'मिलती-जुलती कोई पोस्ट नहीं';
+
+  @override
+  String get xRecallEmpty =>
+      'दिखाने के लिए कोई पोस्ट (ट्वीट) नहीं है\nसेटिंग्स में \"X आर्काइव इंपोर्ट करें\" से इंपोर्ट करें';
+
+  @override
+  String get xRecallNoSameDay => 'इसी तारीख़ की कोई पोस्ट (ट्वीट) नहीं मिली';
+
+  @override
+  String get xYearsAgoUnit => 'साल';
+
+  @override
+  String xYearsAgoToday(int years) {
+    return '$years साल पहले आज';
+  }
+
+  @override
+  String get xRecallMore => 'ऐसी और पोस्ट';
+
+  @override
+  String get xRecallRandom => 'पुरानी पोस्ट में से अपने-आप चुनी गई';
+
+  @override
+  String get xRecallSettingsIntro =>
+      'X आर्काइव से इंपोर्ट की गई पोस्ट (ट्वीट) की रोज़ सूचना पाएँ।\nटैप करके 1 साल, 2 साल… पहले आज की पोस्ट और कुछ बेतरतीब पोस्ट देखें।';
+
+  @override
+  String get xRecallNotImported =>
+      'अभी X आर्काइव इंपोर्ट नहीं किया है, इसलिए सूचनाएँ उपलब्ध नहीं हैं।\nइंपोर्ट करने के बाद रोज़ की सूचना चालू कर सकते हैं।';
+
+  @override
+  String get xNotifyDaily => 'रोज़ सूचना दें';
+
+  @override
+  String get xNeedImport => 'X आर्काइव इंपोर्ट करने के बाद उपलब्ध';
+
+  @override
+  String get xNotifyTime => 'सूचना का समय';
+
+  @override
+  String get xNotifNotReady =>
+      'सूचनाएँ तैयार नहीं हैं। ऐप फिर से खोलकर दोबारा कोशिश करें।';
+
+  @override
+  String get xNotifDenied =>
+      'सूचनाओं की अनुमति नहीं है। डिवाइस की सेटिंग में अनुमति दें।';
+
+  @override
+  String get xNotifFailed => 'सूचना सेट नहीं हो सकी। फिर कोशिश करें।';
 }

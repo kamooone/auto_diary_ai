@@ -11,6 +11,7 @@ import '../../../diary_create/presentation/ui/widgets/photo_viewer_page.dart';
 import '../../application/services/x_archive_photo_loader.dart';
 import '../../domain/entities/x_archive_post.dart';
 import 'x_archive_post_formatter.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// 投稿の見せ方
 enum XArchiveTileStyle {
@@ -62,7 +63,7 @@ class XArchivePostTileState extends ConsumerState<XArchivePostTile> {
     final post = widget.post;
     final style = widget.style;
     final isCard = style != XArchiveTileStyle.list;
-    final kind = XArchivePostFormatter.kindLabel(post);
+    final kind = XArchivePostFormatter.kindLabel(post, context.l10n);
     final replyTo = post.replyToScreenName;
 
     final photos = FutureBuilder<List<Photo>>(
@@ -103,7 +104,7 @@ class XArchivePostTileState extends ConsumerState<XArchivePostTile> {
             ),
           ),
           if (kind.isNotEmpty)
-            AppTag(post.kind == XArchivePostKind.reply ? 'リプライ' : kind),
+            AppTag(post.kind == XArchivePostKind.reply ? context.l10n.xReply : kind),
           if (post.kind == XArchivePostKind.reply && replyTo != null)
             Text(
               '@$replyTo',
@@ -111,8 +112,8 @@ class XArchivePostTileState extends ConsumerState<XArchivePostTile> {
             ),
           if (post.kind != XArchivePostKind.retweet &&
               post.imageFileNames.isNotEmpty)
-            AppTag('画像${post.imageFileNames.length}枚'),
-          if (post.hasVideo) const AppTag('動画あり'),
+            AppTag(context.l10n.xImages(post.imageFileNames.length)),
+          if (post.hasVideo) AppTag(context.l10n.xHasVideo),
         ],
       ),
     );
@@ -131,7 +132,7 @@ class XArchivePostTileState extends ConsumerState<XArchivePostTile> {
               Padding(
                 padding: const EdgeInsets.only(bottom: AppSizes.space8),
                 child: Text(
-                  XArchivePostFormatter.dateWithWeekday(post.createdAt),
+                  XArchivePostFormatter.dateWithWeekday(post.createdAt, context.language),
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
@@ -140,7 +141,7 @@ class XArchivePostTileState extends ConsumerState<XArchivePostTile> {
                 ),
               ),
             Text(
-              post.text.isEmpty ? '(本文なし)' : post.text,
+              post.text.isEmpty ? context.l10n.xNoText : post.text,
               maxLines: 4,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(

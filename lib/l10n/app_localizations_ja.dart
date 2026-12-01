@@ -1150,4 +1150,259 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mapSomePlacesFailed => '一部の訪れた場所を取得できませんでした';
+
+  @override
+  String get xRecallNotifTitle => '過去のあなたのポスト(ツイート)';
+
+  @override
+  String get xRecallNotifBody => '過去にこんなポスト(ツイート)をしていました。タップして見てみましょう';
+
+  @override
+  String get xRecallChannel => '過去のポスト(ツイート)';
+
+  @override
+  String get xFilterYear => '年';
+
+  @override
+  String get xFilterMonth => '月';
+
+  @override
+  String get xFilterDay => '日';
+
+  @override
+  String get xFilterAll => 'すべて';
+
+  @override
+  String xDayNumber(int day) {
+    return '$day日';
+  }
+
+  @override
+  String get xSearchHint => '投稿を検索';
+
+  @override
+  String get xGuide1Title => 'Xで、アーカイブをリクエストする';
+
+  @override
+  String get xGuide1Body =>
+      'Xの「設定とプライバシー」から、「アカウント」の中の「データのアーカイブをダウンロード」を開きます。\n本人確認をして、アーカイブをリクエストします。';
+
+  @override
+  String get xGuide2Title => '用意ができるのを待つ';
+
+  @override
+  String get xGuide2Body =>
+      'アーカイブの用意には、1日以上かかることがあります。\n用意ができると、Xから通知やメールが届きます。';
+
+  @override
+  String get xGuide3Title => 'アーカイブをダウンロードする';
+
+  @override
+  String get xGuide3Body =>
+      '同じ画面から、アーカイブ(ZIPファイル)をダウンロードします。\n投稿が多いと、ファイルが大きくなります。通信量や、空き容量に気をつけてください。';
+
+  @override
+  String get xGuide4Title => 'ZIPファイルから、tweets.js だけを取り出す';
+
+  @override
+  String get xGuide4Body =>
+      '端末のファイルのアプリなどで、ダウンロードしたZIPファイルを開いて、中の「data」フォルダにある「tweets.js」だけを取り出します。\nほかのファイルは、使いません。全部を解凍すると、かなり時間がかかることがあるので、「tweets.js」だけを取り出すことをお勧めします。';
+
+  @override
+  String get xGuide5Title => 'このアプリで、tweets.js を選ぶ';
+
+  @override
+  String get xGuide5Body =>
+      '「Xのアーカイブを取り込む」の画面で、「tweets.js を選ぶ」を押して、取り出した「tweets.js」を選びます。';
+
+  @override
+  String get xGuide6Title => '取り込む年を選ぶ';
+
+  @override
+  String get xGuide6Body =>
+      '見つかった投稿の件数が、年ごとに表示されます。\n取り込む年を選んで、「取り込む」を押します。\n同じ投稿は、何度取り込んでも増えません。';
+
+  @override
+  String get xGuideTitle => 'アーカイブの取り込み方';
+
+  @override
+  String get xGuideIntro =>
+      'Xでは、過去の投稿をまとめたファイル(アーカイブ)をダウンロードできます。\nそれをこのアプリに取り込むと、過去の投稿を、日記の材料にできます。';
+
+  @override
+  String get xGuideNote => 'Xの画面の名前や手順は、変わることがあります。';
+
+  @override
+  String get xImportTutorialBody =>
+      'Xからダウンロードした、過去のポスト(ツイート)のファイルを、このアプリに取り込みます。\n\n取り込んだポストは、日記の材料や、毎日の通知に使えます。';
+
+  @override
+  String get xImportTutorialHelp => 'アーカイブの取り込み方は、画面の右上の「?」から、いつでも確認できます。';
+
+  @override
+  String get xNoPostsFound => '投稿が見つかりませんでした。tweets.js を選んでください。';
+
+  @override
+  String get xBadFormat => 'tweets.js の形ではありませんでした。ファイルを確かめてください。';
+
+  @override
+  String xReadFailed(String error) {
+    return 'ファイルを読めませんでした: $error';
+  }
+
+  @override
+  String xImported(int added, int skipped, String date) {
+    return '$added件を取り込みました(取り込み済みで飛ばした分: $skipped件)\n日記にする期間などは、$dateから選べます';
+  }
+
+  @override
+  String xImportFailed(String error) {
+    return '取り込めませんでした: $error';
+  }
+
+  @override
+  String get xChooseIn => 'Xからダウンロードしたアーカイブの中の ';
+
+  @override
+  String get xChooseAfter => ' を選んでください。';
+
+  @override
+  String get xChooseFile => 'tweets.js を選ぶ';
+
+  @override
+  String get xSeeHowTo => '取り込み方を見る';
+
+  @override
+  String get xLoadingLarge => '読み込み中…(大きいファイルは時間がかかります)';
+
+  @override
+  String xFoundPosts(int count) {
+    return '$count件の投稿が見つかりました。取り込む年を選んでください。';
+  }
+
+  @override
+  String xCount(int count) {
+    return '$count件';
+  }
+
+  @override
+  String xImportCount(int count) {
+    return '$count件を取り込む';
+  }
+
+  @override
+  String xProgress(int done, int total) {
+    return '$done / $total件';
+  }
+
+  @override
+  String get xDeletePostTitle => 'この投稿を削除しますか?';
+
+  @override
+  String get xDeletePostBody => 'アプリに取り込んだ分だけが消えます。Xの投稿は消えません。';
+
+  @override
+  String get xPost => '投稿';
+
+  @override
+  String get xNoText => '(本文なし)';
+
+  @override
+  String get xPhotoCandidates => '写真は、投稿の日時などから探した候補です。違っていたら、選び直せます。';
+
+  @override
+  String get xPhotosChosen => 'あなたが選んだ写真です。';
+
+  @override
+  String get xResetPhotos => '自動の候補に戻す';
+
+  @override
+  String get xReply => 'リプライ';
+
+  @override
+  String xReplyTo(String name) {
+    return '@$name へのリプライ';
+  }
+
+  @override
+  String get xRetweet => 'リツイート';
+
+  @override
+  String get xQuote => '引用';
+
+  @override
+  String xImages(int count) {
+    return '画像$count枚';
+  }
+
+  @override
+  String get xHasVideo => '動画あり';
+
+  @override
+  String get xDeleteAllTitle => '取り込んだ投稿をすべて消しますか?';
+
+  @override
+  String get xDeleteAllBody => 'アプリに取り込んだ分だけが消えます。Xの投稿やアーカイブのファイルは消えません。';
+
+  @override
+  String get xDeleteAllConfirm => '消す';
+
+  @override
+  String get xDeleteAll => 'すべて消す';
+
+  @override
+  String get xCountUnit => '件';
+
+  @override
+  String get xNoImported => '取り込んだ投稿はありません';
+
+  @override
+  String get xNoMatch => '条件に合う投稿がありません';
+
+  @override
+  String get xRecallEmpty =>
+      '紹介できるポスト(ツイート)がありません\n設定の「Xのアーカイブを取り込む」から、取り込んでください';
+
+  @override
+  String get xRecallNoSameDay => 'この日と同じ月日のポスト(ツイート)は、見つかりませんでした';
+
+  @override
+  String get xYearsAgoUnit => '年';
+
+  @override
+  String xYearsAgoToday(int years) {
+    return '$years年前の今日';
+  }
+
+  @override
+  String get xRecallMore => 'ほかにも、こんなポストが';
+
+  @override
+  String get xRecallRandom => '過去のポストから、ランダムに選んでいます';
+
+  @override
+  String get xRecallSettingsIntro =>
+      'Xのアーカイブから取り込んだポスト(ツイート)を、毎日お知らせします。\n通知をタップすると、1年前・2年前…の今日のポスト(ツイート)と、ランダムなポスト(ツイート)が見られます。';
+
+  @override
+  String get xRecallNotImported =>
+      'まだ、Xのアーカイブを取り込んでいないため、通知を使えません。\n取り込むと、毎日の通知をオンにできます。';
+
+  @override
+  String get xNotifyDaily => '毎日通知する';
+
+  @override
+  String get xNeedImport => 'Xのアーカイブを取り込むと使えます';
+
+  @override
+  String get xNotifyTime => '通知する時刻';
+
+  @override
+  String get xNotifNotReady => '通知を準備できていません。アプリを開き直してから、もう一度お試しください';
+
+  @override
+  String get xNotifDenied => '通知が許可されていません。端末の設定で、通知を許可してください';
+
+  @override
+  String get xNotifFailed => '通知を設定できませんでした。もう一度お試しください';
 }

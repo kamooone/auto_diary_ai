@@ -11,6 +11,7 @@ import '../../domain/entities/x_archive_post.dart';
 import '../../domain/services/x_archive_photo_matcher.dart';
 import 'x_archive_post_edit_page.dart';
 import 'x_archive_post_formatter.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// 取り込んだ投稿の全文と、結びつけた写真を見る・変える画面
 class XArchivePostDetailPage extends ConsumerStatefulWidget {
@@ -72,16 +73,16 @@ class _XArchivePostDetailPageState
       context: context,
       builder: (context) => AlertDialog(
         scrollable: true,
-        title: const Text('この投稿を削除しますか?'),
-        content: const Text('アプリに取り込んだ分だけが消えます。Xの投稿は消えません。'),
+        title: Text(context.l10n.xDeletePostTitle),
+        content: Text(context.l10n.xDeletePostBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('やめる'),
+            child: Text(context.l10n.pointsCancelAction),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('削除'),
+            child: Text(context.l10n.commonDelete),
           ),
         ],
       ),
@@ -96,20 +97,20 @@ class _XArchivePostDetailPageState
   Widget build(BuildContext context) {
     final range = const XArchivePhotoMatcher().window(_post.createdAt);
     final photos = _photos;
-    final notes = XArchivePostFormatter.notes(_post);
+    final notes = XArchivePostFormatter.notes(_post, context.l10n);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('投稿'),
+        title: Text(context.l10n.xPost),
         actions: [
           IconButton(
             icon: const Icon(Icons.edit_outlined),
-            tooltip: '編集',
+            tooltip: context.l10n.commonEdit,
             onPressed: _edit,
           ),
           IconButton(
             icon: const Icon(Icons.delete_outline),
-            tooltip: '削除',
+            tooltip: context.l10n.commonDelete,
             onPressed: _delete,
           ),
         ],
@@ -125,7 +126,7 @@ class _XArchivePostDetailPageState
             style: Theme.of(context).textTheme.bodySmall,
           ),
           const SizedBox(height: 8),
-          SelectableText(_post.text.isEmpty ? '(本文なし)' : _post.text),
+          SelectableText(_post.text.isEmpty ? context.l10n.xNoText : _post.text),
           const SizedBox(height: 16),
           if (_post.kind == XArchivePostKind.retweet)
             const SizedBox.shrink()
@@ -143,8 +144,8 @@ class _XArchivePostDetailPageState
             const SizedBox(height: 8),
             Text(
               _post.photoIds == null
-                  ? '写真は、投稿の日時などから探した候補です。違っていたら、選び直せます。'
-                  : 'あなたが選んだ写真です。',
+                  ? context.l10n.xPhotoCandidates
+                  : context.l10n.xPhotosChosen,
               style: Theme.of(context).textTheme.bodySmall,
             ),
             if (_post.photoIds != null)
@@ -152,7 +153,7 @@ class _XArchivePostDetailPageState
                 alignment: Alignment.centerLeft,
                 child: TextButton(
                   onPressed: () => _save(null),
-                  child: const Text('自動の候補に戻す'),
+                  child: Text(context.l10n.xResetPhotos),
                 ),
               ),
           ],

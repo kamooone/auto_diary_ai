@@ -1200,4 +1200,281 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mapSomePlacesFailed =>
       'Some places you visited couldn\'t be found';
+
+  @override
+  String get xRecallNotifTitle => 'Your past posts (tweets)';
+
+  @override
+  String get xRecallNotifBody =>
+      'Here\'s what you posted (tweeted) in the past. Tap to take a look.';
+
+  @override
+  String get xRecallChannel => 'Past posts (tweets)';
+
+  @override
+  String get xFilterYear => 'Year';
+
+  @override
+  String get xFilterMonth => 'Month';
+
+  @override
+  String get xFilterDay => 'Day';
+
+  @override
+  String get xFilterAll => 'All';
+
+  @override
+  String xDayNumber(int day) {
+    return '$day';
+  }
+
+  @override
+  String get xSearchHint => 'Search posts';
+
+  @override
+  String get xGuide1Title => 'Request your archive on X';
+
+  @override
+  String get xGuide1Body =>
+      'On X, open \"Settings and privacy\" → \"Your account\" → \"Download an archive of your data\".\nVerify your identity and request the archive.';
+
+  @override
+  String get xGuide2Title => 'Wait until it\'s ready';
+
+  @override
+  String get xGuide2Body =>
+      'Preparing the archive can take a day or more.\nX will notify you or send an email when it\'s ready.';
+
+  @override
+  String get xGuide3Title => 'Download the archive';
+
+  @override
+  String get xGuide3Body =>
+      'Download the archive (a ZIP file) from the same screen.\nIf you have many posts, the file can be large. Watch your data usage and free space.';
+
+  @override
+  String get xGuide4Title => 'Extract only tweets.js from the ZIP file';
+
+  @override
+  String get xGuide4Body =>
+      'Open the downloaded ZIP file with your device\'s Files app or similar, and extract only \"tweets.js\" from the \"data\" folder.\nNo other files are used. Extracting everything can take a long time, so we recommend extracting only \"tweets.js\".';
+
+  @override
+  String get xGuide5Title => 'Choose tweets.js in this app';
+
+  @override
+  String get xGuide5Body =>
+      'On the \"Import X archive\" screen, tap \"Choose tweets.js\" and pick the \"tweets.js\" you extracted.';
+
+  @override
+  String get xGuide6Title => 'Choose the years to import';
+
+  @override
+  String get xGuide6Body =>
+      'The number of posts found is shown for each year.\nChoose the years to import and tap \"Import\".\nImporting the same post again won\'t create duplicates.';
+
+  @override
+  String get xGuideTitle => 'How to import your archive';
+
+  @override
+  String get xGuideIntro =>
+      'On X, you can download a file (archive) containing your past posts.\nImport it into this app to use your past posts as material for your diary.';
+
+  @override
+  String get xGuideNote => 'X\'s screen names and steps may change.';
+
+  @override
+  String get xImportTutorialBody =>
+      'Import the file of your past posts (tweets) downloaded from X into this app.\n\nImported posts can be used as diary material and for daily notifications.';
+
+  @override
+  String get xImportTutorialHelp =>
+      'You can check how to import your archive anytime from \"?\" at the top right.';
+
+  @override
+  String get xNoPostsFound => 'No posts were found. Please choose tweets.js.';
+
+  @override
+  String get xBadFormat =>
+      'This isn\'t a tweets.js file. Please check the file.';
+
+  @override
+  String xReadFailed(String error) {
+    return 'Couldn\'t read the file: $error';
+  }
+
+  @override
+  String xImported(int added, int skipped, String date) {
+    return 'Imported $added posts (skipped as already imported: $skipped)\nYou can choose diary periods from $date';
+  }
+
+  @override
+  String xImportFailed(String error) {
+    return 'Couldn\'t import: $error';
+  }
+
+  @override
+  String get xChooseIn => 'In the archive you downloaded from X, choose ';
+
+  @override
+  String get xChooseAfter => '.';
+
+  @override
+  String get xChooseFile => 'Choose tweets.js';
+
+  @override
+  String get xSeeHowTo => 'See how to import';
+
+  @override
+  String get xLoadingLarge => 'Loading… (large files take time)';
+
+  @override
+  String xFoundPosts(int count) {
+    return 'Found $count posts. Choose the years to import.';
+  }
+
+  @override
+  String xCount(int count) {
+    return '$count';
+  }
+
+  @override
+  String xImportCount(int count) {
+    return 'Import $count posts';
+  }
+
+  @override
+  String xProgress(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get xDeletePostTitle => 'Delete this post?';
+
+  @override
+  String get xDeletePostBody =>
+      'Only the copy imported into this app is deleted. Your post on X stays.';
+
+  @override
+  String get xPost => 'Post';
+
+  @override
+  String get xNoText => '(No text)';
+
+  @override
+  String get xPhotoCandidates =>
+      'These photos are candidates found from the post\'s date and time. If they\'re wrong, you can choose again.';
+
+  @override
+  String get xPhotosChosen => 'These are the photos you chose.';
+
+  @override
+  String get xResetPhotos => 'Back to automatic suggestions';
+
+  @override
+  String get xReply => 'Reply';
+
+  @override
+  String xReplyTo(String name) {
+    return 'Reply to @$name';
+  }
+
+  @override
+  String get xRetweet => 'Repost';
+
+  @override
+  String get xQuote => 'Quote';
+
+  @override
+  String xImages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count images',
+      one: '1 image',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xHasVideo => 'Has video';
+
+  @override
+  String get xDeleteAllTitle => 'Delete all imported posts?';
+
+  @override
+  String get xDeleteAllBody =>
+      'Only the copies imported into this app are deleted. Your posts on X and the archive file stay.';
+
+  @override
+  String get xDeleteAllConfirm => 'Delete';
+
+  @override
+  String get xDeleteAll => 'Delete all';
+
+  @override
+  String get xCountUnit => '';
+
+  @override
+  String get xNoImported => 'No imported posts';
+
+  @override
+  String get xNoMatch => 'No matching posts';
+
+  @override
+  String get xRecallEmpty =>
+      'There are no posts (tweets) to show\nImport them from \"Import X archive\" in Settings';
+
+  @override
+  String get xRecallNoSameDay =>
+      'No posts (tweets) were found from this same date in past years';
+
+  @override
+  String get xYearsAgoUnit => 'y';
+
+  @override
+  String xYearsAgoToday(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: '$years years ago today',
+      one: '1 year ago today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xRecallMore => 'More posts like these';
+
+  @override
+  String get xRecallRandom => 'Randomly chosen from your past posts';
+
+  @override
+  String get xRecallSettingsIntro =>
+      'Get a daily notification about posts (tweets) imported from your X archive.\nTap it to see your posts from this day 1 year ago, 2 years ago, and so on, plus some random posts.';
+
+  @override
+  String get xRecallNotImported =>
+      'Notifications aren\'t available because you haven\'t imported your X archive yet.\nOnce you import it, you can turn on daily notifications.';
+
+  @override
+  String get xNotifyDaily => 'Notify me daily';
+
+  @override
+  String get xNeedImport => 'Available after you import your X archive';
+
+  @override
+  String get xNotifyTime => 'Notification time';
+
+  @override
+  String get xNotifNotReady =>
+      'Notifications aren\'t ready. Please reopen the app and try again.';
+
+  @override
+  String get xNotifDenied =>
+      'Notifications aren\'t allowed. Please allow them in your device settings.';
+
+  @override
+  String get xNotifFailed =>
+      'Couldn\'t set up the notification. Please try again.';
 }

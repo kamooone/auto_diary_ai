@@ -1159,4 +1159,260 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mapSomePlacesFailed => '방문한 장소 일부를 가져오지 못했습니다';
+
+  @override
+  String get xRecallNotifTitle => '지난날의 내 게시물(트윗)';
+
+  @override
+  String get xRecallNotifBody => '예전에 이런 게시물(트윗)을 올렸어요. 탭해서 확인해 보세요';
+
+  @override
+  String get xRecallChannel => '지난 게시물(트윗)';
+
+  @override
+  String get xFilterYear => '연도';
+
+  @override
+  String get xFilterMonth => '월';
+
+  @override
+  String get xFilterDay => '일';
+
+  @override
+  String get xFilterAll => '전체';
+
+  @override
+  String xDayNumber(int day) {
+    return '$day일';
+  }
+
+  @override
+  String get xSearchHint => '게시물 검색';
+
+  @override
+  String get xGuide1Title => 'X에서 아카이브 요청하기';
+
+  @override
+  String get xGuide1Body =>
+      'X의 「설정 및 개인정보」에서 「계정」 안의 「데이터 아카이브 다운로드」를 엽니다.\n본인 확인을 하고 아카이브를 요청합니다.';
+
+  @override
+  String get xGuide2Title => '준비될 때까지 기다리기';
+
+  @override
+  String get xGuide2Body =>
+      '아카이브 준비에는 하루 이상 걸릴 수 있습니다.\n준비되면 X에서 알림이나 메일이 옵니다.';
+
+  @override
+  String get xGuide3Title => '아카이브 다운로드하기';
+
+  @override
+  String get xGuide3Body =>
+      '같은 화면에서 아카이브(ZIP 파일)를 다운로드합니다.\n게시물이 많으면 파일이 커집니다. 데이터 사용량과 저장 공간에 주의해 주세요.';
+
+  @override
+  String get xGuide4Title => 'ZIP 파일에서 tweets.js만 꺼내기';
+
+  @override
+  String get xGuide4Body =>
+      '기기의 파일 앱 등으로 다운로드한 ZIP 파일을 열고, 안의 「data」 폴더에 있는 「tweets.js」만 꺼냅니다.\n다른 파일은 쓰지 않습니다. 전부 압축을 풀면 시간이 꽤 걸릴 수 있으니 「tweets.js」만 꺼내는 것을 권장합니다.';
+
+  @override
+  String get xGuide5Title => '이 앱에서 tweets.js 선택하기';
+
+  @override
+  String get xGuide5Body =>
+      '「X 아카이브 가져오기」 화면에서 「tweets.js 선택」을 눌러 꺼낸 「tweets.js」를 선택합니다.';
+
+  @override
+  String get xGuide6Title => '가져올 연도 선택하기';
+
+  @override
+  String get xGuide6Body =>
+      '찾은 게시물 수가 연도별로 표시됩니다.\n가져올 연도를 선택하고 「가져오기」를 누릅니다.\n같은 게시물은 여러 번 가져와도 늘어나지 않습니다.';
+
+  @override
+  String get xGuideTitle => '아카이브 가져오는 방법';
+
+  @override
+  String get xGuideIntro =>
+      'X에서는 지난 게시물을 모은 파일(아카이브)을 다운로드할 수 있습니다.\n이 앱에 가져오면 지난 게시물을 일기 재료로 쓸 수 있습니다.';
+
+  @override
+  String get xGuideNote => 'X의 화면 이름이나 절차는 바뀔 수 있습니다.';
+
+  @override
+  String get xImportTutorialBody =>
+      'X에서 다운로드한 지난 게시물(트윗) 파일을 이 앱에 가져옵니다.\n\n가져온 게시물은 일기 재료나 매일 알림에 쓸 수 있습니다.';
+
+  @override
+  String get xImportTutorialHelp =>
+      '아카이브 가져오는 방법은 화면 오른쪽 위의 「?」에서 언제든지 확인할 수 있습니다.';
+
+  @override
+  String get xNoPostsFound => '게시물을 찾지 못했습니다. tweets.js를 선택해 주세요.';
+
+  @override
+  String get xBadFormat => 'tweets.js 형식이 아닙니다. 파일을 확인해 주세요.';
+
+  @override
+  String xReadFailed(String error) {
+    return '파일을 읽지 못했습니다: $error';
+  }
+
+  @override
+  String xImported(int added, int skipped, String date) {
+    return '$added개를 가져왔습니다(이미 가져와서 건너뛴 것: $skipped개)\n일기 기간 등은 $date부터 선택할 수 있습니다';
+  }
+
+  @override
+  String xImportFailed(String error) {
+    return '가져오지 못했습니다: $error';
+  }
+
+  @override
+  String get xChooseIn => 'X에서 다운로드한 아카이브 안의 ';
+
+  @override
+  String get xChooseAfter => ' 를 선택해 주세요.';
+
+  @override
+  String get xChooseFile => 'tweets.js 선택';
+
+  @override
+  String get xSeeHowTo => '가져오는 방법 보기';
+
+  @override
+  String get xLoadingLarge => '불러오는 중…(큰 파일은 시간이 걸립니다)';
+
+  @override
+  String xFoundPosts(int count) {
+    return '게시물 $count개를 찾았습니다. 가져올 연도를 선택해 주세요.';
+  }
+
+  @override
+  String xCount(int count) {
+    return '$count개';
+  }
+
+  @override
+  String xImportCount(int count) {
+    return '$count개 가져오기';
+  }
+
+  @override
+  String xProgress(int done, int total) {
+    return '$done / $total개';
+  }
+
+  @override
+  String get xDeletePostTitle => '이 게시물을 삭제할까요?';
+
+  @override
+  String get xDeletePostBody => '앱에 가져온 것만 지워집니다. X의 게시물은 지워지지 않습니다.';
+
+  @override
+  String get xPost => '게시물';
+
+  @override
+  String get xNoText => '(본문 없음)';
+
+  @override
+  String get xPhotoCandidates =>
+      '사진은 게시물의 날짜·시간 등으로 찾은 후보입니다. 다르면 다시 선택할 수 있습니다.';
+
+  @override
+  String get xPhotosChosen => '당신이 선택한 사진입니다.';
+
+  @override
+  String get xResetPhotos => '자동 후보로 되돌리기';
+
+  @override
+  String get xReply => '답글';
+
+  @override
+  String xReplyTo(String name) {
+    return '@$name에게 답글';
+  }
+
+  @override
+  String get xRetweet => '재게시';
+
+  @override
+  String get xQuote => '인용';
+
+  @override
+  String xImages(int count) {
+    return '이미지 $count장';
+  }
+
+  @override
+  String get xHasVideo => '동영상 있음';
+
+  @override
+  String get xDeleteAllTitle => '가져온 게시물을 모두 지울까요?';
+
+  @override
+  String get xDeleteAllBody => '앱에 가져온 것만 지워집니다. X의 게시물이나 아카이브 파일은 지워지지 않습니다.';
+
+  @override
+  String get xDeleteAllConfirm => '지우기';
+
+  @override
+  String get xDeleteAll => '모두 지우기';
+
+  @override
+  String get xCountUnit => '개';
+
+  @override
+  String get xNoImported => '가져온 게시물이 없습니다';
+
+  @override
+  String get xNoMatch => '조건에 맞는 게시물이 없습니다';
+
+  @override
+  String get xRecallEmpty => '소개할 게시물(트윗)이 없습니다\n설정의 「X 아카이브 가져오기」에서 가져와 주세요';
+
+  @override
+  String get xRecallNoSameDay => '이날과 같은 월일의 게시물(트윗)을 찾지 못했습니다';
+
+  @override
+  String get xYearsAgoUnit => '년';
+
+  @override
+  String xYearsAgoToday(int years) {
+    return '$years년 전 오늘';
+  }
+
+  @override
+  String get xRecallMore => '이런 게시물도 있어요';
+
+  @override
+  String get xRecallRandom => '지난 게시물에서 무작위로 골랐습니다';
+
+  @override
+  String get xRecallSettingsIntro =>
+      'X 아카이브에서 가져온 게시물(트윗)을 매일 알려 드립니다.\n알림을 탭하면 1년 전・2년 전… 오늘의 게시물(트윗)과 무작위 게시물(트윗)을 볼 수 있습니다.';
+
+  @override
+  String get xRecallNotImported =>
+      '아직 X 아카이브를 가져오지 않아 알림을 쓸 수 없습니다.\n가져오면 매일 알림을 켤 수 있습니다.';
+
+  @override
+  String get xNotifyDaily => '매일 알림';
+
+  @override
+  String get xNeedImport => 'X 아카이브를 가져오면 쓸 수 있습니다';
+
+  @override
+  String get xNotifyTime => '알림 시각';
+
+  @override
+  String get xNotifNotReady => '알림이 준비되지 않았습니다. 앱을 다시 연 뒤 다시 시도해 주세요';
+
+  @override
+  String get xNotifDenied => '알림이 허용되지 않았습니다. 기기 설정에서 알림을 허용해 주세요';
+
+  @override
+  String get xNotifFailed => '알림을 설정하지 못했습니다. 다시 시도해 주세요';
 }

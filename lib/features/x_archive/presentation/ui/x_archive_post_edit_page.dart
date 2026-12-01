@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../application/providers/x_archive_providers.dart';
 import '../../domain/entities/x_archive_post.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// 取り込んだ投稿の、本文と日時を直す画面
 /// 保存したら、trueを返して閉じる
@@ -79,9 +80,10 @@ class _XArchivePostEditPageState extends ConsumerState<XArchivePostEditPage> {
   Future<void> _save() async {
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
+    final l10n = context.l10n;
 
     if (_utc.isAfter(DateTime.now().toUtc())) {
-      messenger.showSnackBar(const SnackBar(content: Text('未来の日時は指定できません')));
+      messenger.showSnackBar(SnackBar(content: Text(l10n.shareNoFuture)));
       return;
     }
 
@@ -96,21 +98,21 @@ class _XArchivePostEditPageState extends ConsumerState<XArchivePostEditPage> {
     } catch (_) {
       if (!mounted) return;
       setState(() => _saving = false);
-      messenger.showSnackBar(const SnackBar(content: Text('保存できませんでした')));
+      messenger.showSnackBar(SnackBar(content: Text(l10n.commonCouldNotSave)));
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('投稿を編集')),
+      appBar: AppBar(title: Text(context.l10n.shareEditTitle)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           TextField(
             controller: _textController,
-            decoration: const InputDecoration(
-              labelText: '投稿の内容',
+            decoration: InputDecoration(
+              labelText: context.l10n.sharePostContent,
               border: OutlineInputBorder(),
               alignLabelWithHint: true,
             ),
@@ -125,7 +127,7 @@ class _XArchivePostEditPageState extends ConsumerState<XArchivePostEditPage> {
               children: [
                 ListTile(
                   leading: const Icon(Icons.calendar_today),
-                  title: const Text('日付'),
+                  title: Text(context.l10n.shareDate),
                   subtitle: Text('${_jst.year}/${_two(_jst.month)}/${_two(_jst.day)}'),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: _pickDate,
@@ -133,7 +135,7 @@ class _XArchivePostEditPageState extends ConsumerState<XArchivePostEditPage> {
                 const Divider(height: 1),
                 ListTile(
                   leading: const Icon(Icons.access_time),
-                  title: const Text('時刻'),
+                  title: Text(context.l10n.shareTime),
                   subtitle: Text('${_two(_jst.hour)}:${_two(_jst.minute)}'),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: _pickTime,
@@ -149,7 +151,7 @@ class _XArchivePostEditPageState extends ConsumerState<XArchivePostEditPage> {
           child: ElevatedButton.icon(
             onPressed: _changed && !_saving ? _save : null,
             icon: const Icon(Icons.save),
-            label: const Text('保存する'),
+            label: Text(context.l10n.commonSaveAction),
           ),
         ),
       ),

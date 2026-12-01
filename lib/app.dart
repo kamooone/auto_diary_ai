@@ -62,10 +62,15 @@ class _AppState extends ConsumerState<App> {
       // 通知のタップでアプリが起動したときは、紹介画面を開く
       _openRecallIfNeeded(await notifier.launchPayload());
 
+      // 通知の文言は、アプリの言語にする(設定の読み込みを待つ)
+      final saved = await ref.read(appLanguageSettingProvider.notifier).loadSaved();
+      final AppLanguage language = saved ?? ref.read(appLanguageProvider);
+
       await syncXArchiveRecallNotification(
         store: ref.read(xArchiveRecallSettingsStoreProvider),
         notifier: notifier,
         repository: ref.read(xArchiveRepositoryProvider),
+        l10n: lookupAppLocalizations(language.locale),
       );
     } catch (_) {
       // 通知が使えない端末でも、アプリは普通に使えるようにする

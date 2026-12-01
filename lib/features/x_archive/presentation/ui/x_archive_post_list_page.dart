@@ -12,6 +12,7 @@ import '../../../../common/constants/app_sizes.dart';
 import 'x_archive_filter_bar.dart';
 import 'x_archive_post_detail_page.dart';
 import 'x_archive_post_tile.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// 取り込んだXの投稿を、新しい順に見る画面(年・月・日と検索語で絞り込める)
 class XArchivePostListPage extends ConsumerStatefulWidget {
@@ -105,7 +106,7 @@ class _XArchivePostListPageState extends ConsumerState<XArchivePostListPage> {
     _debounce?.cancel();
     if (queryOnly) {
       // 文字を打つたびに探さないよう、少し待つ
-      _debounce = Timer(const Duration(milliseconds: 300), _reload);
+      _debounce = Timer(Duration(milliseconds: 300), _reload);
     } else {
       _reload();
     }
@@ -136,16 +137,16 @@ class _XArchivePostListPageState extends ConsumerState<XArchivePostListPage> {
       context: context,
       builder: (context) => AlertDialog(
         scrollable: true,
-        title: const Text('取り込んだ投稿をすべて消しますか?'),
-        content: const Text('アプリに取り込んだ分だけが消えます。Xの投稿やアーカイブのファイルは消えません。'),
+        title: Text(context.l10n.xDeleteAllTitle),
+        content: Text(context.l10n.xDeleteAllBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('やめる'),
+            child: Text(context.l10n.pointsCancelAction),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('消す'),
+            child: Text(context.l10n.xDeleteAllConfirm),
           ),
         ],
       ),
@@ -161,7 +162,7 @@ class _XArchivePostListPageState extends ConsumerState<XArchivePostListPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('取り込んだXの投稿一覧'),
+        title: Text(context.l10n.settingsXImported),
         actions: [
           PopupMenuButton<String>(
             onSelected: (value) {
@@ -169,8 +170,8 @@ class _XArchivePostListPageState extends ConsumerState<XArchivePostListPage> {
                 _deleteAll();
               }
             },
-            itemBuilder: (context) => const [
-              PopupMenuItem(value: 'delete', child: Text('すべて消す')),
+            itemBuilder: (context) => [
+              PopupMenuItem(value: 'delete', child: Text(context.l10n.xDeleteAll)),
             ],
           ),
         ],
@@ -207,7 +208,7 @@ class _XArchivePostListPageState extends ConsumerState<XArchivePostListPage> {
                         color: AppColors.navyDark,
                       ),
                     ),
-                    const TextSpan(text: '件'),
+                    TextSpan(text: context.l10n.xCountUnit),
                   ],
                 ),
               ),
@@ -217,7 +218,7 @@ class _XArchivePostListPageState extends ConsumerState<XArchivePostListPage> {
             child: empty
                 ? Center(
                     child: Text(
-                      _filter.isNone ? '取り込んだ投稿はありません' : '条件に合う投稿がありません',
+                      _filter.isNone ? context.l10n.xNoImported : context.l10n.xNoMatch,
                       style: const TextStyle(color: AppColors.textSub),
                     ),
                   )

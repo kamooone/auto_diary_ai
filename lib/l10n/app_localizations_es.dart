@@ -1211,4 +1211,283 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get mapSomePlacesFailed =>
       'No se pudieron obtener algunos lugares visitados';
+
+  @override
+  String get xRecallNotifTitle => 'Tus publicaciones (tuits) antiguas';
+
+  @override
+  String get xRecallNotifBody =>
+      'Mira lo que publicaste (tuiteaste) en el pasado. Toca para verlo.';
+
+  @override
+  String get xRecallChannel => 'Publicaciones (tuits) antiguas';
+
+  @override
+  String get xFilterYear => 'Año';
+
+  @override
+  String get xFilterMonth => 'Mes';
+
+  @override
+  String get xFilterDay => 'Día';
+
+  @override
+  String get xFilterAll => 'Todos';
+
+  @override
+  String xDayNumber(int day) {
+    return '$day';
+  }
+
+  @override
+  String get xSearchHint => 'Buscar publicaciones';
+
+  @override
+  String get xGuide1Title => 'Solicita tu archivo en X';
+
+  @override
+  String get xGuide1Body =>
+      'En X, abre \"Configuración y privacidad\" → \"Tu cuenta\" → \"Descargar un archivo de tus datos\".\nVerifica tu identidad y solicita el archivo.';
+
+  @override
+  String get xGuide2Title => 'Espera a que esté listo';
+
+  @override
+  String get xGuide2Body =>
+      'Preparar el archivo puede tardar un día o más.\nCuando esté listo, X te avisará con una notificación o un correo.';
+
+  @override
+  String get xGuide3Title => 'Descarga el archivo';
+
+  @override
+  String get xGuide3Body =>
+      'Descarga el archivo (ZIP) desde la misma pantalla.\nSi tienes muchas publicaciones, el archivo puede ser grande. Ten en cuenta los datos y el espacio libre.';
+
+  @override
+  String get xGuide4Title => 'Extrae solo tweets.js del ZIP';
+
+  @override
+  String get xGuide4Body =>
+      'Abre el ZIP descargado con la app de archivos del dispositivo y extrae solo \"tweets.js\" de la carpeta \"data\".\nLos demás archivos no se usan. Descomprimir todo puede tardar bastante, así que recomendamos extraer solo \"tweets.js\".';
+
+  @override
+  String get xGuide5Title => 'Elige tweets.js en esta app';
+
+  @override
+  String get xGuide5Body =>
+      'En la pantalla \"Importar archivo de X\", toca \"Elegir tweets.js\" y selecciona el \"tweets.js\" extraído.';
+
+  @override
+  String get xGuide6Title => 'Elige los años que importar';
+
+  @override
+  String get xGuide6Body =>
+      'Se muestra el número de publicaciones encontradas por año.\nElige los años y toca \"Importar\".\nImportar la misma publicación otra vez no crea duplicados.';
+
+  @override
+  String get xGuideTitle => 'Cómo importar tu archivo';
+
+  @override
+  String get xGuideIntro =>
+      'En X puedes descargar un archivo con tus publicaciones antiguas.\nImpórtalo en esta app para usarlas como material para tu diario.';
+
+  @override
+  String get xGuideNote =>
+      'Los nombres de las pantallas y los pasos de X pueden cambiar.';
+
+  @override
+  String get xImportTutorialBody =>
+      'Importa en esta app el archivo con tus publicaciones (tuits) antiguas descargado de X.\n\nLas publicaciones importadas sirven como material del diario y para los avisos diarios.';
+
+  @override
+  String get xImportTutorialHelp =>
+      'Puedes consultar cómo importar el archivo en cualquier momento desde \"?\" arriba a la derecha.';
+
+  @override
+  String get xNoPostsFound =>
+      'No se encontraron publicaciones. Elige tweets.js.';
+
+  @override
+  String get xBadFormat => 'No es un archivo tweets.js. Revisa el archivo.';
+
+  @override
+  String xReadFailed(String error) {
+    return 'No se pudo leer el archivo: $error';
+  }
+
+  @override
+  String xImported(int added, int skipped, String date) {
+    return 'Se importaron $added publicaciones (omitidas por estar ya importadas: $skipped)\nPuedes elegir periodos del diario desde el $date';
+  }
+
+  @override
+  String xImportFailed(String error) {
+    return 'No se pudo importar: $error';
+  }
+
+  @override
+  String get xChooseIn => 'En el archivo descargado de X, elige ';
+
+  @override
+  String get xChooseAfter => '.';
+
+  @override
+  String get xChooseFile => 'Elegir tweets.js';
+
+  @override
+  String get xSeeHowTo => 'Ver cómo importar';
+
+  @override
+  String get xLoadingLarge => 'Cargando… (los archivos grandes tardan)';
+
+  @override
+  String xFoundPosts(int count) {
+    return 'Se encontraron $count publicaciones. Elige los años que importar.';
+  }
+
+  @override
+  String xCount(int count) {
+    return '$count';
+  }
+
+  @override
+  String xImportCount(int count) {
+    return 'Importar $count publicaciones';
+  }
+
+  @override
+  String xProgress(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get xDeletePostTitle => '¿Eliminar esta publicación?';
+
+  @override
+  String get xDeletePostBody =>
+      'Solo se borra la copia importada en la app. La publicación en X se mantiene.';
+
+  @override
+  String get xPost => 'Publicación';
+
+  @override
+  String get xNoText => '(Sin texto)';
+
+  @override
+  String get xPhotoCandidates =>
+      'Las fotos son candidatas encontradas por la fecha y hora de la publicación. Si no son, puedes elegir otras.';
+
+  @override
+  String get xPhotosChosen => 'Estas son las fotos que elegiste.';
+
+  @override
+  String get xResetPhotos => 'Volver a las sugerencias automáticas';
+
+  @override
+  String get xReply => 'Respuesta';
+
+  @override
+  String xReplyTo(String name) {
+    return 'Respuesta a @$name';
+  }
+
+  @override
+  String get xRetweet => 'Repost';
+
+  @override
+  String get xQuote => 'Cita';
+
+  @override
+  String xImages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count imágenes',
+      one: '1 imagen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xHasVideo => 'Con vídeo';
+
+  @override
+  String get xDeleteAllTitle => '¿Eliminar todas las publicaciones importadas?';
+
+  @override
+  String get xDeleteAllBody =>
+      'Solo se borran las copias importadas en la app. Las publicaciones en X y el archivo se mantienen.';
+
+  @override
+  String get xDeleteAllConfirm => 'Eliminar';
+
+  @override
+  String get xDeleteAll => 'Eliminar todo';
+
+  @override
+  String get xCountUnit => '';
+
+  @override
+  String get xNoImported => 'No hay publicaciones importadas';
+
+  @override
+  String get xNoMatch => 'No hay publicaciones que coincidan';
+
+  @override
+  String get xRecallEmpty =>
+      'No hay publicaciones (tuits) que mostrar\nImpórtalas desde \"Importar archivo de X\" en Ajustes';
+
+  @override
+  String get xRecallNoSameDay =>
+      'No se encontraron publicaciones (tuits) de esta misma fecha';
+
+  @override
+  String get xYearsAgoUnit => 'a';
+
+  @override
+  String xYearsAgoToday(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: 'Hoy hace $years años',
+      one: 'Hoy hace 1 año',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xRecallMore => 'Más publicaciones';
+
+  @override
+  String get xRecallRandom =>
+      'Elegidas al azar entre tus publicaciones antiguas';
+
+  @override
+  String get xRecallSettingsIntro =>
+      'Recibe cada día un aviso sobre las publicaciones (tuits) importadas de tu archivo de X.\nTócalo para ver tus publicaciones de este día hace 1 año, 2 años… y algunas al azar.';
+
+  @override
+  String get xRecallNotImported =>
+      'Los avisos no están disponibles porque aún no has importado tu archivo de X.\nCuando lo importes, podrás activar el aviso diario.';
+
+  @override
+  String get xNotifyDaily => 'Avisar cada día';
+
+  @override
+  String get xNeedImport => 'Disponible tras importar tu archivo de X';
+
+  @override
+  String get xNotifyTime => 'Hora del aviso';
+
+  @override
+  String get xNotifNotReady =>
+      'Los avisos no están listos. Vuelve a abrir la app e inténtalo de nuevo.';
+
+  @override
+  String get xNotifDenied =>
+      'Los avisos no están permitidos. Permítelos en los ajustes del dispositivo.';
+
+  @override
+  String get xNotifFailed =>
+      'No se pudo configurar el aviso. Inténtalo de nuevo.';
 }

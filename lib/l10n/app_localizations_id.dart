@@ -1198,4 +1198,268 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get mapSomePlacesFailed =>
       'Beberapa tempat yang dikunjungi tidak dapat diambil';
+
+  @override
+  String get xRecallNotifTitle => 'Postingan (tweet) lama Anda';
+
+  @override
+  String get xRecallNotifBody =>
+      'Ini yang pernah Anda posting (tweet) dulu. Ketuk untuk melihat.';
+
+  @override
+  String get xRecallChannel => 'Postingan (tweet) lama';
+
+  @override
+  String get xFilterYear => 'Tahun';
+
+  @override
+  String get xFilterMonth => 'Bulan';
+
+  @override
+  String get xFilterDay => 'Hari';
+
+  @override
+  String get xFilterAll => 'Semua';
+
+  @override
+  String xDayNumber(int day) {
+    return '$day';
+  }
+
+  @override
+  String get xSearchHint => 'Cari postingan';
+
+  @override
+  String get xGuide1Title => 'Minta arsip di X';
+
+  @override
+  String get xGuide1Body =>
+      'Di X, buka \"Setelan dan privasi\" → \"Akun Anda\" → \"Unduh arsip data Anda\".\nVerifikasi identitas lalu minta arsipnya.';
+
+  @override
+  String get xGuide2Title => 'Tunggu sampai siap';
+
+  @override
+  String get xGuide2Body =>
+      'Menyiapkan arsip bisa memakan waktu sehari atau lebih.\nX akan mengirim notifikasi atau email saat siap.';
+
+  @override
+  String get xGuide3Title => 'Unduh arsipnya';
+
+  @override
+  String get xGuide3Body =>
+      'Unduh arsip (file ZIP) dari layar yang sama.\nJika postingan banyak, file bisa besar. Perhatikan kuota data dan ruang kosong.';
+
+  @override
+  String get xGuide4Title => 'Ambil hanya tweets.js dari file ZIP';
+
+  @override
+  String get xGuide4Body =>
+      'Buka file ZIP yang diunduh dengan aplikasi File di perangkat, lalu ambil hanya \"tweets.js\" dari folder \"data\".\nFile lain tidak dipakai. Mengekstrak semuanya bisa lama, jadi sebaiknya ambil \"tweets.js\" saja.';
+
+  @override
+  String get xGuide5Title => 'Pilih tweets.js di aplikasi ini';
+
+  @override
+  String get xGuide5Body =>
+      'Di layar \"Impor arsip X\", ketuk \"Pilih tweets.js\" lalu pilih \"tweets.js\" yang sudah diambil.';
+
+  @override
+  String get xGuide6Title => 'Pilih tahun yang diimpor';
+
+  @override
+  String get xGuide6Body =>
+      'Jumlah postingan yang ditemukan ditampilkan per tahun.\nPilih tahun lalu ketuk \"Impor\".\nMengimpor postingan yang sama lagi tidak akan membuat duplikat.';
+
+  @override
+  String get xGuideTitle => 'Cara mengimpor arsip';
+
+  @override
+  String get xGuideIntro =>
+      'Di X, Anda bisa mengunduh file (arsip) berisi postingan lama.\nImpor ke aplikasi ini untuk menjadikan postingan lama sebagai bahan buku harian.';
+
+  @override
+  String get xGuideNote => 'Nama layar dan langkah di X bisa berubah.';
+
+  @override
+  String get xImportTutorialBody =>
+      'Impor file postingan (tweet) lama yang diunduh dari X ke aplikasi ini.\n\nPostingan yang diimpor bisa dipakai sebagai bahan buku harian dan notifikasi harian.';
+
+  @override
+  String get xImportTutorialHelp =>
+      'Cara mengimpor arsip bisa dilihat kapan saja dari \"?\" di kanan atas.';
+
+  @override
+  String get xNoPostsFound => 'Postingan tidak ditemukan. Pilih tweets.js.';
+
+  @override
+  String get xBadFormat => 'Ini bukan file tweets.js. Periksa filenya.';
+
+  @override
+  String xReadFailed(String error) {
+    return 'Tidak dapat membaca file: $error';
+  }
+
+  @override
+  String xImported(int added, int skipped, String date) {
+    return '$added postingan diimpor (dilewati karena sudah ada: $skipped)\nPeriode buku harian bisa dipilih mulai $date';
+  }
+
+  @override
+  String xImportFailed(String error) {
+    return 'Tidak dapat mengimpor: $error';
+  }
+
+  @override
+  String get xChooseIn => 'Dari arsip yang diunduh dari X, pilih ';
+
+  @override
+  String get xChooseAfter => '.';
+
+  @override
+  String get xChooseFile => 'Pilih tweets.js';
+
+  @override
+  String get xSeeHowTo => 'Lihat cara mengimpor';
+
+  @override
+  String get xLoadingLarge => 'Memuat… (file besar butuh waktu)';
+
+  @override
+  String xFoundPosts(int count) {
+    return 'Ditemukan $count postingan. Pilih tahun yang diimpor.';
+  }
+
+  @override
+  String xCount(int count) {
+    return '$count';
+  }
+
+  @override
+  String xImportCount(int count) {
+    return 'Impor $count postingan';
+  }
+
+  @override
+  String xProgress(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get xDeletePostTitle => 'Hapus postingan ini?';
+
+  @override
+  String get xDeletePostBody =>
+      'Hanya salinan di aplikasi yang dihapus. Postingan di X tetap ada.';
+
+  @override
+  String get xPost => 'Postingan';
+
+  @override
+  String get xNoText => '(Tanpa teks)';
+
+  @override
+  String get xPhotoCandidates =>
+      'Foto adalah kandidat yang dicari dari tanggal dan waktu postingan. Jika salah, Anda bisa memilih ulang.';
+
+  @override
+  String get xPhotosChosen => 'Ini foto yang Anda pilih.';
+
+  @override
+  String get xResetPhotos => 'Kembali ke saran otomatis';
+
+  @override
+  String get xReply => 'Balasan';
+
+  @override
+  String xReplyTo(String name) {
+    return 'Balasan untuk @$name';
+  }
+
+  @override
+  String get xRetweet => 'Posting ulang';
+
+  @override
+  String get xQuote => 'Kutipan';
+
+  @override
+  String xImages(int count) {
+    return '$count gambar';
+  }
+
+  @override
+  String get xHasVideo => 'Ada video';
+
+  @override
+  String get xDeleteAllTitle => 'Hapus semua postingan yang diimpor?';
+
+  @override
+  String get xDeleteAllBody =>
+      'Hanya salinan di aplikasi yang dihapus. Postingan di X dan file arsip tetap ada.';
+
+  @override
+  String get xDeleteAllConfirm => 'Hapus';
+
+  @override
+  String get xDeleteAll => 'Hapus semua';
+
+  @override
+  String get xCountUnit => '';
+
+  @override
+  String get xNoImported => 'Tidak ada postingan yang diimpor';
+
+  @override
+  String get xNoMatch => 'Tidak ada postingan yang cocok';
+
+  @override
+  String get xRecallEmpty =>
+      'Tidak ada postingan (tweet) untuk ditampilkan\nImpor dari \"Impor arsip X\" di Pengaturan';
+
+  @override
+  String get xRecallNoSameDay =>
+      'Tidak ditemukan postingan (tweet) dari tanggal yang sama';
+
+  @override
+  String get xYearsAgoUnit => 'th';
+
+  @override
+  String xYearsAgoToday(int years) {
+    return 'Hari ini $years tahun lalu';
+  }
+
+  @override
+  String get xRecallMore => 'Postingan lainnya';
+
+  @override
+  String get xRecallRandom => 'Dipilih acak dari postingan lama';
+
+  @override
+  String get xRecallSettingsIntro =>
+      'Dapatkan notifikasi harian tentang postingan (tweet) yang diimpor dari arsip X.\nKetuk untuk melihat postingan hari ini 1 tahun lalu, 2 tahun lalu… dan beberapa postingan acak.';
+
+  @override
+  String get xRecallNotImported =>
+      'Notifikasi belum bisa dipakai karena arsip X belum diimpor.\nSetelah diimpor, Anda bisa mengaktifkan notifikasi harian.';
+
+  @override
+  String get xNotifyDaily => 'Beri tahu setiap hari';
+
+  @override
+  String get xNeedImport => 'Tersedia setelah mengimpor arsip X';
+
+  @override
+  String get xNotifyTime => 'Waktu notifikasi';
+
+  @override
+  String get xNotifNotReady =>
+      'Notifikasi belum siap. Buka ulang aplikasi lalu coba lagi.';
+
+  @override
+  String get xNotifDenied =>
+      'Notifikasi tidak diizinkan. Izinkan di pengaturan perangkat.';
+
+  @override
+  String get xNotifFailed =>
+      'Tidak dapat mengatur notifikasi. Silakan coba lagi.';
 }

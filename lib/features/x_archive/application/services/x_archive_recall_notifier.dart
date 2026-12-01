@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
+import 'package:auto_diary_ai/l10n/app_localizations.dart';
 
 /// 過去のツイートを、毎日決まった時刻に知らせる端末内の通知
 ///
@@ -63,7 +64,13 @@ class XArchiveRecallNotifier {
   }
 
   /// 毎日 [hour]:[minute] (日本時間)に通知する。すでに予約があれば置き換える
-  Future<void> schedule({required int hour, required int minute}) async {
+  ///
+  /// [l10n]は、通知の文言の言語(渡さなければ日本語)
+  Future<void> schedule({
+    required int hour,
+    required int minute,
+    AppLocalizations? l10n,
+  }) async {
     if (!_initialized) return;
 
     final now = tz.TZDateTime.now(tz.local);
@@ -79,19 +86,20 @@ class XArchiveRecallNotifier {
 
     await _plugin.zonedSchedule(
       _notificationId,
-      title,
-      body,
+      l10n?.xRecallNotifTitle ?? title,
+      l10n?.xRecallNotifBody ?? body,
       first,
-      const NotificationDetails(
+      NotificationDetails(
         android: AndroidNotificationDetails(
           _channelId,
-          '過去のポスト(ツイート)',
-          channelDescription: '過去のポスト(ツイート)を、毎日お知らせします',
+          l10n?.xRecallChannel ?? '過去のポスト(ツイート)',
+          channelDescription:
+              l10n?.settingsXRecallSubtitle ?? '過去のポスト(ツイート)を、毎日お知らせします',
           importance: Importance.defaultImportance,
           priority: Priority.defaultPriority,
-          color: Color(0xFF3F5879),
+          color: const Color(0xFF3F5879),
         ),
-        iOS: DarwinNotificationDetails(),
+        iOS: const DarwinNotificationDetails(),
       ),
       payload: payload,
       // 時刻は少しずれてもよい。正確なアラームの許可は使わない

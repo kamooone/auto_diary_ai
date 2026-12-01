@@ -2216,6 +2216,450 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Some places you visited couldn\'t be found'**
   String get mapSomePlacesFailed;
+
+  /// No description provided for @xRecallNotifTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your past posts (tweets)'**
+  String get xRecallNotifTitle;
+
+  /// No description provided for @xRecallNotifBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Here\'s what you posted (tweeted) in the past. Tap to take a look.'**
+  String get xRecallNotifBody;
+
+  /// No description provided for @xRecallChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Past posts (tweets)'**
+  String get xRecallChannel;
+
+  /// No description provided for @xFilterYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get xFilterYear;
+
+  /// No description provided for @xFilterMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get xFilterMonth;
+
+  /// No description provided for @xFilterDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get xFilterDay;
+
+  /// No description provided for @xFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get xFilterAll;
+
+  /// No description provided for @xDayNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String xDayNumber(int day);
+
+  /// No description provided for @xSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search posts'**
+  String get xSearchHint;
+
+  /// No description provided for @xGuide1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Request your archive on X'**
+  String get xGuide1Title;
+
+  /// No description provided for @xGuide1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'On X, open \"Settings and privacy\" → \"Your account\" → \"Download an archive of your data\".\nVerify your identity and request the archive.'**
+  String get xGuide1Body;
+
+  /// No description provided for @xGuide2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait until it\'s ready'**
+  String get xGuide2Title;
+
+  /// No description provided for @xGuide2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing the archive can take a day or more.\nX will notify you or send an email when it\'s ready.'**
+  String get xGuide2Body;
+
+  /// No description provided for @xGuide3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the archive'**
+  String get xGuide3Title;
+
+  /// No description provided for @xGuide3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the archive (a ZIP file) from the same screen.\nIf you have many posts, the file can be large. Watch your data usage and free space.'**
+  String get xGuide3Body;
+
+  /// No description provided for @xGuide4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Extract only tweets.js from the ZIP file'**
+  String get xGuide4Title;
+
+  /// No description provided for @xGuide4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the downloaded ZIP file with your device\'s Files app or similar, and extract only \"tweets.js\" from the \"data\" folder.\nNo other files are used. Extracting everything can take a long time, so we recommend extracting only \"tweets.js\".'**
+  String get xGuide4Body;
+
+  /// No description provided for @xGuide5Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose tweets.js in this app'**
+  String get xGuide5Title;
+
+  /// No description provided for @xGuide5Body.
+  ///
+  /// In en, this message translates to:
+  /// **'On the \"Import X archive\" screen, tap \"Choose tweets.js\" and pick the \"tweets.js\" you extracted.'**
+  String get xGuide5Body;
+
+  /// No description provided for @xGuide6Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the years to import'**
+  String get xGuide6Title;
+
+  /// No description provided for @xGuide6Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The number of posts found is shown for each year.\nChoose the years to import and tap \"Import\".\nImporting the same post again won\'t create duplicates.'**
+  String get xGuide6Body;
+
+  /// No description provided for @xGuideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to import your archive'**
+  String get xGuideTitle;
+
+  /// No description provided for @xGuideIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'On X, you can download a file (archive) containing your past posts.\nImport it into this app to use your past posts as material for your diary.'**
+  String get xGuideIntro;
+
+  /// No description provided for @xGuideNote.
+  ///
+  /// In en, this message translates to:
+  /// **'X\'s screen names and steps may change.'**
+  String get xGuideNote;
+
+  /// No description provided for @xImportTutorialBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Import the file of your past posts (tweets) downloaded from X into this app.\n\nImported posts can be used as diary material and for daily notifications.'**
+  String get xImportTutorialBody;
+
+  /// No description provided for @xImportTutorialHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'You can check how to import your archive anytime from \"?\" at the top right.'**
+  String get xImportTutorialHelp;
+
+  /// No description provided for @xNoPostsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No posts were found. Please choose tweets.js.'**
+  String get xNoPostsFound;
+
+  /// No description provided for @xBadFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'This isn\'t a tweets.js file. Please check the file.'**
+  String get xBadFormat;
+
+  /// No description provided for @xReadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read the file: {error}'**
+  String xReadFailed(String error);
+
+  /// No description provided for @xImported.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {added} posts (skipped as already imported: {skipped})\nYou can choose diary periods from {date}'**
+  String xImported(int added, int skipped, String date);
+
+  /// No description provided for @xImportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t import: {error}'**
+  String xImportFailed(String error);
+
+  /// 「data / tweets.js」の前の文
+  ///
+  /// In en, this message translates to:
+  /// **'In the archive you downloaded from X, choose '**
+  String get xChooseIn;
+
+  /// 「data / tweets.js」の後ろの文
+  ///
+  /// In en, this message translates to:
+  /// **'.'**
+  String get xChooseAfter;
+
+  /// No description provided for @xChooseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose tweets.js'**
+  String get xChooseFile;
+
+  /// No description provided for @xSeeHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'See how to import'**
+  String get xSeeHowTo;
+
+  /// No description provided for @xLoadingLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading… (large files take time)'**
+  String get xLoadingLarge;
+
+  /// No description provided for @xFoundPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Found {count} posts. Choose the years to import.'**
+  String xFoundPosts(int count);
+
+  /// No description provided for @xCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}'**
+  String xCount(int count);
+
+  /// No description provided for @xImportCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Import {count} posts'**
+  String xImportCount(int count);
+
+  /// No description provided for @xProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total}'**
+  String xProgress(int done, int total);
+
+  /// No description provided for @xDeletePostTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this post?'**
+  String get xDeletePostTitle;
+
+  /// No description provided for @xDeletePostBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the copy imported into this app is deleted. Your post on X stays.'**
+  String get xDeletePostBody;
+
+  /// No description provided for @xPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Post'**
+  String get xPost;
+
+  /// No description provided for @xNoText.
+  ///
+  /// In en, this message translates to:
+  /// **'(No text)'**
+  String get xNoText;
+
+  /// No description provided for @xPhotoCandidates.
+  ///
+  /// In en, this message translates to:
+  /// **'These photos are candidates found from the post\'s date and time. If they\'re wrong, you can choose again.'**
+  String get xPhotoCandidates;
+
+  /// No description provided for @xPhotosChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'These are the photos you chose.'**
+  String get xPhotosChosen;
+
+  /// No description provided for @xResetPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to automatic suggestions'**
+  String get xResetPhotos;
+
+  /// No description provided for @xReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get xReply;
+
+  /// No description provided for @xReplyTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply to @{name}'**
+  String xReplyTo(String name);
+
+  /// No description provided for @xRetweet.
+  ///
+  /// In en, this message translates to:
+  /// **'Repost'**
+  String get xRetweet;
+
+  /// No description provided for @xQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Quote'**
+  String get xQuote;
+
+  /// No description provided for @xImages.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 image} other{{count} images}}'**
+  String xImages(int count);
+
+  /// No description provided for @xHasVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Has video'**
+  String get xHasVideo;
+
+  /// No description provided for @xDeleteAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all imported posts?'**
+  String get xDeleteAllTitle;
+
+  /// No description provided for @xDeleteAllBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the copies imported into this app are deleted. Your posts on X and the archive file stay.'**
+  String get xDeleteAllBody;
+
+  /// No description provided for @xDeleteAllConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get xDeleteAllConfirm;
+
+  /// No description provided for @xDeleteAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all'**
+  String get xDeleteAll;
+
+  /// 件数の後ろの単位(英語などは空)
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get xCountUnit;
+
+  /// No description provided for @xNoImported.
+  ///
+  /// In en, this message translates to:
+  /// **'No imported posts'**
+  String get xNoImported;
+
+  /// No description provided for @xNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching posts'**
+  String get xNoMatch;
+
+  /// No description provided for @xRecallEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no posts (tweets) to show\nImport them from \"Import X archive\" in Settings'**
+  String get xRecallEmpty;
+
+  /// No description provided for @xRecallNoSameDay.
+  ///
+  /// In en, this message translates to:
+  /// **'No posts (tweets) were found from this same date in past years'**
+  String get xRecallNoSameDay;
+
+  /// 丸の中の「○年」の単位(短く)
+  ///
+  /// In en, this message translates to:
+  /// **'y'**
+  String get xYearsAgoUnit;
+
+  /// No description provided for @xYearsAgoToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{years, plural, =1{1 year ago today} other{{years} years ago today}}'**
+  String xYearsAgoToday(int years);
+
+  /// No description provided for @xRecallMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More posts like these'**
+  String get xRecallMore;
+
+  /// No description provided for @xRecallRandom.
+  ///
+  /// In en, this message translates to:
+  /// **'Randomly chosen from your past posts'**
+  String get xRecallRandom;
+
+  /// No description provided for @xRecallSettingsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a daily notification about posts (tweets) imported from your X archive.\nTap it to see your posts from this day 1 year ago, 2 years ago, and so on, plus some random posts.'**
+  String get xRecallSettingsIntro;
+
+  /// No description provided for @xRecallNotImported.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications aren\'t available because you haven\'t imported your X archive yet.\nOnce you import it, you can turn on daily notifications.'**
+  String get xRecallNotImported;
+
+  /// No description provided for @xNotifyDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify me daily'**
+  String get xNotifyDaily;
+
+  /// No description provided for @xNeedImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Available after you import your X archive'**
+  String get xNeedImport;
+
+  /// No description provided for @xNotifyTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification time'**
+  String get xNotifyTime;
+
+  /// No description provided for @xNotifNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications aren\'t ready. Please reopen the app and try again.'**
+  String get xNotifNotReady;
+
+  /// No description provided for @xNotifDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications aren\'t allowed. Please allow them in your device settings.'**
+  String get xNotifDenied;
+
+  /// No description provided for @xNotifFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t set up the notification. Please try again.'**
+  String get xNotifFailed;
 }
 
 class _AppLocalizationsDelegate

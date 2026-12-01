@@ -11,6 +11,8 @@ import '../../domain/entities/x_archive_post.dart';
 import '../../domain/entities/x_archive_recall.dart';
 import 'x_archive_post_detail_page.dart';
 import 'x_archive_post_tile.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
+import 'package:auto_diary_ai/common/format/app_date_format.dart';
 
 /// 「過去のツイート紹介」(N年前の今日のツイートと、ランダムなツイート)
 class XArchiveRecallPage extends ConsumerWidget {
@@ -24,18 +26,18 @@ class XArchiveRecallPage extends ConsumerWidget {
     final recall = ref.watch(xArchiveRecallProvider(date));
 
     return Scaffold(
-      appBar: AppBar(title: const Text('過去のポスト(ツイート)')),
+      appBar: AppBar(title: Text(context.l10n.xRecallChannel)),
       bottomNavigationBar: const SafeArea(child: BannerAdView(band: true)),
       body: recall.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => const Center(child: Text('読み込めませんでした')),
+        error: (_, __) => Center(child: Text(context.l10n.commonLoadFailed)),
         data: (recall) {
           if (recall.isEmpty) {
-            return const Center(
+            return Center(
               child: Padding(
                 padding: EdgeInsets.all(24),
                 child: Text(
-                  '紹介できるポスト(ツイート)がありません\n設定の「Xのアーカイブを取り込む」から、取り込んでください',
+                  context.l10n.xRecallEmpty,
                   textAlign: TextAlign.center,
                   style: TextStyle(color: AppColors.textSub),
                 ),
@@ -58,10 +60,10 @@ class XArchiveRecallPage extends ConsumerWidget {
                   onOpen: (post) => _open(context, ref, post),
                 ),
               if (recall.years.isEmpty)
-                const Padding(
+                Padding(
                   padding: EdgeInsets.all(AppSizes.space8),
                   child: Text(
-                    'この日と同じ月日のポスト(ツイート)は、見つかりませんでした',
+                    context.l10n.xRecallNoSameDay,
                     style: TextStyle(fontSize: 14, color: AppColors.textSub),
                   ),
                 ),
@@ -114,13 +116,10 @@ class _YearBlock extends StatelessWidget {
   final XArchiveRecallYear year;
   final ValueChanged<XArchivePost> onOpen;
 
-  static const _weekdays = ['月', '火', '水', '木', '金', '土', '日'];
-
   @override
   Widget build(BuildContext context) {
     final d = year.date;
-    final dateText =
-        '${d.year}年${d.month}月${d.day}日（${_weekdays[d.weekday - 1]}）';
+    final dateText = AppDateFormat.ymdWeekday(d, context.language);
 
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSizes.space24),
@@ -147,8 +146,8 @@ class _YearBlock extends StatelessWidget {
                             text: '${year.yearsAgo}',
                             style: const TextStyle(fontSize: 16),
                           ),
-                          const TextSpan(
-                            text: '年',
+                          TextSpan(
+                            text: context.l10n.xYearsAgoUnit,
                             style: TextStyle(fontSize: 10),
                           ),
                         ],
@@ -174,7 +173,7 @@ class _YearBlock extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '${year.yearsAgo}年前の今日',
+                    context.l10n.xYearsAgoToday(year.yearsAgo),
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w700,
@@ -253,12 +252,12 @@ class _RandomHeading extends StatelessWidget {
           ),
         ),
         const SizedBox(width: AppSizes.space12),
-        const Expanded(
+        Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'ほかにも、こんなポストが',
+                context.l10n.xRecallMore,
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
@@ -266,7 +265,7 @@ class _RandomHeading extends StatelessWidget {
                 ),
               ),
               Text(
-                '過去のポストから、ランダムに選んでいます',
+                context.l10n.xRecallRandom,
                 style: TextStyle(fontSize: 13, color: AppColors.textSub),
               ),
             ],

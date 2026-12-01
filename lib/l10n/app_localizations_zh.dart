@@ -1131,6 +1131,254 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mapSomePlacesFailed => '部分到访的地点未能获取';
+
+  @override
+  String get xRecallNotifTitle => '你过去的帖子(推文)';
+
+  @override
+  String get xRecallNotifBody => '你过去发过这样的帖子(推文)。点一下看看吧';
+
+  @override
+  String get xRecallChannel => '过去的帖子(推文)';
+
+  @override
+  String get xFilterYear => '年';
+
+  @override
+  String get xFilterMonth => '月';
+
+  @override
+  String get xFilterDay => '日';
+
+  @override
+  String get xFilterAll => '全部';
+
+  @override
+  String xDayNumber(int day) {
+    return '$day日';
+  }
+
+  @override
+  String get xSearchHint => '搜索帖子';
+
+  @override
+  String get xGuide1Title => '在X上申请存档';
+
+  @override
+  String get xGuide1Body => '在X的“设置和隐私”中，打开“账号”里的“下载数据存档”。\n验证身份后申请存档。';
+
+  @override
+  String get xGuide2Title => '等待存档准备好';
+
+  @override
+  String get xGuide2Body => '准备存档可能需要一天以上。\n准备好后，X会发送通知或邮件。';
+
+  @override
+  String get xGuide3Title => '下载存档';
+
+  @override
+  String get xGuide3Body => '在同一界面下载存档(ZIP文件)。\n帖子多时文件会很大，请注意流量和剩余空间。';
+
+  @override
+  String get xGuide4Title => '从ZIP文件中只取出tweets.js';
+
+  @override
+  String get xGuide4Body =>
+      '用设备的文件应用等打开下载的ZIP文件，只取出“data”文件夹中的“tweets.js”。\n其他文件不会使用。全部解压可能很费时间，建议只取出“tweets.js”。';
+
+  @override
+  String get xGuide5Title => '在本应用中选择tweets.js';
+
+  @override
+  String get xGuide5Body => '在“导入X存档”界面点“选择tweets.js”，选择取出的“tweets.js”。';
+
+  @override
+  String get xGuide6Title => '选择要导入的年份';
+
+  @override
+  String get xGuide6Body =>
+      '会按年份显示找到的帖子数量。\n选择要导入的年份后点“导入”。\n同一帖子导入多少次都不会重复增加。';
+
+  @override
+  String get xGuideTitle => '如何导入存档';
+
+  @override
+  String get xGuideIntro => '在X上可以下载汇总了过去帖子的文件(存档)。\n把它导入本应用后，就能把过去的帖子作为日记素材。';
+
+  @override
+  String get xGuideNote => 'X的界面名称和步骤可能会变化。';
+
+  @override
+  String get xImportTutorialBody =>
+      '把从X下载的过去帖子(推文)文件导入本应用。\n\n导入的帖子可用作日记素材和每日通知。';
+
+  @override
+  String get xImportTutorialHelp => '存档的导入方法，随时可以从界面右上角的“?”查看。';
+
+  @override
+  String get xNoPostsFound => '未找到帖子。请选择tweets.js。';
+
+  @override
+  String get xBadFormat => '不是tweets.js的格式。请确认文件。';
+
+  @override
+  String xReadFailed(String error) {
+    return '无法读取文件：$error';
+  }
+
+  @override
+  String xImported(int added, int skipped, String date) {
+    return '已导入$added条(已导入而跳过：$skipped条)\n日记的期间等可从$date起选择';
+  }
+
+  @override
+  String xImportFailed(String error) {
+    return '无法导入：$error';
+  }
+
+  @override
+  String get xChooseIn => '请选择从X下载的存档中的 ';
+
+  @override
+  String get xChooseAfter => '。';
+
+  @override
+  String get xChooseFile => '选择tweets.js';
+
+  @override
+  String get xSeeHowTo => '查看导入方法';
+
+  @override
+  String get xLoadingLarge => '加载中…(大文件需要较长时间)';
+
+  @override
+  String xFoundPosts(int count) {
+    return '找到$count条帖子。请选择要导入的年份。';
+  }
+
+  @override
+  String xCount(int count) {
+    return '$count条';
+  }
+
+  @override
+  String xImportCount(int count) {
+    return '导入$count条';
+  }
+
+  @override
+  String xProgress(int done, int total) {
+    return '$done / $total条';
+  }
+
+  @override
+  String get xDeletePostTitle => '要删除这条帖子吗？';
+
+  @override
+  String get xDeletePostBody => '只会删除导入到应用中的内容。X上的帖子不会删除。';
+
+  @override
+  String get xPost => '帖子';
+
+  @override
+  String get xNoText => '(无正文)';
+
+  @override
+  String get xPhotoCandidates => '照片是根据帖子的日期时间等找到的候选。如果不对，可以重新选择。';
+
+  @override
+  String get xPhotosChosen => '这是你选择的照片。';
+
+  @override
+  String get xResetPhotos => '恢复自动候选';
+
+  @override
+  String get xReply => '回复';
+
+  @override
+  String xReplyTo(String name) {
+    return '回复 @$name';
+  }
+
+  @override
+  String get xRetweet => '转帖';
+
+  @override
+  String get xQuote => '引用';
+
+  @override
+  String xImages(int count) {
+    return '$count张图片';
+  }
+
+  @override
+  String get xHasVideo => '有视频';
+
+  @override
+  String get xDeleteAllTitle => '要删除所有导入的帖子吗？';
+
+  @override
+  String get xDeleteAllBody => '只会删除导入到应用中的内容。X上的帖子和存档文件不会删除。';
+
+  @override
+  String get xDeleteAllConfirm => '删除';
+
+  @override
+  String get xDeleteAll => '全部删除';
+
+  @override
+  String get xCountUnit => '条';
+
+  @override
+  String get xNoImported => '没有导入的帖子';
+
+  @override
+  String get xNoMatch => '没有符合条件的帖子';
+
+  @override
+  String get xRecallEmpty => '没有可以展示的帖子(推文)\n请从设置中的“导入X存档”导入';
+
+  @override
+  String get xRecallNoSameDay => '没有找到与这一天同月同日的帖子(推文)';
+
+  @override
+  String get xYearsAgoUnit => '年';
+
+  @override
+  String xYearsAgoToday(int years) {
+    return '$years年前的今天';
+  }
+
+  @override
+  String get xRecallMore => '还有这样的帖子';
+
+  @override
+  String get xRecallRandom => '从过去的帖子中随机挑选';
+
+  @override
+  String get xRecallSettingsIntro =>
+      '每天提醒你从X存档导入的帖子(推文)。\n点通知即可看到1年前、2年前…今天的帖子(推文)以及随机帖子(推文)。';
+
+  @override
+  String get xRecallNotImported => '尚未导入X存档，因此无法使用通知。\n导入后即可开启每日通知。';
+
+  @override
+  String get xNotifyDaily => '每天通知';
+
+  @override
+  String get xNeedImport => '导入X存档后即可使用';
+
+  @override
+  String get xNotifyTime => '通知时间';
+
+  @override
+  String get xNotifNotReady => '通知尚未准备好。请重新打开应用后再试';
+
+  @override
+  String get xNotifDenied => '未允许通知。请在设备设置中允许通知';
+
+  @override
+  String get xNotifFailed => '无法设置通知。请重试';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2261,4 +2509,253 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mapSomePlacesFailed => '部分造訪的地點未能取得';
+
+  @override
+  String get xRecallNotifTitle => '你過去的貼文(推文)';
+
+  @override
+  String get xRecallNotifBody => '你過去發過這樣的貼文(推文)。點一下看看吧';
+
+  @override
+  String get xRecallChannel => '過去的貼文(推文)';
+
+  @override
+  String get xFilterYear => '年';
+
+  @override
+  String get xFilterMonth => '月';
+
+  @override
+  String get xFilterDay => '日';
+
+  @override
+  String get xFilterAll => '全部';
+
+  @override
+  String xDayNumber(int day) {
+    return '$day日';
+  }
+
+  @override
+  String get xSearchHint => '搜尋貼文';
+
+  @override
+  String get xGuide1Title => '在X上申請封存檔';
+
+  @override
+  String get xGuide1Body => '在X的「設定和隱私」中，開啟「帳戶」裡的「下載資料封存檔」。\n驗證身分後申請封存檔。';
+
+  @override
+  String get xGuide2Title => '等待封存檔準備好';
+
+  @override
+  String get xGuide2Body => '準備封存檔可能需要一天以上。\n準備好後，X會傳送通知或郵件。';
+
+  @override
+  String get xGuide3Title => '下載封存檔';
+
+  @override
+  String get xGuide3Body => '在同一畫面下載封存檔(ZIP檔案)。\n貼文多時檔案會很大，請注意流量和剩餘空間。';
+
+  @override
+  String get xGuide4Title => '從ZIP檔案中只取出tweets.js';
+
+  @override
+  String get xGuide4Body =>
+      '用裝置的檔案應用程式等開啟下載的ZIP檔案，只取出「data」資料夾中的「tweets.js」。\n其他檔案不會使用。全部解壓縮可能很費時間，建議只取出「tweets.js」。';
+
+  @override
+  String get xGuide5Title => '在本應用程式中選擇tweets.js';
+
+  @override
+  String get xGuide5Body => '在「匯入X封存檔」畫面點「選擇tweets.js」，選擇取出的「tweets.js」。';
+
+  @override
+  String get xGuide6Title => '選擇要匯入的年份';
+
+  @override
+  String get xGuide6Body =>
+      '會按年份顯示找到的貼文數量。\n選擇要匯入的年份後點「匯入」。\n同一貼文匯入多少次都不會重複增加。';
+
+  @override
+  String get xGuideTitle => '如何匯入封存檔';
+
+  @override
+  String get xGuideIntro =>
+      '在X上可以下載彙整了過去貼文的檔案(封存檔)。\n把它匯入本應用程式後，就能把過去的貼文作為日記素材。';
+
+  @override
+  String get xGuideNote => 'X的畫面名稱和步驟可能會變更。';
+
+  @override
+  String get xImportTutorialBody =>
+      '把從X下載的過去貼文(推文)檔案匯入本應用程式。\n\n匯入的貼文可用作日記素材和每日通知。';
+
+  @override
+  String get xImportTutorialHelp => '封存檔的匯入方法，隨時可以從畫面右上角的「?」查看。';
+
+  @override
+  String get xNoPostsFound => '未找到貼文。請選擇tweets.js。';
+
+  @override
+  String get xBadFormat => '不是tweets.js的格式。請確認檔案。';
+
+  @override
+  String xReadFailed(String error) {
+    return '無法讀取檔案：$error';
+  }
+
+  @override
+  String xImported(int added, int skipped, String date) {
+    return '已匯入$added則(已匯入而略過：$skipped則)\n日記的期間等可從$date起選擇';
+  }
+
+  @override
+  String xImportFailed(String error) {
+    return '無法匯入：$error';
+  }
+
+  @override
+  String get xChooseIn => '請選擇從X下載的封存檔中的 ';
+
+  @override
+  String get xChooseAfter => '。';
+
+  @override
+  String get xChooseFile => '選擇tweets.js';
+
+  @override
+  String get xSeeHowTo => '查看匯入方法';
+
+  @override
+  String get xLoadingLarge => '載入中…(大檔案需要較長時間)';
+
+  @override
+  String xFoundPosts(int count) {
+    return '找到$count則貼文。請選擇要匯入的年份。';
+  }
+
+  @override
+  String xCount(int count) {
+    return '$count則';
+  }
+
+  @override
+  String xImportCount(int count) {
+    return '匯入$count則';
+  }
+
+  @override
+  String xProgress(int done, int total) {
+    return '$done / $total則';
+  }
+
+  @override
+  String get xDeletePostTitle => '要刪除這則貼文嗎？';
+
+  @override
+  String get xDeletePostBody => '只會刪除匯入到應用程式中的內容。X上的貼文不會刪除。';
+
+  @override
+  String get xPost => '貼文';
+
+  @override
+  String get xNoText => '(無內文)';
+
+  @override
+  String get xPhotoCandidates => '照片是根據貼文的日期時間等找到的候選。如果不對，可以重新選擇。';
+
+  @override
+  String get xPhotosChosen => '這是你選擇的照片。';
+
+  @override
+  String get xResetPhotos => '恢復自動候選';
+
+  @override
+  String get xReply => '回覆';
+
+  @override
+  String xReplyTo(String name) {
+    return '回覆 @$name';
+  }
+
+  @override
+  String get xRetweet => '轉推';
+
+  @override
+  String get xQuote => '引用';
+
+  @override
+  String xImages(int count) {
+    return '$count張圖片';
+  }
+
+  @override
+  String get xHasVideo => '有影片';
+
+  @override
+  String get xDeleteAllTitle => '要刪除所有匯入的貼文嗎？';
+
+  @override
+  String get xDeleteAllBody => '只會刪除匯入到應用程式中的內容。X上的貼文和封存檔不會刪除。';
+
+  @override
+  String get xDeleteAllConfirm => '刪除';
+
+  @override
+  String get xDeleteAll => '全部刪除';
+
+  @override
+  String get xCountUnit => '則';
+
+  @override
+  String get xNoImported => '沒有匯入的貼文';
+
+  @override
+  String get xNoMatch => '沒有符合條件的貼文';
+
+  @override
+  String get xRecallEmpty => '沒有可以展示的貼文(推文)\n請從設定中的「匯入X封存檔」匯入';
+
+  @override
+  String get xRecallNoSameDay => '沒有找到與這一天同月同日的貼文(推文)';
+
+  @override
+  String get xYearsAgoUnit => '年';
+
+  @override
+  String xYearsAgoToday(int years) {
+    return '$years年前的今天';
+  }
+
+  @override
+  String get xRecallMore => '還有這樣的貼文';
+
+  @override
+  String get xRecallRandom => '從過去的貼文中隨機挑選';
+
+  @override
+  String get xRecallSettingsIntro =>
+      '每天通知你從X封存檔匯入的貼文(推文)。\n點通知即可看到1年前、2年前…今天的貼文(推文)以及隨機貼文(推文)。';
+
+  @override
+  String get xRecallNotImported => '尚未匯入X封存檔，因此無法使用通知。\n匯入後即可開啟每日通知。';
+
+  @override
+  String get xNotifyDaily => '每天通知';
+
+  @override
+  String get xNeedImport => '匯入X封存檔後即可使用';
+
+  @override
+  String get xNotifyTime => '通知時間';
+
+  @override
+  String get xNotifNotReady => '通知尚未準備好。請重新開啟應用程式後再試';
+
+  @override
+  String get xNotifDenied => '未允許通知。請在裝置設定中允許通知';
+
+  @override
+  String get xNotifFailed => '無法設定通知。請重試';
 }

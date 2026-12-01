@@ -1192,4 +1192,268 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get mapSomePlacesFailed => 'Không lấy được một số địa điểm đã ghé';
+
+  @override
+  String get xRecallNotifTitle => 'Bài đăng (tweet) cũ của bạn';
+
+  @override
+  String get xRecallNotifBody =>
+      'Ngày xưa bạn từng đăng (tweet) như thế này. Nhấn để xem nhé.';
+
+  @override
+  String get xRecallChannel => 'Bài đăng (tweet) cũ';
+
+  @override
+  String get xFilterYear => 'Năm';
+
+  @override
+  String get xFilterMonth => 'Tháng';
+
+  @override
+  String get xFilterDay => 'Ngày';
+
+  @override
+  String get xFilterAll => 'Tất cả';
+
+  @override
+  String xDayNumber(int day) {
+    return 'Ngày $day';
+  }
+
+  @override
+  String get xSearchHint => 'Tìm bài đăng';
+
+  @override
+  String get xGuide1Title => 'Yêu cầu kho lưu trữ trên X';
+
+  @override
+  String get xGuide1Body =>
+      'Trên X, mở \"Cài đặt và quyền riêng tư\" → \"Tài khoản của bạn\" → \"Tải xuống kho lưu trữ dữ liệu\".\nXác minh danh tính rồi yêu cầu kho lưu trữ.';
+
+  @override
+  String get xGuide2Title => 'Chờ đến khi sẵn sàng';
+
+  @override
+  String get xGuide2Body =>
+      'Việc chuẩn bị kho lưu trữ có thể mất một ngày trở lên.\nKhi sẵn sàng, X sẽ gửi thông báo hoặc email.';
+
+  @override
+  String get xGuide3Title => 'Tải kho lưu trữ về';
+
+  @override
+  String get xGuide3Body =>
+      'Tải kho lưu trữ (tệp ZIP) từ cùng màn hình.\nNếu có nhiều bài đăng, tệp có thể rất lớn. Hãy chú ý dung lượng mạng và bộ nhớ trống.';
+
+  @override
+  String get xGuide4Title => 'Chỉ lấy tweets.js ra khỏi tệp ZIP';
+
+  @override
+  String get xGuide4Body =>
+      'Mở tệp ZIP đã tải bằng ứng dụng Tệp của thiết bị, rồi chỉ lấy \"tweets.js\" trong thư mục \"data\".\nCác tệp khác không dùng đến. Giải nén toàn bộ có thể mất nhiều thời gian, nên chỉ lấy \"tweets.js\".';
+
+  @override
+  String get xGuide5Title => 'Chọn tweets.js trong ứng dụng này';
+
+  @override
+  String get xGuide5Body =>
+      'Ở màn hình \"Nhập kho lưu trữ X\", nhấn \"Chọn tweets.js\" rồi chọn tệp \"tweets.js\" đã lấy ra.';
+
+  @override
+  String get xGuide6Title => 'Chọn năm cần nhập';
+
+  @override
+  String get xGuide6Body =>
+      'Số bài đăng tìm thấy sẽ hiện theo từng năm.\nChọn năm cần nhập rồi nhấn \"Nhập\".\nNhập lại cùng một bài đăng sẽ không bị trùng.';
+
+  @override
+  String get xGuideTitle => 'Cách nhập kho lưu trữ';
+
+  @override
+  String get xGuideIntro =>
+      'Trên X, bạn có thể tải về tệp (kho lưu trữ) chứa các bài đăng cũ.\nNhập vào ứng dụng này để dùng bài đăng cũ làm tư liệu nhật ký.';
+
+  @override
+  String get xGuideNote => 'Tên màn hình và các bước của X có thể thay đổi.';
+
+  @override
+  String get xImportTutorialBody =>
+      'Nhập tệp chứa các bài đăng (tweet) cũ tải từ X vào ứng dụng này.\n\nBài đăng đã nhập có thể dùng làm tư liệu nhật ký và thông báo hằng ngày.';
+
+  @override
+  String get xImportTutorialHelp =>
+      'Bạn có thể xem cách nhập kho lưu trữ bất cứ lúc nào từ \"?\" ở góc trên bên phải.';
+
+  @override
+  String get xNoPostsFound => 'Không tìm thấy bài đăng. Hãy chọn tweets.js.';
+
+  @override
+  String get xBadFormat =>
+      'Đây không phải tệp tweets.js. Hãy kiểm tra lại tệp.';
+
+  @override
+  String xReadFailed(String error) {
+    return 'Không đọc được tệp: $error';
+  }
+
+  @override
+  String xImported(int added, int skipped, String date) {
+    return 'Đã nhập $added bài (bỏ qua vì đã nhập: $skipped)\nBạn có thể chọn khoảng thời gian nhật ký từ $date';
+  }
+
+  @override
+  String xImportFailed(String error) {
+    return 'Không thể nhập: $error';
+  }
+
+  @override
+  String get xChooseIn => 'Hãy chọn trong kho lưu trữ tải từ X tệp ';
+
+  @override
+  String get xChooseAfter => '.';
+
+  @override
+  String get xChooseFile => 'Chọn tweets.js';
+
+  @override
+  String get xSeeHowTo => 'Xem cách nhập';
+
+  @override
+  String get xLoadingLarge => 'Đang tải… (tệp lớn sẽ mất thời gian)';
+
+  @override
+  String xFoundPosts(int count) {
+    return 'Tìm thấy $count bài đăng. Hãy chọn năm cần nhập.';
+  }
+
+  @override
+  String xCount(int count) {
+    return '$count';
+  }
+
+  @override
+  String xImportCount(int count) {
+    return 'Nhập $count bài';
+  }
+
+  @override
+  String xProgress(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get xDeletePostTitle => 'Xóa bài đăng này?';
+
+  @override
+  String get xDeletePostBody =>
+      'Chỉ bản đã nhập vào ứng dụng bị xóa. Bài đăng trên X vẫn còn.';
+
+  @override
+  String get xPost => 'Bài đăng';
+
+  @override
+  String get xNoText => '(Không có nội dung)';
+
+  @override
+  String get xPhotoCandidates =>
+      'Ảnh là các ứng viên tìm theo ngày giờ của bài đăng. Nếu sai, bạn có thể chọn lại.';
+
+  @override
+  String get xPhotosChosen => 'Đây là ảnh bạn đã chọn.';
+
+  @override
+  String get xResetPhotos => 'Trở về gợi ý tự động';
+
+  @override
+  String get xReply => 'Trả lời';
+
+  @override
+  String xReplyTo(String name) {
+    return 'Trả lời @$name';
+  }
+
+  @override
+  String get xRetweet => 'Đăng lại';
+
+  @override
+  String get xQuote => 'Trích dẫn';
+
+  @override
+  String xImages(int count) {
+    return '$count ảnh';
+  }
+
+  @override
+  String get xHasVideo => 'Có video';
+
+  @override
+  String get xDeleteAllTitle => 'Xóa tất cả bài đăng đã nhập?';
+
+  @override
+  String get xDeleteAllBody =>
+      'Chỉ các bản đã nhập vào ứng dụng bị xóa. Bài đăng trên X và tệp lưu trữ vẫn còn.';
+
+  @override
+  String get xDeleteAllConfirm => 'Xóa';
+
+  @override
+  String get xDeleteAll => 'Xóa tất cả';
+
+  @override
+  String get xCountUnit => '';
+
+  @override
+  String get xNoImported => 'Chưa có bài đăng đã nhập';
+
+  @override
+  String get xNoMatch => 'Không có bài đăng phù hợp';
+
+  @override
+  String get xRecallEmpty =>
+      'Không có bài đăng (tweet) nào để hiển thị\nHãy nhập từ \"Nhập kho lưu trữ X\" trong Cài đặt';
+
+  @override
+  String get xRecallNoSameDay =>
+      'Không tìm thấy bài đăng (tweet) nào cùng ngày tháng này';
+
+  @override
+  String get xYearsAgoUnit => 'năm';
+
+  @override
+  String xYearsAgoToday(int years) {
+    return 'Hôm nay $years năm trước';
+  }
+
+  @override
+  String get xRecallMore => 'Còn có những bài đăng như thế này';
+
+  @override
+  String get xRecallRandom => 'Được chọn ngẫu nhiên từ các bài đăng cũ';
+
+  @override
+  String get xRecallSettingsIntro =>
+      'Mỗi ngày thông báo các bài đăng (tweet) đã nhập từ kho lưu trữ X.\nNhấn thông báo để xem bài đăng ngày này 1 năm trước, 2 năm trước… và vài bài ngẫu nhiên.';
+
+  @override
+  String get xRecallNotImported =>
+      'Chưa dùng được thông báo vì bạn chưa nhập kho lưu trữ X.\nSau khi nhập, bạn có thể bật thông báo hằng ngày.';
+
+  @override
+  String get xNotifyDaily => 'Thông báo hằng ngày';
+
+  @override
+  String get xNeedImport => 'Dùng được sau khi nhập kho lưu trữ X';
+
+  @override
+  String get xNotifyTime => 'Giờ thông báo';
+
+  @override
+  String get xNotifNotReady =>
+      'Thông báo chưa sẵn sàng. Hãy mở lại ứng dụng rồi thử lại.';
+
+  @override
+  String get xNotifDenied =>
+      'Chưa cho phép thông báo. Hãy cho phép trong cài đặt thiết bị.';
+
+  @override
+  String get xNotifFailed => 'Không thể cài đặt thông báo. Vui lòng thử lại.';
 }

@@ -4,6 +4,8 @@ import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/widgets/app_search_field.dart';
 import '../../../../common/widgets/filter_chip_field.dart';
 import '../../domain/entities/x_archive_post_filter.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
+import 'package:auto_diary_ai/common/format/app_date_format.dart';
 
 /// 年・月・日のセレクトボックスと、検索の入力欄
 class XArchiveFilterBar extends StatelessWidget {
@@ -45,18 +47,22 @@ class XArchiveFilterBar extends StatelessWidget {
             children: [
               FilterChipField<int>(
                 key: const Key('xYear'),
-                label: '年',
+                label: context.l10n.xFilterYear,
                 value: year,
-                options: [(null, 'すべて'), for (final y in years) (y, '$y年')],
+                options: [
+                  (null, context.l10n.xFilterAll),
+                  for (final y in years) (y, AppDateFormat.year(y, context.language)),
+                ],
                 onChanged: (v) => onChanged(filter.withYear(v)),
               ),
               FilterChipField<int>(
                 key: Key('xMonth-$year'),
-                label: '月',
+                label: context.l10n.xFilterMonth,
                 value: month,
                 options: [
-                  (null, 'すべて'),
-                  for (var m = 1; m <= 12; m++) (m, '$m月'),
+                  (null, context.l10n.xFilterAll),
+                  for (var m = 1; m <= 12; m++)
+                    (m, AppDateFormat.month(m, context.language)),
                 ],
                 // 年を選ぶまでは、月は選べない
                 onChanged: year == null
@@ -65,11 +71,11 @@ class XArchiveFilterBar extends StatelessWidget {
               ),
               FilterChipField<int>(
                 key: Key('xDay-$year-$month'),
-                label: '日',
+                label: context.l10n.xFilterDay,
                 value: filter.day,
                 options: [
-                  (null, 'すべて'),
-                  for (var d = 1; d <= days; d++) (d, '$d日'),
+                  (null, context.l10n.xFilterAll),
+                  for (var d = 1; d <= days; d++) (d, context.l10n.xDayNumber(d)),
                 ],
                 // 月を選ぶまでは、日は選べない
                 onChanged: month == null
@@ -81,7 +87,7 @@ class XArchiveFilterBar extends StatelessWidget {
           const SizedBox(height: AppSizes.space12),
           AppSearchField(
             key: const Key('xSearch'),
-            hintText: '投稿を検索',
+            hintText: context.l10n.xSearchHint,
             onChanged: (v) => onChanged(filter.withQuery(v)),
           ),
         ],

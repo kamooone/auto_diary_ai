@@ -12,6 +12,7 @@ import '../../../../common/widgets/app_card.dart';
 import '../../../../common/widgets/select_row.dart';
 import '../../application/providers/x_archive_recall_providers.dart';
 import '../../domain/entities/x_archive_recall_settings.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// 過去のツイートの通知の設定(オン・オフと時刻)
 class XArchiveRecallSettingsPage extends ConsumerWidget {
@@ -23,11 +24,11 @@ class XArchiveRecallSettingsPage extends ConsumerWidget {
     final available = ref.watch(xArchiveRecallAvailableProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('過去のポスト(ツイート)の通知')),
+      appBar: AppBar(title: Text(context.l10n.settingsXRecall)),
       bottomNavigationBar: const SafeArea(child: BannerAdView(band: true)),
       body: settings.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => const Center(child: Text('読み込めませんでした')),
+        error: (_, __) => Center(child: Text(context.l10n.commonLoadFailed)),
         data: (settings) {
           final canUse = available.valueOrNull ?? false;
           return ListView(
@@ -40,11 +41,9 @@ class XArchiveRecallSettingsPage extends ConsumerWidget {
             children: [
               AppCard(
                 padding: const EdgeInsets.all(AppSizes.space16),
-                child: const Text(
-                  'Xのアーカイブから取り込んだポスト(ツイート)を、毎日お知らせします。\n'
-                  '通知をタップすると、1年前・2年前…の今日のポスト(ツイート)と、'
-                  'ランダムなポスト(ツイート)が見られます。',
-                  style: TextStyle(
+                child: Text(
+                  context.l10n.xRecallSettingsIntro,
+                  style: const TextStyle(
                     fontSize: 15,
                     height: 1.8,
                     color: AppColors.text,
@@ -60,10 +59,9 @@ class XArchiveRecallSettingsPage extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Text(
-                        'まだ、Xのアーカイブを取り込んでいないため、通知を使えません。\n'
-                        '取り込むと、毎日の通知をオンにできます。',
-                        style: TextStyle(
+                      Text(
+                        context.l10n.xRecallNotImported,
+                        style: const TextStyle(
                           fontSize: 14,
                           height: 1.8,
                           color: AppColors.text,
@@ -72,7 +70,7 @@ class XArchiveRecallSettingsPage extends ConsumerWidget {
                       const SizedBox(height: AppSizes.space12),
                       SecondaryButton(
                         icon: Icons.file_download_outlined,
-                        label: 'Xのアーカイブを取り込む',
+                        label: context.l10n.settingsXImport,
                         onPressed: () =>
                             context.push(AppRoutes.xArchiveImport),
                       ),
@@ -86,8 +84,8 @@ class XArchiveRecallSettingsPage extends ConsumerWidget {
                   children: [
                     SwitchRow(
                       icon: Icons.notifications_none,
-                      label: '毎日通知する',
-                      subtitle: canUse ? null : 'Xのアーカイブを取り込むと使えます',
+                      label: context.l10n.xNotifyDaily,
+                      subtitle: canUse ? null : context.l10n.xNeedImport,
                       value: settings.enabled && canUse,
                       onChanged: canUse
                           ? (value) =>
@@ -97,7 +95,7 @@ class XArchiveRecallSettingsPage extends ConsumerWidget {
                     const RowDivider(),
                     SelectRow(
                       icon: Icons.schedule,
-                      label: '通知する時刻',
+                      label: context.l10n.xNotifyTime,
                       value: _timeText(settings),
                       enabled: canUse,
                       onTap: canUse
@@ -124,6 +122,7 @@ class XArchiveRecallSettingsPage extends ConsumerWidget {
     bool enabled,
   ) async {
     final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
     final notifier = ref.read(xArchiveRecallNotifierProvider);
     final store = ref.read(xArchiveRecallSettingsStoreProvider);
 
@@ -131,7 +130,7 @@ class XArchiveRecallSettingsPage extends ConsumerWidget {
       // 通知の準備が終わっていないと、予約できない(オンに見えて、通知が来ない状態を避ける)
       if (!notifier.isReady) {
         messenger.showSnackBar(
-          const SnackBar(content: Text('通知を準備できていません。アプリを開き直してから、もう一度お試しください')),
+          SnackBar(content: Text(l10n.xNotifNotReady)),
         );
         return;
       }
@@ -140,9 +139,9 @@ class XArchiveRecallSettingsPage extends ConsumerWidget {
       if (!await notifier.requestPermission()) {
         messenger.showSnackBar(
           SnackBar(
-            content: const Text('通知が許可されていません。端末の設定で、通知を許可してください'),
+            content: Text(l10n.xNotifDenied),
             action: SnackBarAction(
-              label: '設定を開く',
+              label: l10n.settingsOpenSettings,
               onPressed: openAppSettings,
             ),
           ),
@@ -151,10 +150,14 @@ class XArchiveRecallSettingsPage extends ConsumerWidget {
       }
 
       try {
-        await notifier.schedule(hour: settings.hour, minute: settings.minute);
+        await notifier.schedule(
+          hour: settings.hour,
+          minute: settings.minute,
+          l10n: l10n,
+        );
       } catch (_) {
         messenger.showSnackBar(
-          const SnackBar(content: Text('通知を設定できませんでした。もう一度お試しください')),
+          SnackBar(content: Text(l10n.xNotifFailed)),
         );
         return;
       }

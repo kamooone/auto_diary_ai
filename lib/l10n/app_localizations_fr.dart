@@ -1220,4 +1220,285 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get mapSomePlacesFailed =>
       'Certains lieux visités n\'ont pas pu être récupérés';
+
+  @override
+  String get xRecallNotifTitle => 'Vos anciennes publications (tweets)';
+
+  @override
+  String get xRecallNotifBody =>
+      'Voici ce que vous avez publié (tweeté) autrefois. Touchez pour voir.';
+
+  @override
+  String get xRecallChannel => 'Anciennes publications (tweets)';
+
+  @override
+  String get xFilterYear => 'Année';
+
+  @override
+  String get xFilterMonth => 'Mois';
+
+  @override
+  String get xFilterDay => 'Jour';
+
+  @override
+  String get xFilterAll => 'Tous';
+
+  @override
+  String xDayNumber(int day) {
+    return '$day';
+  }
+
+  @override
+  String get xSearchHint => 'Rechercher des publications';
+
+  @override
+  String get xGuide1Title => 'Demandez votre archive sur X';
+
+  @override
+  String get xGuide1Body =>
+      'Sur X, ouvrez « Paramètres et confidentialité » → « Votre compte » → « Télécharger une archive de vos données ».\nConfirmez votre identité et demandez l\'archive.';
+
+  @override
+  String get xGuide2Title => 'Attendez qu\'elle soit prête';
+
+  @override
+  String get xGuide2Body =>
+      'La préparation peut prendre un jour ou plus.\nX vous préviendra par notification ou e-mail quand elle sera prête.';
+
+  @override
+  String get xGuide3Title => 'Téléchargez l\'archive';
+
+  @override
+  String get xGuide3Body =>
+      'Téléchargez l\'archive (un fichier ZIP) depuis le même écran.\nAvec beaucoup de publications, le fichier peut être volumineux. Attention aux données mobiles et à l\'espace libre.';
+
+  @override
+  String get xGuide4Title => 'Extrayez uniquement tweets.js du fichier ZIP';
+
+  @override
+  String get xGuide4Body =>
+      'Ouvrez le fichier ZIP téléchargé avec l\'application Fichiers de l\'appareil et extrayez uniquement « tweets.js » du dossier « data ».\nLes autres fichiers ne servent pas. Tout extraire peut prendre du temps : nous vous conseillons d\'extraire seulement « tweets.js ».';
+
+  @override
+  String get xGuide5Title => 'Choisissez tweets.js dans cette application';
+
+  @override
+  String get xGuide5Body =>
+      'Sur l\'écran « Importer l\'archive X », touchez « Choisir tweets.js » et sélectionnez le « tweets.js » extrait.';
+
+  @override
+  String get xGuide6Title => 'Choisissez les années à importer';
+
+  @override
+  String get xGuide6Body =>
+      'Le nombre de publications trouvées s\'affiche par année.\nChoisissez les années puis touchez « Importer ».\nImporter à nouveau la même publication ne crée pas de doublon.';
+
+  @override
+  String get xGuideTitle => 'Comment importer votre archive';
+
+  @override
+  String get xGuideIntro =>
+      'Sur X, vous pouvez télécharger un fichier (archive) contenant vos anciennes publications.\nImportez-le dans cette application pour les utiliser dans votre journal.';
+
+  @override
+  String get xGuideNote =>
+      'Les noms d\'écrans et les étapes de X peuvent changer.';
+
+  @override
+  String get xImportTutorialBody =>
+      'Importez dans cette application le fichier de vos anciennes publications (tweets) téléchargé sur X.\n\nLes publications importées servent pour votre journal et les notifications quotidiennes.';
+
+  @override
+  String get xImportTutorialHelp =>
+      'Vous pouvez voir comment importer l\'archive à tout moment via « ? » en haut à droite.';
+
+  @override
+  String get xNoPostsFound =>
+      'Aucune publication trouvée. Choisissez tweets.js.';
+
+  @override
+  String get xBadFormat =>
+      'Ce n\'est pas un fichier tweets.js. Vérifiez le fichier.';
+
+  @override
+  String xReadFailed(String error) {
+    return 'Impossible de lire le fichier : $error';
+  }
+
+  @override
+  String xImported(int added, int skipped, String date) {
+    return '$added publications importées (ignorées car déjà importées : $skipped)\nVous pouvez choisir des périodes à partir du $date';
+  }
+
+  @override
+  String xImportFailed(String error) {
+    return 'Importation impossible : $error';
+  }
+
+  @override
+  String get xChooseIn => 'Dans l\'archive téléchargée sur X, choisissez ';
+
+  @override
+  String get xChooseAfter => '.';
+
+  @override
+  String get xChooseFile => 'Choisir tweets.js';
+
+  @override
+  String get xSeeHowTo => 'Voir comment importer';
+
+  @override
+  String get xLoadingLarge =>
+      'Chargement… (les gros fichiers prennent du temps)';
+
+  @override
+  String xFoundPosts(int count) {
+    return '$count publications trouvées. Choisissez les années à importer.';
+  }
+
+  @override
+  String xCount(int count) {
+    return '$count';
+  }
+
+  @override
+  String xImportCount(int count) {
+    return 'Importer $count publications';
+  }
+
+  @override
+  String xProgress(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get xDeletePostTitle => 'Supprimer cette publication ?';
+
+  @override
+  String get xDeletePostBody =>
+      'Seule la copie importée dans l\'application est supprimée. La publication sur X reste.';
+
+  @override
+  String get xPost => 'Publication';
+
+  @override
+  String get xNoText => '(Pas de texte)';
+
+  @override
+  String get xPhotoCandidates =>
+      'Ces photos sont des suggestions trouvées d\'après la date et l\'heure de la publication. Si elles ne conviennent pas, choisissez-en d\'autres.';
+
+  @override
+  String get xPhotosChosen => 'Ce sont les photos que vous avez choisies.';
+
+  @override
+  String get xResetPhotos => 'Revenir aux suggestions automatiques';
+
+  @override
+  String get xReply => 'Réponse';
+
+  @override
+  String xReplyTo(String name) {
+    return 'Réponse à @$name';
+  }
+
+  @override
+  String get xRetweet => 'Repost';
+
+  @override
+  String get xQuote => 'Citation';
+
+  @override
+  String xImages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count images',
+      one: '1 image',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xHasVideo => 'Avec vidéo';
+
+  @override
+  String get xDeleteAllTitle => 'Supprimer toutes les publications importées ?';
+
+  @override
+  String get xDeleteAllBody =>
+      'Seules les copies importées dans l\'application sont supprimées. Vos publications sur X et le fichier d\'archive restent.';
+
+  @override
+  String get xDeleteAllConfirm => 'Supprimer';
+
+  @override
+  String get xDeleteAll => 'Tout supprimer';
+
+  @override
+  String get xCountUnit => '';
+
+  @override
+  String get xNoImported => 'Aucune publication importée';
+
+  @override
+  String get xNoMatch => 'Aucune publication correspondante';
+
+  @override
+  String get xRecallEmpty =>
+      'Aucune publication (tweet) à afficher\nImportez-les via « Importer l\'archive X » dans les Réglages';
+
+  @override
+  String get xRecallNoSameDay => 'Aucune publication (tweet) à cette même date';
+
+  @override
+  String get xYearsAgoUnit => 'a';
+
+  @override
+  String xYearsAgoToday(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: 'Il y a $years ans aujourd\'hui',
+      one: 'Il y a 1 an aujourd\'hui',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xRecallMore => 'D\'autres publications';
+
+  @override
+  String get xRecallRandom =>
+      'Choisies au hasard parmi vos anciennes publications';
+
+  @override
+  String get xRecallSettingsIntro =>
+      'Recevez chaque jour une notification sur les publications (tweets) importées de votre archive X.\nTouchez-la pour voir vos publications de ce jour il y a 1 an, 2 ans… et quelques-unes au hasard.';
+
+  @override
+  String get xRecallNotImported =>
+      'Les notifications ne sont pas disponibles car vous n\'avez pas encore importé votre archive X.\nUne fois importée, vous pourrez activer la notification quotidienne.';
+
+  @override
+  String get xNotifyDaily => 'Me notifier chaque jour';
+
+  @override
+  String get xNeedImport =>
+      'Disponible après l\'importation de votre archive X';
+
+  @override
+  String get xNotifyTime => 'Heure de notification';
+
+  @override
+  String get xNotifNotReady =>
+      'Les notifications ne sont pas prêtes. Rouvrez l\'application et réessayez.';
+
+  @override
+  String get xNotifDenied =>
+      'Les notifications ne sont pas autorisées. Autorisez-les dans les réglages de l\'appareil.';
+
+  @override
+  String get xNotifFailed =>
+      'Impossible de configurer la notification. Veuillez réessayer.';
 }

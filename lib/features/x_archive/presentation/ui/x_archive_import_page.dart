@@ -16,6 +16,8 @@ import '../../application/services/x_archive_file_reader.dart';
 import '../../domain/entities/x_archive_post.dart';
 import '../../domain/services/x_archive_summary.dart';
 import 'x_archive_guide_page.dart';
+import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
+import 'package:auto_diary_ai/common/format/app_date_format.dart';
 
 /// Xのアーカイブ(tweets.js)を選んで、年ごとに取り込む画面
 class XArchiveImportPage extends ConsumerStatefulWidget {
@@ -42,12 +44,10 @@ class _XArchiveImportPageState extends ConsumerState<XArchiveImportPage> {
         context,
         store: ref.read(tutorialSeenStoreProvider),
         tutorialId: _tutorialId,
-        screenTitle: 'Xのアーカイブを取り込む',
-        screenBody:
-            'Xからダウンロードした、過去のポスト(ツイート)のファイルを、このアプリに取り込みます。\n\n'
-            '取り込んだポストは、日記の材料や、毎日の通知に使えます。',
+        screenTitle: context.l10n.settingsXImport,
+        screenBody: context.l10n.xImportTutorialBody,
         helpKey: _helpKey,
-        helpBody: 'アーカイブの取り込み方は、画面の右上の「?」から、いつでも確認できます。',
+        helpBody: context.l10n.xImportTutorialHelp,
       );
     });
   }
@@ -90,14 +90,14 @@ class _XArchiveImportPageState extends ConsumerState<XArchiveImportPage> {
           ..addAll(counts.keys);
       });
       if (posts.isEmpty) {
-        setState(() => _error = '投稿が見つかりませんでした。tweets.js を選んでください。');
+        setState(() => _error = context.l10n.xNoPostsFound);
       }
     } on FormatException {
       if (!mounted) return;
-      setState(() => _error = 'tweets.js の形ではありませんでした。ファイルを確かめてください。');
+      setState(() => _error = context.l10n.xBadFormat);
     } catch (e) {
       if (!mounted) return;
-      setState(() => _error = 'ファイルを読めませんでした: $e');
+      setState(() => _error = context.l10n.xReadFailed('$e'));
     } finally {
       if (mounted) setState(() => _reading = false);
     }
@@ -137,14 +137,15 @@ class _XArchiveImportPageState extends ConsumerState<XArchiveImportPage> {
       if (!mounted) return;
       final first = ref.read(installDateProvider);
       setState(() {
-        _resultMessage =
-            '${result.added}件を取り込みました'
-            '(取り込み済みで飛ばした分: ${result.skipped}件)\n'
-            '日記にする期間などは、${first.year}年${first.month}月${first.day}日から選べます';
+        _resultMessage = context.l10n.xImported(
+          result.added,
+          result.skipped,
+          AppDateFormat.ymd(first, context.language),
+        );
       });
     } catch (e) {
       if (!mounted) return;
-      setState(() => _error = '取り込めませんでした: $e');
+      setState(() => _error = context.l10n.xImportFailed('$e'));
     } finally {
       if (mounted) setState(() => _importing = false);
     }
@@ -166,11 +167,11 @@ class _XArchiveImportPageState extends ConsumerState<XArchiveImportPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Xのアーカイブを取り込む'),
+        title: Text(context.l10n.settingsXImport),
         actions: [
           IconButton(
             key: _helpKey,
-            tooltip: 'アーカイブの取り込み方',
+            tooltip: context.l10n.xGuideTitle,
             icon: const Icon(Icons.help_outline),
             onPressed: _openGuide,
           ),
@@ -206,15 +207,15 @@ class _XArchiveImportPageState extends ConsumerState<XArchiveImportPage> {
                   ),
                 ),
                 const SizedBox(height: AppSizes.space16),
-                const Text.rich(
+                Text.rich(
                   TextSpan(
                     children: [
-                      TextSpan(text: 'Xからダウンロードしたアーカイブの中の '),
+                      TextSpan(text: context.l10n.xChooseIn),
                       TextSpan(
                         text: 'data / tweets.js',
                         style: TextStyle(fontWeight: FontWeight.w700),
                       ),
-                      TextSpan(text: ' を選んでください。'),
+                      TextSpan(text: context.l10n.xChooseAfter),
                     ],
                   ),
                   textAlign: TextAlign.center,
@@ -227,7 +228,7 @@ class _XArchiveImportPageState extends ConsumerState<XArchiveImportPage> {
                 const SizedBox(height: AppSizes.space16),
                 PrimaryButton(
                   icon: Icons.folder_open,
-                  label: 'tweets.js を選ぶ',
+                  label: context.l10n.xChooseFile,
                   onPressed: busy ? null : _pick,
                 ),
                 const SizedBox(height: AppSizes.space12),
@@ -236,7 +237,7 @@ class _XArchiveImportPageState extends ConsumerState<XArchiveImportPage> {
                   child: InkWell(
                     borderRadius: BorderRadius.circular(AppSizes.radius12),
                     onTap: _openGuide,
-                    child: const Padding(
+                    child: Padding(
                       padding: EdgeInsets.symmetric(
                         horizontal: AppSizes.space12,
                         vertical: AppSizes.space8,
@@ -252,7 +253,7 @@ class _XArchiveImportPageState extends ConsumerState<XArchiveImportPage> {
                           SizedBox(width: AppSizes.space4),
                           Flexible(
                             child: Text(
-                              '取り込み方を見る',
+                              context.l10n.xSeeHowTo,
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,
@@ -270,7 +271,7 @@ class _XArchiveImportPageState extends ConsumerState<XArchiveImportPage> {
                   const SizedBox(height: AppSizes.space16),
                   const Center(child: CircularProgressIndicator()),
                   const SizedBox(height: AppSizes.space8),
-                  const Center(child: Text('読み込み中…(大きいファイルは時間がかかります)')),
+                  Center(child: Text(context.l10n.xLoadingLarge)),
                 ],
                 if (_error != null) ...[
                   const SizedBox(height: AppSizes.space16),
@@ -284,7 +285,7 @@ class _XArchiveImportPageState extends ConsumerState<XArchiveImportPage> {
                 if (_posts != null && years.isNotEmpty) ...[
                   const SizedBox(height: AppSizes.space24),
                   Text(
-                    '${_posts!.length}件の投稿が見つかりました。取り込む年を選んでください。',
+                    context.l10n.xFoundPosts(_posts!.length),
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
@@ -306,12 +307,12 @@ class _XArchiveImportPageState extends ConsumerState<XArchiveImportPage> {
                                 _selectedYears.remove(year);
                               }
                             }),
-                      title: Text('$year年'),
-                      secondary: Text('${_yearCounts[year]}件'),
+                      title: Text(AppDateFormat.year(year, context.language)),
+                      secondary: Text(context.l10n.xCount(_yearCounts[year] ?? 0)),
                     ),
                   const SizedBox(height: AppSizes.space16),
                   PrimaryButton(
-                    label: '$selectedCount件を取り込む',
+                    label: context.l10n.xImportCount(selectedCount),
                     onPressed: busy || selectedCount == 0 ? null : _import,
                   ),
                 ],
@@ -323,7 +324,7 @@ class _XArchiveImportPageState extends ConsumerState<XArchiveImportPage> {
                         : _progress / _progressTotal,
                   ),
                   const SizedBox(height: AppSizes.space8),
-                  Text('$_progress / $_progressTotal件'),
+                  Text(context.l10n.xProgress(_progress, _progressTotal)),
                 ],
                 if (_resultMessage != null) ...[
                   const SizedBox(height: AppSizes.space16),

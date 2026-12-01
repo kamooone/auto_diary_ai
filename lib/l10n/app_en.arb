@@ -574,5 +574,177 @@
   "mapPreviousDay": "Previous day",
   "mapNextDay": "Next day",
   "mapPlacesFetching": "Getting the places you visited…",
-  "mapSomePlacesFailed": "Some places you visited couldn't be found"
+  "mapSomePlacesFailed": "Some places you visited couldn't be found",
+  "xRecallNotifTitle": "Your past posts (tweets)",
+  "xRecallNotifBody": "Here's what you posted (tweeted) in the past. Tap to take a look.",
+  "xRecallChannel": "Past posts (tweets)",
+  "xFilterYear": "Year",
+  "xFilterMonth": "Month",
+  "xFilterDay": "Day",
+  "xFilterAll": "All",
+  "xDayNumber": "{day}",
+  "@xDayNumber": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "xSearchHint": "Search posts",
+  "xGuide1Title": "Request your archive on X",
+  "xGuide1Body": "On X, open \"Settings and privacy\" → \"Your account\" → \"Download an archive of your data\".\nVerify your identity and request the archive.",
+  "xGuide2Title": "Wait until it's ready",
+  "xGuide2Body": "Preparing the archive can take a day or more.\nX will notify you or send an email when it's ready.",
+  "xGuide3Title": "Download the archive",
+  "xGuide3Body": "Download the archive (a ZIP file) from the same screen.\nIf you have many posts, the file can be large. Watch your data usage and free space.",
+  "xGuide4Title": "Extract only tweets.js from the ZIP file",
+  "xGuide4Body": "Open the downloaded ZIP file with your device's Files app or similar, and extract only \"tweets.js\" from the \"data\" folder.\nNo other files are used. Extracting everything can take a long time, so we recommend extracting only \"tweets.js\".",
+  "xGuide5Title": "Choose tweets.js in this app",
+  "xGuide5Body": "On the \"Import X archive\" screen, tap \"Choose tweets.js\" and pick the \"tweets.js\" you extracted.",
+  "xGuide6Title": "Choose the years to import",
+  "xGuide6Body": "The number of posts found is shown for each year.\nChoose the years to import and tap \"Import\".\nImporting the same post again won't create duplicates.",
+  "xGuideTitle": "How to import your archive",
+  "xGuideIntro": "On X, you can download a file (archive) containing your past posts.\nImport it into this app to use your past posts as material for your diary.",
+  "xGuideNote": "X's screen names and steps may change.",
+  "xImportTutorialBody": "Import the file of your past posts (tweets) downloaded from X into this app.\n\nImported posts can be used as diary material and for daily notifications.",
+  "xImportTutorialHelp": "You can check how to import your archive anytime from \"?\" at the top right.",
+  "xNoPostsFound": "No posts were found. Please choose tweets.js.",
+  "xBadFormat": "This isn't a tweets.js file. Please check the file.",
+  "xReadFailed": "Couldn't read the file: {error}",
+  "@xReadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "xImported": "Imported {added} posts (skipped as already imported: {skipped})\nYou can choose diary periods from {date}",
+  "@xImported": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "xImportFailed": "Couldn't import: {error}",
+  "@xImportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "xChooseIn": "In the archive you downloaded from X, choose ",
+  "@xChooseIn": {
+    "description": "「data / tweets.js」の前の文"
+  },
+  "xChooseAfter": ".",
+  "@xChooseAfter": {
+    "description": "「data / tweets.js」の後ろの文"
+  },
+  "xChooseFile": "Choose tweets.js",
+  "xSeeHowTo": "See how to import",
+  "xLoadingLarge": "Loading… (large files take time)",
+  "xFoundPosts": "Found {count} posts. Choose the years to import.",
+  "@xFoundPosts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "xCount": "{count}",
+  "@xCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "xImportCount": "Import {count} posts",
+  "@xImportCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "xProgress": "{done} / {total}",
+  "@xProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "xDeletePostTitle": "Delete this post?",
+  "xDeletePostBody": "Only the copy imported into this app is deleted. Your post on X stays.",
+  "xPost": "Post",
+  "xNoText": "(No text)",
+  "xPhotoCandidates": "These photos are candidates found from the post's date and time. If they're wrong, you can choose again.",
+  "xPhotosChosen": "These are the photos you chose.",
+  "xResetPhotos": "Back to automatic suggestions",
+  "xReply": "Reply",
+  "xReplyTo": "Reply to @{name}",
+  "@xReplyTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "xRetweet": "Repost",
+  "xQuote": "Quote",
+  "xImages": "{count, plural, =1{1 image} other{{count} images}}",
+  "@xImages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "xHasVideo": "Has video",
+  "xDeleteAllTitle": "Delete all imported posts?",
+  "xDeleteAllBody": "Only the copies imported into this app are deleted. Your posts on X and the archive file stay.",
+  "xDeleteAllConfirm": "Delete",
+  "xDeleteAll": "Delete all",
+  "xCountUnit": "",
+  "@xCountUnit": {
+    "description": "件数の後ろの単位(英語などは空)"
+  },
+  "xNoImported": "No imported posts",
+  "xNoMatch": "No matching posts",
+  "xRecallEmpty": "There are no posts (tweets) to show\nImport them from \"Import X archive\" in Settings",
+  "xRecallNoSameDay": "No posts (tweets) were found from this same date in past years",
+  "xYearsAgoUnit": "y",
+  "@xYearsAgoUnit": {
+    "description": "丸の中の「○年」の単位(短く)"
+  },
+  "xYearsAgoToday": "{years, plural, =1{1 year ago today} other{{years} years ago today}}",
+  "@xYearsAgoToday": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "xRecallMore": "More posts like these",
+  "xRecallRandom": "Randomly chosen from your past posts",
+  "xRecallSettingsIntro": "Get a daily notification about posts (tweets) imported from your X archive.\nTap it to see your posts from this day 1 year ago, 2 years ago, and so on, plus some random posts.",
+  "xRecallNotImported": "Notifications aren't available because you haven't imported your X archive yet.\nOnce you import it, you can turn on daily notifications.",
+  "xNotifyDaily": "Notify me daily",
+  "xNeedImport": "Available after you import your X archive",
+  "xNotifyTime": "Notification time",
+  "xNotifNotReady": "Notifications aren't ready. Please reopen the app and try again.",
+  "xNotifDenied": "Notifications aren't allowed. Please allow them in your device settings.",
+  "xNotifFailed": "Couldn't set up the notification. Please try again."
 }

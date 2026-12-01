@@ -8,6 +8,7 @@ import '../../domain/repositories/x_archive_repository.dart';
 import '../services/x_archive_recall_builder.dart';
 import '../services/x_archive_recall_notifier.dart';
 import 'x_archive_providers.dart';
+import 'package:auto_diary_ai/l10n/app_localizations.dart';
 
 final xArchiveRecallNotifierProvider = Provider<XArchiveRecallNotifier>((ref) {
   return XArchiveRecallNotifier();
@@ -53,6 +54,7 @@ Future<void> syncXArchiveRecallNotification({
   required XArchiveRecallSettingsStore store,
   required XArchiveRecallNotifier notifier,
   required XArchiveRepository repository,
+  AppLocalizations? l10n,
 }) async {
   final settings = await store.load();
   if (!settings.enabled) return;
@@ -62,5 +64,9 @@ Future<void> syncXArchiveRecallNotification({
     await store.save(settings.copyWith(enabled: false));
     return;
   }
-  await notifier.schedule(hour: settings.hour, minute: settings.minute);
+  await notifier.schedule(
+    hour: settings.hour,
+    minute: settings.minute,
+    l10n: l10n,
+  );
 }
