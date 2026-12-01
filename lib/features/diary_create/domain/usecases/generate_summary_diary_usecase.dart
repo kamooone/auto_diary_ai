@@ -1,3 +1,4 @@
+import '../../../../core/language/app_language.dart';
 import '../../../ai/domain/entities/ai_message_request.dart';
 import '../../../ai/domain/exceptions/ai_exception.dart';
 import '../../../ai/domain/repositories/ai_repository.dart';
@@ -12,10 +13,16 @@ import '../services/prompt_spec.dart';
 class GenerateSummaryDiaryUseCase {
   final AiRepository _aiRepository;
 
+  // AIに書いてもらう言語(アプリの言語。送るたびに読む)
+  final AppLanguage Function() _language;
+
   final GeneratedDiaryParser _parser = GeneratedDiaryParser();
 
-  GenerateSummaryDiaryUseCase({required AiRepository aiRepository})
-    : _aiRepository = aiRepository;
+  GenerateSummaryDiaryUseCase({
+    required AiRepository aiRepository,
+    AppLanguage Function()? language,
+  }) : _aiRepository = aiRepository,
+       _language = language ?? (() => AppLanguage.ja);
 
   /// [diaries]は、1つにする日記(並び順は問わない)
   /// [style]は書き方。[style]が自分で指定のときは、[customInstruction]に書き方の指示を渡す
@@ -36,6 +43,7 @@ class GenerateSummaryDiaryUseCase {
         note: note,
         customInstruction: customInstruction,
         lengthChars: lengthChars,
+        language: _language(),
       ),
       images: const [],
     );

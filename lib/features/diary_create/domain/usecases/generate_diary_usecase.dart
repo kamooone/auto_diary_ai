@@ -1,3 +1,4 @@
+import '../../../../core/language/app_language.dart';
 import '../../../../core/logging/app_log.dart';
 import '../../../ai/domain/entities/ai_message_request.dart';
 import '../../../ai/domain/exceptions/ai_exception.dart';
@@ -19,13 +20,18 @@ class GenerateDiaryUseCase {
   final AiRepository _aiRepository;
   final PhotoRepository _photoRepository;
 
+  // AIに書いてもらう言語(アプリの言語。送るたびに読む)
+  final AppLanguage Function() _language;
+
   final GeneratedDiaryParser _parser = GeneratedDiaryParser();
 
   GenerateDiaryUseCase({
     required AiRepository aiRepository,
     required PhotoRepository photoRepository,
+    AppLanguage Function()? language,
   }) : _aiRepository = aiRepository,
-       _photoRepository = photoRepository;
+       _photoRepository = photoRepository,
+       _language = language ?? (() => AppLanguage.ja);
 
   // 送信する画像の長辺サイズ(px)とJPEG品質
   static const _maxImageSide = 1024;
@@ -82,10 +88,13 @@ class GenerateDiaryUseCase {
       }
     }
 
+    final language = _language();
+
     // 位置情報は「滞在した場所」と「移動」に要約して渡す
     final timelineText = TimelineText.format(
       timeline,
       addressStays: timelineAddressStays,
+      language: language,
     );
 
     final postText = posts
@@ -108,6 +117,7 @@ class GenerateDiaryUseCase {
         memos: memos,
         // 送った写真の撮影日時(画像と同じ順)。複数日のとき、どの日の写真か分かるようにする
         photoTimes: [for (final p in sentPhotos) p.createdAt],
+        language: language,
       ),
       images: images,
     );

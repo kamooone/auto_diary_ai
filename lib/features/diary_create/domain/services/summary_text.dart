@@ -1,4 +1,6 @@
+import '../../../../core/language/app_language.dart';
 import '../../../diary/domain/entities/diary.dart';
+import 'material_date.dart';
 
 /// まとめ日記の材料にする、作成済みの日記を、AIに渡す文章にする
 class SummaryText {
@@ -13,14 +15,22 @@ class SummaryText {
 
   /// 日付の古い順に、日付・タイトル・本文を並べる
   /// (同じ日付の日記は、作成した順)
-  static String format(List<Diary> diaries) {
-    return sorted(diaries).map(_one).join("\n\n");
+  ///
+  /// [language]は、日付の書き方(AIに渡すときは、AIに書いてもらう言語に合わせる)
+  static String format(
+    List<Diary> diaries, {
+    AppLanguage language = AppLanguage.ja,
+  }) {
+    return sorted(diaries).map((e) => _one(e, language)).join("\n\n");
   }
 
   /// AIに渡すときの形。日記の区切りをはっきりさせるため、日付の前に「■」を付ける
   /// (長い入力で、日記の日付と内容を取り違えないようにするため)
-  static String formatForAi(List<Diary> diaries) {
-    return sorted(diaries).map((e) => "■${_one(e)}").join("\n\n");
+  static String formatForAi(
+    List<Diary> diaries, {
+    AppLanguage language = AppLanguage.ja,
+  }) {
+    return sorted(diaries).map((e) => "■${_one(e, language)}").join("\n\n");
   }
 
   static List<Diary> sorted(List<Diary> diaries) {
@@ -33,11 +43,11 @@ class SummaryText {
   /// 選んだ日記の文字数(上限と比べるのに使う)
   static int length(List<Diary> diaries) => format(diaries).length;
 
-  static String _one(Diary diary) {
-    final date = diary.date;
+  static String _one(Diary diary, AppLanguage language) {
     final title = diary.title.trim();
 
-    return "${date.year}年${date.month}月${date.day}日"
-        "${title.isEmpty ? "" : " $title"}\n${diary.content.trim()}";
+    final date = MaterialDate.format(diary.date, language);
+
+    return "$date${title.isEmpty ? "" : " $title"}\n${diary.content.trim()}";
   }
 }

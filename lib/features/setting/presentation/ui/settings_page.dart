@@ -6,6 +6,8 @@ import 'package:auto_diary_ai/common/widgets/confirm_dialog.dart';
 import 'package:auto_diary_ai/common/widgets/section_title.dart';
 import 'package:auto_diary_ai/common/widgets/select_row.dart' show RowDivider;
 import 'package:auto_diary_ai/core/app_info/app_version_provider.dart';
+import 'package:auto_diary_ai/core/language/app_language.dart';
+import 'package:auto_diary_ai/core/language/app_language_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../app/router/app_routes.dart';
@@ -206,6 +208,18 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
               ),
             ),
           ],
+          const SizedBox(height: AppSizes.space24),
+
+          // ---------- 言語(日本語が読めない人も見つけられるよう、英語も添える)
+          const SectionTitle("言語 / Language"),
+          AppCard(
+            child: SettingsRow(
+              icon: Icons.language,
+              title: "言語 / Language",
+              subtitle: _languageSubtitle(),
+              onTap: _selectLanguage,
+            ),
+          ),
           const SizedBox(height: AppSizes.space24),
 
           // ---------- サポート
@@ -409,6 +423,44 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     if (open == true) await openActivitySettings();
   }
 
+  // 選んでいる言語(端末の設定に合わせるときは、そのときの言語も添える)
+  String _languageSubtitle() {
+    final setting = ref.watch(appLanguageSettingProvider);
+    final language = ref.watch(appLanguageProvider);
+
+    return setting == null
+        ? "端末の設定に合わせる / Device setting(${language.label})"
+        : language.label;
+  }
+
+  // 言語を選ぶ(画面の言語と、AIに書いてもらう言語が、両方変わる)
+  Future<void> _selectLanguage() async {
+    final current = ref.read(appLanguageSettingProvider);
+
+    final selected = await showDialog<_LanguageChoice>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: const Text("言語 / Language"),
+        children: [
+          for (final choice in [null, ...AppLanguage.values])
+            ListTile(
+              title: Text(choice?.label ?? "端末の設定に合わせる / Device setting"),
+              trailing: choice == current
+                  ? const Icon(Icons.check, color: AppColors.navy)
+                  : null,
+              onTap: () => Navigator.of(context).pop(_LanguageChoice(choice)),
+            ),
+        ],
+      ),
+    );
+
+    if (selected == null) return;
+
+    await ref
+        .read(appLanguageSettingProvider.notifier)
+        .select(selected.language);
+  }
+
   Future<void> _addWidget(RecordingSettingsState recording) async {
     final requested =
         recording.isWidgetPinSupported &&
@@ -452,4 +504,11 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       ),
     );
   }
+}
+
+// 言語のダイアログで選んだもの(「端末の設定に合わせる」のnullと、閉じただけを区別する)
+class _LanguageChoice {
+  const _LanguageChoice(this.language);
+
+  final AppLanguage? language;
 }

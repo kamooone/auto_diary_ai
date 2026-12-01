@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
+import '../../../../core/language/app_language_provider.dart';
 import '../../data/repositories/file_diary_style_repository.dart';
 import '../../data/repositories/file_summary_style_repository.dart';
 import '../../domain/repositories/diary_style_repository.dart';
@@ -35,13 +36,17 @@ final summaryStyleRepositoryProvider = Provider<SummaryStyleRepository>((ref) {
 
 // UseCase
 final consultSummaryUseCaseProvider = Provider<ConsultSummaryUseCase>((ref) {
-  return ConsultSummaryUseCase(aiRepository: ref.watch(aiRepositoryProvider));
+  return ConsultSummaryUseCase(
+    aiRepository: ref.watch(aiRepositoryProvider),
+    language: () => ref.read(appLanguageProvider),
+  );
 });
 
 final generateDiaryUseCaseProvider = Provider<GenerateDiaryUseCase>((ref) {
   return GenerateDiaryUseCase(
     aiRepository: ref.watch(aiRepositoryProvider),
     photoRepository: ref.watch(photoRepositoryProvider),
+    language: () => ref.read(appLanguageProvider),
   );
 });
 
@@ -49,6 +54,7 @@ final generateSummaryDiaryUseCaseProvider =
     Provider<GenerateSummaryDiaryUseCase>((ref) {
   return GenerateSummaryDiaryUseCase(
     aiRepository: ref.watch(aiRepositoryProvider),
+    language: () => ref.read(appLanguageProvider),
   );
 });
 

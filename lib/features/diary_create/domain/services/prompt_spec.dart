@@ -1,3 +1,4 @@
+import '../../../../core/language/app_language.dart';
 import '../../../diary/domain/entities/diary.dart';
 import '../../../memo/domain/entities/memo.dart';
 import '../../../memo/domain/services/memo_text.dart';
@@ -11,6 +12,10 @@ import 'summary_text.dart';
 /// 指示の文章と組み立ては、サーバー(server/ai_chat/diary_prompts.py)が持つ。
 /// アプリは、行動履歴・Xの投稿・日記を文章にしたものと、設定(書き方・文字数の目安など)だけを渡す。
 /// キーの名前は、サーバーと合わせてある(変えるときは、サーバーも直す)。
+///
+/// `language` は、AIに書いてもらう言語(アプリの言語)。サーバーは、その言語の指示文を使う。
+/// 材料の文章(日付など)も、同じ言語の書き方で作る。
+/// `lengthChars` は、日本語では文字数、英語では単語数の目安。
 class PromptSpec {
   const PromptSpec._();
 
@@ -30,9 +35,11 @@ class PromptSpec {
     required String postsText,
     List<Memo> memos = const [],
     List<DateTime> photoTimes = const [],
+    AppLanguage language = AppLanguage.ja,
   }) {
     return {
       'kind': 'diary',
+      'language': language.code,
       'style': style.name,
       'customInstruction': customInstruction,
       'lengthChars': lengthChars,
@@ -56,25 +63,31 @@ class PromptSpec {
     required String note,
     required String customInstruction,
     required int lengthChars,
+    AppLanguage language = AppLanguage.ja,
   }) {
     return {
       'kind': 'summary',
+      'language': language.code,
       'style': style.name,
       'customInstruction': customInstruction,
       'lengthChars': lengthChars,
       'note': note,
       'diaryCount': diaries.length,
-      'diariesText': SummaryText.formatForAi(diaries),
+      'diariesText': SummaryText.formatForAi(diaries, language: language),
       'diariesChars': SummaryText.length(diaries),
     };
   }
 
   /// 書き方の相談(最初。日記の全文を渡す)
-  static Map<String, Object?> consultFirst(List<Diary> diaries) {
+  static Map<String, Object?> consultFirst(
+    List<Diary> diaries, {
+    AppLanguage language = AppLanguage.ja,
+  }) {
     return {
       'kind': 'consult_first',
+      'language': language.code,
       'diaryCount': diaries.length,
-      'diariesText': SummaryText.format(diaries),
+      'diariesText': SummaryText.format(diaries, language: language),
     };
   }
 
@@ -83,9 +96,11 @@ class PromptSpec {
     required String brief,
     required List<ConsultMessage> history,
     required String message,
+    AppLanguage language = AppLanguage.ja,
   }) {
     return {
       'kind': 'consult_follow_up',
+      'language': language.code,
       'brief': brief,
       'history': [
         for (final e in history)

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'app/router/app_router.dart';
 import 'app/startup/app_initializer.dart';
 import 'core/database/isar_provider.dart';
+import 'core/language/app_language_provider.dart';
 import 'app/router/app_routes.dart';
 import 'features/x_archive/application/providers/x_archive_providers.dart';
 import 'features/x_archive/application/providers/x_archive_recall_providers.dart';
@@ -85,6 +86,8 @@ class _AppState extends ConsumerState<App> {
       onGenerateTitle: (context) => AppLocalizations.of(context)?.appTitle ?? '', // アプリタイトル（ローカライズ対応）
       localizationsDelegates: AppLocalizations.localizationsDelegates, // 多言語対応のデリゲート設定
       supportedLocales: AppLocalizations.supportedLocales, // 対応している言語一覧
+      // 設定で選んだ言語(端末の設定に合わせるときは、端末の言語。対応していない言語は英語)
+      locale: ref.watch(appLanguageProvider).locale,
     );
   }
 }

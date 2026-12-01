@@ -1,3 +1,4 @@
+import '../../../../core/language/app_language.dart';
 import '../../../ai/domain/entities/ai_message_request.dart';
 import '../../../ai/domain/repositories/ai_repository.dart';
 import '../../../diary/domain/entities/diary.dart';
@@ -20,17 +21,26 @@ class ConsultResult {
 class ConsultSummaryUseCase {
   final AiRepository _aiRepository;
 
+  // AIに相談する言語(アプリの言語。送るたびに読む)
+  final AppLanguage Function() _language;
+
   final ConsultReplyParser _parser = ConsultReplyParser();
 
-  ConsultSummaryUseCase({required AiRepository aiRepository})
-    : _aiRepository = aiRepository;
+  ConsultSummaryUseCase({
+    required AiRepository aiRepository,
+    AppLanguage Function()? language,
+  }) : _aiRepository = aiRepository,
+       _language = language ?? (() => AppLanguage.ja);
 
   /// 最初の相談。日記の全文を送る。返答には、これからの相談で使う材料メモが付く
   Future<ConsultResult> start({
     required List<Diary> diaries,
     PlanType plan = PlanType.free,
   }) async {
-    final result = await _send(PromptSpec.consultFirst(diaries), plan);
+    final result = await _send(
+      PromptSpec.consultFirst(diaries, language: _language()),
+      plan,
+    );
 
     // AIが材料メモを付けなかったときは、タイトルの一覧で代わりにする
     final brief = result.reply.brief ?? fallbackBrief(diaries);
@@ -57,6 +67,7 @@ class ConsultSummaryUseCase {
         brief: brief,
         history: history,
         message: message,
+        language: _language(),
       ),
       plan,
     );

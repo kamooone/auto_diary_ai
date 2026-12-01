@@ -22,6 +22,9 @@ AIに渡す文章(プロンプト)が、どこに書いてあるかの一覧。
 | `build_consult_first_prompt` / `build_consult_follow_up_prompt` | 書き方の相談(最初・続き) |
 | `SUMMARY_RULES` | 複数日をまとめる共通ルール(まとめ日記と、ふつうの日記の複数日で共用) |
 | `length_range` / `length_guide` | 長さの目安の計算(日記の文字数の○〜○%。下限・上限あり) |
+| `prompt_language` / `PROMPT_LANGUAGES` | 使う指示文の言語。`spec["language"]`(なし・`ja` は日本語、専用の指示文がない言語は英語) |
+
+**言語ごとの指示文**: 日本語は `diary_prompts.py`、英語は `server/ai_chat/diary_prompts_en.py`(同じ関数名・同じ構成。長さは単語数)。**日本語の指示文を直したら、ほかの言語のファイルも同じように直す。** 言語を足すときは、`diary_prompts_<コード>.py` を作り、`PROMPT_LANGUAGES` に足す。Lambdaにも同じ場所に置く。
 
 サーバー側のテスト: `server/ai_chat/test_diary_prompts.py`(文面)、`test_ai_chat_lambda.py`(受け取り)
 
@@ -32,7 +35,8 @@ AIに渡す文章(プロンプト)が、どこに書いてあるかの一覧。
 | ファイル | 役割 |
 |---|---|
 | `services/prompt_spec.dart` | **サーバーに送る内容(キー名)を作る。** キー名は、サーバーの `diary_prompts.py` と合わせてある |
-| `services/timeline_text.dart` | 行動履歴を文章にする(「滞在: 場所」「移動(自転車と推定)」) |
+| `services/timeline_text.dart` | 行動履歴を文章にする(「滞在: 場所」「移動(自転車と推定)」。英語は「Stay:」「Move (bicycle, estimated)」) |
+| `services/material_date.dart` | 材料の日付の書き方(言語ごと) |
 | `lib/features/memo/domain/services/memo_text.dart` | ひとことメモを文章にする(日時と本文を、古い順に並べる)。サーバーに送る内容(`memosText`)と、トークンの見積もりの、両方で使う |
 | `services/summary_text.dart` | 日記を文章にする(`formatForAi`は「■」で区切る)、文字数 |
 | `usecases/generate_diary_usecase.dart` | ふつうの日記: 写真の縮小、行動履歴・投稿を文章にして、`PromptSpec.diary` を送る |
@@ -42,7 +46,7 @@ AIに渡す文章(プロンプト)が、どこに書いてあるかの一覧。
 
 ## サーバーを貼るときの注意
 
-- Lambdaには、**`ai_chat_lambda.py` と `diary_prompts.py` の2つ**を置く(同じ場所。コンソールのエディタで、新しいファイルを作って貼る)。
+- Lambdaには、**`ai_chat_lambda.py`、`diary_prompts.py`、`diary_prompts_en.py`**を置く(同じ場所。コンソールのエディタで、新しいファイルを作って貼る)。
 - アプリが全文(`message`)を送る方式は、**廃止した**(サーバーは `prompt` だけを受け付ける。`message` だけが来たら400)。内部テストの旧ビルドは、サーバーを貼ると、作成が失敗する(新しいビルドに入れ替える)。
 - 貼り忘れに注意。アプリが新しく、サーバーが古いと、作成が失敗する(`prompt` を理解できない)。**サーバーを先に貼って、アプリを出す。**
 

@@ -613,5 +613,132 @@ class ValidationTest(unittest.TestCase):
             prompts.build_prompt(spec)
 
 
+class LanguageTest(unittest.TestCase):
+    def consult_first(self, **kwargs):
+        spec = {
+            "kind": "consult_first", "diaryCount": 1,
+            "diariesText": "2026年1月1日 初詣\n神社に行った",
+        }
+        spec.update(kwargs)
+        return spec
+
+    def test_japanese_or_missing_language_keeps_the_prompt_unchanged(self):
+        for make in (diary_spec, summary_spec, self.consult_first):
+            base = prompts.build_prompt(make())
+
+            self.assertEqual(prompts.build_prompt(make(language="ja")), base)
+            self.assertEqual(prompts.build_prompt(make(language="")), base)
+            self.assertEqual(prompts.build_prompt(make(language=None)), base)
+            self.assertIn("ください", base)
+
+    def test_english_uses_the_english_prompt(self):
+        for make in (diary_spec, summary_spec, self.consult_first):
+            text = prompts.build_prompt(make(language="en"))
+
+            self.assertNotIn("ください", text)
+            self.assertIn("English", text)
+
+    def test_unsupported_language_falls_back_to_english(self):
+        self.assertEqual(
+            prompts.build_prompt(diary_spec(language="ko")),
+            prompts.build_prompt(diary_spec(language="en")),
+        )
+
+    def test_code_is_normalized(self):
+        self.assertEqual(prompts.prompt_language({"language": " EN "}), "en")
+
+    def test_bad_language(self):
+        for value in (5, "en-US", "e", "english", "日本語"):
+            with self.assertRaises(prompts.PromptError):
+                prompts.build_prompt(diary_spec(language=value))
+
+
+class EnglishPromptTest(unittest.TestCase):
+    def test_diary_uses_english_headings_and_dates(self):
+        text = prompts.build_prompt(diary_spec(
+            language="en", startDate="2026-01-01", endDate="2026-01-03",
+            diaryDate="2026-01-03",
+        ))
+
+        self.assertIn("Title: (the diary title, on one line)\nBody:", text)
+        self.assertIn("January 3, 2026", text)
+        self.assertIn("January 1, 2026 to January 3, 2026", text)
+        self.assertIn("How to write a diary that brings together", text)
+
+    def test_photo_times(self):
+        text = prompts.build_prompt(
+            diary_spec(language="en", photoTimes=["2026-01-01 09:05"]), 1,
+        )
+
+        self.assertIn("Photo 1: January 1, 2026 09:05", text)
+
+    def test_photo_times_must_match(self):
+        with self.assertRaises(prompts.PromptError):
+            prompts.build_prompt(diary_spec(language="en", photoTimes=[]), 1)
+
+    def test_length_is_in_words(self):
+        text = prompts.build_prompt(diary_spec(language="en", lengthChars=300))
+
+        self.assertIn("Aim for about 300 words in the body", text)
+
+    def test_every_diary_style(self):
+        for style in prompts.DIARY_STYLES:
+            for end in ("2026-01-01", "2026-01-05"):
+                text = prompts.build_prompt(diary_spec(
+                    language="en", style=style, customInstruction="Short.",
+                    endDate=end,
+                ))
+
+                self.assertNotIn("ください", text)
+
+    def test_summary_length_uses_words_of_the_diaries(self):
+        diaries = "■January 1, 2026\n" + "word " * 4000
+        text = prompts.build_prompt(summary_spec(
+            language="en", diariesText=diaries, chars=999999,
+        ))
+
+        # 4001語 × 15〜25% → 600〜1000語
+        self.assertIn("The target length is 600 to 1000 words", text)
+        self.assertIn("at least 600 words", text)
+
+    def test_every_summary_style(self):
+        for style in prompts.SUMMARY_STYLES:
+            for length in (0, 500):
+                text = prompts.build_prompt(summary_spec(
+                    language="en", style=style, customInstruction="Short.",
+                    lengthChars=length,
+                ))
+
+                self.assertNotIn("ください", text)
+                self.assertIn("Title:", text)
+
+    def test_consult_keeps_the_markers(self):
+        first = prompts.build_prompt({
+            "kind": "consult_first", "diaryCount": 1,
+            "diariesText": "January 1 shrine", "language": "en",
+        })
+        follow = prompts.build_prompt({
+            "kind": "consult_follow_up", "brief": "memo", "message": "shorter",
+            "history": [{"fromUser": True, "text": "hi"},
+                        {"fromUser": False, "text": "ok", "proposal": "p"}],
+            "language": "en",
+        })
+
+        for text in (first, follow):
+            self.assertIn("【相談の回答】", text)
+            self.assertIn("【書き方の指示】", text)
+            self.assertNotIn("ください", text)
+
+        self.assertIn("【材料メモ】", first)
+        self.assertIn("User: hi", follow)
+        self.assertIn("You: ok\n(Proposed writing instructions: p)", follow)
+
+    def test_english_answer_is_parsed(self):
+        answer = "Title: A walk\nBody:\nI walked to the park."
+
+        self.assertFalse(prompts.is_empty_diary_answer({"kind": "diary"}, answer))
+        self.assertEqual(prompts.diary_answer_content(answer), "I walked to the park.")
+
+
 if __name__ == "__main__":
     unittest.main()

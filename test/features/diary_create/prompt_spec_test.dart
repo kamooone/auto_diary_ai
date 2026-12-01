@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:auto_diary_ai/core/language/app_language.dart';
 import 'package:auto_diary_ai/features/ai/domain/entities/ai_message_request.dart';
 import 'package:auto_diary_ai/features/ai/domain/entities/ai_reply.dart';
 import 'package:auto_diary_ai/features/ai/domain/exceptions/ai_exception.dart';
@@ -14,6 +15,7 @@ import 'package:auto_diary_ai/features/diary_create/domain/services/prompt_spec.
 import 'package:auto_diary_ai/features/diary_create/domain/usecases/consult_summary_usecase.dart';
 import 'package:auto_diary_ai/features/diary_create/domain/usecases/generate_diary_usecase.dart';
 import 'package:auto_diary_ai/features/diary_create/domain/usecases/generate_summary_diary_usecase.dart';
+import 'package:auto_diary_ai/features/location/domain/entities/timeline_item.dart';
 import 'package:auto_diary_ai/features/memo/domain/entities/memo.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -90,6 +92,7 @@ void main() {
 
       expect(ai.prompt, {
         'kind': 'diary',
+        'language': 'ja',
         'style': 'blog',
         'customInstruction': '短く',
         'lengthChars': 1000,
@@ -178,6 +181,7 @@ void main() {
 
       expect(ai.prompt, {
         'kind': 'consult_first',
+        'language': 'ja',
         'diaryCount': 2,
         'diariesText': '2026年1月1日 t1\nc1\n\n2026年1月2日 t2\nc2',
       });
@@ -197,6 +201,7 @@ void main() {
 
       expect(ai.prompt, {
         'kind': 'consult_follow_up',
+        'language': 'ja',
         'brief': 'MEMO',
         'history': [
           {'fromUser': true, 'text': '章立てにしたい'},
@@ -302,6 +307,62 @@ void main() {
 
       expect(keys.where((k) => k.toLowerCase().contains('location')), isEmpty);
       expect(keys.where((k) => k.contains('latitude')), isEmpty);
+    });
+  });
+
+  group('言語', () {
+    AppLanguage en() => AppLanguage.en;
+
+    test('英語のときは、言語と、英語の日付の材料を送る(日記を1つにする)', () async {
+      final ai = CapturingAi();
+      await GenerateSummaryDiaryUseCase(aiRepository: ai, language: en).execute(
+        note: '',
+        diaries: [diary(2, 't2', 'c2'), diary(1, 't1', 'c1')],
+      );
+
+      expect(ai.prompt['language'], 'en');
+      expect(
+        ai.prompt['diariesText'],
+        '■January 1, 2026 t1\nc1\n\n■January 2, 2026 t2\nc2',
+      );
+    });
+
+    test('英語のときは、相談にも言語を送る', () async {
+      final ai = CapturingAi();
+      final useCase = ConsultSummaryUseCase(aiRepository: ai, language: en);
+
+      await useCase.start(diaries: [diary(1, 't1', 'c1'), diary(2, 't2', 'c2')]);
+      expect(ai.prompt['language'], 'en');
+      expect(ai.prompt['diariesText'], startsWith('January 1, 2026 t1'));
+
+      await useCase.followUp(brief: 'MEMO', history: const [], message: 'hi');
+      expect(ai.prompt['language'], 'en');
+    });
+
+    test('英語のときは、行動履歴も英語の言葉で送る(ふつうの日記)', () async {
+      final ai = CapturingAi();
+      final day = DateTime(2026, 1, 5);
+      await GenerateDiaryUseCase(
+        aiRepository: ai,
+        photoRepository: NoPhotos(),
+        language: en,
+      ).execute(
+        note: '',
+        diaryDate: day,
+        startDate: day,
+        endDate: day,
+        photos: const <Photo>[],
+        timeline: [
+          RecordingOff(
+            start: DateTime(2026, 1, 5, 9),
+            end: DateTime(2026, 1, 5, 10),
+          ),
+        ],
+        posts: const [],
+      );
+
+      expect(ai.prompt['language'], 'en');
+      expect(ai.prompt['timelineText'], 'January 5, 2026\n09:00-10:00 No record');
     });
   });
 }

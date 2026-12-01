@@ -15,8 +15,10 @@ spec(アプリが送る内容)の kind:
       形式の文言は変えないこと(変えると、アプリが回答を読み取れない)。
 場所の対応表と変更履歴: docs/prompt_map.md、docs/prompt_history.md
 """
+import importlib
 import math
 import re
+import sys
 
 
 class PromptError(ValueError):
@@ -107,6 +109,15 @@ def _photo_times(spec, photo_count):
     撮影した場所は、送らない。日時は、複数日の日記で、どの日の写真かを、AIが分かるようにするために送る。
     写真の枚数と、日時の数が合わないときは、どの写真の日時か分からないので、断る
     """
+    return [
+        f"{index}枚目: {year}年{month}月{day}日 {hour:02d}:{minute:02d}"
+        for index, (year, month, day, hour, minute)
+        in enumerate(parse_photo_times(spec, photo_count), start=1)
+    ]
+
+
+def parse_photo_times(spec, photo_count):
+    """写真の撮影日時を、(年, 月, 日, 時, 分)の一覧にする(言語ごとの指示文で共通)"""
     value = spec.get("photoTimes")
 
     if value is None:
@@ -118,18 +129,17 @@ def _photo_times(spec, photo_count):
     if len(value) != photo_count:
         raise PromptError("photoTimes must match the number of photos")
 
-    lines = []
+    times = []
 
-    for index, item in enumerate(value, start=1):
+    for item in value:
         matched = _PHOTO_TIME_PATTERN.match(item) if isinstance(item, str) else None
 
         if not matched:
             raise PromptError("photoTimes must be 'yyyy-MM-dd HH:mm'")
 
-        year, month, day, hour, minute = (int(g) for g in matched.groups())
-        lines.append(f"{index}枚目: {year}年{month}月{day}日 {hour:02d}:{minute:02d}")
+        times.append(tuple(int(g) for g in matched.groups()))
 
-    return lines
+    return times
 
 
 def _int(spec, key, default=0):
@@ -736,25 +746,78 @@ def moderation_texts(spec):
     return [text for _, text in moderation_inputs(spec)]
 
 
+# ---- 言語 --------------------------------------------------------------------
+
+# 指示文は、言語ごとに別のファイルに持つ(2026-12-01〜)。
+# アプリは、アプリの言語のコード(「ja」「en」など)を spec の language で送る。
+# 送られていない・「ja」のときは、このファイルの日本語の指示文を使う(今までと1文字も違わない)。
+# ほかの言語は、diary_prompts_<コード>.py(例: diary_prompts_en.py)の build_* を使う。
+# 言語を足すときは、そのファイルを作って、PROMPT_LANGUAGES に足す。Lambdaにも、同じ場所に置く
+DEFAULT_LANGUAGE = "ja"
+
+# 日本語以外で、専用の指示文があるもの(コード → モジュール名)
+PROMPT_LANGUAGES = {
+    "en": "diary_prompts_en",
+}
+
+# 専用の指示文がない言語は、英語の指示文で書く(アプリが、対応していない言語を送ったとき)
+FALLBACK_LANGUAGE = "en"
+
+_LANGUAGE_PATTERN = re.compile(r"[a-z]{2,3}")
+
+
+def prompt_language(spec):
+    """使う指示文の言語のコード(「ja」、または PROMPT_LANGUAGES のどれか)"""
+    value = spec.get("language")
+
+    if value is None or value == "":
+        return DEFAULT_LANGUAGE
+
+    if not isinstance(value, str):
+        raise PromptError("language must be a string")
+
+    code = value.strip().lower()
+
+    if not _LANGUAGE_PATTERN.fullmatch(code):
+        raise PromptError("language must be a language code like 'en'")
+
+    if code == DEFAULT_LANGUAGE or code in PROMPT_LANGUAGES:
+        return code
+
+    return FALLBACK_LANGUAGE
+
+
+def _prompts_module(code):
+    """言語の指示文のモジュール(日本語は、このファイル)"""
+    if code == DEFAULT_LANGUAGE:
+        return sys.modules[__name__]
+
+    return importlib.import_module(PROMPT_LANGUAGES[code])
+
+
 # ---- 入口 --------------------------------------------------------------------
 
 def build_prompt(spec, photo_count=0):
-    """アプリが送った spec から、AIに渡す文章を組み立てる"""
+    """アプリが送った spec から、AIに渡す文章を組み立てる
+
+    spec の language(任意。「en」など)に合わせて、その言語の指示文を使う
+    """
     if not isinstance(spec, dict):
         raise PromptError("prompt must be an object")
 
+    prompts = _prompts_module(prompt_language(spec))
     kind = spec.get("kind")
 
     if kind == "diary":
-        return build_diary_prompt(spec, photo_count)
+        return prompts.build_diary_prompt(spec, photo_count)
 
     if kind == "summary":
-        return build_summary_prompt(spec)
+        return prompts.build_summary_prompt(spec)
 
     if kind == "consult_first":
-        return build_consult_first_prompt(spec)
+        return prompts.build_consult_first_prompt(spec)
 
     if kind == "consult_follow_up":
-        return build_consult_follow_up_prompt(spec)
+        return prompts.build_consult_follow_up_prompt(spec)
 
     raise PromptError(f"unknown kind: {kind}")
