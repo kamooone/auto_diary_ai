@@ -216,7 +216,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             child: SettingsRow(
               icon: Icons.language,
               title: "言語 / Language",
-              subtitle: _languageSubtitle(),
+              subtitle: ref.watch(appLanguageProvider).label,
               onTap: () => showLanguagePicker(context, ref),
             ),
           ),
@@ -423,17 +423,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     if (open == true) await openActivitySettings();
   }
 
-  // 選んでいる言語(端末の設定に合わせるときは、そのときの言語も添える)
-  String _languageSubtitle() {
-    final setting = ref.watch(appLanguageSettingProvider);
-    final language = ref.watch(appLanguageProvider);
-
-    return setting == null
-        ? "端末の設定に合わせる / Device setting(${language.label})"
-        : language.label;
-  }
-
-  // 言語を選ぶ(画面の言語と、AIに書いてもらう言語が、両方変わる)
   Future<void> _addWidget(RecordingSettingsState recording) async {
     final requested =
         recording.isWidgetPinSupported &&

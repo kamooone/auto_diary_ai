@@ -117,8 +117,15 @@ void main() {
       await tester.tap(find.text('open'));
       await tester.pumpAndSettle();
 
-      // 端末の言語(フランス語)を、端末の設定の選択肢に出す
-      expect(find.text('端末の設定に合わせる / Device setting (Français)'), findsOneWidget);
+      // 「端末の設定に合わせる」は出さない。端末の言語(フランス語)に印を付ける
+      expect(find.textContaining('Device setting'), findsNothing);
+      expect(
+        find.descendant(
+          of: find.widgetWithText(ListTile, 'Français'),
+          matching: find.byIcon(Icons.check),
+        ),
+        findsOneWidget,
+      );
 
       // ダイアログの外をタップしても、閉じない
       await tester.tapAt(const Offset(5, 5));
