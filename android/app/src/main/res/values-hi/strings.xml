@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recording_widget_label">गतिविधि इतिहास</string>
+    <string name="recording_widget_on">रिकॉर्ड हो रहा है</string>
+    <string name="recording_widget_off">बंद</string>
+    <string name="recording_widget_description">गतिविधि रिकॉर्डिंग चालू या बंद करता है</string>
+    <string name="recording_widget_start_failed">रिकॉर्डिंग शुरू नहीं हो सकी। ऐप खोलकर वहीं चालू करें।</string>
+</resources>

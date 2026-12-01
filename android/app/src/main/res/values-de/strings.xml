@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recording_widget_label">Aktivitätsverlauf</string>
+    <string name="recording_widget_on">Aufzeichnung läuft</string>
+    <string name="recording_widget_off">Aus</string>
+    <string name="recording_widget_description">Schaltet die Aufzeichnung ein oder aus</string>
+    <string name="recording_widget_start_failed">Aufzeichnung konnte nicht gestartet werden. Öffnen Sie die App und schalten Sie sie dort ein.</string>
+</resources>

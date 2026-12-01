@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recording_widget_label">Histórico de atividades</string>
+    <string name="recording_widget_on">Registrando</string>
+    <string name="recording_widget_off">Desativado</string>
+    <string name="recording_widget_description">Ativa ou desativa o registro de atividades</string>
+    <string name="recording_widget_start_failed">Não foi possível iniciar o registro. Abra o app e ative por lá.</string>
+</resources>

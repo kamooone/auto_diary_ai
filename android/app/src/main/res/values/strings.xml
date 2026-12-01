@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="recording_widget_label">行動履歴</string>
-    <string name="recording_widget_on">記録中</string>
-    <string name="recording_widget_off">オフ</string>
-    <string name="recording_widget_description">行動履歴の記録のオン・オフを切り替えます</string>
-    <string name="recording_widget_start_failed">記録を開始できませんでした。アプリを開いてオンにしてください</string>
+    <!-- 端末の言語で切り替わる(アプリの中の言語の設定とは別)。どの言語にも当てはまらない端末は英語 -->
+    <string name="recording_widget_label">Activity history</string>
+    <string name="recording_widget_on">Recording</string>
+    <string name="recording_widget_off">Off</string>
+    <string name="recording_widget_description">Turns activity recording on or off</string>
+    <string name="recording_widget_start_failed">Couldn\'t start recording. Open the app and turn it on there.</string>
 </resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recording_widget_label">Riwayat aktivitas</string>
+    <string name="recording_widget_on">Mencatat</string>
+    <string name="recording_widget_off">Mati</string>
+    <string name="recording_widget_description">Menyalakan atau mematikan pencatatan aktivitas</string>
+    <string name="recording_widget_start_failed">Tidak dapat mulai mencatat. Buka aplikasi dan aktifkan di sana.</string>
+</resources>

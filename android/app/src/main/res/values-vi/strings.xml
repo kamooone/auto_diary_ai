@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recording_widget_label">Lịch sử hoạt động</string>
+    <string name="recording_widget_on">Đang ghi</string>
+    <string name="recording_widget_off">Tắt</string>
+    <string name="recording_widget_description">Bật/tắt ghi hoạt động</string>
+    <string name="recording_widget_start_failed">Không thể bắt đầu ghi. Hãy mở ứng dụng và bật ở đó.</string>
+</resources>
