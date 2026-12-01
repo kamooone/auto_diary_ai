@@ -1,7 +1,6 @@
 import '../../../../core/language/app_language.dart';
 import '../../../location/domain/entities/timeline_item.dart';
-import '../../../location/domain/entities/transport_mode.dart';
-import 'material_date.dart';
+import 'material_text.dart';
 
 /// 行動履歴(滞在した場所と移動)を、AIに渡す文章にする
 class TimelineText {
@@ -26,16 +25,18 @@ class TimelineText {
       final day = DateTime(e.start.year, e.start.month, e.start.day);
 
       if (currentDay != day) {
-        lines.add(MaterialDate.format(day, language));
+        lines.add(MaterialText.of(language).formatDate(day));
         currentDay = day;
       }
 
       final withAddress = addressStays.contains(e);
 
-      lines.add(switch (language) {
-        AppLanguage.ja => _lineJa(e, withAddress: withAddress),
-        AppLanguage.en => _lineEn(e, withAddress: withAddress),
-      });
+      // 日本語は、今までの書き方のまま
+      lines.add(
+        language == AppLanguage.ja
+            ? _lineJa(e, withAddress: withAddress)
+            : _line(e, MaterialText.of(language), withAddress: withAddress),
+      );
     }
 
     return lines.join("\n");
@@ -51,14 +52,19 @@ class TimelineText {
     };
   }
 
-  static String _lineEn(TimelineItem e, {required bool withAddress}) {
+  // 日本語以外(言葉は MaterialText。形は英語と同じ: 「09:00-10:00 Stay: 場所」)
+  static String _line(
+    TimelineItem e,
+    MaterialText t, {
+    required bool withAddress,
+  }) {
     final time = "${_time(e.start)}-${_time(e.end)}";
 
     return switch (e) {
-      Stay() => "$time Stay: ${_placeEn(e, withAddress: withAddress)}",
+      Stay() => "$time ${t.stay}: ${_placeIntl(e, t, withAddress: withAddress)}",
       Move() =>
-        "$time Move${_transportEn(e)}: about ${_distance(e.distanceMeters)}",
-      RecordingOff() => "$time No record",
+        "$time ${t.move}${_transportIntl(e, t)}: ${t.about(_distance(e.distanceMeters))}",
+      RecordingOff() => "$time ${t.noRecord}",
     };
   }
 
@@ -97,49 +103,46 @@ class TimelineText {
         : "(${transport.label}と推定)";
   }
 
-  // 英語の住所(分からないときは、座標)
-  static String _addressEn(Stay stay) {
+  // 日本語以外の住所(分からないときは、座標)
+  static String _addressIntl(Stay stay, MaterialText t) {
     return stay.placeName ??
-        "near latitude ${stay.latitude.toStringAsFixed(4)}, "
-            "longitude ${stay.longitude.toStringAsFixed(4)}";
+        t.coordinates(
+          stay.latitude.toStringAsFixed(4),
+          stay.longitude.toStringAsFixed(4),
+        );
   }
 
-  // _place の英語版(同じ規則)
-  static String _placeEn(Stay stay, {required bool withAddress}) {
-    if (stay.isPlaceNameEdited) return stay.placeName ?? "no place information";
+  // _place の日本語以外の版(同じ規則)
+  static String _placeIntl(
+    Stay stay,
+    MaterialText t, {
+    required bool withAddress,
+  }) {
+    if (stay.isPlaceNameEdited) return stay.placeName ?? t.noPlace;
 
     if (stay.isPlaceEstimated) {
       return withAddress
-          ? "${stay.estimatedPlaceName} (estimated; address: ${_addressEn(stay)})"
-          : "${stay.estimatedPlaceName} (estimated)";
+          ? "${stay.estimatedPlaceName} (${t.estimated}${t.addressSeparator}"
+                "${t.address}: ${_addressIntl(stay, t)})"
+          : "${stay.estimatedPlaceName} (${t.estimated})";
     }
 
-    return withAddress ? _addressEn(stay) : "no place information";
+    return withAddress ? _addressIntl(stay, t) : t.noPlace;
   }
 
-  // _transport の英語版(同じ規則)
-  static String _transportEn(Move move) {
+  // _transport の日本語以外の版(同じ規則)
+  static String _transportIntl(Move move, MaterialText t) {
     final text = move.transportText;
     if (text != null) return " ($text)";
 
     final transport = move.transport;
     if (transport == null) return "";
 
-    final label = _transportLabelEn(transport);
+    final label = t.transport[transport]!;
 
-    return move.isTransportEdited ? " ($label)" : " ($label, estimated)";
-  }
-
-  static String _transportLabelEn(TransportMode mode) {
-    return switch (mode) {
-      TransportMode.walk => "walking",
-      TransportMode.bicycle => "bicycle",
-      TransportMode.vehicle => "vehicle",
-      TransportMode.car => "car",
-      TransportMode.bus => "bus",
-      TransportMode.train => "train",
-      TransportMode.other => "other",
-    };
+    return move.isTransportEdited
+        ? " ($label)"
+        : " ($label${t.listSeparator}${t.estimated})";
   }
 
   static String _time(DateTime time) {

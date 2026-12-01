@@ -748,22 +748,34 @@ def moderation_texts(spec):
 
 # ---- 言語 --------------------------------------------------------------------
 
-# 指示文は、言語ごとに別のファイルに持つ(2026-12-01〜)。
-# アプリは、アプリの言語のコード(「ja」「en」など)を spec の language で送る。
+# 指示文は、言語ごとに持つ(2026-12-01〜)。
+# アプリは、アプリの言語のコード(「ja」「en」「zh-hant」など)を spec の language で送る。
 # 送られていない・「ja」のときは、このファイルの日本語の指示文を使う(今までと1文字も違わない)。
-# ほかの言語は、diary_prompts_<コード>.py(例: diary_prompts_en.py)の build_* を使う。
-# 言語を足すときは、そのファイルを作って、PROMPT_LANGUAGES に足す。Lambdaにも、同じ場所に置く
+# ほかの言語は、文章を diary_prompts_<コード>.py に持ち、組み立ては diary_prompts_intl.py で共通にする。
+# 言語を足すときは、そのファイルを作って、PROMPT_LANGUAGES に足す(アプリの AppLanguage にも足す)。
+# Lambdaにも、同じ場所に置く
 DEFAULT_LANGUAGE = "ja"
 
-# 日本語以外で、専用の指示文があるもの(コード → モジュール名)
+# 日本語以外の言語(コード → 文章のモジュール名)
 PROMPT_LANGUAGES = {
     "en": "diary_prompts_en",
+    "zh-hans": "diary_prompts_zh_hans",
+    "zh-hant": "diary_prompts_zh_hant",
+    "ko": "diary_prompts_ko",
+    "vi": "diary_prompts_vi",
+    "pt-br": "diary_prompts_pt_br",
+    "es": "diary_prompts_es",
+    "id": "diary_prompts_id",
+    "hi": "diary_prompts_hi",
+    "de": "diary_prompts_de",
+    "fr": "diary_prompts_fr",
 }
 
 # 専用の指示文がない言語は、英語の指示文で書く(アプリが、対応していない言語を送ったとき)
 FALLBACK_LANGUAGE = "en"
 
-_LANGUAGE_PATTERN = re.compile(r"[a-z]{2,3}")
+# 「en」「zh-hant」「pt-br」の形
+_LANGUAGE_PATTERN = re.compile(r"[a-z]{2,3}(-[a-z0-9]{2,8})?")
 
 
 def prompt_language(spec):
@@ -788,11 +800,14 @@ def prompt_language(spec):
 
 
 def _prompts_module(code):
-    """言語の指示文のモジュール(日本語は、このファイル)"""
+    """言語の指示文(build_* を持つもの。日本語は、このファイル)"""
     if code == DEFAULT_LANGUAGE:
         return sys.modules[__name__]
 
-    return importlib.import_module(PROMPT_LANGUAGES[code])
+    # 循環の読み込みを避けるため、使うときに読む(diary_prompts_intl は、このファイルを読む)
+    import diary_prompts_intl
+
+    return diary_prompts_intl.Language(importlib.import_module(PROMPT_LANGUAGES[code]))
 
 
 # ---- 入口 --------------------------------------------------------------------

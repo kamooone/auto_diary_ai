@@ -1,6 +1,6 @@
 import '../../../../core/language/app_language.dart';
 import '../../../diary/domain/entities/diary.dart';
-import 'material_date.dart';
+import 'material_text.dart';
 
 /// まとめ日記の材料にする、作成済みの日記を、AIに渡す文章にする
 class SummaryText {
@@ -46,7 +46,7 @@ class SummaryText {
   static String _one(Diary diary, AppLanguage language) {
     final title = diary.title.trim();
 
-    final date = MaterialDate.format(diary.date, language);
+    final date = MaterialText.of(language).formatDate(diary.date);
 
     return "$date${title.isEmpty ? "" : " $title"}\n${diary.content.trim()}";
   }

@@ -639,16 +639,18 @@ class LanguageTest(unittest.TestCase):
             self.assertIn("English", text)
 
     def test_unsupported_language_falls_back_to_english(self):
-        self.assertEqual(
-            prompts.build_prompt(diary_spec(language="ko")),
-            prompts.build_prompt(diary_spec(language="en")),
-        )
+        for code in ("sw", "zh", "en-us"):
+            self.assertEqual(
+                prompts.build_prompt(diary_spec(language=code)),
+                prompts.build_prompt(diary_spec(language="en")),
+            )
 
     def test_code_is_normalized(self):
         self.assertEqual(prompts.prompt_language({"language": " EN "}), "en")
+        self.assertEqual(prompts.prompt_language({"language": "zh-Hant"}), "zh-hant")
 
     def test_bad_language(self):
-        for value in (5, "en-US", "e", "english", "日本語"):
+        for value in (5, "en_US", "e", "english", "日本語"):
             with self.assertRaises(prompts.PromptError):
                 prompts.build_prompt(diary_spec(language=value))
 
@@ -738,6 +740,96 @@ class EnglishPromptTest(unittest.TestCase):
 
         self.assertFalse(prompts.is_empty_diary_answer({"kind": "diary"}, answer))
         self.assertEqual(prompts.diary_answer_content(answer), "I walked to the park.")
+
+
+class AllLanguagesTest(unittest.TestCase):
+    """日本語以外の全部の言語で、同じ形の指示文ができるか(文面は見ない)"""
+
+    @classmethod
+    def setUpClass(cls):
+        import importlib
+        import string
+
+        cls.texts = {
+            code: importlib.import_module(name).TEXTS
+            for code, name in prompts.PROMPT_LANGUAGES.items()
+        }
+        cls.fields = staticmethod(
+            lambda s: sorted({f for _, f, _, _ in string.Formatter().parse(s) if f})
+        )
+
+    def test_every_language_has_the_same_texts_as_english(self):
+        english = self.texts["en"]
+
+        for code, texts in self.texts.items():
+            with self.subTest(code=code):
+                self.assertEqual(sorted(texts), sorted(english))
+                self.assertIn(texts["unit"], ("words", "chars"))
+
+                for key, text in english.items():
+                    if key != "unit":
+                        self.assertEqual(self.fields(texts[key]), self.fields(text), key)
+
+    def test_every_language_builds_every_kind(self):
+        consult_first = {"kind": "consult_first", "diaryCount": 1, "diariesText": "D"}
+        follow_up = {
+            "kind": "consult_follow_up", "brief": "B", "message": "M",
+            "history": [{"fromUser": True, "text": "a"},
+                        {"fromUser": False, "text": "b", "proposal": "p"}],
+        }
+
+        for code in prompts.PROMPT_LANGUAGES:
+            with self.subTest(code=code):
+                for style in prompts.DIARY_STYLES:
+                    for end in ("2026-01-01", "2026-01-03"):
+                        text = prompts.build_prompt(diary_spec(
+                            language=code, style=style, customInstruction="C",
+                            endDate=end, lengthChars=300,
+                            photoTimes=["2026-01-01 09:00"],
+                        ), 1)
+                        # 見出しは、アプリが解析する
+                        self.assertIn("Title:", text)
+                        self.assertIn("Body:", text)
+                        self.assertNotIn("ください", text)
+
+                for style in prompts.SUMMARY_STYLES:
+                    for length in (0, 500):
+                        text = prompts.build_prompt(summary_spec(
+                            language=code, style=style, customInstruction="C",
+                            lengthChars=length,
+                        ))
+                        self.assertIn("Title:", text)
+                        self.assertNotIn("ください", text)
+
+                for spec in (consult_first, follow_up):
+                    text = prompts.build_prompt(dict(spec, language=code))
+                    self.assertIn("【相談の回答】", text)
+                    self.assertIn("【書き方の指示】", text)
+
+    def test_length_unit(self):
+        # 中国語・韓国語は文字数、ほかは単語数で、長さの目安を計算する
+        diaries = "■2026年1月1日\n" + "字" * 4000
+        chinese = prompts.build_prompt(summary_spec(language="zh-hans", diariesText=diaries))
+        korean = prompts.build_prompt(summary_spec(language="ko", diariesText=diaries))
+
+        self.assertIn("600～1000字", chinese)
+        self.assertIn("600~1000자", korean)
+
+    def test_dates(self):
+        cases = {
+            "zh-hans": "2026年1月5日", "zh-hant": "2026年1月5日", "ko": "2026년 1월 5일",
+            "vi": "ngày 5 tháng 1 năm 2026", "pt-br": "5 de janeiro de 2026",
+            "es": "5 de enero de 2026", "id": "5 Januari 2026", "hi": "5 जनवरी 2026",
+            "de": "5. Januar 2026", "fr": "5 janvier 2026",
+        }
+
+        for code, date in cases.items():
+            with self.subTest(code=code):
+                text = prompts.build_prompt(diary_spec(
+                    language=code, diaryDate="2026-01-05",
+                    startDate="2026-01-05", endDate="2026-01-05",
+                ))
+                self.assertIn(date, text)
 
 
 if __name__ == "__main__":
