@@ -504,6 +504,8 @@ class _Recording extends RecordingSettingsNotifier {
   Future<RecordingSettingsState> build() async => const RecordingSettingsState(
         isSupported: true,
         isEnabled: true,
+        isLocationGranted: true,
+        isActivityGranted: true,
         isWidgetPinSupported: true,
         isWidgetPinned: false,
       );
