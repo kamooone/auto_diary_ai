@@ -132,6 +132,12 @@
     dialog.confirm .detail { margin: 8px 0 0; color: var(--text-sub); font-size: 14px; }
     dialog.confirm .notice-box { margin: 16px 0 0; }
     dialog.confirm .buttons { margin-top: 20px; }
+    /* 日記アプリの案内 */
+    .appHead { display: flex; align-items: center; gap: 12px; }
+    .appIcon { width: 56px; height: 56px; border-radius: 14px; flex: none; }
+    .appName { font-size: 18px; font-weight: 700; line-height: 1.4; }
+    .appSummary { margin: 12px 0 0; }
+    a.secondary { text-decoration: none; margin-top: 16px; }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -257,6 +263,18 @@
           <button id="deleteCancelConfirmButton" class="secondary">キャンセル</button>
         </div>
       </div>
+    </div>
+
+    <!-- 日記アプリの案内(ログインの前後どちらでも出す) -->
+    <h2>日記アプリ</h2>
+    <div class="card">
+      <div class="appHead">
+        <img class="appIcon" src="icon.png" alt="">
+        <span class="appName">あなたの軌跡</span>
+      </div>
+      <p class="appSummary">日記・ひとことメモ・行動履歴を記録して、AIに日記の下書きを書いてもらえるアプリです。交換したトークンは、このアプリのAIで使えます。</p>
+      <a class="secondary" href="https://play.google.com/store/apps/details?id=com.kazusa.auto_diary_ai"
+         target="_blank" rel="noopener">Google Play で見る</a>
     </div>
 
     <p id="message"></p>
