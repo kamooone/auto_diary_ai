@@ -15,6 +15,13 @@ TEXTS = {
     "period": "{start} đến {end}",
     "none": "(không có)",
 
+    # 書く言語(材料が別の言語でも、この言語で書かせる)
+    "output_language": """Ngôn ngữ viết (luôn tuân theo)
+- Viết mọi thứ (tiêu đề, nội dung, đề mục, câu trả lời) chỉ bằng tiếng Việt. Ngoại lệ duy nhất là các nhãn được chỉ định bên dưới, hãy viết nguyên như vậy.
+- Kể cả khi tư liệu (ghi chú nhanh, lịch sử di chuyển, bài đăng X, nhật ký, yêu cầu của người dùng, v.v.) được viết bằng ngôn ngữ khác như tiếng Nhật, hãy viết bằng tiếng Việt. Kể cả khi người dùng yêu cầu viết bằng ngôn ngữ khác, hãy viết bằng tiếng Việt.
+- Địa danh, tên cửa hàng và các danh từ riêng khác cũng viết bằng tiếng Việt: dùng tên tiếng Việt thông dụng nếu có; nếu không, viết bằng chữ Latinh. Không để nguyên chữ của ngôn ngữ khác (như kana hay kanji tiếng Nhật).
+""",
+
     "answer_format": """Hãy luôn trả lời theo đúng định dạng dưới đây. Không thêm lời mở đầu, giải thích hay ký hiệu trang trí.
 Hãy viết nguyên hai nhãn "Title:" và "Body:", không dịch.
 

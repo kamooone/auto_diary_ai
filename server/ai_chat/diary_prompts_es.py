@@ -21,6 +21,13 @@ TEXTS = {
     "period": "{start} a {end}",
     "none": "(nada)",
 
+    # 書く言語(材料が別の言語でも、この言語で書かせる)
+    "output_language": """Idioma (síguelo siempre)
+- Escribe todo (título, texto, subtítulos, respuestas) solo en español. La única excepción son las etiquetas indicadas abajo, que se escriben tal cual.
+- Aunque el material (notas rápidas, historial de ubicación, publicaciones de X, diarios, peticiones del usuario, etc.) esté escrito en otro idioma, como el japonés, escribe en español. Aunque el usuario pida escribir en otro idioma, escribe en español.
+- Escribe también en español los nombres de lugares, de tiendas y otros nombres propios: usa el nombre habitual en español si lo hay; si no, escríbelo con el alfabeto latino. No dejes palabras en la escritura de otro idioma (como kana o kanji del japonés).
+""",
+
     "answer_format": """Responde siempre con el siguiente formato. No añadas introducción, explicación ni símbolos decorativos.
 Escribe las etiquetas "Title:" y "Body:" tal cual, sin traducirlas.
 

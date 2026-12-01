@@ -14,6 +14,9 @@
 回答の見出し(TEXTS["answer_format"])は、アプリが解析する。「Title:」「Body:」のままにする
 (アプリの解析は、タイトル・title、本文・body・content を受け付ける)。
 相談の目印(【相談の回答】など)は、どの言語も同じ記号のまま書かせる。
+
+書く言語(TEXTS["output_language"])は、回答の形式の直前に置く。材料(メモ・行動履歴・日記・要望)が
+別の言語でも、ユーザーが別の言語を求めても、選んだ言語で書かせるため(アプリで選んだ言語で、必ず返す)。
 """
 import re
 
@@ -57,6 +60,10 @@ class Language:
         self.unit = _UNITS[self.t["unit"]]
 
     # ---- 共通の部品 ----------------------------------------------------------
+
+    def answer_format(self):
+        """回答の形式。直前に「書く言語」の決まりを置く(材料が別の言語でも、この言語で書かせる)"""
+        return self.t["output_language"] + "\n" + self.t["answer_format"]
 
     def size(self, text):
         """長さ(単語数、または文字数)"""
@@ -166,7 +173,7 @@ class Language:
             memo_section=memo_section,
             style_section=self.diary_style_section(style, custom_instruction, start != end),
             length_section=length_section,
-            answer_format=t["answer_format"],
+            answer_format=self.answer_format(),
         )
 
     # ---- 日記を1つにする -----------------------------------------------------
@@ -230,13 +237,13 @@ class Language:
             note=note if note else t["none"],
             diaries=diaries_text,
             final_check=self.summary_final_check(style, size, length),
-            answer_format=t["answer_format"],
+            answer_format=self.answer_format(),
         )
 
     # ---- 書き方の相談 --------------------------------------------------------
 
     def consult_format(self):
-        return self.t["consult_format"].format(
+        return self.t["output_language"] + "\n" + self.t["consult_format"].format(
             answer=ANSWER_MARKER, proposal=PROPOSAL_MARKER, brief=BRIEF_MARKER,
         )
 

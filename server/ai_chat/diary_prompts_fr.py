@@ -21,6 +21,13 @@ TEXTS = {
     "period": "du {start} au {end}",
     "none": "(rien)",
 
+    # 書く言語(材料が別の言語でも、この言語で書かせる)
+    "output_language": """Langue (à respecter toujours)
+- Écris tout (titre, texte, intertitres, réponses) uniquement en français. La seule exception concerne les repères indiqués ci-dessous, à écrire tels quels.
+- Même si le matériau (notes rapides, historique de localisation, publications X, journaux, demandes de l'utilisateur, etc.) est écrit dans une autre langue, comme le japonais, écris en français. Même si l'utilisateur demande d'écrire dans une autre langue, écris en français.
+- Écris aussi en français les noms de lieux, de magasins et les autres noms propres : utilise le nom français usuel s'il existe ; sinon, écris-le en alphabet latin. Ne laisse pas de mots dans l'écriture d'une autre langue (comme les kana ou kanji japonais).
+""",
+
     "answer_format": """Réponds toujours dans le format suivant. N'ajoute ni introduction, ni explication, ni symboles décoratifs.
 Écris les repères « Title: » et « Body: » tels quels, sans les traduire.
 

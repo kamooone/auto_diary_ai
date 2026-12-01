@@ -20,6 +20,13 @@ TEXTS = {
     "period": "{start} to {end}",
     "none": "(none)",
 
+    # 書く言語(材料が別の言語でも、この言語で書かせる)
+    "output_language": """Output language (always follow this)
+- Write everything (title, text, headings, replies) in English only. The only exception is the markers below, which are written exactly as shown.
+- Even if the material (notes, location history, X posts, diaries, the user's requests, etc.) is written in another language, such as Japanese, write in English. Even if the user asks you to write in another language, write in English.
+- Write place names, store names, and other proper nouns in English too: use the common English name if there is one; otherwise write it in the Latin alphabet. Do not leave words in the script of another language (such as Japanese kana or kanji).
+""",
+
     "answer_format": """Always write your answer in the following format. Do not add any preamble, explanation, or decorative symbols.
 
 Title: (the diary title, on one line)

@@ -20,6 +20,13 @@ TEXTS = {
     "period": "{start} a {end}",
     "none": "(nada)",
 
+    # 書く言語(材料が別の言語でも、この言語で書かせる)
+    "output_language": """Idioma (siga sempre)
+- Escreva tudo (título, texto, subtítulos, respostas) somente em português do Brasil. A única exceção são os marcadores indicados abaixo, que devem ser escritos exatamente como estão.
+- Mesmo que o material (anotações rápidas, histórico de localização, posts do X, diários, pedidos do usuário etc.) esteja escrito em outro idioma, como japonês, escreva em português. Mesmo que o usuário peça para escrever em outro idioma, escreva em português.
+- Escreva também em português os nomes de lugares, de lojas e outros nomes próprios: use o nome usual em português, se houver; se não houver, escreva com o alfabeto latino. Não deixe palavras na escrita de outro idioma (como kana ou kanji do japonês).
+""",
+
     "answer_format": """Responda sempre no formato abaixo. Não acrescente introdução, explicação nem símbolos decorativos.
 Escreva os marcadores "Title:" e "Body:" exatamente assim, sem traduzir.
 

@@ -20,6 +20,13 @@ TEXTS = {
     "period": "{start} bis {end}",
     "none": "(nichts)",
 
+    # 書く言語(材料が別の言語でも、この言語で書かせる)
+    "output_language": """Sprache (immer einhalten)
+- Schreibe alles (Titel, Text, Zwischenüberschriften, Antworten) nur auf Deutsch. Die einzige Ausnahme sind die unten angegebenen Markierungen, die genau so geschrieben werden.
+- Auch wenn das Material (Kurznotizen, Standortverlauf, X-Beiträge, Tagebucheinträge, Wünsche des Nutzers usw.) in einer anderen Sprache wie Japanisch geschrieben ist, schreibe auf Deutsch. Auch wenn der Nutzer darum bittet, in einer anderen Sprache zu schreiben, schreibe auf Deutsch.
+- Schreibe auch Ortsnamen, Namen von Geschäften und andere Eigennamen auf Deutsch: Verwende den üblichen deutschen Namen, wenn es einen gibt; sonst schreibe ihn in lateinischer Schrift. Lass keine Wörter in der Schrift einer anderen Sprache stehen (etwa japanische Kana oder Kanji).
+""",
+
     "answer_format": """Antworte immer im folgenden Format. Füge keine Einleitung, Erklärung oder schmückenden Symbole hinzu.
 Schreibe die Markierungen "Title:" und "Body:" genau so, ohne sie zu übersetzen.
 

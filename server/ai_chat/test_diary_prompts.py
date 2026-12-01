@@ -806,6 +806,29 @@ class AllLanguagesTest(unittest.TestCase):
                     self.assertIn("【相談の回答】", text)
                     self.assertIn("【書き方の指示】", text)
 
+    def test_every_prompt_has_the_output_language_before_the_answer_format(self):
+        # 材料が別の言語でも、選んだ言語で書かせる(日本語も)
+        consult = {"kind": "consult_first", "diaryCount": 1, "diariesText": "D"}
+        follow_up = {"kind": "consult_follow_up", "brief": "B", "message": "M", "history": []}
+
+        for code in ["ja", *prompts.PROMPT_LANGUAGES]:
+            with self.subTest(code=code):
+                rule = (
+                    prompts.OUTPUT_LANGUAGE if code == "ja"
+                    else self.texts[code]["output_language"]
+                )
+                answer = "タイトル:" if code == "ja" else "Title:"
+
+                for spec, marker in (
+                    (diary_spec(language=code), answer),
+                    (summary_spec(language=code), answer),
+                    (dict(consult, language=code), "【相談の回答】"),
+                    (dict(follow_up, language=code), "【相談の回答】"),
+                ):
+                    text = prompts.build_prompt(spec)
+                    self.assertIn(rule, text)
+                    self.assertLess(text.index(rule), text.rindex(marker))
+
     def test_length_unit(self):
         # 中国語・韓国語は文字数、ほかは単語数で、長さの目安を計算する
         diaries = "■2026年1月1日\n" + "字" * 4000

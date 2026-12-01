@@ -20,6 +20,13 @@ TEXTS = {
     "period": "{start} sampai {end}",
     "none": "(tidak ada)",
 
+    # 書く言語(材料が別の言語でも、この言語で書かせる)
+    "output_language": """Bahasa tulisan (selalu ikuti)
+- Tulis semuanya (judul, isi, subjudul, jawaban) hanya dalam bahasa Indonesia. Satu-satunya pengecualian adalah penanda yang ditentukan di bawah, yang ditulis persis seperti itu.
+- Meskipun bahan (catatan singkat, riwayat lokasi, postingan X, buku harian, permintaan pengguna, dll.) ditulis dalam bahasa lain, seperti bahasa Jepang, tulis dalam bahasa Indonesia. Meskipun pengguna meminta ditulis dalam bahasa lain, tulis dalam bahasa Indonesia.
+- Tulis juga nama tempat, nama toko, dan nama diri lainnya dalam bahasa Indonesia: gunakan nama yang umum dalam bahasa Indonesia jika ada; jika tidak ada, tulis dengan huruf Latin. Jangan biarkan kata dalam aksara bahasa lain (seperti kana atau kanji bahasa Jepang).
+""",
+
     "answer_format": """Selalu jawab dengan format berikut. Jangan tambahkan pembuka, penjelasan, atau simbol hiasan.
 Tulis penanda "Title:" dan "Body:" persis seperti itu, jangan diterjemahkan.
 
