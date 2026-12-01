@@ -6,6 +6,7 @@ import 'package:auto_diary_ai/features/x_archive/presentation/ui/x_archive_recal
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:auto_diary_ai/l10n/app_localizations.dart';
 
 class _Notifier extends XArchiveRecallNotifier {
   _Notifier({
@@ -27,7 +28,11 @@ class _Notifier extends XArchiveRecallNotifier {
   Future<bool> requestPermission() async => permitted;
 
   @override
-  Future<void> schedule({required int hour, required int minute}) async {
+  Future<void> schedule({
+    required int hour,
+    required int minute,
+    AppLocalizations? l10n,
+  }) async {
     if (scheduleFails) throw StateError('failed');
     scheduled++;
   }
