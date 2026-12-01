@@ -1,4 +1,7 @@
 {
   "@@locale": "hi",
-  "appTitle": "आपकी यात्रा"
+  "appTitle": "आपकी यात्रा",
+  "languageQualityNoticeTitle": "ध्यान दें",
+  "languageQualityNoticeBody": "इस ऐप के डेवलपर जापानी हैं, इसलिए हम AI द्वारा हिन्दी में लिखे गए पाठ की गुणवत्ता की गारंटी नहीं दे सकते। आप सेटिंग्स में \"言語 / Language\" से भाषा बदल सकते हैं।",
+  "languageQualityNoticeOk": "ठीक है"
 }

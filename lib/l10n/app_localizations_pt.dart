@@ -10,4 +10,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get appTitle => 'Sua trajetória';
+
+  @override
+  String get languageQualityNoticeTitle => 'Atenção';
+
+  @override
+  String get languageQualityNoticeBody =>
+      'O desenvolvedor deste app é japonês, por isso não podemos garantir a qualidade dos textos que a IA escreve em português. Você pode mudar o idioma em Configurações, em \"言語 / Language\".';
+
+  @override
+  String get languageQualityNoticeOk => 'OK';
 }

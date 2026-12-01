@@ -122,6 +122,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your Trail'**
   String get appTitle;
+
+  /// AIの文章の品質を保証できないことを伝えるダイアログの題名(日本語以外を選んだ人に、1回だけ出す)
+  ///
+  /// In en, this message translates to:
+  /// **'Please note'**
+  String get languageQualityNoticeTitle;
+
+  /// そのダイアログの本文。その言語の名前を入れる
+  ///
+  /// In en, this message translates to:
+  /// **'The developer of this app is Japanese, so we cannot guarantee the quality of the text the AI writes in English. You can change the language in Settings, under \"言語 / Language\".'**
+  String get languageQualityNoticeBody;
+
+  /// そのダイアログを閉じるボタン
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get languageQualityNoticeOk;
 }
 
 class _AppLocalizationsDelegate

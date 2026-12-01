@@ -1,4 +1,7 @@
 {
   "@@locale": "zh_Hant",
-  "appTitle": "你的軌跡"
+  "appTitle": "你的軌跡",
+  "languageQualityNoticeTitle": "請注意",
+  "languageQualityNoticeBody": "本應用程式的開發者是日本人，因此無法保證 AI 以繁體中文寫出的文字品質。您可以在設定的「言語 / Language」中變更語言。",
+  "languageQualityNoticeOk": "好"
 }

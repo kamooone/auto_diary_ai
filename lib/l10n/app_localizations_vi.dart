@@ -10,4 +10,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get appTitle => 'Hành trình của bạn';
+
+  @override
+  String get languageQualityNoticeTitle => 'Lưu ý';
+
+  @override
+  String get languageQualityNoticeBody =>
+      'Nhà phát triển ứng dụng này là người Nhật, nên chúng tôi không thể đảm bảo chất lượng văn bản mà AI viết bằng tiếng Việt. Bạn có thể đổi ngôn ngữ trong Cài đặt, mục \"言語 / Language\".';
+
+  @override
+  String get languageQualityNoticeOk => 'OK';
 }

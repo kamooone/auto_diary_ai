@@ -15,6 +15,7 @@ import '../../../../common/widgets/app_text_field.dart';
 import '../../../../common/widgets/section_title.dart';
 import '../../../../common/widgets/select_row.dart';
 import '../../../../common/widgets/style_radio_list.dart';
+import '../../../../core/language/language_quality_notice.dart';
 import '../../../tutorial/application/tutorial_providers.dart';
 import '../../../tutorial/domain/tutorial_step.dart';
 import '../../../tutorial/presentation/tutorial_runner.dart';
@@ -76,7 +77,13 @@ class _SummaryDiaryScreenState extends ConsumerState<SummaryDiaryScreen> {
       await _viewModel.loadSummaryStyle();
     });
 
-    WidgetsBinding.instance.addPostFrameCallback((_) => _showTutorialOnce());
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      // 日本語以外を選んでいるときは、AIの文章の品質を保証できないことを、一度だけ伝える
+      await showLanguageQualityNoticeOnce(context, ref);
+      if (!mounted) return;
+
+      await _showTutorialOnce();
+    });
   }
 
   // 上から順に、部品を1つずつ説明する(初めて表示したときだけ)

@@ -1,4 +1,16 @@
 {
   "@@locale": "en",
-  "appTitle": "Your Trail"
+  "appTitle": "Your Trail",
+  "languageQualityNoticeTitle": "Please note",
+  "languageQualityNoticeBody": "The developer of this app is Japanese, so we cannot guarantee the quality of the text the AI writes in English. You can change the language in Settings, under \"言語 / Language\".",
+  "languageQualityNoticeOk": "OK",
+  "@languageQualityNoticeTitle": {
+    "description": "AIの文章の品質を保証できないことを伝えるダイアログの題名(日本語以外を選んだ人に、1回だけ出す)"
+  },
+  "@languageQualityNoticeBody": {
+    "description": "そのダイアログの本文。その言語の名前を入れる"
+  },
+  "@languageQualityNoticeOk": {
+    "description": "そのダイアログを閉じるボタン"
+  }
 }

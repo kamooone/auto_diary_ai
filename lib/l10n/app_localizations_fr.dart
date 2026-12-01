@@ -10,4 +10,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get appTitle => 'Ton parcours';
+
+  @override
+  String get languageQualityNoticeTitle => 'Remarque';
+
+  @override
+  String get languageQualityNoticeBody =>
+      'Le développeur de cette application est japonais : nous ne pouvons donc pas garantir la qualité des textes que l\'IA écrit en français. Vous pouvez changer de langue dans les Réglages, sous « 言語 / Language ».';
+
+  @override
+  String get languageQualityNoticeOk => 'OK';
 }

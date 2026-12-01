@@ -17,6 +17,7 @@ import '../viewmodel/diary_create_view_model.dart';
 import '../../../plan/presentation/widgets/usage_limit_guidance.dart';
 import '../../../memo/domain/entities/memo.dart';
 import '../../../share/domain/entities/shared_post.dart';
+import '../../../../core/language/language_quality_notice.dart';
 import '../../../tutorial/application/tutorial_providers.dart';
 import '../../../tutorial/domain/tutorial_step.dart';
 import '../../../tutorial/presentation/tutorial_runner.dart';
@@ -97,7 +98,13 @@ class _DiaryAiScreenState extends ConsumerState<DiaryAiScreen> {
       ref.read(usageProvider.notifier).refresh();
     });
 
-    WidgetsBinding.instance.addPostFrameCallback((_) => _showTutorialOnce());
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      // 日本語以外を選んでいるときは、AIの文章の品質を保証できないことを、一度だけ伝える
+      await showLanguageQualityNoticeOnce(context, ref);
+      if (!mounted) return;
+
+      await _showTutorialOnce();
+    });
   }
 
   // 上から順に、部品を1つずつ説明する(初めて表示したときだけ)

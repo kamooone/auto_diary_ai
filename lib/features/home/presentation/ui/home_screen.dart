@@ -14,6 +14,8 @@ import '../../../ads/presentation/banner_ad_view.dart';
 import '../../../inquiry/application/providers/inquiry_providers.dart';
 import '../../../memo/presentation/ui/memo_edit_dialog.dart';
 import '../../../memo/presentation/ui/memo_list_view.dart';
+import '../../../../core/language/app_language_provider.dart';
+import '../../../../core/language/language_picker.dart';
 import '../../../tutorial/application/tutorial_providers.dart';
 import '../../../tutorial/domain/tutorial_step.dart';
 import '../../../tutorial/presentation/tutorial_runner.dart';
@@ -50,9 +52,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     pageController = PageController();
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
+      // 初めて起動したときは、先に言語を選んでもらう
+      await _askLanguageOnce();
+
       // 初めて表示したときは、チュートリアルを出す
       await _showTutorialOnce();
     });
+  }
+
+  // 言語をまだ選んだことがない人(初めて起動した人と、言語を選べるようになる前から使っている人)に、選んでもらう
+  Future<void> _askLanguageOnce() async {
+    final hasChosen = await ref
+        .read(appLanguageSettingProvider.notifier)
+        .hasChosen();
+    if (hasChosen || !mounted) return;
+
+    await showLanguagePicker(context, ref, required: true);
   }
 
   // 紹介のあと、作成ボタン、下のタブ、画面の上の部品の順に、1つずつ説明する(初めて表示したときだけ)

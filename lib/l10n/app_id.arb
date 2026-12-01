@@ -1,4 +1,7 @@
 {
   "@@locale": "id",
-  "appTitle": "Jejakmu"
+  "appTitle": "Jejakmu",
+  "languageQualityNoticeTitle": "Perhatian",
+  "languageQualityNoticeBody": "Pengembang aplikasi ini adalah orang Jepang, jadi kami tidak dapat menjamin kualitas teks yang ditulis AI dalam bahasa Indonesia. Anda dapat mengubah bahasa di Pengaturan, pada \"言語 / Language\".",
+  "languageQualityNoticeOk": "OK"
 }

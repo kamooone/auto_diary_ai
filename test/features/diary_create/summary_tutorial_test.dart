@@ -1,3 +1,5 @@
+import 'package:auto_diary_ai/core/language/app_language.dart';
+import 'package:auto_diary_ai/core/language/app_language_provider.dart';
 import 'package:auto_diary_ai/features/ads/application/ads_provider.dart';
 import 'package:auto_diary_ai/features/ai/application/providers/ai_provider.dart';
 import 'package:auto_diary_ai/features/ai/domain/entities/ai_message_request.dart';
@@ -74,6 +76,8 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            // 日本語(品質の注意のダイアログは出ない)
+            appLanguageProvider.overrideWithValue(AppLanguage.ja),
             tutorialSeenStoreProvider.overrideWithValue(store),
             diariesProvider.overrideWith(
               (ref) => Stream.value([_diary(1), _diary(2), _diary(3)]),

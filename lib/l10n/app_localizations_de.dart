@@ -10,4 +10,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get appTitle => 'Deine Spur';
+
+  @override
+  String get languageQualityNoticeTitle => 'Hinweis';
+
+  @override
+  String get languageQualityNoticeBody =>
+      'Der Entwickler dieser App ist Japaner. Daher können wir die Qualität der Texte, die die KI auf Deutsch schreibt, nicht garantieren. Sie können die Sprache in den Einstellungen unter „言語 / Language“ ändern.';
+
+  @override
+  String get languageQualityNoticeOk => 'OK';
 }

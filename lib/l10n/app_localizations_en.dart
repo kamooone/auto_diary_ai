@@ -10,4 +10,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appTitle => 'Your Trail';
+
+  @override
+  String get languageQualityNoticeTitle => 'Please note';
+
+  @override
+  String get languageQualityNoticeBody =>
+      'The developer of this app is Japanese, so we cannot guarantee the quality of the text the AI writes in English. You can change the language in Settings, under \"言語 / Language\".';
+
+  @override
+  String get languageQualityNoticeOk => 'OK';
 }

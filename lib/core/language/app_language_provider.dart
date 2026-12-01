@@ -56,6 +56,20 @@ class AppLanguageSettingNotifier extends Notifier<AppLanguage?> {
     }
   }
 
+  /// 言語を一度でも選んだか(「端末の設定に合わせる」を選んだときも、選んだことになる)
+  ///
+  /// 初めて起動したときに、言語を選んでもらうかどうかに使う。読めないときは、選んだことにする
+  /// (起動のたびに出続けないようにする)。
+  Future<bool> hasChosen() async {
+    if (_isChanged) return true;
+
+    try {
+      return await (await _file()).exists();
+    } catch (_) {
+      return true;
+    }
+  }
+
   /// [language]がnullなら、端末の設定に合わせる
   Future<void> select(AppLanguage? language) async {
     _isChanged = true;

@@ -10,4 +10,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get appTitle => 'あなたの軌跡';
+
+  @override
+  String get languageQualityNoticeTitle => 'ご注意';
+
+  @override
+  String get languageQualityNoticeBody =>
+      'このアプリの開発者は日本人のため、日本語以外の言語では、AIが書く文章の品質を保証できません。言語は、設定の「言語 / Language」から変えられます。';
+
+  @override
+  String get languageQualityNoticeOk => 'OK';
 }

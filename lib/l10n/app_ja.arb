@@ -1,4 +1,7 @@
 {
   "@@locale": "ja",
-  "appTitle": "あなたの軌跡"
+  "appTitle": "あなたの軌跡",
+  "languageQualityNoticeTitle": "ご注意",
+  "languageQualityNoticeBody": "このアプリの開発者は日本人のため、日本語以外の言語では、AIが書く文章の品質を保証できません。言語は、設定の「言語 / Language」から変えられます。",
+  "languageQualityNoticeOk": "OK"
 }

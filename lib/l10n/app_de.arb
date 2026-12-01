@@ -1,4 +1,7 @@
 {
   "@@locale": "de",
-  "appTitle": "Deine Spur"
+  "appTitle": "Deine Spur",
+  "languageQualityNoticeTitle": "Hinweis",
+  "languageQualityNoticeBody": "Der Entwickler dieser App ist Japaner. Daher können wir die Qualität der Texte, die die KI auf Deutsch schreibt, nicht garantieren. Sie können die Sprache in den Einstellungen unter „言語 / Language“ ändern.",
+  "languageQualityNoticeOk": "OK"
 }
