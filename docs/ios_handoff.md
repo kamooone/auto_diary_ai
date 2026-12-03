@@ -30,13 +30,14 @@
 
 ## 新しいPCで最初にすること
 
-1. **macOS であることを確認**(iOSのビルドと申請には Mac と Xcode が必要。Windows ではできない)。
-2. 前のMacで `feature/localization` をリモートに上げてから(ユーザーの作業)、新しいPCで取得する。
-3. **Gitに入らないファイルを、安全な方法でコピーする**(チャットやメールに貼らない)。
+作業するのは、ユーザーが普段使っている iMac。
+
+1. 前のMacで `feature/localization` をリモートに上げてから(ユーザーの作業)、新しいPCで取得する。
+2. **Gitに入らないファイルを、安全な方法でコピーする**(チャットやメールに貼らない)。
    - `.env`(必須。無いと起動できない)
    - `android/app/google-services.json`(Androidもビルドする場合)
    - Androidの署名の鍵と `key.properties`、Playのサービスアカウント(Androidのアップロードもする場合。`tools/build_aab.sh`・`tools/deploy_play.sh` に場所が書いてある)
-4. Flutter(前のPCは 3.47.3 stable)、Xcode、CocoaPods を入れる。空き容量は30GB以上が目安。
+3. Flutter(前のPCは 3.47.3 stable)、Xcode、CocoaPods を入れる。空き容量は30GB以上が目安。
 
 ## iOS:決まっていること
 
