@@ -119,7 +119,7 @@ We do not provide your information to third parties except as described in this 
 
 ## 10. For users in the European Economic Area, the United Kingdom and Switzerland
 
-**Controller**: [DEVELOPER NAME], Japan. Contact: [CONTACT EMAIL]
+**Controller**: Kamooone, Japan. Contact: zigyou.kondou.kazusa@gmail.com
 
 **Legal bases**
 - Providing the features you ask for (AI writing, accounts, enquiries): performance of a contract
@@ -135,7 +135,7 @@ We do not provide your information to third parties except as described in this 
 
 ## 11. Contact
 
-From the App: Settings > "Contact us", or [CONTACT EMAIL].
+From the App: Settings > "Contact us", or zigyou.kondou.kazusa@gmail.com.
 
 ## 12. Changes
 
