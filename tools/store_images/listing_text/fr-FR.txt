@@ -1,0 +1,52 @@
+■アプリ名
+Ton parcours : Journal IA
+
+■簡単な説明
+L’IA écrit ton journal à partir de tes activités, photos et publications X.
+
+■詳しい説明
+« Ton parcours » est une application qui garde dans un journal où tu es allé et ce que tu as fait chaque jour. L’IA l’écrit à partir de ton historique d’activité, de tes photos, de tes publications X et de tes notes rapides. Tu peux bien sûr aussi écrire toi-même.
+
+■ Ce que tu peux faire
+
+【Faire écrire ton journal par l’IA】
+・L’IA crée un journal avec l’activité, les photos, les publications X et les notes du jour
+・Choisis le style : journal, blog, chronologie, liste à puces ou tes propres consignes
+・Indique la longueur voulue et des demandes comme « mets l’accent sur les bons moments »
+・Choisis entre Gemini et GPT
+・Relis et modifie le texte avant de l’enregistrer
+
+【Enregistrement automatique des activités】
+・Enregistre les lieux où tu es resté et tes trajets grâce à la position
+・Enregistre aussi le mode de déplacement (à pied, à vélo, en véhicule)
+・Retrouve ta journée sur la carte
+・Active ou désactive l’enregistrement à tout moment dans les paramètres
+・Un bouton sur l’écran d’accueil permet aussi de le changer
+
+【Photos et publications dans ton journal】
+・Utilise tes photos, avec leur date et heure, comme matière
+・Enregistre des publications X via Partager ou importe les anciennes depuis ton archive X
+・Reçois chaque jour un rappel de tes anciennes publications (tweets) importées
+
+【Créer des rétrospectives】
+・Choisis des journaux enregistrés et l’IA fait le bilan du mois ou de l’année
+・Choisis la forme : liste d’événements, récit, etc.
+・Tu peux aussi demander conseil à l’IA sur la forme
+
+■ Ton journal reste sur ton appareil
+Journaux, notes, historique d’activité et publications X sont enregistrés sur ton appareil. Seul le contenu que tu choisis est envoyé à l’IA, et uniquement quand tu lui demandes un journal ou une rétrospective. Les adresses ne sont pas envoyées par défaut. Tu peux vérifier à l’écran ce qui sera envoyé.
+
+■ À propos de l’IA
+・Chaque mois, tu peux utiliser l’IA gratuitement jusqu’à une certaine quantité
+・Une fois épuisée, elle est rétablie le 1er du mois suivant
+・Gagne des points dans une autre application de jeu du développeur et échange-les contre des jetons pour utiliser davantage l’IA (un compte est requis sur la page des points)
+
+■ À propos de la position
+Pour enregistrer tes activités, tant que l’enregistrement est activé, l’application recueille la position en arrière-plan, même fermée. Tu peux retirer l’autorisation à tout moment dans les réglages de l’appareil.
+
+■ À noter
+・Les textes écrits par l’IA peuvent contenir des erreurs. Vérifie-les toujours
+・L’application affiche des publicités. Dans certains cas, par exemple pour faire écrire un journal, il faut regarder une publicité vidéo jusqu’au bout
+・Ne sélectionne pas de photos montrant des données personnelles (adresse, documents), ni les données d’autres personnes
+
+Politique de confidentialité (en japonais) : https://dq2edjyr3ccb9.cloudfront.net/privacy.html

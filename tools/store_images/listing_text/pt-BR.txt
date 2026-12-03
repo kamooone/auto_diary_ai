@@ -1,0 +1,52 @@
+■アプリ名
+Sua trajetória: Diário com IA
+
+■簡単な説明
+A IA escreve seu diário com atividades, fotos e posts do X. Guarde cada dia.
+
+■詳しい説明
+“Sua trajetória” é um app que registra em um diário aonde você foi e o que fez em cada dia. A IA escreve o diário a partir do histórico de atividades, fotos, posts do X e notas rápidas. Claro, você também pode escrever por conta própria.
+
+■ O que você pode fazer
+
+【Peça à IA para escrever o diário】
+・A IA cria o diário com o histórico, as fotos, os posts do X e as notas do dia
+・Escolha o estilo: diário, blog, linha do tempo, tópicos ou instruções próprias
+・Defina o tamanho aproximado e faça pedidos como “foque nos momentos felizes”
+・Escolha entre Gemini e GPT
+・Revise e edite o texto antes de salvar
+
+【Registro automático de atividades】
+・Registra os lugares onde você ficou e seus deslocamentos pela localização
+・Registra também como você se deslocou (a pé, de bicicleta, de veículo)
+・Veja seu dia no mapa
+・Ligue ou desligue o registro quando quiser nas Configurações
+・Também dá para alternar por um botão na tela inicial
+
+【Fotos e posts no diário】
+・Use suas fotos, com a data e a hora, como material
+・Salve posts do X pelo compartilhamento ou importe posts antigos do arquivo do X
+・Receba um aviso diário dos posts (tweets) antigos importados
+
+【Crie retrospectivas】
+・Escolha diários salvos e a IA cria a retrospectiva do mês ou do ano
+・Escolha o formato, como lista de acontecimentos ou texto corrido
+・Você também pode pedir conselhos à IA sobre o formato
+
+■ O diário fica no seu aparelho
+Diários, notas, histórico de atividades e posts do X são guardados no seu aparelho. Só o material que você escolher é enviado à IA, e apenas quando você pedir um diário ou uma retrospectiva. Endereços não são enviados por padrão. Você pode conferir na tela o que será enviado.
+
+■ Sobre o uso da IA
+・Você pode usar a IA de graça até um certo limite por mês
+・Quando acabar, o limite volta no dia 1º do mês seguinte
+・Junte pontos em outro app de jogo do desenvolvedor e troque por tokens para usar mais a IA (é preciso ter uma conta na página de pontos)
+
+■ Sobre a localização
+Para registrar suas atividades, enquanto o registro estiver ligado, o app coleta a localização em segundo plano, mesmo fechado. Você pode revogar a permissão quando quiser nas configurações do aparelho.
+
+■ Atenção
+・O texto escrito pela IA pode conter erros. Sempre confira antes de usar
+・O app exibe anúncios. Em alguns casos, como ao pedir um diário à IA, é preciso assistir a um anúncio em vídeo até o fim
+・Não selecione fotos com dados pessoais, como endereços ou documentos, nem dados de outras pessoas
+
+Política de Privacidade (em japonês): https://dq2edjyr3ccb9.cloudfront.net/privacy.html

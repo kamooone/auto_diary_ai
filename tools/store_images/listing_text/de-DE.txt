@@ -1,0 +1,52 @@
+■アプリ名
+Deine Spur: KI-Tagebuch
+
+■簡単な説明
+Die KI schreibt dein Tagebuch aus Aktivitäten, Fotos und X-Beiträgen.
+
+■詳しい説明
+„Deine Spur“ ist eine App, die in einem Tagebuch festhält, wo du warst und was du an jedem Tag gemacht hast. Die KI schreibt es aus Aktivitätsverlauf, Fotos, X-Beiträgen und kurzen Notizen. Natürlich kannst du auch selbst schreiben.
+
+■ Das kannst du tun
+
+【Die KI Tagebuch schreiben lassen】
+・Die KI erstellt ein Tagebuch aus Aktivitäten, Fotos, X-Beiträgen und Notizen des Tages
+・Wähle den Stil: Tagebuch, Blog, Zeitablauf, Stichpunkte oder eigene Vorgaben
+・Gib die ungefähre Länge und Wünsche wie „Fokus auf die schönen Momente“ an
+・Wähle zwischen Gemini und GPT
+・Prüfe und bearbeite den Text vor dem Speichern
+
+【Aktivitäten automatisch aufzeichnen】
+・Zeichnet anhand des Standorts Aufenthaltsorte und Wege auf
+・Auch die Art der Fortbewegung (zu Fuß, Fahrrad, Fahrzeug)
+・Sieh deinen Tag auf der Karte
+・Aufzeichnung jederzeit in den Einstellungen ein- oder ausschalten
+・Auch per Schaltfläche auf dem Startbildschirm umschaltbar
+
+【Fotos und Beiträge ins Tagebuch】
+・Nutze deine Fotos samt Aufnahmezeit als Material
+・Speichere X-Beiträge über „Teilen“ oder importiere alte aus deinem X-Archiv
+・Lass dich täglich an importierte frühere Beiträge (Tweets) erinnern
+
+【Rückblicke erstellen】
+・Wähle gespeicherte Einträge, die KI erstellt einen Monats- oder Jahresrückblick
+・Wähle die Form, etwa Ereignisliste oder Lesetext
+・Du kannst dich auch von der KI zur Form beraten lassen
+
+■ Dein Tagebuch bleibt auf deinem Gerät
+Tagebuch, Notizen, Aktivitätsverlauf und X-Beiträge werden auf deinem Gerät gespeichert. Nur das von dir gewählte Material wird an die KI gesendet, und nur, wenn du ein Tagebuch oder einen Rückblick schreiben lässt. Adressen werden standardmäßig nicht gesendet. Was gesendet wird, kannst du auf dem Bildschirm prüfen.
+
+■ Zur KI-Nutzung
+・Jeden Monat kannst du die KI bis zu einer bestimmten Menge kostenlos nutzen
+・Ist sie aufgebraucht, wird sie am 1. des Folgemonats zurückgesetzt
+・Sammle Punkte in einer separaten Spiele-App des Entwicklers und tausche sie gegen Tokens, um die KI mehr zu nutzen (auf der Punkteseite ist ein Konto nötig)
+
+■ Zum Standort
+Um Aktivitäten aufzuzeichnen, erfasst die App bei eingeschalteter Aufzeichnung den Standort im Hintergrund, auch wenn sie geschlossen ist. Die Berechtigung kannst du jederzeit in den Geräteeinstellungen widerrufen.
+
+■ Hinweise
+・Von der KI geschriebene Texte können Fehler enthalten. Prüfe sie immer
+・Die App zeigt Werbung. In manchen Fällen, etwa wenn die KI schreibt, musst du ein Werbevideo bis zum Ende ansehen
+・Wähle keine Fotos mit persönlichen Daten wie Adressen oder Dokumenten und keine Daten anderer Personen
+
+Datenschutzerklärung (auf Japanisch): https://dq2edjyr3ccb9.cloudfront.net/privacy.html

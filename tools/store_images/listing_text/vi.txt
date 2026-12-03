@@ -1,0 +1,52 @@
+■アプリ名
+Hành trình của bạn: Nhật ký AI
+
+■簡単な説明
+AI viết nhật ký từ lịch sử hoạt động, ảnh và bài đăng X. Lưu lại mỗi ngày.
+
+■詳しい説明
+“Hành trình của bạn” là ứng dụng ghi lại vào nhật ký những nơi bạn đã đến và những việc bạn đã làm trong ngày. AI viết nhật ký từ lịch sử hoạt động, ảnh, bài đăng X và ghi chú ngắn. Tất nhiên, bạn cũng có thể tự viết.
+
+■ Bạn có thể làm gì
+
+【Để AI viết nhật ký】
+・AI tạo nhật ký từ lịch sử hoạt động, ảnh, bài đăng X và ghi chú trong ngày
+・Chọn cách viết: nhật ký, kiểu blog, theo dòng thời gian, gạch đầu dòng hoặc tự chỉ định
+・Đặt độ dài mong muốn và thêm yêu cầu như “tập trung vào niềm vui”
+・Chọn AI: Gemini hoặc GPT
+・Xem lại và chỉnh sửa trước khi lưu
+
+【Tự động ghi lại hoạt động】
+・Ghi lại nơi bạn dừng chân và việc di chuyển từ dữ liệu vị trí
+・Ghi cả cách di chuyển (đi bộ, xe đạp, phương tiện)
+・Xem một ngày của bạn trên bản đồ
+・Bật hoặc tắt ghi bất cứ lúc nào trong Cài đặt
+・Cũng có thể bật tắt bằng nút trên màn hình chính
+
+【Đưa ảnh và bài đăng vào nhật ký】
+・Dùng ảnh đã chụp, kèm thời gian chụp, làm tư liệu
+・Lưu bài đăng X qua Chia sẻ, hoặc nhập bài cũ từ kho lưu trữ X
+・Nhận thông báo hằng ngày về các bài đăng (tweet) cũ đã nhập
+
+【Tạo bài nhìn lại】
+・Chọn các nhật ký đã viết, AI tạo bài nhìn lại tháng hoặc năm
+・Chọn hình thức như danh sách sự kiện hoặc bài đọc
+・Có thể hỏi AI nên làm theo hình thức nào
+
+■ Nhật ký nằm trên thiết bị của bạn
+Nhật ký, ghi chú, lịch sử hoạt động và bài đăng X được lưu trên thiết bị. Chỉ tư liệu bạn chọn mới được gửi đến AI, và chỉ khi bạn yêu cầu AI viết nhật ký hoặc bài nhìn lại. Mặc định không gửi địa chỉ. Bạn có thể kiểm tra nội dung gửi trên màn hình.
+
+■ Về việc sử dụng AI
+・Mỗi tháng bạn được dùng AI miễn phí trong một mức nhất định
+・Khi dùng hết, hạn mức được đặt lại vào ngày 1 tháng sau
+・Tích điểm trong một ứng dụng trò chơi khác của nhà phát triển rồi đổi thành token để dùng AI nhiều hơn (cần tài khoản ở trang điểm)
+
+■ Về vị trí
+Để ghi lại hoạt động, khi đang bật ghi, ứng dụng thu thập vị trí ở chế độ nền, kể cả khi đã đóng. Bạn có thể thu hồi quyền bất cứ lúc nào trong cài đặt thiết bị.
+
+■ Lưu ý
+・Nội dung AI viết có thể sai. Hãy luôn kiểm tra trước khi dùng
+・Ứng dụng có quảng cáo. Trong một số trường hợp, như khi AI viết nhật ký, bạn cần xem hết quảng cáo video
+・Đừng chọn ảnh có thông tin cá nhân như địa chỉ, giấy tờ, hoặc thông tin cá nhân của người khác
+
+Chính sách quyền riêng tư (tiếng Nhật): https://dq2edjyr3ccb9.cloudfront.net/privacy.html

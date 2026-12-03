@@ -1,0 +1,52 @@
+■アプリ名
+Jejakmu: Diary AI & Jurnal
+
+■簡単な説明
+AI menulis diary dari riwayat aktivitas, foto, dan postingan X Anda.
+
+■詳しい説明
+“Jejakmu” adalah aplikasi untuk menyimpan dalam diary ke mana Anda pergi dan apa yang Anda lakukan setiap hari. AI menulis diary dari riwayat aktivitas, foto, postingan X, dan catatan singkat. Tentu saja, Anda juga bisa menulisnya sendiri.
+
+■ Yang bisa Anda lakukan
+
+【Minta AI menulis diary】
+・AI membuat diary dari riwayat aktivitas, foto, postingan X, dan catatan hari itu
+・Pilih gaya: diary, gaya blog, urutan waktu, poin-poin, atau instruksi sendiri
+・Tentukan perkiraan panjang dan permintaan seperti “fokus pada momen yang menyenangkan”
+・Pilih antara Gemini dan GPT
+・Periksa dan ubah tulisan AI sebelum disimpan
+
+【Merekam aktivitas secara otomatis】
+・Merekam tempat yang Anda singgahi dan perpindahan Anda dari data lokasi
+・Juga merekam cara berpindah (jalan kaki, sepeda, kendaraan)
+・Lihat pergerakan sehari di peta
+・Aktifkan atau matikan perekaman kapan saja di Setelan
+・Bisa juga diubah lewat tombol di layar utama
+
+【Foto dan postingan menjadi diary】
+・Gunakan foto beserta waktu pengambilannya sebagai bahan
+・Simpan postingan X lewat Bagikan, atau impor postingan lama dari arsip X
+・Dapatkan pemberitahuan harian tentang postingan (tweet) lama yang diimpor
+
+【Buat kilas balik】
+・Pilih diary yang sudah ada, AI membuat kilas balik bulanan atau tahunan
+・Pilih bentuknya, seperti daftar peristiwa atau bacaan
+・Anda juga bisa berkonsultasi dengan AI soal bentuknya
+
+■ Diary ada di perangkat Anda
+Diary, catatan, riwayat aktivitas, dan postingan X disimpan di perangkat Anda. Hanya bahan yang Anda pilih yang dikirim ke AI, dan hanya saat Anda meminta diary atau kilas balik. Alamat tidak dikirim secara default. Isi yang dikirim bisa diperiksa di layar.
+
+■ Tentang penggunaan AI
+・Setiap bulan Anda bisa memakai AI gratis sampai jumlah tertentu
+・Setelah habis, kuota kembali pada tanggal 1 bulan berikutnya
+・Kumpulkan poin di aplikasi game lain milik pengembang, lalu tukar dengan token untuk memakai AI lebih banyak (perlu akun di halaman poin)
+
+■ Tentang lokasi
+Untuk merekam aktivitas, selama perekaman aktif, aplikasi mengambil lokasi di latar belakang, bahkan saat ditutup. Izin dapat dicabut kapan saja di setelan perangkat.
+
+■ Perhatian
+・Tulisan AI bisa saja keliru. Selalu periksa sebelum digunakan
+・Aplikasi menampilkan iklan. Pada saat tertentu, misalnya ketika meminta AI menulis diary, Anda perlu menonton iklan video sampai selesai
+・Jangan pilih foto yang memuat data pribadi seperti alamat atau dokumen, maupun data pribadi orang lain
+
+Kebijakan privasi (bahasa Jepang): https://dq2edjyr3ccb9.cloudfront.net/privacy.html

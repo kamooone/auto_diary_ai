@@ -1,0 +1,52 @@
+■アプリ名
+Tu trayectoria: Diario con IA
+
+■簡単な説明
+La IA escribe tu diario con tu actividad, fotos y posts de X. Guarda cada día.
+
+■詳しい説明
+«Tu trayectoria» es una aplicación que guarda en un diario adónde has ido y qué has hecho cada día. La IA escribe el diario a partir de tu historial de actividad, fotos, publicaciones de X y notas rápidas. Por supuesto, también puedes escribirlo tú.
+
+■ Qué puedes hacer
+
+【La IA escribe tu diario】
+・La IA crea el diario con la actividad, las fotos, las publicaciones de X y las notas del día
+・Elige el estilo: diario, blog, cronología, viñetas o tus propias indicaciones
+・Indica la longitud aproximada y pide cosas como «céntrate en los buenos momentos»
+・Elige entre Gemini y GPT
+・Revisa y edita el texto antes de guardarlo
+
+【Registro automático de actividad】
+・Registra los lugares donde has estado y tus desplazamientos con la ubicación
+・También registra cómo te has movido (a pie, en bicicleta o en vehículo)
+・Consulta tu día en el mapa
+・Activa o desactiva el registro cuando quieras en Ajustes
+・También puedes cambiarlo con un botón en la pantalla de inicio
+
+【Fotos y publicaciones en tu diario】
+・Usa tus fotos, con su fecha y hora, como material
+・Guarda publicaciones de X con Compartir o importa las antiguas desde tu archivo de X
+・Recibe cada día un aviso de las publicaciones (tuits) antiguas importadas
+
+【Crea resúmenes】
+・Elige diarios guardados y la IA hace el resumen del mes o del año
+・Elige el formato, como lista de hechos o texto narrativo
+・También puedes pedir consejo a la IA sobre el formato
+
+■ Tu diario se queda en tu dispositivo
+Los diarios, las notas, el historial de actividad y las publicaciones de X se guardan en tu dispositivo. Solo se envía a la IA el material que elijas, y únicamente cuando pides un diario o un resumen. Las direcciones no se envían de forma predeterminada. Puedes comprobar en pantalla lo que se enviará.
+
+■ Sobre el uso de la IA
+・Cada mes puedes usar la IA gratis hasta cierta cantidad
+・Cuando la agotes, se restablece el día 1 del mes siguiente
+・Consigue puntos en otra aplicación de juego del desarrollador y cámbialos por tokens para usar más la IA (se necesita una cuenta en la página de puntos)
+
+■ Sobre la ubicación
+Para registrar tu actividad, mientras el registro está activado, la aplicación recoge la ubicación en segundo plano, incluso cerrada. Puedes retirar el permiso cuando quieras en los ajustes del dispositivo.
+
+■ Ten en cuenta
+・El texto escrito por la IA puede contener errores. Revísalo siempre antes de usarlo
+・La aplicación muestra anuncios. En algunos casos, como al pedir un diario a la IA, hay que ver un anuncio en vídeo hasta el final
+・No selecciones fotos con datos personales, como direcciones o documentos, ni datos de otras personas
+
+Política de privacidad (en japonés): https://dq2edjyr3ccb9.cloudfront.net/privacy.html
