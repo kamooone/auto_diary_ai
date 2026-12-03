@@ -890,7 +890,7 @@ def read_state(event, plan):
 
 
 def delete_uploaded_images(images):
-    """AIを使わずに終わるとき、アプリがアップロードした画像をS3から消す"""
+    """アプリがアップロードした画像をS3から消す(消せなくても、処理は続ける)"""
     if not isinstance(images, list):
         return
 
@@ -1048,6 +1048,9 @@ def lambda_handler(event, context):
 
     image_keys = []
 
+    # アプリがアップロードした画像(どう終わっても、最後にS3から消す)
+    uploaded_images = None
+
     try:
         if is_plan_usage_request(event):
             return plan_usage(event)
@@ -1061,19 +1064,18 @@ def lambda_handler(event, context):
             return inquiries(event, inquiry_request)
 
         body = json.loads(event.get("body", "{}"))
+        uploaded_images = body.get("images")
 
         # プロンプトは、アプリが材料と設定(prompt)を送り、サーバーが組み立てる
         # (アプリから好きな文章をAIに送られて、トークンを使われないよう、全文は受け付けない)
         prompt = body.get("prompt")
 
         if prompt is None:
-            delete_uploaded_images(body.get("images"))
             return response(400, {"error": "prompt is required"})
 
         sent_images = body.get("images")
 
         if diary_prompts is None:
-            delete_uploaded_images(sent_images)
             return response(500, {"error": "diary_prompts.py is missing"})
 
         try:
@@ -1082,14 +1084,12 @@ def lambda_handler(event, context):
                 len(sent_images) if isinstance(sent_images, list) else 0,
             )
         except diary_prompts.PromptError as e:
-            delete_uploaded_images(sent_images)
             return response(400, {"error": f"invalid prompt: {e}"})
 
         # アプリでユーザーが選んだAIの種類(未指定・不明な値は Gemini)
         model = MODEL_GPT if body.get("model") == MODEL_GPT else MODEL_GEMINI
 
         if model == MODEL_GPT and not GPT_ENABLED:
-            delete_uploaded_images(body.get("images"))
             return response(400, {"error": "gpt_not_enabled"})
 
         # アプリから受け取ったプラン
@@ -1104,8 +1104,6 @@ def lambda_handler(event, context):
 
         # 上限に達している場合は、AIを呼ばずに断る
         if is_exceeded(plan, state["used"], state["balance"]):
-            delete_uploaded_images(body.get("images"))
-
             return response(429, {
                 "error": "usage_limit_exceeded",
                 **usage_payload(
@@ -1119,8 +1117,6 @@ def lambda_handler(event, context):
         blocked, blocked_sources = check_content(prompt)
 
         if blocked:
-            delete_uploaded_images(body.get("images"))
-
             # どの入力が断られたかを返す(アプリが、どこを見直すかを伝えるため。文章は返さない)
             return response(422, {
                 "error": "content_blocked", "sources": blocked_sources,
@@ -1195,14 +1191,6 @@ def lambda_handler(event, context):
                 info=answer_info,
             )
 
-        # S3の画像を削除
-        for image in image_keys:
-
-            s3.delete_object(
-                Bucket=BUCKET_NAME,
-                Key=image["s3_key"],
-            )
-
         # 日記の本文が空のときは、失敗として扱う(空の日記で、トークンを使わせない)
         # (「タイトル:」だけで本文がない、など。回答の文字はあるので、AIの関数では、はじけない)
         if diary_prompts.is_empty_diary_answer(prompt, answer):
@@ -1259,3 +1247,8 @@ def lambda_handler(event, context):
         traceback.print_exc()
 
         return response(500, {"error": str(e)})
+
+    finally:
+
+        # 成功しても、失敗しても、写真は残さない
+        delete_uploaded_images(uploaded_images)

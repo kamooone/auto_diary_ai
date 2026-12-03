@@ -489,6 +489,20 @@ class AiChatUsageTest(unittest.TestCase):
         self.assertEqual(200, status)
         self.assertIn("2枚添付しています", self.gemini.call_args.args[1])
 
+    def test_photos_are_deleted_even_when_the_ai_fails(self):
+        images = [{"s3_key": "a", "content_type": "image/jpeg"}]
+
+        for error in (RuntimeError("boom"), m.UpstreamError("gemini", 503, "busy")):
+            fake_s3 = mock.MagicMock()
+            fake_s3.get_object.return_value = {"Body": io.BytesIO(b"image")}
+
+            with mock.patch.object(m, "s3", fake_s3), mock.patch.object(
+                m, "ask_gemini", side_effect=error
+            ), mock.patch.object(m, "get_gemini_api_key", return_value="k"):
+                call(self.prompt_event(CHAT_PROMPT, images))
+
+            fake_s3.delete_object.assert_called_once_with(Bucket=m.BUCKET_NAME, Key="a")
+
     def test_an_invalid_prompt_is_refused_without_using_ai(self):
         status, body = call(self.prompt_event({"kind": "unknown"}))
 
