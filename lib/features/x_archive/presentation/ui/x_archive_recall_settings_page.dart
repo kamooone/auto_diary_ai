@@ -1,3 +1,4 @@
+import 'package:auto_diary_ai/common/widgets/fit_text.dart';
 import 'package:flutter/material.dart';
 import '../../../ads/presentation/banner_ad_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -24,7 +25,7 @@ class XArchiveRecallSettingsPage extends ConsumerWidget {
     final available = ref.watch(xArchiveRecallAvailableProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.settingsXRecall)),
+      appBar: AppBar(title: FitText(context.l10n.settingsXRecall)),
       bottomNavigationBar: const SafeArea(child: BannerAdView(band: true)),
       body: settings.when(
         loading: () => const Center(child: CircularProgressIndicator()),

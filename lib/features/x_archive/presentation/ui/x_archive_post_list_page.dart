@@ -1,3 +1,4 @@
+import 'package:auto_diary_ai/common/widgets/fit_text.dart';
 import 'dart:async';
 import '../../../ads/presentation/banner_ad_view.dart';
 
@@ -162,7 +163,7 @@ class _XArchivePostListPageState extends ConsumerState<XArchivePostListPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.l10n.settingsXImported),
+        title: FitText(context.l10n.settingsXImported),
         actions: [
           PopupMenuButton<String>(
             onSelected: (value) {

@@ -1,3 +1,4 @@
+import 'package:auto_diary_ai/common/widgets/fit_text.dart';
 import 'package:flutter/material.dart';
 import '../../../share/domain/entities/shared_post.dart';
 import '../../domain/services/day_grouper.dart';
@@ -81,7 +82,7 @@ class _PostSelectPageState extends State<PostSelectPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.l10n.selPosts(_selected.length, widget.posts.length)),
+        title: FitText(context.l10n.selPosts(_selected.length, widget.posts.length)),
         actions: [
           TextButton(
             onPressed: () {

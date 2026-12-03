@@ -1,3 +1,4 @@
+import 'package:auto_diary_ai/common/widgets/fit_text.dart';
 import 'package:flutter/material.dart';
 import '../../../location/domain/entities/timeline_item.dart';
 import '../../../location/presentation/formatters/timeline_formatter.dart';
@@ -127,7 +128,7 @@ class _TimelineSelectPageState extends State<TimelineSelectPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.l10n.selTimeline(_selected.length, widget.items.length)),
+        title: FitText(context.l10n.selTimeline(_selected.length, widget.items.length)),
         actions: [
           TextButton(
             onPressed: () {

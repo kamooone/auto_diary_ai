@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../common/constants/app_colors.dart';
 import '../../common/constants/app_sizes.dart';
 import '../../common/widgets/app_card.dart';
+import '../../common/widgets/fit_text.dart';
 
 /// 手順の案内の、1つ分
 class GuideStep {
@@ -39,7 +40,7 @@ class StepGuidePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(title: FitText(title)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(
           AppSizes.space16,

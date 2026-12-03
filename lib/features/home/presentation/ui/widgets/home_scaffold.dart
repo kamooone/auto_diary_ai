@@ -35,13 +35,17 @@ class HomeScaffold extends StatelessWidget {
               ),
             ),
             const SizedBox(width: AppSizes.space12),
+            // 言語によって名前が長いので、入りきらないときは、途切れさせずに小さくする
             Flexible(
-              child: Text(
-                title,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w400,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w400,
+                  ),
                 ),
               ),
             ),

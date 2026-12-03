@@ -1,3 +1,4 @@
+import 'package:auto_diary_ai/common/widgets/fit_text.dart';
 import 'package:flutter/material.dart';
 import 'package:auto_diary_ai/common/constants/app_colors.dart';
 import 'package:auto_diary_ai/common/constants/app_sizes.dart';
@@ -55,9 +56,8 @@ class PrimaryButton extends StatelessWidget {
                   const SizedBox(width: AppSizes.space8),
                 ],
                 Flexible(
-                  child: Text(
+                  child: FitText(
                     label,
-                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
@@ -113,9 +113,8 @@ class SecondaryButton extends StatelessWidget {
                 const SizedBox(width: AppSizes.space8),
               ],
               Flexible(
-                child: Text(
+                child: FitText(
                   label,
-                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
