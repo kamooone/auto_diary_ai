@@ -49,4 +49,4 @@ Um Aktivitäten aufzuzeichnen, erfasst die App bei eingeschalteter Aufzeichnung 
 ・Die App zeigt Werbung. In manchen Fällen, etwa wenn die KI schreibt, musst du ein Werbevideo bis zum Ende ansehen
 ・Wähle keine Fotos mit persönlichen Daten wie Adressen oder Dokumenten und keine Daten anderer Personen
 
-Datenschutzerklärung (auf Japanisch): https://dq2edjyr3ccb9.cloudfront.net/privacy.html
+Datenschutzerklärung: https://dq2edjyr3ccb9.cloudfront.net/privacy_en.html

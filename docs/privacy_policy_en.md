@@ -2,7 +2,7 @@
 
 Established: 15 November 2026
 
-Last revised: [DATE OF PUBLICATION]
+Last revised: 3 December 2026
 
 The developer ("Developer") of "Your Trail" (Japanese name: あなたの軌跡; the "App") handles information in the App as follows.
 
@@ -72,7 +72,7 @@ Before sending to AI, the text (your instructions, notes, X posts, activity hist
 
 **Photos**
 
-Selected photos are uploaded temporarily to the Developer's server and deleted after AI processing. The date and time taken are sent with them. **The location where a photo was taken is not sent.**
+Selected photos are uploaded temporarily to the Developer's server and deleted after AI processing (also when processing fails; any left behind, for example after a lost connection, are deleted automatically, usually within one to two days). The date and time taken are sent with them. **The location where a photo was taken is not sent.**
 
 Please do not choose photos showing personal information such as addresses or documents, or other people's personal information. Content that has been sent cannot be recalled.
 
@@ -84,7 +84,7 @@ Please do not choose photos showing personal information such as addresses or do
 - **Notification address**: a push notification token, registered only by devices that have sent an enquiry.
 - **Account linking**: information linking an account created on the points page with the App and with the Developer's game apps.
 - **Account information**: email address, point and token balances, and point history (including the game name, type of achievement and date). Passwords are stored by Amazon Cognito in a form that cannot be reversed; the Developer cannot see them.
-- **Logs**: AI type, number of tokens, error types and moderation categories, for troubleshooting and abuse prevention. We try not to log the text of diaries or posts.
+- **Logs**: AI type, number of tokens, error types and moderation categories, for troubleshooting and abuse prevention. We try not to log the text of diaries or posts. Logs are deleted after 3 months.
 
 For information handled by each game app itself, see that game app's privacy policy.
 
@@ -127,7 +127,7 @@ We do not provide your information to third parties except as described in this 
 - Personalised advertising: your consent
 - Preventing abuse and fixing problems: our legitimate interests
 
-**Retention**: information on the Developer's server is kept while needed for the purposes above, until you ask for deletion or delete your account. [SPECIFIC PERIODS FOR LOGS AND UPLOADED DATA]
+**Retention**: server logs are kept for 3 months. Photos are deleted after AI processing. Other information is kept while needed for the purposes above, or until you ask for deletion or delete your account.
 
 **International transfers**: your information is processed in Japan and in other countries, including the United States, where our service providers operate.
 

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy | Your Trail</title>
+  <link rel="icon" href="icon.png">
+  <!-- このファイルは、tools/make_privacy_html.py が assets/privacy_policy.md から作る。直接は直さない -->
+  <style>
+    :root {
+      --navy: #3F5879; --navy-dark: #2E4260; --pink: #FFE4E1; --page: #FFF7F5; --white: #FFFFFF;
+      --text: #1F2430; --text-sub: #5E6472; --line: #F0DAD5;
+      --shadow: 0 1px 2px rgba(46, 66, 96, .06), 0 4px 12px rgba(46, 66, 96, .05);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--text);
+           font-family: "Noto Sans JP", system-ui, -apple-system, "Hiragino Sans", sans-serif;
+           font-size: 15px; line-height: 1.8; }
+    header { background: var(--navy); color: var(--white); height: 56px;
+             display: flex; align-items: center; gap: 12px; padding: 0 16px; }
+    header img { width: 32px; height: 32px; border-radius: 8px; }
+    header .name { font-weight: 700; letter-spacing: .04em; }
+    main { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+    .doc { background: var(--white); border-radius: 16px; box-shadow: var(--shadow); padding: 20px 20px 24px; }
+    h1 { font-size: 24px; margin: 0 0 8px; line-height: 1.4; }
+    h2 { font-size: 18px; margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid var(--line);
+         color: var(--navy-dark); line-height: 1.5; scroll-margin-top: 8px; }
+    p { margin: 8px 0; overflow-wrap: anywhere; }
+    ul { margin: 8px 0; padding-left: 22px; }
+    li { margin: 4px 0; overflow-wrap: anywhere; }
+    strong { color: var(--navy-dark); }
+    a { color: var(--navy-dark); font-weight: 700; }
+    .lang { text-align: right; margin: 0 0 8px; }
+    .date { color: var(--text-sub); font-size: 13px; margin: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="icon.png" alt="">
+    <span class="name">Your Trail</span>
+  </header>
+  <main>
+    <p class="lang"><a href="privacy.html">日本語</a></p>
+    <article class="doc">
+      <h1>Privacy Policy</h1>
+      <p class="date">Established: 15 November 2026</p>
+      <p class="date">Last revised: 3 December 2026</p>
+      <p>The developer ("Developer") of "Your Trail" (Japanese name: あなたの軌跡; the "App") handles information in the App as follows.</p>
+      <h2>1. Basic approach</h2>
+      <ul>
+        <li>Your diaries, quick notes, activity history, photos and so on are stored on your device.</li>
+        <li>Information is sent to external services only to the extent needed, as described in "4. Sending to AI services", "5. Information stored on the Developer's server" and "6. Other external services".</li>
+        <li>We do not sell your information. For advertising, Google and its advertising partners may collect and use data as described in "7. Advertising".</li>
+      </ul>
+      <h2>2. Information stored on your device</h2>
+      <p>The following is stored on your device and is not sent to the Developer's server automatically.</p>
+      <ul>
+        <li>Diaries and quick notes</li>
+        <li>Activity history (records of places you stayed and your movements, made from location data)</li>
+        <li>X posts used for diaries (posts shared from X, or imported from your X archive)</li>
+        <li>App settings and records of whether you have seen the guides</li>
+      </ul>
+      <p>If you delete the App, this information is deleted from your device. Without a backup it cannot be restored.</p>
+      <h2>3. Information obtained from your device</h2>
+      <p>The App uses the following with your permission. You can revoke permissions at any time in your device settings.</p>
+      <ul>
+        <li><strong>Location</strong>: to record your activity history. While recording is on, location is collected in the background even when the App is closed. You can turn recording off in the App's settings.</li>
+        <li><strong>Photos</strong>: to let you choose photos for your diary. Information such as the date and time taken is also used.</li>
+        <li><strong>Notifications</strong>: to tell you about replies and about past posts (tweets).</li>
+      </ul>
+      <h2>4. Sending to AI services</h2>
+      <p>When you ask AI to write a diary or a retrospective, the material you selected is sent to an AI service through the Developer's server (Amazon Web Services). It is sent only when you run these actions.</p>
+      <p><strong>What is sent</strong></p>
+      <ul>
+        <li>Activity history of the days you chose (see below)</li>
+        <li>X posts, quick notes and diaries you chose</li>
+        <li>Photos you chose (the image and the date and time taken)</li>
+        <li>What you wrote as additional instructions</li>
+        <li>Settings such as writing style and length</li>
+      </ul>
+      <p>Information you did not choose is not sent.</p>
+      <p><strong>Activity history</strong></p>
+      <p>If you choose activity history, the following is sent for the items you chose: times of stays; names of places (entered by you, or estimated from nearby facilities); times, means and distances of movements (and your description, if any); and periods with no recording.</p>
+      <p><strong>Addresses are not sent by default.</strong> They are sent only for stays where you turn on "also send the address", and the content is then shown on screen.</p>
+      <ul>
+        <li>The address is looked up from coordinates, down to the street name. House numbers and building names are not included.</li>
+        <li>For stays with no known address, latitude and longitude (accuracy of about 10 metres) are sent.</li>
+        <li>For places you renamed, only your name is sent, not the address.</li>
+      </ul>
+      <p><strong>Please do not send addresses that identify you, such as your home or workplace.</strong></p>
+      <p><strong>Recipients</strong></p>
+      <p>The AI service you choose. Both may process data on servers outside your country, including in the United States.</p>
+      <ul>
+        <li><strong>Gemini</strong> (Google): the content is not used to train Google's models. It may be retained for a period, for example to detect abuse.</li>
+        <li><strong>GPT</strong> (OpenAI): the content is not used to train OpenAI's models. It may be retained for up to 30 days to detect abuse.</li>
+      </ul>
+      <p>These practices may change with each company's terms. Please check their privacy policies.</p>
+      <p><strong>Content check</strong></p>
+      <p>Before sending to AI, the text (your instructions, notes, X posts, activity history text, selected diaries and so on) is also sent to OpenAI's "Moderation" service to check for content such as requests for how to commit illegal or violent acts. <strong>This applies whether you choose Gemini or GPT.</strong> If a possible problem is found, the content is not sent to AI and you are asked to revise it. Photos are not sent for this check.</p>
+      <p><strong>Photos</strong></p>
+      <p>Selected photos are uploaded temporarily to the Developer's server and deleted after AI processing (also when processing fails; any left behind, for example after a lost connection, are deleted automatically, usually within one to two days). The date and time taken are sent with them. <strong>The location where a photo was taken is not sent.</strong></p>
+      <p>Please do not choose photos showing personal information such as addresses or documents, or other people's personal information. Content that has been sent cannot be recalled.</p>
+      <h2>5. Information stored on the Developer's server</h2>
+      <ul>
+        <li><strong>Anonymous device ID</strong>: generated by the App for each installation, not linked to your name or phone number. Used to manage AI usage and to reply to enquiries.</li>
+        <li><strong>AI usage</strong>: monthly token usage and balance.</li>
+        <li><strong>Enquiries</strong>: your message, its category, the App version and device type.</li>
+        <li><strong>Notification address</strong>: a push notification token, registered only by devices that have sent an enquiry.</li>
+        <li><strong>Account linking</strong>: information linking an account created on the points page with the App and with the Developer's game apps.</li>
+        <li><strong>Account information</strong>: email address, point and token balances, and point history (including the game name, type of achievement and date). Passwords are stored by Amazon Cognito in a form that cannot be reversed; the Developer cannot see them.</li>
+        <li><strong>Logs</strong>: AI type, number of tokens, error types and moderation categories, for troubleshooting and abuse prevention. We try not to log the text of diaries or posts. Logs are deleted after 3 months.</li>
+      </ul>
+      <p>For information handled by each game app itself, see that game app's privacy policy.</p>
+      <h2>6. Other external services</h2>
+      <p>Your device accesses these directly.</p>
+      <ul>
+        <li><strong>Maps (OpenStreetMap)</strong>: map images are downloaded, so the area shown and connection information (such as IP address) are transmitted.</li>
+        <li><strong>Place names</strong>: your device's function (Google on Android) looks up place names from coordinates, and the coordinates of stays are sent to a public OpenStreetMap server (Overpass API) to find nearby facilities.</li>
+        <li><strong>Advertising (Google AdMob)</strong>: see "7. Advertising".</li>
+        <li><strong>Push notifications (Firebase Cloud Messaging)</strong>: to notify you of replies.</li>
+      </ul>
+      <p>Some of these communicate automatically. Diaries, notes and photos are not sent to them. Each service handles information under its own privacy policy.</p>
+      <h2>7. Advertising</h2>
+      <p>The App shows ads using Google AdMob. Google and its advertising partners may collect information such as the advertising ID, IP address, device information and your interactions with ads, to show and measure ads.</p>
+      <ul>
+        <li><strong>In the European Economic Area, the United Kingdom and Switzerland</strong>, the App asks for your consent before ads are requested. You can change or withdraw it at any time in the App under Settings &gt; "Ad privacy settings". If you do not consent, limited ads may still be shown.</li>
+        <li>You can also reset or delete your advertising ID in your device settings.</li>
+        <li>How Google uses data: https://policies.google.com/technologies/partner-sites</li>
+      </ul>
+      <h2>8. Disclosure to third parties</h2>
+      <p>We do not provide your information to third parties except as described in this policy, with your consent (including when you run the AI features), or as required by law.</p>
+      <h2>9. Deleting information</h2>
+      <ul>
+        <li>Information on your device is deleted by deleting it in the App or by uninstalling the App.</li>
+        <li>You can delete your account at any time from "Delete account" on the points page. Your email address, password, balances, point history and linked device information are all deleted and cannot be restored.</li>
+        <li>Enquiries are managed by the anonymous device ID, separately from accounts, so they remain after account deletion. To have them deleted, please contact us.</li>
+      </ul>
+      <h2>10. For users in the European Economic Area, the United Kingdom and Switzerland</h2>
+      <p><strong>Controller</strong>: Kamooone, Japan. Contact: zigyou.kondou.kazusa@gmail.com</p>
+      <p><strong>Legal bases</strong></p>
+      <ul>
+        <li>Providing the features you ask for (AI writing, accounts, enquiries): performance of a contract</li>
+        <li>Location recording and access to photos: your consent (device permissions)</li>
+        <li>Personalised advertising: your consent</li>
+        <li>Preventing abuse and fixing problems: our legitimate interests</li>
+      </ul>
+      <p><strong>Retention</strong>: server logs are kept for 3 months. Photos are deleted after AI processing. Other information is kept while needed for the purposes above, or until you ask for deletion or delete your account.</p>
+      <p><strong>International transfers</strong>: your information is processed in Japan and in other countries, including the United States, where our service providers operate.</p>
+      <p><strong>Your rights</strong>: you may ask to access, correct, delete or restrict your personal data, object to processing, receive your data in a portable form, and withdraw consent at any time. You may also complain to your local data protection authority.</p>
+      <h2>11. Contact</h2>
+      <p>From the App: Settings &gt; "Contact us", or zigyou.kondou.kazusa@gmail.com.</p>
+      <h2>12. Changes</h2>
+      <p>We may revise this policy. Important changes will be announced, for example in the App.</p>
+    </article>
+  </main>
+</body>
+</html>

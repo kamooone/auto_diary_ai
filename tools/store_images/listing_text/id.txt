@@ -49,4 +49,4 @@ Untuk merekam aktivitas, selama perekaman aktif, aplikasi mengambil lokasi di la
 ・Aplikasi menampilkan iklan. Pada saat tertentu, misalnya ketika meminta AI menulis diary, Anda perlu menonton iklan video sampai selesai
 ・Jangan pilih foto yang memuat data pribadi seperti alamat atau dokumen, maupun data pribadi orang lain
 
-Kebijakan privasi (bahasa Jepang): https://dq2edjyr3ccb9.cloudfront.net/privacy.html
+Kebijakan privasi: https://dq2edjyr3ccb9.cloudfront.net/privacy_en.html

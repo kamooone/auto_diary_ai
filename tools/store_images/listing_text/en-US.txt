@@ -49,4 +49,4 @@ To record your activity, the app collects location in the background, even when 
 ・The app shows ads. In some cases, such as when AI writes a diary, you need to watch a video ad to the end
 ・Do not select photos showing personal information such as addresses or documents, or other people's personal information
 
-Privacy policy (in Japanese): https://dq2edjyr3ccb9.cloudfront.net/privacy.html
+Privacy policy: https://dq2edjyr3ccb9.cloudfront.net/privacy_en.html

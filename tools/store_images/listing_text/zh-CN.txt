@@ -49,4 +49,4 @@
 ・应用会显示广告。让AI写日记等时，需要看完视频广告
 ・请不要选择包含地址、证件等个人信息的照片，或他人的个人信息
 
-隐私政策（日语）：https://dq2edjyr3ccb9.cloudfront.net/privacy.html
+隐私政策：https://dq2edjyr3ccb9.cloudfront.net/privacy_en.html

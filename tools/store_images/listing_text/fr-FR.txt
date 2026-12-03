@@ -49,4 +49,4 @@ Pour enregistrer tes activités, tant que l’enregistrement est activé, l’ap
 ・L’application affiche des publicités. Dans certains cas, par exemple pour faire écrire un journal, il faut regarder une publicité vidéo jusqu’au bout
 ・Ne sélectionne pas de photos montrant des données personnelles (adresse, documents), ni les données d’autres personnes
 
-Politique de confidentialité (en japonais) : https://dq2edjyr3ccb9.cloudfront.net/privacy.html
+Politique de confidentialité : https://dq2edjyr3ccb9.cloudfront.net/privacy_en.html

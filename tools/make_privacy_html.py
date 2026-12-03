@@ -5,6 +5,7 @@
 (文面を2か所に書くと、食い違うため。直すのは、assets/ のファイルだけ)
 
   assets/privacy_policy.md → privacy.html
+  docs/privacy_policy_en.md → privacy_en.html(英語版。日本語版を直したら、こちらも直す)
 
 (別の文書を足すときは、下の DOCUMENTS に、1行足す。利用規約の下書きは docs/terms_of_use_draft.md)
 
@@ -25,6 +26,7 @@ WEB = ROOT / "server" / "points_web"
 # (文面, できるWebページ, 題)
 DOCUMENTS = [
     (ROOT / "assets" / "privacy_policy.md", WEB / "privacy.html", "プライバシーポリシー"),
+    (ROOT / "docs" / "privacy_policy_en.md", WEB / "privacy_en.html", "Privacy Policy"),
 ]
 
 # 「情報の削除」の節には、ストアの申請(データの削除方法のページ)から、直接飛べるよう、目印を付ける
@@ -40,11 +42,11 @@ EXTRAS = {
 }
 
 TEMPLATE = """<!doctype html>
-<html lang="ja">
+<html lang="{lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title} | あなたの軌跡</title>
+  <title>{title} | {app}</title>
   <link rel="icon" href="icon.png">
   <!-- このファイルは、tools/make_privacy_html.py が assets/privacy_policy.md から作る。直接は直さない -->
   <style>
@@ -71,15 +73,17 @@ TEMPLATE = """<!doctype html>
     li {{ margin: 4px 0; overflow-wrap: anywhere; }}
     strong {{ color: var(--navy-dark); }}
     a {{ color: var(--navy-dark); font-weight: 700; }}
+    .lang {{ text-align: right; margin: 0 0 8px; }}
     .date {{ color: var(--text-sub); font-size: 13px; margin: 0; }}
   </style>
 </head>
 <body>
   <header>
     <img src="icon.png" alt="">
-    <span class="name">あなたの軌跡</span>
+    <span class="name">{app}</span>
   </header>
   <main>
+    <p class="lang"><a href="{other}">{other_label}</a></p>
     <article class="doc">
 {body}
     </article>
@@ -93,6 +97,13 @@ def inline(text):
     """文中の **太字** を <strong> にする(それ以外の記号は、そのまま文字として出す)"""
     escaped = html.escape(text, quote=False)
     return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escaped)
+
+
+# 言語ごとの、ページの中の言葉(もう一方の言語のページへのリンクを出す)
+LANGS = {
+    "プライバシーポリシー": {"lang": "ja", "app": "あなたの軌跡", "other": "privacy_en.html", "other_label": "English"},
+    "Privacy Policy": {"lang": "en", "app": "Your Trail", "other": "privacy.html", "other_label": "日本語"},
+}
 
 
 def convert(markdown, title):
@@ -153,9 +164,9 @@ def convert(markdown, title):
     body = "\n".join(out)
     # 「制定日」「最終改定日」の行は、目立たない色にする
     body = re.sub(
-        r"<p>((?:制定日|最終改定日):[^<]*)</p>", r'<p class="date">\1</p>', body
+        r"<p>((?:制定日:|最終改定日:|Established:|Last revised:)[^<]*)</p>", r'<p class="date">\1</p>', body
     )
-    return TEMPLATE.format(title=title, body=body)
+    return TEMPLATE.format(title=title, body=body, **LANGS[title])
 
 
 def main():

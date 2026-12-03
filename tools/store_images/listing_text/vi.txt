@@ -49,4 +49,4 @@ Nhật ký, ghi chú, lịch sử hoạt động và bài đăng X được lưu
 ・Ứng dụng có quảng cáo. Trong một số trường hợp, như khi AI viết nhật ký, bạn cần xem hết quảng cáo video
 ・Đừng chọn ảnh có thông tin cá nhân như địa chỉ, giấy tờ, hoặc thông tin cá nhân của người khác
 
-Chính sách quyền riêng tư (tiếng Nhật): https://dq2edjyr3ccb9.cloudfront.net/privacy.html
+Chính sách quyền riêng tư: https://dq2edjyr3ccb9.cloudfront.net/privacy_en.html

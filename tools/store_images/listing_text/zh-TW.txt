@@ -49,4 +49,4 @@
 ・應用程式會顯示廣告。讓AI寫日記等時，需要看完影片廣告
 ・請不要選擇包含地址、證件等個人資訊的照片，或他人的個人資訊
 
-隱私權政策（日文）：https://dq2edjyr3ccb9.cloudfront.net/privacy.html
+隱私權政策：https://dq2edjyr3ccb9.cloudfront.net/privacy_en.html

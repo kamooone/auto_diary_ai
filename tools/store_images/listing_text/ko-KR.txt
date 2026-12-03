@@ -49,4 +49,4 @@
 ・광고를 표시합니다. AI에게 일기를 맡길 때 등에는 동영상 광고를 끝까지 봐야 합니다
 ・주소나 서류 등 개인 정보가 찍힌 사진이나 다른 사람의 개인 정보는 선택하지 마세요
 
-개인정보처리방침(일본어): https://dq2edjyr3ccb9.cloudfront.net/privacy.html
+개인정보처리방침: https://dq2edjyr3ccb9.cloudfront.net/privacy_en.html

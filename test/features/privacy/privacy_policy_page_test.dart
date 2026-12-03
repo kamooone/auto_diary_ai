@@ -11,11 +11,11 @@ void main() {
     expect(find.text('1. 基本的な考え方'), findsOneWidget);
 
     await tester.dragUntilVisible(
-      find.text('10. 変更について'),
+      find.text('11. 変更について'),
       find.byType(ListView),
       const Offset(0, -400),
     );
-    expect(find.text('10. 変更について'), findsOneWidget);
+    expect(find.text('11. 変更について'), findsOneWidget);
   });
 
   testWidgets('見出し・箇条書き・太字を、記号のまま出さない', (tester) async {

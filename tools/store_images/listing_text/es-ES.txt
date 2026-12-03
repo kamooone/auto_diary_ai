@@ -49,4 +49,4 @@ Para registrar tu actividad, mientras el registro está activado, la aplicación
 ・La aplicación muestra anuncios. En algunos casos, como al pedir un diario a la IA, hay que ver un anuncio en vídeo hasta el final
 ・No selecciones fotos con datos personales, como direcciones o documentos, ni datos de otras personas
 
-Política de privacidad (en japonés): https://dq2edjyr3ccb9.cloudfront.net/privacy.html
+Política de privacidad: https://dq2edjyr3ccb9.cloudfront.net/privacy_en.html
