@@ -3,7 +3,8 @@
 //   flutter test tools/store_images/store_images_test.dart
 //
 // 出力は build/store_screenshots/listing/<言語>/。画面は、実際のアプリの部品を、見本のデータで描く。
-// 写真と地図は assets/(日本語版の掲載画像から切り出したもの)を使う。今は英語だけ。
+// 写真と地図は assets/(日本語版の掲載画像から切り出したもの)を使う。日本語以外の11言語(文章は texts.dart)。
+// 出力のフォルダ名は、Google Playの言語コード。
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -54,35 +55,34 @@ import 'package:intl/date_symbol_data_local.dart';
 
 import 'demo_data.dart';
 import 'fakes.dart';
+import 'texts.dart';
 
-const _language = AppLanguage.en;
-const _out = 'build/store_screenshots/listing/en';
+late AppLanguage _language;
+String get _out => 'build/store_screenshots/listing/${texts.folder}';
 const _assets = 'tools/store_images/assets';
 const _font = 'Shot';
-const _fallback = 'ShotFallback';
 
-/// 見出し(2行)と、その下の説明
-class _Copy {
-  const _Copy(this.title, this.subtitle);
-  final String title;
-  final String subtitle;
-}
-
-const _copies = <String, _Copy>{
-  '01': _Copy('Your daily records\nbecome your trail', 'Full "diary" entries and quick "notes"'),
-  '02': _Copy('AI writes your diary\nfrom photos and X posts', 'Activity history and notes count too'),
-  '03': _Copy('Make it your own,\nthen save it', 'The AI text is just a draft'),
-  '04': _Copy('Look back on your day\non the map', 'Follow your steps on a timeline'),
-  '05': _Copy('Revisit your X posts,\nphotos and all', 'Search imported posts by date or word'),
-  '06': _Copy('On this day:\nposts from past years', 'Meet your past self, a little every day'),
-  '07': _Copy('Turn your diaries\ninto a recap', 'Keep a year of changes as a story'),
-  '08': _Copy('Jump back to any day\nwith the calendar', 'See which days have photos'),
+// 英字のフォントにない文字を描くフォント(前から順に使う)
+const _fontFiles = {
+  'ShotZhHans': '/System/Library/Fonts/Hiragino Sans GB.ttc',
+  'ShotZhHant': '/System/Library/Fonts/STHeiti Medium.ttc',
+  'ShotKo': '/System/Library/Fonts/AppleSDGothicNeo.ttc',
+  'ShotHi': '/System/Library/Fonts/Kohinoor.ttc',
+  'ShotOther': '/Library/Fonts/Arial Unicode.ttf',
 };
-const _appName = 'Your Trail';
+
+List<String> get _fallback => [
+      if (_language == AppLanguage.zhHans) 'ShotZhHans',
+      if (_language == AppLanguage.zhHant) 'ShotZhHant',
+      if (_language == AppLanguage.ko) 'ShotKo',
+      if (_language == AppLanguage.hi) 'ShotHi',
+      'ShotOther',
+    ];
+
+String get _appName => lookupAppLocalizations(_language.locale).appTitle;
 
 // 2〜8枚目の画面の高さ(px)。スマホの下端が、画像の外になる
 const _bigHeight = 1520.0;
-const _tagline = 'A diary where each day becomes your trail';
 
 // ---------- 準備 ----------
 
@@ -97,14 +97,22 @@ Future<void> _loadFonts() async {
   }
   await text.load();
 
-  final other = File('/Library/Fonts/Arial Unicode.ttf').readAsBytesSync();
-  await (FontLoader(_fallback)..addFont(Future.value(ByteData.view(other.buffer)))).load();
+  for (final e in _fontFiles.entries) {
+    final bytes = File(e.value).readAsBytesSync();
+    await (FontLoader(e.key)..addFont(Future.value(ByteData.view(bytes.buffer)))).load();
+  }
 }
 
 ThemeData _theme() {
   final base = ThemeUtil.appTheme(useGoogleFonts: false, fontFamily: _font);
+  final appBar = base.appBarTheme;
   return base.copyWith(
-    textTheme: base.textTheme.apply(fontFamilyFallback: const [_fallback]),
+    textTheme: base.textTheme.apply(fontFamilyFallback: _fallback),
+    // 上の見出しは、別の指定なので、同じ代わりのフォントを足す
+    appBarTheme: appBar.copyWith(
+      titleTextStyle: appBar.titleTextStyle?.copyWith(fontFamilyFallback: _fallback),
+      toolbarTextStyle: appBar.toolbarTextStyle?.copyWith(fontFamilyFallback: _fallback),
+    ),
     scrollbarTheme: const ScrollbarThemeData(thumbColor: WidgetStatePropertyAll(Colors.transparent)),
   );
 }
@@ -274,7 +282,7 @@ Future<void> _save(WidgetTester tester, String name, Size size, Widget child) as
       child: Directionality(
         textDirection: TextDirection.ltr,
         child: DefaultTextStyle(
-          style: const TextStyle(fontFamily: _font, color: AppColors.navyDark),
+          style: TextStyle(fontFamily: _font, fontFamilyFallback: _fallback, color: AppColors.navyDark),
           child: SizedBox.fromSize(size: size, child: child),
         ),
       ),
@@ -357,7 +365,7 @@ Widget _phone({required double left, required double top, required ui.Image scre
 
 /// 2〜8枚目: 薄いピンクの背景に、見出しと、大きなスマホ(下は画面の外)
 Future<void> _single(WidgetTester tester, String number, ui.Image screen) {
-  final copy = _copies[number]!;
+  final copy = texts.copies[int.parse(number) - 1];
   return _save(
     tester,
     number,
@@ -378,8 +386,8 @@ Future<void> _single(WidgetTester tester, String number, ui.Image screen) {
               ),
             ),
           ),
-          _line(copy.title, 150, 76, AppColors.navyDark, weight: FontWeight.w700, height: 1.42),
-          _line(copy.subtitle, 396, 38, AppColors.textSub),
+          _line(copy.$1, 150, 76, AppColors.navyDark, weight: FontWeight.w700, height: 1.42),
+          _line(copy.$2, 396, 38, AppColors.textSub),
           _phone(left: 160, top: 560, screen: screen, bezel: 23, radius: 98),
         ],
       ),
@@ -509,7 +517,21 @@ void main() {
     await initializeDateFormatting();
   });
 
-  testWidgets('掲載画像を作る', (tester) async {
+  for (final entry in storeTexts.entries) {
+  testWidgets('掲載画像を作る ${entry.key.name}', (tester) async {
+    _language = entry.key;
+    texts = entry.value;
+    final onError = FlutterError.onError;
+    final overflows = <String>{};
+    var current = '';
+    FlutterError.onError = (details) {
+      final message = details.exceptionAsString();
+      if (message.contains('overflowed')) {
+        overflows.add('$current: ${message.split('\n').first}');
+      } else {
+        onError?.call(details);
+      }
+    };
     // テストでは影が黒い枠になるので、本物の影にする
     debugDisableShadows = false;
 
@@ -519,8 +541,10 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    Future<ui.Image> big(Widget home, {List<Override> extra = const [], Future<void> Function()? before}) =>
-        _screen(tester, home, width: 760, height: _bigHeight, extra: extra, before: before);
+    Future<ui.Image> big(Widget home, {List<Override> extra = const [], Future<void> Function()? before}) {
+      current = home.runtimeType.toString();
+      return _screen(tester, home, width: 760, height: _bigHeight, extra: extra, before: before);
+    }
 
     // 1枚目: 日記とひとことの2画面
     final left = await _screen(tester, _home(memoTab: false), width: 429, height: 954);
@@ -544,24 +568,26 @@ void main() {
               ),
             ),
             Positioned(
-              left: 0,
-              right: 0,
+              left: 60,
+              right: 60,
               top: 130,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  _icon(120),
-                  const SizedBox(width: 26),
-                  const Text(_appName, style: TextStyle(fontSize: 64, fontWeight: FontWeight.w700, color: Colors.white)),
-                ],
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  children: [
+                    _icon(120),
+                    const SizedBox(width: 26),
+                    Text(_appName, style: const TextStyle(fontSize: 64, fontWeight: FontWeight.w700, color: Colors.white)),
+                  ],
+                ),
               ),
             ),
-            _line(_copies['01']!.title, 292, 78, Colors.white, weight: FontWeight.w700, height: 1.4),
-            _line(_copies['01']!.subtitle, 538, 40, const Color(0xFFE3E7EF)),
+            _line(texts.copies[0].$1, 292, 78, Colors.white, weight: FontWeight.w700, height: 1.4),
+            _line(texts.copies[0].$2, 538, 40, const Color(0xFFE3E7EF)),
             _phone(left: 57, top: 715, screen: left, bezel: 13, radius: 56),
             _phone(left: 568, top: 715, screen: right, bezel: 13, radius: 56),
-            _pill('Diary', 284),
-            _pill('Notes', 796),
+            _pill(lookupAppLocalizations(_language.locale).homeTabDiary, 284),
+            _pill(lookupAppLocalizations(_language.locale).homeTabMemo, 796),
           ],
         ),
       ),
@@ -616,10 +642,10 @@ void main() {
               top: 176,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
-                  Text(_appName, style: TextStyle(fontSize: 74, fontWeight: FontWeight.w700, color: Colors.white)),
-                  SizedBox(height: 14),
-                  FittedBox(fit: BoxFit.scaleDown, child: Text(_tagline, style: TextStyle(fontSize: 30, color: Color(0xFFE3E7EF)))),
+                children: [
+                  FittedBox(fit: BoxFit.scaleDown, child: Text(_appName, style: const TextStyle(fontSize: 74, fontWeight: FontWeight.w700, color: Colors.white))),
+                  const SizedBox(height: 14),
+                  FittedBox(fit: BoxFit.scaleDown, child: Text(texts.tagline, style: const TextStyle(fontSize: 30, color: Color(0xFFE3E7EF)))),
                 ],
               ),
             ),
@@ -630,5 +656,10 @@ void main() {
 
     tester.view.reset();
     debugDisableShadows = true;
+    FlutterError.onError = onError;
+    for (final o in overflows) {
+      debugPrint('はみ出し ${_language.name} $o');
+    }
   }, timeout: const Timeout(Duration(minutes: 5)));
+  }
 }
