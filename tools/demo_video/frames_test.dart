@@ -3,6 +3,12 @@
 //   flutter test tools/demo_video/frames_test.dart
 //   swift tools/demo_video/encode.swift
 // 画面を作る部品は、tools/store_images/store_images_test.dart から写したもの
+import 'package:auto_diary_ai/features/diary/domain/entities/diary.dart';
+import 'package:auto_diary_ai/features/share/domain/entities/shared_post.dart';
+import 'package:auto_diary_ai/features/diary/presentation/ui/diary_detail_screen.dart';
+import 'package:auto_diary_ai/features/memo/presentation/ui/memo_edit_dialog.dart';
+import 'package:auto_diary_ai/features/diary_create/presentation/ui/widgets/month_header.dart';
+import 'package:auto_diary_ai/features/diary_create/presentation/ui/widgets/style_texts.dart';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -619,11 +625,11 @@ Widget _root() => RepaintBoundary(
                   : Positioned(
                       left: at.dx - 18,
                       top: at.dy - 18,
-                      child: Container(
+                      child: IgnorePointer(child: Container(
                         width: 36,
                         height: 36,
                         decoration: BoxDecoration(shape: BoxShape.circle, color: const Color(0x66202330), border: Border.all(color: Colors.white, width: 2)),
-                      ),
+                      )),
                     ),
             ),
           ],
@@ -678,6 +684,120 @@ Future<void> _scroll(WidgetTester tester, double to, double seconds) async {
   await _record(tester, seconds);
 }
 
+// ---------- 材料(動画の中で選ぶ) ----------
+final _shared = <SharedPost>[
+  for (final (i, text) in ['公園の紅葉がきれいだった。', 'カフェで、ほっとひと息。', '焼きたてのパンのいい匂い。', '夕焼けに、思わず足を止めた。'].indexed)
+    SharedPost(url: 'https://x.com/example/status/${i + 1}', text: text, receivedAt: DateTime(2026, 11, 20, 9 + i * 3, 10)),
+];
+
+/// 何も選んでいない状態から始める
+class _PickState extends DiaryCreateViewModel {
+  @override
+  DiaryCreateState build() => DiaryCreateState(
+        startDate: day,
+        endDate: day,
+        aiStartDate: day,
+        aiEndDate: day,
+        timeline: stays,
+        posts: _shared,
+        memos: memos.take(3).toList(),
+        aiPhotos: photos,
+        selectedPhotos: photos,
+        diaryStyle: DiaryStyle.diary,
+      );
+
+  @override
+  Future<void> loadSources() async {}
+}
+
+class _PickSummary extends DiaryCreateViewModel {
+  @override
+  DiaryCreateState build() => DiaryCreateState(
+        startDate: day,
+        endDate: day,
+        aiStartDate: day,
+        aiEndDate: day,
+        summaryStyle: SummaryStyle.reading,
+      );
+
+  @override
+  Future<void> loadSources() async {}
+}
+
+const _summaryTitle = '2026年11月の振り返り';
+const _summaryBody = '■ 散歩と季節\n11月は、紅葉を見に公園まで歩く日があった。海へ日帰りで出かけ、仕事のあとには少し走った。\n\n'
+    '■ 食と人\n打ち合わせの合間に駅前のパン屋へ寄り、友人とは久しぶりのランチ。新しいカフェも見つけた。\n\n'
+    '■ 静かな時間\n図書館での読書や、雨の日の部屋時間。早めに寝る夜もあって、ゆっくり整えた1か月だった。';
+
+class _SummaryGen extends DiaryCreateViewModel {
+  static _SummaryGen? last;
+
+  @override
+  DiaryCreateState build() {
+    last = this;
+    return DiaryCreateState(startDate: day, endDate: day, aiStartDate: day, aiEndDate: day, isLoading: true);
+  }
+}
+
+Diary _saved(String title, String content, List<String> photoIds) => Diary(
+      id: 999,
+      date: day,
+      title: title,
+      content: content,
+      isAiGenerated: true,
+      photoIds: photoIds,
+      createdAt: day,
+    );
+
+// ---------- 操作 ----------
+
+void _caption2(String caption) => _stage.value = _Scene(caption, _stage.value.screen);
+
+/// 指の印を出して、押す
+Future<void> _tap(WidgetTester tester, Finder finder, {double after = 0.6}) async {
+  _finger.value = tester.getCenter(finder);
+  await tester.pump();
+  await _capture(tester, 0.45);
+  await tester.tap(finder);
+  _finger.value = null;
+  await _record(tester, after);
+}
+
+/// [finder]が見える位置まで、なめらかに動かす
+Future<void> _reveal(WidgetTester tester, Finder finder, {double alignment = 0.5, double seconds = 1.0}) async {
+  Scrollable.ensureVisible(tester.element(finder), alignment: alignment, duration: Duration(milliseconds: (seconds * 1000).round()), curve: Curves.easeInOut);
+  await _record(tester, seconds + 0.1);
+}
+
+/// 選ぶ画面を開いて、月を開き、いくつか選んで決定する
+Future<void> _pick(WidgetTester tester, String row, List<int> indexes) async {
+  await _tap(tester, find.text(row));
+  await _capture(tester, 0.4);
+  if (find.byType(CheckboxListTile).evaluate().isEmpty) {
+    await _tap(tester, find.byType(MonthHeader).first, after: 0.4);
+  }
+  for (final i in indexes) {
+    await _tap(tester, find.byType(CheckboxListTile).at(i), after: 0.25);
+  }
+  await _capture(tester, 0.4);
+  await _tap(tester, find.byType(ElevatedButton).last, after: 0.6);
+  await _capture(tester, 0.6);
+}
+
+Widget _card(String title, String sub) => Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text(title, textAlign: TextAlign.center, style: _caption(31, Colors.white)),
+        const SizedBox(height: 28),
+        Text(sub, textAlign: TextAlign.center, style: _caption(17, const Color(0xDDFFFFFF), weight: FontWeight.w400)),
+      ],
+    );
+
+Future<void> _showCard(WidgetTester tester, String title, String sub) async {
+  await _show(tester, _Scene('', const SizedBox(), card: _card(title, sub)));
+  await _capture(tester, 2.5, fade: true);
+}
+
 Widget _titleCard() => Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -729,49 +849,115 @@ void main() {
     await _show(tester, _Scene('', const SizedBox(), card: _titleCard()));
     await _capture(tester, 2.5);
 
-    // 2. 材料を選んで、AIに頼む
-    await _show(tester, _Scene('写真や行動履歴を、\n材料に選んで', _app(const DiaryAiScreen(), [diaryCreateProvider.overrideWith(_AiState.new)])));
-    await _capture(tester, 1.4, fade: true);
-    await _scroll(tester, 100000, 2.8);
     final l10n = lookupAppLocalizations(const Locale('ja'));
-    final button = find.text(l10n.dcGenerateWith('Gemini'));
-    await tester.ensureVisible(button);
-    await tester.pump(const Duration(milliseconds: 200));
+
+    // ===== AIが日記を書く =====
+    await _show(tester, _Scene('日記にしたい材料を、\n選びます', _app(const DiaryAiScreen(), [diaryCreateProvider.overrideWith(_PickState.new)])));
+    await _capture(tester, 1.6, fade: true);
+    await _reveal(tester, find.text(l10n.homeActivityHistory), alignment: 0.7, seconds: 1.2);
+    await _capture(tester, 0.8);
+
+    _caption2('Xで共有した投稿を\n選んで');
+    await _pick(tester, l10n.settingsXSection, [0, 1, 3]);
+    _caption2('ひとことメモも\n選んで');
+    await _pick(tester, l10n.dcMemos, [0, 1]);
+    _caption2('行動履歴も\n選べます');
+    await _pick(tester, l10n.homeActivityHistory, [0, 1, 2]);
+    await _capture(tester, 0.8);
+
+    _caption2('書き方を選んで、\nAIにおまかせ');
+    final button = find.text(l10n.dcGenerateWith('Gemini'), skipOffstage: false);
+    await _reveal(tester, button, alignment: 0.9, seconds: 2.4);
     await _capture(tester, 0.4);
     _finger.value = tester.getCenter(button);
     await tester.pump();
-    await _capture(tester, 0.7);
+    await _capture(tester, 0.8);
 
-    // 3. 作っている間 → できた日記
     await _show(tester, _Scene('AIが、\n日記を書きます', _app(const DiaryResultScreen(), [diaryCreateProvider.overrideWith(_GenState.new)])));
-    await _record(tester, 3.0);
-    _GenState.last!.finish();
-    await _record(tester, 1.0);
-    _stage.value = _Scene('できた日記は、\n自分の言葉に直せる', _stage.value.screen);
-    await tester.pump(const Duration(milliseconds: 300));
-    await _capture(tester, 1.8);
-    await _scroll(tester, 260, 2.0);
-    await _capture(tester, 0.6);
+    await _record(tester, 3.5);
 
-    // 4. 日記の一覧
-    await _show(tester, _Scene('毎日が、\n日記としてたまる', _app(_home(memoTab: false), const [])));
-    await _capture(tester, 1.0, fade: true);
-    await _scroll(tester, 420, 2.2);
+    await _show(tester, _Scene('日記の\nできあがり', _app(DiaryDetailScreen(diary: _saved(resultTitle, resultBody, const ['autumn', 'coffee', 'bread'])), const [])));
+    await _capture(tester, 4.0, fade: true);
+
+    // ===== 振り返り日記 =====
+    await _showCard(tester, 'AIが、\n振り返り日記を\n作ってくれる', 'たまった日記から');
+
+    await _show(tester, _Scene('作成した複数の日記を使って、\n振り返り日記を作れます', _app(_home(memoTab: false), const [])));
+    await _capture(tester, 1.8, fade: true);
+    await _scroll(tester, 520, 2.8);
+    await _capture(tester, 0.8);
+
+    await _show(tester, _Scene('まとめたい日記を\n選んで', _app(const SummaryDiaryScreen(), [diaryCreateProvider.overrideWith(_PickSummary.new)])));
+    await _capture(tester, 1.4, fade: true);
+    await _tap(tester, find.text(l10n.sdChosen));
     await _capture(tester, 0.5);
+    if (find.byType(CheckboxListTile).evaluate().isEmpty) {
+      await _tap(tester, find.byType(MonthHeader).first, after: 0.4);
+    }
+    await _tap(tester, find.byType(TextButton).first, after: 0.5);
+    await _capture(tester, 0.7);
+    await _tap(tester, find.byType(ElevatedButton).last, after: 0.6);
+    await _capture(tester, 0.8);
 
-    // 5. 地図
+    _caption2('まとめ方を\n選びます');
+    final list = find.text(summaryStyleLabel(tester.element(find.byType(SummaryDiaryScreen)), SummaryStyle.reading), skipOffstage: false);
+    await _reveal(tester, list, alignment: 0.55, seconds: 1.4);
+    await _capture(tester, 1.0);
+    await _tap(tester, list);
+    final make = find.text(l10n.sdGenerateWith('Gemini'), skipOffstage: false);
+    await _reveal(tester, make, alignment: 0.9, seconds: 1.8);
+    _finger.value = tester.getCenter(make);
+    await tester.pump();
+    await _capture(tester, 0.8);
+
+    await _show(tester, _Scene('AIが、\nまとめています', _app(const DiaryResultScreen(), [diaryCreateProvider.overrideWith(_SummaryGen.new)])));
+    await _record(tester, 3.0);
+
+    await _show(tester, _Scene('振り返り日記の\nできあがり', _app(DiaryDetailScreen(diary: _saved(_summaryTitle, _summaryBody, const ['autumn', 'lunch', 'book'])), const [])));
+    await _capture(tester, 4.5, fade: true);
+
+    // ===== そのほかの材料 =====
+    await _showCard(tester, '日記の材料は、\nほかにも\nたくさん', '行動履歴・ひとことメモ・Xの投稿など');
+
     final map = GlobalKey<_MapState>();
-    await _show(tester, _Scene('行った場所や移動は、\n地図でふり返る', _app(_Map(key: map), const [])));
+    await _show(tester, _Scene('行動履歴\n行った場所や移動を記録', _app(_Map(key: map), const [])));
     // 地図の画像の下に、一覧を合わせる(地図の画像にも一覧が写っているので、隠す)
     final sheet = map.currentState!.controller;
     sheet.jumpTo((666 - 369) / 666);
     await tester.pump(const Duration(milliseconds: 300));
-    await _capture(tester, 1.4, fade: true);
-    sheet.animateTo(0.85, duration: const Duration(milliseconds: 1200), curve: Curves.easeInOut);
-    await _record(tester, 1.3);
-    await _capture(tester, 1.2);
+    await _capture(tester, 2.0, fade: true);
+    sheet.animateTo(0.85, duration: const Duration(milliseconds: 1400), curve: Curves.easeInOut);
+    await _record(tester, 1.5);
+    await _capture(tester, 1.8);
 
-    // 6. カレンダー
+    await _show(tester, _Scene('ひとことメモ\n思いついたときに、サッと', _app(_home(memoTab: true), const [])));
+    // 見本のメモがある月(11月)に戻す
+    await tester.tap(find.byIcon(Icons.chevron_left).first);
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 150));
+    }
+    await _show(tester, _Scene(_stage.value.caption, _stage.value.screen));
+    await _capture(tester, 2.2, fade: true);
+    showMemoEditDialog(tester.element(find.byType(MemoListView)));
+    await _record(tester, 0.6);
+    const typed = '帰り道の夕焼けがきれいだった。';
+    for (var i = 1; i <= typed.length; i++) {
+      await tester.enterText(find.byType(TextField).last, typed.substring(0, i));
+      await _record(tester, 0.1);
+    }
+    await _capture(tester, 1.8);
+
+    await _show(tester, _Scene('Xの過去の投稿も、\n取り込んで見返せる', _app(const XArchivePostListPage(), const [])));
+    await _capture(tester, 1.4, fade: true);
+    await _scroll(tester, 380, 2.4);
+    await _capture(tester, 0.8);
+
+    await _show(tester, _Scene('取り込んだ投稿は、\n「過去の今日」にも', _app(XArchiveRecallPage(date: day), const [])));
+    await _capture(tester, 1.4, fade: true);
+    await _scroll(tester, 300, 2.2);
+    await _capture(tester, 0.8);
+
+    // ===== カレンダー =====
     await _show(tester, _Scene('カレンダーで、\nあの日にすぐ戻れる', _app(const CalendarScreen(), const [])));
     // 見本の日記がある月(11月)に戻す
     await tester.tap(find.byIcon(Icons.chevron_left).first);
@@ -779,19 +965,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 150));
     }
     await _show(tester, _Scene(_stage.value.caption, _stage.value.screen));
-    await _capture(tester, 2.8, fade: true);
-
-    // 7. 振り返り
-    await _show(tester, _Scene('たまった日記から、\n振り返りを作る', _app(const SummaryDiaryScreen(), [diaryCreateProvider.overrideWith(_SummaryState.new)])));
-    await _capture(tester, 1.0, fade: true);
-    await _scroll(tester, 380, 2.2);
-    await _capture(tester, 0.5);
-
-    // 8. 過去の投稿
-    await _show(tester, _Scene('過去の今日の投稿も、\n毎日届く', _app(XArchiveRecallPage(date: day), const [])));
-    await _capture(tester, 1.0, fade: true);
-    await _scroll(tester, 300, 2.0);
-    await _capture(tester, 0.5);
+    await _capture(tester, 3.0, fade: true);
 
     // 9. 終わり
     await _show(tester, _Scene('', const SizedBox(), card: _endCard()));
