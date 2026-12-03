@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>プライバシーポリシー | あなたの軌跡</title>
   <link rel="icon" href="icon.png">
+  <script>
+    if (!/[?&]lang=ja/.test(location.search) && !/^ja/i.test(navigator.language || "ja")) {
+      location.replace("privacy_en.html" + location.hash);
+    }
+  </script>
   <!-- このファイルは、tools/make_privacy_html.py が assets/privacy_policy.md から作る。直接は直さない -->
   <style>
     :root {

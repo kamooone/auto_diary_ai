@@ -30,7 +30,7 @@ DOCUMENTS = [
 ]
 
 # 「情報の削除」の節には、ストアの申請(データの削除方法のページ)から、直接飛べるよう、目印を付ける
-ANCHORS = {"情報の削除": "delete", "お問い合わせ": "contact"}
+ANCHORS = {"情報の削除": "delete", "お問い合わせ": "contact", "Deleting information": "delete", "Contact": "contact"}
 
 # Webページだけに足す案内(アプリの中の文面には、リンクを置けないため)
 # 「情報の削除」の節の終わりに、アカウントの削除ができるページへのリンクを出す
@@ -48,7 +48,7 @@ TEMPLATE = """<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title} | {app}</title>
   <link rel="icon" href="icon.png">
-  <!-- このファイルは、tools/make_privacy_html.py が assets/privacy_policy.md から作る。直接は直さない -->
+{head}  <!-- このファイルは、tools/make_privacy_html.py が assets/privacy_policy.md から作る。直接は直さない -->
   <style>
     :root {{
       --navy: #3F5879; --navy-dark: #2E4260; --pink: #FFE4E1; --page: #FFF7F5; --white: #FFFFFF;
@@ -99,10 +99,25 @@ def inline(text):
     return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escaped)
 
 
+# 日本語のページを、日本語以外の端末で開いたら、英語版に移る
+# (ストアや同意画面に登録するURLは1つなので。英語版の「日本語」から来たときは、移らない)
+REDIRECT = """  <script>
+    if (!/[?&]lang=ja/.test(location.search) && !/^ja/i.test(navigator.language || "ja")) {
+      location.replace("privacy_en.html" + location.hash);
+    }
+  </script>
+"""
+
+# 「情報の削除」の節の終わりの案内(英語版)
+EXTRA_DELETE_EN = (
+    '      <p class="link"><a href="index.html">Open the points page</a> '
+    "(in Japanese; after logging in, use the account deletion at the bottom of the page)</p>"
+)
+
 # 言語ごとの、ページの中の言葉(もう一方の言語のページへのリンクを出す)
 LANGS = {
-    "プライバシーポリシー": {"lang": "ja", "app": "あなたの軌跡", "other": "privacy_en.html", "other_label": "English"},
-    "Privacy Policy": {"lang": "en", "app": "Your Trail", "other": "privacy.html", "other_label": "日本語"},
+    "プライバシーポリシー": {"lang": "ja", "app": "あなたの軌跡", "head": REDIRECT, "other": "privacy_en.html", "other_label": "English"},
+    "Privacy Policy": {"lang": "en", "app": "Your Trail", "head": "", "other": "privacy.html?lang=ja", "other_label": "日本語"},
 }
 
 
@@ -128,7 +143,9 @@ def convert(markdown, title):
         # 節の終わりに、その節だけの追加の案内があれば、出す
         flush_paragraph()
         close_list()
-        if anchor in EXTRAS:
+        if anchor == "delete" and title == "Privacy Policy":
+            out.append(EXTRA_DELETE_EN)
+        elif anchor in EXTRAS:
             out.append(EXTRAS[anchor])
 
     for raw in markdown.splitlines():
