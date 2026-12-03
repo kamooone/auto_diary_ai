@@ -393,6 +393,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsInquirySubtitle => 'Fehlerberichte und Wünsche senden';
 
   @override
+  String get settingsAdPrivacy => 'Datenschutz für Werbung';
+
+  @override
+  String get settingsAdPrivacySubtitle => 'Einwilligung für Werbung ändern';
+
+  @override
   String get settingsPrivacySubtitle =>
       'Welche Daten wir erheben und wofür wir sie nutzen';
 

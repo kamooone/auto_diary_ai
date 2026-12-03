@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:io';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -53,9 +52,8 @@ void main() async {
         } catch (_) {}
     }
 
-    // 広告を使えるように準備する(準備が終わるのを待たずに、アプリを開く)
+    // 広告の準備は、ホーム画面で、言語を選んだあとに始める(同意の画面を出すことがあるため)
     final ads = AdMobAdGateway();
-    unawaited(ads.start());
 
     runApp(
         ProviderScope(

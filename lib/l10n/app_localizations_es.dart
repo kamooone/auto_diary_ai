@@ -392,6 +392,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Envíanos informes de errores y sugerencias';
 
   @override
+  String get settingsAdPrivacy => 'Privacidad de los anuncios';
+
+  @override
+  String get settingsAdPrivacySubtitle =>
+      'Cambia tu consentimiento para anuncios';
+
+  @override
   String get settingsPrivacySubtitle =>
       'Qué información recopilamos y cómo la usamos';
 

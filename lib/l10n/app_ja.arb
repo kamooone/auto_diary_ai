@@ -112,6 +112,8 @@
   "settingsSupport": "サポート",
   "settingsNewReply": "新しい返信があります",
   "settingsInquirySubtitle": "不具合のご報告や、ご要望をお送りください",
+  "settingsAdPrivacy": "広告のプライバシー設定",
+  "settingsAdPrivacySubtitle": "広告の同意を選び直します",
   "settingsPrivacySubtitle": "取得する情報と、使いみちについて",
   "settingsTutorialAgain": "使い方の説明をもう一度見る",
   "settingsTutorialAgainSubtitle": "各画面の説明を、もう一度表示します",

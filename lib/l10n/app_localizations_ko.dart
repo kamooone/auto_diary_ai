@@ -364,6 +364,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsInquirySubtitle => '오류 신고나 요청 사항을 보내 주세요';
 
   @override
+  String get settingsAdPrivacy => '광고 개인정보 설정';
+
+  @override
+  String get settingsAdPrivacySubtitle => '광고 동의를 다시 선택합니다';
+
+  @override
   String get settingsPrivacySubtitle => '수집하는 정보와 그 용도에 대해';
 
   @override

@@ -396,6 +396,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Envoyez-nous vos signalements et suggestions';
 
   @override
+  String get settingsAdPrivacy => 'Confidentialité des pubs';
+
+  @override
+  String get settingsAdPrivacySubtitle =>
+      'Modifier ton consentement publicitaire';
+
+  @override
   String get settingsPrivacySubtitle =>
       'Les informations collectées et leur utilisation';
 

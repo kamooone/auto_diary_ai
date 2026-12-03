@@ -360,6 +360,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsInquirySubtitle => '不具合のご報告や、ご要望をお送りください';
 
   @override
+  String get settingsAdPrivacy => '広告のプライバシー設定';
+
+  @override
+  String get settingsAdPrivacySubtitle => '広告の同意を選び直します';
+
+  @override
   String get settingsPrivacySubtitle => '取得する情報と、使いみちについて';
 
   @override

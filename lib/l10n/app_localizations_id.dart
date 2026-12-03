@@ -385,6 +385,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsInquirySubtitle => 'Kirim laporan masalah dan permintaan';
 
   @override
+  String get settingsAdPrivacy => 'Setelan privasi iklan';
+
+  @override
+  String get settingsAdPrivacySubtitle => 'Ubah persetujuan untuk iklan';
+
+  @override
   String get settingsPrivacySubtitle =>
       'Informasi yang kami kumpulkan dan penggunaannya';
 

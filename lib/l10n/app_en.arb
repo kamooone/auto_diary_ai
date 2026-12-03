@@ -164,6 +164,8 @@
   "settingsSupport": "Support",
   "settingsNewReply": "You have a new reply",
   "settingsInquirySubtitle": "Send us bug reports and requests",
+  "settingsAdPrivacy": "Ad privacy settings",
+  "settingsAdPrivacySubtitle": "Change your consent for ads",
   "settingsPrivacySubtitle": "What information we collect and how we use it",
   "settingsTutorialAgain": "View the guide again",
   "settingsTutorialAgainSubtitle": "Shows the explanation of each screen again",

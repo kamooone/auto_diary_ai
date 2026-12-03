@@ -1,8 +1,18 @@
+import 'package:flutter/foundation.dart';
 import 'package:auto_diary_ai/features/ads/domain/ad_gateway.dart';
 import 'package:auto_diary_ai/features/ads/domain/ad_policy.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class FakeAdGateway implements AdGateway {
+  @override
+  final ValueNotifier<bool> ready = ValueNotifier(true);
+
+  @override
+  Future<bool> isPrivacyOptionsRequired() async => false;
+
+  @override
+  Future<void> showPrivacyOptions() async {}
+
   RewardedResult rewarded = RewardedResult.earned;
   bool throws = false;
 

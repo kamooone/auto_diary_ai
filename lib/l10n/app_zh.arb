@@ -112,6 +112,8 @@
   "settingsSupport": "支持",
   "settingsNewReply": "有新的回复",
   "settingsInquirySubtitle": "欢迎反馈故障或提出建议",
+  "settingsAdPrivacy": "广告隐私设置",
+  "settingsAdPrivacySubtitle": "重新选择广告同意",
   "settingsPrivacySubtitle": "关于收集的信息及其用途",
   "settingsTutorialAgain": "再次查看使用说明",
   "settingsTutorialAgainSubtitle": "再次显示各界面的说明",

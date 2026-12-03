@@ -359,6 +359,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsInquirySubtitle => '欢迎反馈故障或提出建议';
 
   @override
+  String get settingsAdPrivacy => '广告隐私设置';
+
+  @override
+  String get settingsAdPrivacySubtitle => '重新选择广告同意';
+
+  @override
   String get settingsPrivacySubtitle => '关于收集的信息及其用途';
 
   @override
@@ -2305,6 +2311,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsInquirySubtitle => '歡迎回報問題或提出建議';
+
+  @override
+  String get settingsAdPrivacy => '廣告隱私設定';
+
+  @override
+  String get settingsAdPrivacySubtitle => '重新選擇廣告同意';
 
   @override
   String get settingsPrivacySubtitle => '關於收集的資訊及其用途';

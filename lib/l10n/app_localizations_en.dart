@@ -387,6 +387,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsInquirySubtitle => 'Send us bug reports and requests';
 
   @override
+  String get settingsAdPrivacy => 'Ad privacy settings';
+
+  @override
+  String get settingsAdPrivacySubtitle => 'Change your consent for ads';
+
+  @override
   String get settingsPrivacySubtitle =>
       'What information we collect and how we use it';
 

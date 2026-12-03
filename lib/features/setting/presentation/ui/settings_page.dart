@@ -11,6 +11,7 @@ import 'package:auto_diary_ai/core/language/language_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../app/router/app_routes.dart';
+import '../../../ads/application/ads_provider.dart';
 import '../../../ai/presentation/widgets/ai_select_card.dart';
 import '../../../inquiry/application/providers/inquiry_providers.dart';
 import '../../../plan/application/providers/plan_provider.dart';
@@ -249,6 +250,16 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                     ),
                   ),
                 ),
+                // 広告の同意の選び直し(欧州などの利用者だけ)
+                if (ref.watch(adPrivacyRequiredProvider).valueOrNull ?? false) ...[
+                  const RowDivider(),
+                  SettingsRow(
+                    icon: Icons.ads_click,
+                    title: context.l10n.settingsAdPrivacy,
+                    subtitle: context.l10n.settingsAdPrivacySubtitle,
+                    onTap: () => ref.read(adGatewayProvider).showPrivacyOptions(),
+                  ),
+                ],
                 const RowDivider(),
                 SettingsRow(
                   icon: Icons.lightbulb_outline,

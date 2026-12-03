@@ -54,6 +54,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       // 初めて起動したときは、先に言語を選んでもらう
       await _askLanguageOnce();
+      if (!mounted) return;
+
+      // 広告の準備(欧州などでは、ここで同意の画面が出る)
+      await ref.read(adGatewayProvider).start();
+      if (!mounted) return;
 
       // 初めて表示したときは、チュートリアルを出す
       await _showTutorialOnce();

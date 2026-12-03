@@ -379,6 +379,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsInquirySubtitle => 'गड़बड़ियों की रिपोर्ट और सुझाव भेजें';
 
   @override
+  String get settingsAdPrivacy => 'विज्ञापन निजता सेटिंग';
+
+  @override
+  String get settingsAdPrivacySubtitle => 'विज्ञापन की सहमति बदलें';
+
+  @override
   String get settingsPrivacySubtitle =>
       'हम कौन-सी जानकारी लेते हैं और उसका उपयोग कैसे करते हैं';
 

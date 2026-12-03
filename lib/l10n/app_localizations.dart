@@ -789,6 +789,18 @@ abstract class AppLocalizations {
   /// **'Send us bug reports and requests'**
   String get settingsInquirySubtitle;
 
+  /// No description provided for @settingsAdPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad privacy settings'**
+  String get settingsAdPrivacy;
+
+  /// No description provided for @settingsAdPrivacySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your consent for ads'**
+  String get settingsAdPrivacySubtitle;
+
   /// No description provided for @settingsPrivacySubtitle.
   ///
   /// In en, this message translates to:

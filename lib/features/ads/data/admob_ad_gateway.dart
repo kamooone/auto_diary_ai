@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../../../core/logging/app_log.dart';
 import '../domain/ad_gateway.dart';
@@ -14,13 +15,128 @@ class AdMobAdGateway implements AdGateway {
   Future<InterstitialAd?>? _interstitial;
   Future<RewardedAd?>? _rewarded;
 
+  // 同意の情報の確認を待つ時間(通信が遅くても、アプリの操作を待たせない)
+  static const _waitConsent = Duration(seconds: 5);
+
+  // テスト用: 指定した端末を、欧州にあるように扱う
+  // --dart-define=UMP_TEST_DEVICE=(logcatに出る、端末のID)
+  static const _testDevice = String.fromEnvironment('UMP_TEST_DEVICE');
+
+  Future<void>? _starting;
+  Future<void>? _initializing;
+
   @override
-  Future<void> start() async {
+  final ValueNotifier<bool> ready = ValueNotifier(false);
+
+  @override
+  Future<void> start() => _starting ??= _start();
+
+  Future<void> _start() async {
+    // 広告ユニットがない環境(iOSなど)では、何もしない
+    if (AdUnitIds.banner == null) return;
+
+    try {
+      final updated = _updateConsentInfo();
+      // 前の起動で同意の確認が済んでいれば、確認を待たずに広告を準備する
+      unawaited(_prepare());
+
+      final inTime = await updated
+          .then((_) => true)
+          .timeout(_waitConsent, onTimeout: () => false);
+
+      // 遅いときは、待たずに先へ進み、確認できた時点で、同意の画面を出す
+      final form = updated.then((_) => _showConsentFormIfRequired());
+      if (inTime) {
+        await form;
+      } else {
+        unawaited(form);
+      }
+    } catch (error) {
+      AppLog.add('広告', '同意の確認ができません: $error');
+    }
+  }
+
+  Future<void> _updateConsentInfo() {
+    final completer = Completer<void>();
+
+    ConsentInformation.instance.requestConsentInfoUpdate(
+      ConsentRequestParameters(
+        consentDebugSettings: _testDevice.isEmpty
+            ? null
+            : ConsentDebugSettings(
+                debugGeography: DebugGeography.debugGeographyEea,
+                testIdentifiers: [_testDevice],
+              ),
+      ),
+      completer.complete,
+      (error) {
+        AppLog.add('広告', '同意の情報を取得できません: ${error.message}');
+        completer.complete();
+      },
+    );
+
+    return completer.future;
+  }
+
+  Future<void> _showConsentFormIfRequired() async {
+    final closed = Completer<void>();
+
+    await ConsentForm.loadAndShowConsentFormIfRequired((error) {
+      if (error != null) {
+        AppLog.add('広告', '同意の画面を表示できません: ${error.message}');
+      }
+      closed.complete();
+    });
+    await closed.future;
+
+    await _prepare();
+  }
+
+  /// 広告を読み込んでよければ、SDKを初期化して、広告を先に読み込む
+  Future<bool> _prepare() async {
+    if (!await ConsentInformation.instance.canRequestAds()) return false;
+
+    await (_initializing ??= _initialize());
+    return true;
+  }
+
+  Future<void> _initialize() async {
     await MobileAds.instance.initialize();
     AppLog.add('広告', 'AdMobを初期化しました');
 
     _interstitial = _loadInterstitial();
     _rewarded = _loadRewarded();
+    ready.value = true;
+  }
+
+  @override
+  Future<bool> isPrivacyOptionsRequired() async {
+    if (AdUnitIds.banner == null) return false;
+
+    final status = await ConsentInformation.instance
+        .getPrivacyOptionsRequirementStatus();
+    return status == PrivacyOptionsRequirementStatus.required;
+  }
+
+  @override
+  Future<void> showPrivacyOptions() async {
+    final closed = Completer<void>();
+
+    await ConsentForm.showPrivacyOptionsForm((error) {
+      if (error != null) {
+        AppLog.add('広告', '同意の画面を表示できません: ${error.message}');
+      }
+      closed.complete();
+    });
+    await closed.future;
+
+    // 選び直す前に読み込んだ広告は使わない
+    _interstitial = null;
+    _rewarded = null;
+    if (await _prepare()) {
+      _interstitial ??= _loadInterstitial();
+      _rewarded ??= _loadRewarded();
+    }
   }
 
   Future<InterstitialAd?> _loadInterstitial() {
@@ -75,6 +191,8 @@ class AdMobAdGateway implements AdGateway {
 
   @override
   Future<void> showInterstitial() async {
+    if (AdUnitIds.interstitial == null || !await _prepare()) return;
+
     // 読み込みが始まっていなければ、次の表示に備えて始める
     final pending = _interstitial ??= _loadInterstitial();
 
@@ -108,6 +226,10 @@ class AdMobAdGateway implements AdGateway {
 
   @override
   Future<RewardedResult> showRewarded() async {
+    if (AdUnitIds.rewarded == null || !await _prepare()) {
+      return RewardedResult.unavailable;
+    }
+
     final pending = _rewarded ??= _loadRewarded();
 
     final ad = await pending.timeout(_waitLoad, onTimeout: () => null);

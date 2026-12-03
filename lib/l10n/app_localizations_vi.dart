@@ -379,6 +379,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsInquirySubtitle => 'Gửi báo lỗi và đề xuất cho chúng tôi';
 
   @override
+  String get settingsAdPrivacy => 'Quyền riêng tư quảng cáo';
+
+  @override
+  String get settingsAdPrivacySubtitle => 'Thay đổi sự đồng ý về quảng cáo';
+
+  @override
   String get settingsPrivacySubtitle =>
       'Thông tin chúng tôi thu thập và cách sử dụng';
 

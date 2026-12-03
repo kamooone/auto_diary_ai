@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -28,12 +29,32 @@ class BannerAdView extends ConsumerStatefulWidget {
 class _BannerAdViewState extends ConsumerState<BannerAdView> {
   BannerAd? _ad;
   bool _isLoaded = false;
+  ValueListenable<bool>? _ready;
 
   @override
   void initState() {
     super.initState();
 
     if (!ref.read(adsEnabledProvider)) return;
+
+    // 同意の確認が済むまで、読み込まない
+    final ready = ref.read(adGatewayProvider).ready;
+    if (ready.value) {
+      _load();
+    } else {
+      _ready = ready..addListener(_onReady);
+    }
+  }
+
+  void _onReady() {
+    if (!(_ready?.value ?? false)) return;
+
+    _ready?.removeListener(_onReady);
+    _ready = null;
+    _load();
+  }
+
+  void _load() {
 
     // 広告ユニットがない環境(iOSなど)では、広告を出さない
     final adUnitId = AdUnitIds.banner;
@@ -58,6 +79,7 @@ class _BannerAdViewState extends ConsumerState<BannerAdView> {
 
   @override
   void dispose() {
+    _ready?.removeListener(_onReady);
     _ad?.dispose();
     super.dispose();
   }
