@@ -5,10 +5,12 @@ import '../../../../common/constants/app_colors.dart';
 import '../../../../common/constants/app_sizes.dart';
 import '../../../../common/widgets/app_card.dart';
 import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
+import 'package:auto_diary_ai/core/language/app_language.dart';
 
 /// プライバシーポリシーの画面
 ///
-/// 文章は `assets/privacy_policy.md` から読む(ストアに出すWebページも、同じファイルを元にする)。
+/// 文章は、日本語は `assets/privacy_policy.md`、日本語以外は `docs/privacy_policy_en.md` から読む
+/// (ストアに出すWebページも、同じファイルを元にする)。
 /// 使うMarkdownは、`# ` 大見出し、`## ` 見出し、`- ` 箇条書き、`**太字**`、空行で区切った段落だけ。
 class PrivacyPolicyPage extends StatelessWidget {
   const PrivacyPolicyPage({super.key, this.loader});
@@ -17,13 +19,19 @@ class PrivacyPolicyPage extends StatelessWidget {
   final Future<String> Function()? loader;
 
   static const assetPath = 'assets/privacy_policy.md';
+  static const englishAssetPath = 'docs/privacy_policy_en.md';
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.privacyPolicyTitle)),
       body: FutureBuilder<String>(
-        future: (loader ?? () => rootBundle.loadString(assetPath))(),
+        future: (loader ??
+            () => rootBundle.loadString(
+                  context.language == AppLanguage.ja
+                      ? assetPath
+                      : englishAssetPath,
+                ))(),
         builder: (context, snapshot) {
           if (snapshot.hasError) {
             return Center(child: Text(context.l10n.commonLoadFailed));
@@ -55,6 +63,8 @@ class PrivacyPolicyPage extends StatelessWidget {
     );
   }
 
+  static const _dateLabels = ['制定日', '最終改定日', 'Established:', 'Last revised:'];
+
   static const _bodyStyle = TextStyle(
     fontSize: 14,
     height: 1.9,
@@ -65,7 +75,8 @@ class PrivacyPolicyPage extends StatelessWidget {
     final widgets = <Widget>[];
 
     // 「最終改定日」があるときは、その下に線を引く(制定日の下には引かない)
-    final hasRevisedDate = source.contains('最終改定日');
+    final hasRevisedDate =
+        source.contains('最終改定日') || source.contains('Last revised');
 
     for (final raw in source.split('\n')) {
       final line = raw.trimRight();
@@ -101,7 +112,7 @@ class PrivacyPolicyPage extends StatelessWidget {
             ),
           ),
         );
-      } else if (line.startsWith('制定日') || line.startsWith('最終改定日')) {
+      } else if (_dateLabels.any(line.startsWith)) {
         // 制定日・最終改定日(小さく出す)。最後の日付の下に、線を引く
         widgets.add(
           Text(
@@ -109,7 +120,10 @@ class PrivacyPolicyPage extends StatelessWidget {
             style: const TextStyle(fontSize: 12, color: AppColors.textSub),
           ),
         );
-        final isLast = line.startsWith('最終改定日') || !hasRevisedDate;
+        final isLast =
+            line.startsWith('最終改定日') ||
+            line.startsWith('Last revised') ||
+            !hasRevisedDate;
         if (isLast) {
           widgets.add(
             const Padding(

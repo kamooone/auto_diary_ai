@@ -1,4 +1,5 @@
 import 'package:auto_diary_ai/features/privacy/presentation/ui/privacy_policy_page.dart';
+import 'package:auto_diary_ai/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -16,6 +17,28 @@ void main() {
       const Offset(0, -400),
     );
     expect(find.text('11. 変更について'), findsOneWidget);
+  });
+
+  testWidgets('日本語以外では、英語版を最後まで読める', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        locale: Locale('ko'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: PrivacyPolicyPage(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('1. Basic approach'), findsOneWidget);
+    expect(find.byType(Divider), findsOneWidget);
+
+    await tester.dragUntilVisible(
+      find.text('12. Changes'),
+      find.byType(ListView),
+      const Offset(0, -400),
+    );
+    expect(find.text('12. Changes'), findsOneWidget);
   });
 
   testWidgets('見出し・箇条書き・太字を、記号のまま出さない', (tester) async {

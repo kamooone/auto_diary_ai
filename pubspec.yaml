@@ -85,6 +85,7 @@ flutter:
   assets:
     - .env
     - assets/privacy_policy.md
+    - docs/privacy_policy_en.md
     - assets/icon/app_icon_small.png
 
 flutter_gen:
