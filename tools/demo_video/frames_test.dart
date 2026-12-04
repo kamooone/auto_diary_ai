@@ -1,9 +1,13 @@
 // ignore_for_file: unused_element, unused_import, unused_element_parameter
 // 紹介動画のコマを、アプリの画面部品を動かして作る(見本のデータ。個人情報なし)
+//   sh tools/demo_video/make_page_images.sh (ポイントのページの画像)
 //   flutter test tools/demo_video/frames_test.dart
 //   swift tools/demo_video/encode.swift
 // 画面を作る部品は、tools/store_images/store_images_test.dart から写したもの
 import 'package:auto_diary_ai/features/diary/domain/entities/diary.dart';
+import 'package:auto_diary_ai/features/location/domain/entities/timeline_item.dart';
+import 'package:auto_diary_ai/features/location/domain/entities/transport_mode.dart';
+import 'package:auto_diary_ai/features/memo/domain/entities/memo.dart';
 import 'package:auto_diary_ai/features/share/domain/entities/shared_post.dart';
 import 'package:auto_diary_ai/features/diary/presentation/ui/diary_detail_screen.dart';
 import 'package:auto_diary_ai/features/memo/presentation/ui/memo_edit_dialog.dart';
@@ -209,7 +213,7 @@ List<Override> _overrides(List<Override> extra) => [
       memoRepositoryProvider.overrideWithValue(FakeMemos()),
       getTimelineByDateUseCaseProvider.overrideWithValue(FakeTimelineFake()),
       getSharedPostsUseCaseProvider.overrideWithValue(FakePostsFake()),
-      diariesProvider.overrideWith((ref) => Stream.value(diaries)),
+      diariesProvider.overrideWith((ref) => Stream.value(_diaryList ?? diaries)),
       allMemosProvider.overrideWith((ref) async => memos),
       appVersionProvider.overrideWith((ref) async => '1.1.0'),
       recordingSettingsProvider.overrideWith(FakeRecording.new),
@@ -536,8 +540,11 @@ final _finger = ValueNotifier<Offset?>(null);
 var _count = 0;
 
 class _Scene {
-  const _Scene(this.caption, this.screen, {this.card});
+  const _Scene(this.caption, this.screen, {this.card, this.sub});
   final String caption;
+
+  /// 見出しの下の、小さい文
+  final String? sub;
   final Widget screen;
 
   /// 端末の枠を出さない、文字だけの場面
@@ -597,7 +604,10 @@ Widget _root() => RepaintBoundary(
                     color: AppColors.pageBackground,
                     child: Stack(
                       children: [
-                        Positioned(left: 16, right: 16, top: 24, height: 100, child: Center(child: Text(scene.caption, textAlign: TextAlign.center, style: _caption(23, AppColors.navyDark)))),
+                        Positioned(left: 16, right: 16, top: 24, height: 100, child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                          Text(scene.caption, textAlign: TextAlign.center, style: _caption(23, AppColors.navyDark)),
+                          if (scene.sub != null) Text(scene.sub!, textAlign: TextAlign.center, style: _caption(13, AppColors.textSub, weight: FontWeight.w400)),
+                        ])),
                         Positioned(
                           left: (360 - 260) / 2,
                           top: 132,
@@ -679,6 +689,9 @@ ScrollPosition _vertical(WidgetTester tester) => tester
     .firstWhere((p) => p.axis == Axis.vertical && p.maxScrollExtent > 0);
 
 Future<void> _scroll(WidgetTester tester, double to, double seconds) async {
+  // 画面に収まって動かせないときは、止めたまま同じ時間を出す
+  final movable = tester.stateList<ScrollableState>(find.byType(Scrollable)).any((s) => s.position.axis == Axis.vertical && s.position.maxScrollExtent > 0);
+  if (!movable) return _capture(tester, seconds / 2);
   final position = _vertical(tester);
   position.animateTo(to.clamp(0, position.maxScrollExtent), duration: Duration(milliseconds: (seconds * 1000).round()), curve: Curves.easeInOut);
   await _record(tester, seconds);
@@ -686,9 +699,55 @@ Future<void> _scroll(WidgetTester tester, double to, double seconds) async {
 
 // ---------- 材料(動画の中で選ぶ) ----------
 final _shared = <SharedPost>[
-  for (final (i, text) in ['公園の紅葉がきれいだった。', 'カフェで、ほっとひと息。', '焼きたてのパンのいい匂い。', '夕焼けに、思わず足を止めた。'].indexed)
-    SharedPost(url: 'https://x.com/example/status/${i + 1}', text: text, receivedAt: DateTime(2026, 11, 20, 9 + i * 3, 10)),
+  for (final (i, text) in [
+    '公園の紅葉がきれいだった。',
+    '焼きたてのパンのいい匂い。',
+    'カフェで、ほっとひと息。',
+    '本屋で、気になっていた一冊を見つけた。',
+    '久しぶりに友人と長話。',
+    '夕焼けに、思わず足を止めた。',
+  ].indexed)
+    SharedPost(url: 'https://x.com/example/status/${i + 1}', text: text, receivedAt: DateTime(2026, 11, 20, 9 + i * 2, 10)),
 ];
+
+final _memos = <Memo>[
+  for (final (i, text) in [
+    '朝の空気がひんやりして気持ちいい。',
+    '公園の紅葉が、見頃だった。',
+    'ベンチで、しばらくぼんやりした。',
+    '駅前のカフェで、ゆっくり読書。',
+    'お昼のサンドイッチがおいしかった。',
+    '帰りに、花屋で小さな花を買った。',
+  ].indexed)
+    Memo(text: text, createdAt: DateTime(2026, 11, 20, 8 + i * 2, 20)),
+];
+
+Stay _stay(int from, int to, String name) => Stay(start: DateTime(2026, 11, 20, from, 20), end: DateTime(2026, 11, 20, to, 0), latitude: 35.71, longitude: 139.69, placeName: name, isPlaceNameEdited: true);
+Move _move(int hour, double meters) => Move(start: DateTime(2026, 11, 20, hour, 0), end: DateTime(2026, 11, 20, hour, 20), distanceMeters: meters, transport: TransportMode.walk);
+
+List<TimelineItem> get _dayItems => <TimelineItem>[
+      _stay(0, 9, '自宅'),
+      _move(9, 1800),
+      _stay(9, 11, '中央公園'),
+      _move(11, 900),
+      _stay(11, 14, '駅前のカフェ'),
+      _move(14, 400),
+      _stay(14, 15, '駅前の本屋'),
+    ];
+
+const _longTitle = '紅葉の公園と、友人と過ごした一日';
+const _longBody = '朝は、ひんやりとした空気が気持ちよく、歩いて中央公園へ向かった。公園の紅葉はちょうど見頃で、赤や黄色に色づいた葉がとてもきれいだった。ベンチに腰かけて、風に揺れる葉をしばらくぼんやりと眺めていた。\n\n'
+    'その後は、駅前のカフェへ。焼きたてのパンのいい匂いがして、お昼はサンドイッチを選んだ。温かいコーヒーを飲みながら、ゆっくり本を読む時間は、思っていた以上にぜいたくだった。\n\n'
+    '午後は駅前の本屋に寄り、ずっと気になっていた一冊を見つけた。久しぶりに友人とも会えて、近況から昔の話まで、気がつけば長話になっていた。\n\n'
+    '帰り道では、夕焼けに思わず足を止めた。花屋で小さな花を買って帰り、部屋に飾ると、今日の余韻が少し長く続くような気がした。何でもないようで、何度も思い出したくなる一日だった。';
+
+// 振り返りの材料は、10月の日記も足して、2か月分にする
+List<Diary>? _diaryList;
+List<Diary> get _twoMonths => [
+      ...diaries,
+      for (final (i, title) in ['秋晴れの商店街を散歩', '新しい靴で、少し遠くまで', '家で映画を二本', '金木犀の香りに気づいた', '友人の引っ越しを手伝った', '温泉へ日帰り旅行', '雨の日に、部屋の模様替え', '朝市で旬の果物を買った'].indexed)
+        Diary(id: 100 + i, date: DateTime(2026, 10, 29 - i * 3, 9), title: title, content: '', isAiGenerated: i.isEven, photoIds: const [], createdAt: DateTime(2026, 10, 29 - i * 3, 9)),
+    ];
 
 /// 何も選んでいない状態から始める
 class _PickState extends DiaryCreateViewModel {
@@ -698,9 +757,9 @@ class _PickState extends DiaryCreateViewModel {
         endDate: day,
         aiStartDate: day,
         aiEndDate: day,
-        timeline: stays,
+        timeline: _dayItems,
         posts: _shared,
-        memos: memos.take(3).toList(),
+        memos: _memos,
         aiPhotos: photos,
         selectedPhotos: photos,
         diaryStyle: DiaryStyle.diary,
@@ -724,10 +783,12 @@ class _PickSummary extends DiaryCreateViewModel {
   Future<void> loadSources() async {}
 }
 
-const _summaryTitle = '2026年11月の振り返り';
-const _summaryBody = '■ 散歩と季節\n11月は、紅葉を見に公園まで歩く日があった。海へ日帰りで出かけ、仕事のあとには少し走った。\n\n'
-    '■ 食と人\n打ち合わせの合間に駅前のパン屋へ寄り、友人とは久しぶりのランチ。新しいカフェも見つけた。\n\n'
-    '■ 静かな時間\n図書館での読書や、雨の日の部屋時間。早めに寝る夜もあって、ゆっくり整えた1か月だった。';
+const _summaryTitle = '2026年10月〜11月の振り返り';
+const _summaryBody = '■ 季節を歩いた2か月\n10月は、金木犀の香りに秋の訪れを感じ、秋晴れの商店街を歩いた。新しい靴で少し遠くまで出かけた日もあった。11月に入ると紅葉が進み、公園まで足を運んで、色づいた景色をゆっくり眺めた。\n\n'
+    '■ 出かけた場所\n温泉への日帰り旅行、海への小さな遠出、家族と訪れた美術館。どれも遠すぎない場所だったが、気分を切り替えるきっかけになった。\n\n'
+    '■ 人と食\n友人の引っ越しを手伝い、久しぶりのランチも楽しんだ。朝市では旬の果物を選び、打ち合わせの合間には駅前のパン屋へ。新しいカフェを見つけたのも、うれしい出来事だった。\n\n'
+    '■ 静かな時間\n雨の日の模様替え、家で観た映画、図書館での読書。早めに眠る夜もあり、忙しさの合間に自分を整える時間が持てていた。\n\n'
+    '■ これから\n外に出る日と、部屋で過ごす日のバランスがよい2か月だった。次の季節も、小さな発見を残していきたい。';
 
 class _SummaryGen extends DiaryCreateViewModel {
   static _SummaryGen? last;
@@ -751,7 +812,7 @@ Diary _saved(String title, String content, List<String> photoIds) => Diary(
 
 // ---------- 操作 ----------
 
-void _caption2(String caption) => _stage.value = _Scene(caption, _stage.value.screen);
+void _caption2(String caption) => _stage.value = _Scene(caption, _stage.value.screen, sub: _stage.value.sub);
 
 /// 指の印を出して、押す
 Future<void> _tap(WidgetTester tester, Finder finder, {double after = 0.6}) async {
@@ -797,6 +858,22 @@ Future<void> _showCard(WidgetTester tester, String title, String sub) async {
   await _show(tester, _Scene('', const SizedBox(), card: _card(title, sub)));
   await _capture(tester, 2.5, fade: true);
 }
+
+/// ポイントのページの画像(見本の残高で撮ったもの)
+Widget _page(String name) => ColoredBox(
+      color: AppColors.pageBackground,
+      child: Align(alignment: Alignment.topCenter, child: Image.file(File('build/demo_video/assets/$name.png'), width: 360, fit: BoxFit.fitWidth)),
+    );
+
+Widget _flowCard() => Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (final (i, step) in ['ゲームで遊ぶ', 'ポイントが貯まる', 'トークンに交換', 'AIの日記に使える'].indexed) ...[
+          if (i > 0) Padding(padding: const EdgeInsets.symmetric(vertical: 10), child: Text('▼', style: _caption(18, const Color(0xAAFFFFFF)))),
+          Text(step, textAlign: TextAlign.center, style: _caption(25, Colors.white)),
+        ],
+      ],
+    );
 
 Widget _titleCard() => Column(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -858,11 +935,11 @@ void main() {
     await _capture(tester, 0.8);
 
     _caption2('Xで共有した投稿を\n選んで');
-    await _pick(tester, l10n.settingsXSection, [0, 1, 3]);
+    await _pick(tester, l10n.settingsXSection, [0, 1, 2, 3, 4, 5]);
     _caption2('ひとことメモも\n選んで');
-    await _pick(tester, l10n.dcMemos, [0, 1]);
+    await _pick(tester, l10n.dcMemos, [0, 1, 2, 3, 4, 5]);
     _caption2('行動履歴も\n選べます');
-    await _pick(tester, l10n.homeActivityHistory, [0, 1, 2]);
+    await _pick(tester, l10n.homeActivityHistory, [0, 1, 2, 3, 4]);
     await _capture(tester, 0.8);
 
     _caption2('書き方を選んで、\nAIにおまかせ');
@@ -876,12 +953,15 @@ void main() {
     await _show(tester, _Scene('AIが、\n日記を書きます', _app(const DiaryResultScreen(), [diaryCreateProvider.overrideWith(_GenState.new)])));
     await _record(tester, 3.5);
 
-    await _show(tester, _Scene('日記の\nできあがり', _app(DiaryDetailScreen(diary: _saved(resultTitle, resultBody, const ['autumn', 'coffee', 'bread'])), const [])));
-    await _capture(tester, 4.0, fade: true);
+    await _show(tester, _Scene('日記の\nできあがり', _app(DiaryDetailScreen(diary: _saved(_longTitle, _longBody, const ['autumn', 'coffee', 'bread'])), const [])));
+    await _capture(tester, 3.0, fade: true);
+    await _scroll(tester, 2000, 6.0);
+    await _capture(tester, 2.0);
 
     // ===== 振り返り日記 =====
     await _showCard(tester, 'AIが、\n振り返り日記を\n作ってくれる', 'たまった日記から');
 
+    _diaryList = _twoMonths;
     await _show(tester, _Scene('作成した複数の日記を使って、\n振り返り日記を作れます', _app(_home(memoTab: false), const [])));
     await _capture(tester, 1.8, fade: true);
     await _scroll(tester, 520, 2.8);
@@ -896,6 +976,11 @@ void main() {
     }
     await _tap(tester, find.byType(TextButton).first, after: 0.5);
     await _capture(tester, 0.7);
+    // もう1か月分も開いて、まとめて選ぶ
+    await _reveal(tester, find.byType(MonthHeader).last, alignment: 0.2, seconds: 1.2);
+    await _tap(tester, find.byType(MonthHeader).last, after: 0.5);
+    await _tap(tester, find.byType(TextButton).at(find.byType(TextButton).evaluate().length - 1), after: 0.5);
+    await _capture(tester, 1.2);
     await _tap(tester, find.byType(ElevatedButton).last, after: 0.6);
     await _capture(tester, 0.8);
 
@@ -914,7 +999,10 @@ void main() {
     await _record(tester, 3.0);
 
     await _show(tester, _Scene('振り返り日記の\nできあがり', _app(DiaryDetailScreen(diary: _saved(_summaryTitle, _summaryBody, const ['autumn', 'lunch', 'book'])), const [])));
-    await _capture(tester, 4.5, fade: true);
+    await _capture(tester, 3.0, fade: true);
+    await _scroll(tester, 2000, 7.0);
+    await _capture(tester, 2.0);
+    _diaryList = null;
 
     // ===== そのほかの材料 =====
     await _showCard(tester, '日記の材料は、\nほかにも\nたくさん', '行動履歴・ひとことメモ・Xの投稿など');
@@ -936,7 +1024,7 @@ void main() {
     for (var i = 0; i < 8; i++) {
       await tester.pump(const Duration(milliseconds: 150));
     }
-    await _show(tester, _Scene(_stage.value.caption, _stage.value.screen));
+    await _show(tester, _Scene(_stage.value.caption, _stage.value.screen, sub: _stage.value.sub));
     await _capture(tester, 2.2, fade: true);
     showMemoEditDialog(tester.element(find.byType(MemoListView)));
     await _record(tester, 0.6);
@@ -947,7 +1035,7 @@ void main() {
     }
     await _capture(tester, 1.8);
 
-    await _show(tester, _Scene('Xの過去の投稿も、\n取り込んで見返せる', _app(const XArchivePostListPage(), const [])));
+    await _show(tester, _Scene('Xの過去の投稿も、\n取り込んで見返せる', _app(const XArchivePostListPage(), const []), sub: 'Xのアーカイブを選ぶだけで、かんたん取り込み'));
     await _capture(tester, 1.4, fade: true);
     await _scroll(tester, 380, 2.4);
     await _capture(tester, 0.8);
@@ -958,14 +1046,23 @@ void main() {
     await _capture(tester, 0.8);
 
     // ===== カレンダー =====
-    await _show(tester, _Scene('カレンダーで、\nあの日にすぐ戻れる', _app(const CalendarScreen(), const [])));
+    await _show(tester, _Scene('カレンダーで、\nあの日をかんたんに振り返れる', _app(const CalendarScreen(), const [])));
     // 見本の日記がある月(11月)に戻す
     await tester.tap(find.byIcon(Icons.chevron_left).first);
     for (var i = 0; i < 8; i++) {
       await tester.pump(const Duration(milliseconds: 150));
     }
-    await _show(tester, _Scene(_stage.value.caption, _stage.value.screen));
+    await _show(tester, _Scene(_stage.value.caption, _stage.value.screen, sub: _stage.value.sub));
     await _capture(tester, 3.0, fade: true);
+
+    // ===== ポイントとトークン =====
+    await _show(tester, _Scene('', const SizedBox(), card: _flowCard()));
+    await _capture(tester, 4.5, fade: true);
+    await _showCard(tester, 'AIを使うと、\nトークンを使います', '毎月、無料で使える分があります');
+    await _show(tester, _Scene('ゲームで遊んで、\nポイントを貯める', _page('games')));
+    await _capture(tester, 3.5, fade: true);
+    await _show(tester, _Scene('ポイントは、\nトークンに交換できる', _page('exchange'), sub: '画面の数字は見本です'));
+    await _capture(tester, 3.5, fade: true);
 
     // 9. 終わり
     await _show(tester, _Scene('', const SizedBox(), card: _endCard()));
