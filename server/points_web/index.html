@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>あなたの軌跡 ポイント</title>
+  <title data-en="Your Trail – Points">あなたの軌跡 ポイント</title>
   <link rel="icon" href="icon.png">
   <style>
     /* 色は、アプリ(lib/common/constants/app_colors.dart)と同じ値 */
@@ -144,7 +144,7 @@
 <body>
   <header>
     <img src="icon.png" alt="">
-    <span class="name">あなたの軌跡<span class="sub">ポイント</span></span>
+    <span class="name"><span data-en="Your Trail">あなたの軌跡</span><span class="sub" data-en="Points">ポイント</span></span>
   </header>
 
   <main>
@@ -155,62 +155,62 @@
                stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/>
             <path d="M10 7v10M10 7h3.2a2.6 2.6 0 0 1 0 5.2H10M8 14h6"/></svg>
         </div>
-        <h1>ポイント</h1>
-        <p>ポイントを使うには、アカウントが必要です。</p>
+        <h1 data-en="Points">ポイント</h1>
+        <p data-en="You need an account to use points.">ポイントを使うには、アカウントが必要です。</p>
         <button id="loginButton" class="primary">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/>
             <path d="M11 12l9-9M16 7l3 3"/></svg>
-          ログイン / アカウント作成
+          <span data-en="Log in / Sign up">ログイン / アカウント作成</span>
         </button>
       </div>
     </div>
 
     <div id="signedIn" hidden>
-      <h1>ポイント</h1>
-      <p class="login">ログイン中: <span id="email"></span></p>
+      <h1 data-en="Points">ポイント</h1>
+      <p class="login"><span data-en="Logged in:">ログイン中:</span> <span id="email"></span></p>
 
       <div class="stats">
         <div class="card stat">
-          <div class="label">ポイント</div>
+          <div class="label" data-en="Points">ポイント</div>
           <div class="value"><span id="points">-</span><span class="unit">pt</span></div>
         </div>
         <div class="card stat">
-          <div class="label">トークン</div>
+          <div class="label" data-en="Tokens">トークン</div>
           <div class="value"><span id="tokens">-</span></div>
         </div>
       </div>
 
-      <h2>トークンに交換</h2>
+      <h2 data-en="Exchange for tokens">トークンに交換</h2>
       <div class="card">
         <p id="exchangeRule"></p>
         <div class="field gap">
           <input id="exchangePoints" type="number" min="1" step="1" inputmode="numeric">
-          <span class="suffix">ポイント</span>
+          <span class="suffix" data-en="points">ポイント</span>
         </div>
-        <button id="exchangeButton" class="primary gap">トークンに交換</button>
+        <button id="exchangeButton" class="primary gap" data-en="Exchange for tokens">トークンに交換</button>
         <!-- 交換の結果(ボタンのすぐ下に出す。ページの一番下だと、見えないため) -->
         <p id="exchangeMessage" class="inlineMessage" role="status" hidden></p>
         <p id="exchangeHint" class="hint" hidden></p>
       </div>
 
-      <h2>ポイントの履歴</h2>
-      <p id="historyEmpty" class="card empty" hidden>まだ履歴がありません。</p>
+      <h2 data-en="Points history">ポイントの履歴</h2>
+      <p id="historyEmpty" class="card empty" hidden data-en="No history yet.">まだ履歴がありません。</p>
       <ul id="historyList" class="list"></ul>
-      <button id="historyMoreButton" class="secondary more" hidden>もっと見る</button>
+      <button id="historyMoreButton" class="secondary more" hidden data-en="Show more">もっと見る</button>
 
-      <h2>アプリを紐づける</h2>
+      <h2 data-en="Link an app">アプリを紐づける</h2>
       <div class="card">
-        <p>
+        <p data-en="Enter the 6-digit code shown in the diary app or a game app. You can link up to 3 devices per app.">
           日記アプリやゲームアプリの画面に表示された6桁のコードを入力してください。
           同じアプリには、3台まで紐づけられます。
         </p>
         <div class="pair gap">
           <div class="field">
             <input id="pairingCode" type="text" inputmode="numeric" maxlength="6"
-                   pattern="[0-9]{6}" placeholder="6桁のコード" autocomplete="off">
+                   pattern="[0-9]{6}" placeholder="6桁のコード" data-en-placeholder="6-digit code" autocomplete="off">
           </div>
-          <button id="pairingButton" class="primary">紐づける</button>
+          <button id="pairingButton" class="primary" data-en="Link">紐づける</button>
         </div>
         <!-- 紐づけのエラー(入力欄のすぐ下に出す。ページの一番下だと、見えないため) -->
         <p id="pairError" class="pairError" role="alert" hidden></p>
@@ -225,61 +225,61 @@
         </div>
       </div>
 
-      <div class="deviceHead">紐づけ済み(<span id="deviceCount">0</span>件)</div>
+      <div class="deviceHead"><span data-en="Linked devices:">紐づけ済み:</span> <span id="deviceCount">0</span></div>
       <ul id="deviceList" class="list"></ul>
 
-      <button id="logoutButton" class="secondary gap">ログアウト</button>
+      <button id="logoutButton" class="secondary gap" data-en="Log out">ログアウト</button>
 
-      <h2>アカウントの削除</h2>
+      <h2 data-en="Delete account">アカウントの削除</h2>
       <div class="card" id="deleteIntro">
-        <p>アカウントと、ポイント・トークンのデータを、すべて削除します。削除すると、元に戻せません。</p>
-        <button id="deleteStartButton" class="secondary danger gap">アカウントを削除する</button>
+        <p data-en="This deletes your account and all of your points and tokens data. It cannot be undone.">アカウントと、ポイント・トークンのデータを、すべて削除します。削除すると、元に戻せません。</p>
+        <button id="deleteStartButton" class="secondary danger gap" data-en="Delete account">アカウントを削除する</button>
       </div>
 
       <div class="card" id="deleteForm" hidden>
-        <p class="deleteTitle">次のデータが削除されます</p>
+        <p class="deleteTitle" data-en="The following data will be deleted">次のデータが削除されます</p>
         <ul class="deleteList">
-          <li>メールアドレスとパスワード(アカウント)</li>
-          <li>ポイントとトークンの残高(残っている分は、使えなくなります)</li>
-          <li>ポイントの履歴</li>
-          <li>紐づけたアプリの情報(アプリでは、トークンが使えなくなります)</li>
+          <li data-en="Email address and password (your account)">メールアドレスとパスワード(アカウント)</li>
+          <li data-en="Points and token balances (anything left can no longer be used)">ポイントとトークンの残高(残っている分は、使えなくなります)</li>
+          <li data-en="Points history">ポイントの履歴</li>
+          <li data-en="Linked app information (the apps can no longer use your tokens)">紐づけたアプリの情報(アプリでは、トークンが使えなくなります)</li>
         </ul>
-        <p class="gap">本人確認のため、メールアドレスを入力してください。このあと、パスワードの入力が必要です。</p>
+        <p class="gap" data-en="To confirm it is you, enter your email address. You will then be asked for your password.">本人確認のため、メールアドレスを入力してください。このあと、パスワードの入力が必要です。</p>
         <div class="field gap">
           <input id="deleteEmail" type="email" inputmode="email" autocomplete="off"
-                 placeholder="メールアドレス">
+                 placeholder="メールアドレス" data-en-placeholder="Email address">
         </div>
         <div class="buttons">
-          <button id="deleteContinueButton" class="primary">パスワードを入力して続ける</button>
-          <button id="deleteCancelButton" class="secondary">キャンセル</button>
+          <button id="deleteContinueButton" class="primary" data-en="Enter password to continue">パスワードを入力して続ける</button>
+          <button id="deleteCancelButton" class="secondary" data-en="Cancel">キャンセル</button>
         </div>
       </div>
 
       <div class="card" id="deleteConfirm" hidden>
-        <p class="deleteTitle">パスワードを確認しました</p>
-        <p>「削除する」を押すと、アカウントとデータが、すべて削除されます。この操作は、元に戻せません。</p>
+        <p class="deleteTitle" data-en="Password confirmed">パスワードを確認しました</p>
+        <p data-en="Press &quot;Delete&quot; to delete your account and all data. This cannot be undone.">「削除する」を押すと、アカウントとデータが、すべて削除されます。この操作は、元に戻せません。</p>
         <div class="buttons">
-          <button id="deleteExecuteButton" class="primary">削除する</button>
-          <button id="deleteCancelConfirmButton" class="secondary">キャンセル</button>
+          <button id="deleteExecuteButton" class="primary" data-en="Delete">削除する</button>
+          <button id="deleteCancelConfirmButton" class="secondary" data-en="Cancel">キャンセル</button>
         </div>
       </div>
     </div>
 
     <!-- 日記アプリの案内(ログインの前後どちらでも出す) -->
-    <h2>日記アプリ</h2>
+    <h2 data-en="Diary app">日記アプリ</h2>
     <div class="card">
       <div class="appHead">
         <img class="appIcon" src="icon.png" alt="">
-        <span class="appName">あなたの軌跡</span>
+        <span class="appName" data-en="Your Trail">あなたの軌跡</span>
       </div>
-      <p class="appSummary">日記・ひとことメモ・行動履歴を記録して、AIに日記の下書きを書いてもらえるアプリです。交換したトークンは、このアプリのAIで使えます。</p>
+      <p class="appSummary" data-en="Keep a diary, quick notes and activity history, and let AI draft your diary. Tokens you exchange can be used for the AI in this app.">日記・ひとことメモ・行動履歴を記録して、AIに日記の下書きを書いてもらえるアプリです。交換したトークンは、このアプリのAIで使えます。</p>
       <a class="secondary" href="https://play.google.com/store/apps/details?id=com.kazusa.auto_diary_ai"
-         target="_blank" rel="noopener">Google Play で見る</a>
+         target="_blank" rel="noopener" data-en="View on Google Play" data-en-href="https://play.google.com/store/apps/details?id=com.kazusa.auto_diary_ai&amp;hl=en">Google Play で見る</a>
     </div>
 
     <p id="message"></p>
     <p id="notice"></p>
-    <p class="legal"><a href="privacy.html">プライバシーポリシー</a></p>
+    <p class="legal"><a href="privacy.html" data-privacy data-en="Privacy Policy">プライバシーポリシー</a></p>
   </main>
 
   <dialog id="confirmDialog" class="confirm" aria-labelledby="confirmTitle">
@@ -295,11 +295,13 @@
     </div>
     <div class="buttons">
       <button type="button" id="confirmOk" class="primary"></button>
-      <button type="button" id="confirmCancel" class="secondary">キャンセル</button>
+      <button type="button" id="confirmCancel" class="secondary" data-en="Cancel">キャンセル</button>
     </div>
   </dialog>
 
+  <script src="i18n.js"></script>
   <script src="config.js"></script>
+  <script src="games_data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

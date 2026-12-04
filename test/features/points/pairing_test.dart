@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:auto_diary_ai/core/language/app_language.dart';
 import 'package:auto_diary_ai/features/ai/data/repositories/aws_ai_repository_impl.dart';
 import 'package:auto_diary_ai/features/ai/domain/entities/ai_message_request.dart';
 import 'package:auto_diary_ai/features/plan/application/providers/plan_provider.dart';
@@ -95,14 +96,16 @@ http.Response jsonResponse(int status, Object body) {
 
 void main() {
   group('pointsGamesUri', () {
-    test('ポイントのWebページと同じ場所の games.html を開く', () {
+    test('ポイントのページと同じ場所の games.html を、言語をつけて開く', () {
       expect(
-        pointsGamesUri('https://example.com/index.html').toString(),
-        'https://example.com/games.html',
+        pointsGamesUri('https://example.com/index.html', language: AppLanguage.ja)
+            .toString(),
+        'https://example.com/games.html?lang=ja',
       );
       expect(
-        pointsGamesUri('https://example.com/').toString(),
-        'https://example.com/games.html',
+        pointsGamesUri('https://example.com/', language: AppLanguage.ko)
+            .toString(),
+        'https://example.com/games.html?lang=en',
       );
     });
   });
@@ -110,16 +113,18 @@ void main() {
   group('pointsWebUri', () {
     test('コードを渡すと、pairの値として付ける', () {
       expect(
-        pointsWebUri('https://example.com/index.html', code: '123456')
+        pointsWebUri('https://example.com/index.html',
+                language: AppLanguage.en, code: '123456')
             .toString(),
-        'https://example.com/index.html?pair=123456',
+        'https://example.com/index.html?lang=en&pair=123456',
       );
     });
 
-    test('コードがなければ、そのままのURL', () {
+    test('コードがなければ、言語だけを付ける', () {
       expect(
-        pointsWebUri('https://example.com/index.html').toString(),
-        'https://example.com/index.html',
+        pointsWebUri('https://example.com/index.html', language: AppLanguage.ja)
+            .toString(),
+        'https://example.com/index.html?lang=ja',
       );
     });
   });

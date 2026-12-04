@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ゲーム | あなたの軌跡 ポイント</title>
+  <title data-en="Your Trail – Games">ゲーム | あなたの軌跡 ポイント</title>
   <link rel="icon" href="icon.png">
   <style>
     /* 色は、アプリ(lib/common/constants/app_colors.dart)と同じ値 */
@@ -71,29 +71,30 @@
 <body>
   <header>
     <img src="icon.png" alt="">
-    <span class="name">あなたの軌跡<span class="sub">ポイント</span></span>
+    <span class="name"><span data-en="Your Trail">あなたの軌跡</span><span class="sub" data-en="Points">ポイント</span></span>
   </header>
 
   <main>
-    <h1>ゲーム</h1>
-    <p class="lead">ゲームで遊ぶと、ポイントが貯まります。貯めたポイントは、トークンに交換して、日記アプリで使えます。</p>
+    <h1 data-en="Games">ゲーム</h1>
+    <p class="lead" data-en="Play games to earn points. Exchange your points for tokens and use them in the diary app.">ゲームで遊ぶと、ポイントが貯まります。貯めたポイントは、トークンに交換して、日記アプリで使えます。</p>
 
     <div id="gameList"></div>
-    <p id="gameEmpty" class="card empty" hidden>ゲームは、準備中です。</p>
+    <p id="gameEmpty" class="card empty" hidden data-en="Games are coming soon.">ゲームは、準備中です。</p>
 
-    <p class="note">ポイントを使うには、アカウントを作って、アプリと紐づける必要があります。</p>
-    <p class="legal"><a href="privacy.html">プライバシーポリシー</a></p>
+    <p class="note" data-en="To use points, create an account and link your apps.">ポイントを使うには、アカウントを作って、アプリと紐づける必要があります。</p>
+    <p class="legal"><a href="privacy.html" data-privacy data-en="Privacy Policy">プライバシーポリシー</a></p>
   </main>
 
   <dialog id="rulesDialog" class="rulesDialog" aria-labelledby="rulesTitle">
     <div class="dialogHead">
       <h3 id="rulesTitle"></h3>
-      <p>ポイントが貯まるケースと、もらえるポイントです。</p>
+      <p data-en="How you earn points, and how many you get.">ポイントが貯まるケースと、もらえるポイントです。</p>
     </div>
     <div id="rulesBody" class="dialogBody rules"></div>
-    <div class="dialogFoot"><button type="button" id="rulesClose">閉じる</button></div>
+    <div class="dialogFoot"><button type="button" id="rulesClose" data-en="Close">閉じる</button></div>
   </dialog>
 
+  <script src="i18n.js"></script>
   <script src="config.js"></script>
   <script src="games_data.js"></script>
   <script src="games_page.js"></script>

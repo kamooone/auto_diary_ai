@@ -760,6 +760,9 @@ class HistoryTest(unittest.TestCase):
         _, body = call("GET /history")
 
         self.assertEqual(body["entries"][0]["label"], "脱出させるなゲーム: new_event")
+        # ページが英語の名前にできるよう、ゲームと成果の種類も返す
+        self.assertEqual(body["entries"][0]["appId"], "escape_2")
+        self.assertEqual(body["entries"][0]["eventType"], "new_event")
 
     def test_続きがあるときだけnextを返し1ページの件数に切る(self):
         items = [

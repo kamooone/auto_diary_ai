@@ -816,6 +816,13 @@ def history_label(item):
     return HISTORY_TYPE_LABELS.get(kind, kind)
 
 
+def history_game(item):
+    """ゲームで付いた行は、ゲームと成果の種類も返す(ページが、その言語の名前にする)"""
+    if item["type"]["S"] != "game_grant":
+        return {}
+    return {"appId": item["appId"]["S"], "eventType": item["eventType"]["S"]}
+
+
 def history(account_id, params):
     """ポイントの履歴を、新しい順に返す
 
@@ -852,6 +859,7 @@ def history(account_id, params):
                 "id": item["entryId"]["S"],
                 "type": item["type"]["S"],
                 "label": history_label(item),
+                **history_game(item),
                 "points": int(item["pointsDelta"]["N"]),
                 "tokens": int(item["tokensDelta"]["N"]),
                 "createdAt": int(item["createdAt"]["N"]),

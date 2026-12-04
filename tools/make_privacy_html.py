@@ -110,8 +110,8 @@ REDIRECT = """  <script>
 
 # 「情報の削除」の節の終わりの案内(英語版)
 EXTRA_DELETE_EN = (
-    '      <p class="link"><a href="index.html">Open the points page</a> '
-    "(in Japanese; after logging in, use the account deletion at the bottom of the page)</p>"
+    '      <p class="link"><a href="index.html?lang=en">Open the points page</a> '
+    "(after logging in, use the account deletion at the bottom of the page)</p>"
 )
 
 # 言語ごとの、ページの中の言葉(もう一方の言語のページへのリンクを出す)

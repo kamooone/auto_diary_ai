@@ -1,6 +1,11 @@
 // ゲームの紹介ページ(games.html)。一覧は、games_data.js の window.GAMES から作る。
 // 文字は、textContent で入れる(データに記号が入っていても、そのまま表示される)
 
+// 英語のページでは、英語の文があれば使う
+function gameText(game, key) {
+  return LANG === "ja" ? game[key] : game[`${key}En`] ?? game[key];
+}
+
 function gameCard(game) {
   const card = document.createElement("div");
   card.className = "card game";
@@ -19,24 +24,24 @@ function gameCard(game) {
   } else {
     const initial = document.createElement("div");
     initial.className = "gameIcon initial";
-    initial.textContent = [...game.name][0] ?? "";
+    initial.textContent = [...gameText(game, "name")][0] ?? "";
     head.append(initial);
   }
 
   const name = document.createElement("h3");
-  name.textContent = game.name;
+  name.textContent = gameText(game, "name");
   head.append(name);
   card.append(head);
 
   const summary = document.createElement("p");
   summary.className = "gameSummary";
-  summary.textContent = game.summary;
+  summary.textContent = gameText(game, "summary");
   card.append(summary);
 
   if (game.points) {
     const points = document.createElement("p");
     points.className = "gamePoints";
-    points.textContent = game.points;
+    points.textContent = gameText(game, "points");
     card.append(points);
   }
 
@@ -44,10 +49,10 @@ function gameCard(game) {
   if (game.storeUrl) {
     const link = document.createElement("a");
     link.className = "primary linkButton";
-    link.href = game.storeUrl;
+    link.href = LANG === "ja" ? game.storeUrl : `${game.storeUrl}&hl=en`;
     link.target = "_blank";
     link.rel = "noopener";
-    link.textContent = "Google Play で見る";
+    link.textContent = t("Google Play で見る", "View on Google Play");
     card.append(link);
   }
 
@@ -70,9 +75,10 @@ if (games.length === 0) {
 // 回数の上限の説明(上限がなければ空)
 function limitText(event) {
   const parts = [];
-  if (event.maxPerDay) parts.push(`1日${event.maxPerDay}回まで`);
-  if (event.maxTotal) parts.push(`${event.maxTotal}回まで`);
-  return parts.join("・");
+  // 1日の区切りは、日本時間
+  if (event.maxPerDay) parts.push(t(`1日${event.maxPerDay}回まで`, `Up to ${event.maxPerDay} a day (Japan time)`));
+  if (event.maxTotal) parts.push(t(`${event.maxTotal}回まで`, `Up to ${event.maxTotal} in total`));
+  return parts.join(t("・", ", "));
 }
 
 // 表(ダイアログの中に入れる)
@@ -82,15 +88,15 @@ function rulesTable(game) {
 
   const table = document.createElement("table");
   const head = document.createElement("tr");
-  for (const label of ["ケース", "ポイント"]) {
+  for (const [label, className] of [[t("ケース", "Case"), ""], [t("ポイント", "Points"), "num"]]) {
     const th = document.createElement("th");
     th.textContent = label;
-    if (label === "ポイント") th.className = "num";
+    if (className) th.className = className;
     head.append(th);
   }
   if (hasLimit) {
     const th = document.createElement("th");
-    th.textContent = "回数の上限";
+    th.textContent = t("回数の上限", "Limit");
     head.append(th);
   }
   table.append(head);
@@ -101,7 +107,7 @@ function rulesTable(game) {
     const row = document.createElement("tr");
 
     const name = document.createElement("td");
-    name.textContent = event.label;
+    name.textContent = LANG === "ja" ? event.label : eventLabelEn(event.type) ?? event.label;
 
     const points = document.createElement("td");
     points.className = "num";
@@ -128,7 +134,7 @@ function rulesButton(game) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "secondary";
-  button.textContent = "ポイントが貯まるケースを見る";
+  button.textContent = t("ポイントが貯まるケースを見る", "See how to earn points");
   button.onclick = () => openRulesDialog(game);
   return button;
 }

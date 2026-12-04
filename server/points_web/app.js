@@ -72,6 +72,23 @@ function showNotice(message) {
 
 const yen = new Intl.NumberFormat("ja-JP");
 
+// サーバーが日本語で持っているゲームの名前・成果の名前を、英語にする
+// (知らないものは、サーバーが返した名前のまま出す)
+function appNameOf(appId, fallback) {
+  if (LANG === "ja") return fallback;
+  if (appId === "auto_diary") return "Your Trail (diary app)";
+  return (window.GAMES ?? []).find((g) => g.id === appId)?.nameEn ?? fallback;
+}
+
+function historyLabelOf(entry) {
+  if (LANG === "ja") return entry.label;
+  if (entry.type === "exchange") return "Exchanged for tokens";
+  if (entry.type === "game_grant" && entry.appId) {
+    return `${appNameOf(entry.appId, "Game")}: ${eventLabelEn(entry.eventType) ?? entry.eventType}`;
+  }
+  return entry.label;
+}
+
 // ---------- ログイン
 
 // forceLogin: true なら、ログインしたままでも、パスワードの入力をもう一度求める(アカウントの削除のとき)
@@ -91,8 +108,8 @@ async function login({ forceLogin = false } = {}) {
     state,
     code_challenge: base64Url(await sha256(verifier)),
     code_challenge_method: "S256",
-    // ログイン画面の言葉を、日本語にする
-    lang: "ja",
+    // ログイン画面の言葉を、ページに合わせる
+    lang: LANG,
     ...(forceLogin ? { prompt: "login" } : {}),
   });
 
@@ -104,7 +121,7 @@ async function handleCallback(code, state) {
   const verifier = sessionStorage.getItem("pkce_verifier");
 
   if (!verifier || state !== sessionStorage.getItem("oauth_state")) {
-    throw new Error("ログインの状態が一致しません。もう一度ログインしてください。");
+    throw new Error(t("ログインの状態が一致しません。もう一度ログインしてください。", "The login state does not match. Please log in again."));
   }
 
   const response = await fetch(`${cognitoDomain}/oauth2/token`, {
@@ -120,7 +137,7 @@ async function handleCallback(code, state) {
   });
 
   if (!response.ok) {
-    throw new Error(`トークンを取得できませんでした (${response.status})`);
+    throw new Error(t(`トークンを取得できませんでした (${response.status})`, `Could not complete the login (${response.status})`));
   }
 
   const tokens = await response.json();
@@ -161,25 +178,33 @@ async function callApi(method, path, body) {
   if (response.status === 401) {
     // 許可証の期限切れ。ログインし直してもらう
     sessionStorage.clear();
-    throw new Error("ログインの期限が切れました。もう一度ログインしてください。");
+    throw new Error(t("ログインの期限が切れました。もう一度ログインしてください。", "Your login has expired. Please log in again."));
   }
   const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
     // サーバーが返した理由を、分かりやすい言葉にする
     const messages = {
-      below_minimum: `${yen.format(data.minPoints ?? 0)}ポイント以上から交換できます。`,
-      insufficient_points: "ポイントが足りません。",
-      invalid_points: "ポイントは、1以上の整数で入力してください。",
-      request_id_conflict: "同じ操作が重複しました。もう一度お試しください。",
-      invalid_code: "コードが正しくないか、期限が切れています。アプリで新しいコードを表示してください。",
-      device_limit: `同じアプリに紐づけられる端末は${data.maxDevices ?? ""}台までです。使わない端末を解除してください。`,
-      not_found: "対象が見つかりません。",
-      recent_login_required:
+      below_minimum: t(
+        `${yen.format(data.minPoints ?? 0)}ポイント以上から交換できます。`,
+        `You can exchange from ${yen.format(data.minPoints ?? 0)} points.`),
+      insufficient_points: t("ポイントが足りません。", "You do not have enough points."),
+      invalid_points: t("ポイントは、1以上の整数で入力してください。", "Enter a whole number of points (1 or more)."),
+      request_id_conflict: t("同じ操作が重複しました。もう一度お試しください。", "The same operation was sent twice. Please try again."),
+      invalid_code: t(
+        "コードが正しくないか、期限が切れています。アプリで新しいコードを表示してください。",
+        "The code is wrong or has expired. Show a new code in the app."),
+      device_limit: t(
+        `同じアプリに紐づけられる端末は${data.maxDevices ?? ""}台までです。使わない端末を解除してください。`,
+        `You can link up to ${data.maxDevices ?? ""} devices per app. Unlink a device you no longer use.`),
+      not_found: t("対象が見つかりません。", "Not found."),
+      recent_login_required: t(
         "パスワードの確認ができませんでした。いったんログアウトして、ログインし直してから、もう一度お試しください。",
+        "We could not confirm your password. Log out, log in again, and then retry."),
     };
     throw new Error(
-      messages[data.error] ?? `APIの呼び出しに失敗しました (${response.status})`,
+      messages[data.error] ??
+        t(`APIの呼び出しに失敗しました (${response.status})`, `Something went wrong (${response.status})`),
     );
   }
 
@@ -197,11 +222,16 @@ function showBalance(balance) {
   if (rule) {
     minExchangePoints = rule.minPoints;
     // 最低ポイントがない(1ポイントから)ときは、「1ポイントから」と表示する
-    els.exchangeRule.textContent =
+    els.exchangeRule.textContent = t(
       (rule.minPoints <= 1
         ? "1ポイントから交換できます"
         : `${yen.format(rule.minPoints)}ポイント以上から交換できます`) +
-      `(1ポイント = ${rule.tokensPerPoint}トークン)`;
+        `(1ポイント = ${rule.tokensPerPoint}トークン)`,
+      (rule.minPoints <= 1
+        ? "You can exchange from 1 point"
+        : `You can exchange from ${yen.format(rule.minPoints)} points`) +
+        ` (1 point = ${rule.tokensPerPoint} tokens)`,
+    );
     // 最初の入力は、持っているポイントすべて(持っていなければ、最低のポイント)
     if (!els.exchangePoints.value) {
       els.exchangePoints.value = Math.max(rule.minPoints, balance.points);
@@ -210,13 +240,15 @@ function showBalance(balance) {
     // 交換できるポイントに届いていないときは、あといくつかを表示する(表示だけ。交換の処理は変わらない)
     const shortage = rule.minPoints - balance.points;
     els.exchangeHint.hidden = shortage <= 0;
-    els.exchangeHint.textContent = `あと ${yen.format(shortage)} ポイントで交換できます`;
+    els.exchangeHint.textContent = t(
+      `あと ${yen.format(shortage)} ポイントで交換できます`,
+      `${yen.format(shortage)} more points needed to exchange`);
   }
 }
 
 async function loadBalance() {
   if (!apiBase) {
-    show("config.js に、apiBase(APIのURL)を入れてください。");
+    show(t("config.js に、apiBase(APIのURL)を入れてください。", "Set apiBase in config.js."));
     return;
   }
   showBalance(await callApi("GET", "/me"));
@@ -228,9 +260,9 @@ async function loadBalance() {
 let historyNext = null;
 let historyLoading = false;
 
-// 日時は、日本時間で表示する
-const historyTime = new Intl.DateTimeFormat("ja-JP", {
-  timeZone: "Asia/Tokyo",
+// 日時は、日本語では日本時間、英語ではその端末の時間で表示する
+const historyTime = new Intl.DateTimeFormat(t("ja-JP", "en-US"), {
+  ...(LANG === "ja" ? { timeZone: "Asia/Tokyo" } : {}),
   year: "numeric",
   month: "numeric",
   day: "numeric",
@@ -249,7 +281,7 @@ function historyRow(entry) {
   const left = document.createElement("div");
   const label = document.createElement("div");
   label.className = "rowTitle";
-  label.textContent = entry.label;
+  label.textContent = historyLabelOf(entry);
   const time = document.createElement("div");
   time.className = "historyTime";
   time.textContent = historyTime.format(new Date(entry.createdAt * 1000));
@@ -258,10 +290,10 @@ function historyRow(entry) {
   // ポイントの増減(トークンが増えたときは、その数も出す)。数字を大きく、単位を小さくする
   const right = document.createElement("div");
   right.className = "historyAmount";
-  right.append(amountLine(signed(entry.points), "ポイント", entry.points >= 0 ? "plus" : "minus"));
+  right.append(amountLine(signed(entry.points), t("ポイント", "points"), entry.points >= 0 ? "plus" : "minus"));
 
   if (entry.tokens !== 0) {
-    right.append(amountLine(signed(entry.tokens), "トークン", ""));
+    right.append(amountLine(signed(entry.tokens), t("トークン", "tokens"), ""));
   }
 
   item.append(left, right);
@@ -340,7 +372,7 @@ function showDevices({ devices }) {
         d.createdAt * 1000 >= pendingPair.since - 60000
     )
   ) {
-    setPairStatus(`「${pendingPair.appName}」の紐づけが完了しました。`);
+    setPairStatus(t(`「${pendingPair.appName}」の紐づけが完了しました。`, `"${pendingPair.appName}" is now linked.`));
     pendingPair = null;
   }
 
@@ -353,18 +385,19 @@ function showDevices({ devices }) {
     const left = document.createElement("div");
     const name = document.createElement("div");
     name.className = "rowTitle";
-    name.textContent = device.appName;
+    name.textContent = appNameOf(device.appId, device.appName);
     const sub = document.createElement("div");
     sub.className = "rowSub";
     // 受け取り前(Webで確定したが、アプリがまだトークンを受け取っていない)の端末は、そう分かるようにする
+    const linkedAt = new Date(device.createdAt * 1000).toLocaleDateString(t("ja-JP", "en-US"));
     sub.textContent = device.pending
-      ? `${device.label} ・ アプリに戻ると、紐づけが完了します`
-      : `${device.label} ・ ${new Date(device.createdAt * 1000).toLocaleDateString("ja-JP")}に紐づけ`;
+      ? t(`${device.label} ・ アプリに戻ると、紐づけが完了します`, `${device.label} · Return to the app to finish linking`)
+      : t(`${device.label} ・ ${linkedAt}に紐づけ`, `${device.label} · Linked on ${linkedAt}`);
     left.append(name, sub);
 
     const button = document.createElement("button");
     button.className = "pill";
-    button.textContent = "解除";
+    button.textContent = t("解除", "Unlink");
     button.onclick = () => unlinkDevice(device);
 
     item.append(left, button);
@@ -453,19 +486,21 @@ async function pairDevice() {
   setPairError("");
 
   if (!/^\d{6}$/.test(code)) {
-    setPairError("6桁の数字を入力してください。");
+    setPairError(t("6桁の数字を入力してください。", "Enter the 6-digit number."));
     return;
   }
 
   try {
     // どの端末のコードかを先に確認して、本人に確かめてもらう
-    const { label, appName, appId } = await callApi("POST", "/pairing/lookup", { code });
+    const found = await callApi("POST", "/pairing/lookup", { code });
+    const { label, appId } = found;
+    const appName = appNameOf(appId, found.appName);
 
     const ok = await confirmDialog({
-      title: `「${appName}」を紐づけますか？`,
-      detail: `端末: ${label}`,
-      note: "ご自身のアプリに表示されたコードのときだけ、紐づけてください。",
-      okText: "紐づける",
+      title: t(`「${appName}」を紐づけますか？`, `Link "${appName}"?`),
+      detail: t(`端末: ${label}`, `Device: ${label}`),
+      note: t("ご自身のアプリに表示されたコードのときだけ、紐づけてください。", "Only link if this code is shown in your own app."),
+      okText: t("紐づける", "Link"),
     });
     if (!ok) return;
 
@@ -485,18 +520,20 @@ async function pairDevice() {
 }
 
 async function unlinkDevice(device) {
-  const name = `${device.appName}(${device.label})`;
+  const name = `${appNameOf(device.appId, device.appName)}(${device.label})`;
   const ok = await confirmDialog({
-    title: `「${name}」の紐づけを解除しますか？`,
-    detail: "解除すると、この端末では、ポイントが貯まらなくなります。貯めたポイントは、そのまま残ります。",
-    okText: "解除する",
+    title: t(`「${name}」の紐づけを解除しますか？`, `Unlink "${name}"?`),
+    detail: t(
+      "解除すると、この端末では、ポイントが貯まらなくなります。貯めたポイントは、そのまま残ります。",
+      "After unlinking, this device will no longer earn points. Points you already have are kept."),
+    okText: t("解除する", "Unlink"),
   });
   if (!ok) return;
 
   try {
     await callApi("DELETE", `/devices/${encodeURIComponent(device.deviceId)}`);
     await loadDevices();
-    showNotice(`「${name}」の紐づけを解除しました。`);
+    showNotice(t(`「${name}」の紐づけを解除しました。`, `Unlinked "${name}".`));
   } catch (e) {
     show(e.message);
   }
@@ -521,11 +558,11 @@ async function exchange() {
   setExchangeMessage("");
 
   if (!Number.isInteger(points) || points <= 0) {
-    setExchangeMessage("ポイントは、1以上の整数で入力してください。", "error");
+    setExchangeMessage(t("ポイントは、1以上の整数で入力してください。", "Enter a whole number of points (1 or more)."), "error");
     return;
   }
   if (minExchangePoints !== null && points < minExchangePoints) {
-    setExchangeMessage(`${yen.format(minExchangePoints)}ポイント以上から交換できます。`, "error");
+    setExchangeMessage(t(`${yen.format(minExchangePoints)}ポイント以上から交換できます。`, `You can exchange from ${yen.format(minExchangePoints)} points.`), "error");
     return;
   }
 
@@ -540,7 +577,7 @@ async function exchange() {
   try {
     showBalance(await callApi("POST", "/exchange", pendingExchange));
     pendingExchange = null;
-    setExchangeMessage(`${yen.format(points)}ポイントを、トークンに交換しました。`, "ok");
+    setExchangeMessage(t(`${yen.format(points)}ポイントを、トークンに交換しました。`, `Exchanged ${yen.format(points)} points for tokens.`), "ok");
     await refreshHistory();
   } catch (e) {
     setExchangeMessage(e.message, "error");
@@ -576,7 +613,7 @@ async function continueDelete() {
   const typed = els.deleteEmail.value.trim().toLowerCase();
 
   if (!email || typed !== email.toLowerCase()) {
-    show("メールアドレスが、ログイン中のものと一致しません。");
+    show(t("メールアドレスが、ログイン中のものと一致しません。", "The email address does not match the one you are logged in with."));
     return;
   }
 
@@ -593,7 +630,7 @@ async function executeDelete() {
     await callApi("DELETE", "/me");
     sessionStorage.clear();
     render();
-    showNotice("アカウントを削除しました。ご利用ありがとうございました。");
+    showNotice(t("アカウントを削除しました。ご利用ありがとうございました。", "Your account has been deleted. Thank you for using our service."));
   } catch (e) {
     show(e.message);
     // 5分を過ぎたなどで、削除できなかったときは、最初からやり直してもらう
@@ -615,7 +652,7 @@ function render() {
     return;
   }
 
-  els.email.textContent = readJwt(idToken).email ?? "(メールアドレス不明)";
+  els.email.textContent = readJwt(idToken).email ?? t("(メールアドレス不明)", "(unknown email)");
   els.signedOut.hidden = true;
   els.signedIn.hidden = false;
 }
@@ -628,12 +665,12 @@ function fillPendingPairingCode() {
   sessionStorage.removeItem("pending_pair");
   els.pairingCode.value = pending;
   els.pairingCode.scrollIntoView({ block: "center" });
-  showNotice("アプリのコードを入力しました。内容を確かめて、「紐づける」を押してください。");
+  showNotice(t("アプリのコードを入力しました。内容を確かめて、「紐づける」を押してください。", "The code from the app has been filled in. Check it and press \"Link\"."));
 }
 
 async function main() {
   if (!cognitoDomain || !clientId) {
-    show("config.js に、Cognito のドメインとクライアントIDを入れてください。");
+    show(t("config.js に、Cognito のドメインとクライアントIDを入れてください。", "Set the Cognito domain and client ID in config.js."));
     return;
   }
 
@@ -661,7 +698,7 @@ async function main() {
 
   try {
     if (query.get("error")) {
-      throw new Error(`ログインできませんでした: ${query.get("error")}`);
+      throw new Error(t(`ログインできませんでした: ${query.get("error")}`, `Login failed: ${query.get("error")}`));
     }
     if (query.get("code")) {
       await handleCallback(query.get("code"), query.get("state"));

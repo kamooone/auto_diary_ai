@@ -1,3 +1,4 @@
+import '../../../../core/language/app_language.dart';
 import 'dart:async';
 import 'dart:io';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -25,16 +26,32 @@ final pointsWebUrlProvider = Provider<String>((ref) {
       _defaultPointsWebUrl;
 });
 
+/// ページの言語。ページは日本語と英語だけなので、日本語以外は英語
+String pointsPageLanguage(AppLanguage language) =>
+    language == AppLanguage.ja ? 'ja' : 'en';
+
 /// ゲームの紹介ページのURL(ポイントのWebページと同じ場所の games.html)
-Uri pointsGamesUri(String baseUrl) => Uri.parse(baseUrl).resolve('games.html');
+Uri pointsGamesUri(String baseUrl, {required AppLanguage language}) =>
+    Uri.parse(baseUrl)
+        .resolve('games.html')
+        .replace(queryParameters: {'lang': pointsPageLanguage(language)});
 
 /// Webのページを開くURL
 /// [code]を渡すと、Webの入力欄にコードが入った状態で開く(紐づけるかは本人が決める)
-Uri pointsWebUri(String baseUrl, {String? code}) {
+Uri pointsWebUri(
+  String baseUrl, {
+  required AppLanguage language,
+  String? code,
+}) {
   final uri = Uri.parse(baseUrl);
-  if (code == null) return uri;
 
-  return uri.replace(queryParameters: {...uri.queryParameters, 'pair': code});
+  return uri.replace(
+    queryParameters: {
+      ...uri.queryParameters,
+      'lang': pointsPageLanguage(language),
+      if (code != null) 'pair': code,
+    },
+  );
 }
 
 final pairingRepositoryProvider = Provider<PairingRepository>((ref) {
