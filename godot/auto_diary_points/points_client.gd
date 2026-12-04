@@ -22,6 +22,9 @@ signal points_granted(granted: int, total_points: int)
 ## ポイントが付かなかった。reason: "duplicate" / "event_limit" / "daily_ceiling"
 signal event_skipped(event_type: String, reason: String)
 
+## 表示の言葉が変わった
+signal language_changed()
+
 const API_URL := "https://137rd6syod.execute-api.ap-northeast-1.amazonaws.com"
 const WEB_URL := "https://dq2edjyr3ccb9.cloudfront.net/index.html"
 
@@ -39,6 +42,10 @@ const MAX_QUEUE := 50
 var api_url: String = API_URL
 var poll_seconds: float = POLL_SECONDS
 var retry_seconds: float = RETRY_SECONDS
+
+## 表示の言葉。"ja"(日本語)か "en"(英語)。指定しなければ、端末の言語で決まる。
+## ゲームに言語の設定があるときは、set_language() で合わせる
+var language: String = _normalize_language(OS.get_locale_language())
 
 var _app_id: String = ""
 var _app_key: String = ""
@@ -119,12 +126,30 @@ func cancel_pairing() -> void:
 	_session = {}
 
 
-## Webのページを開く。コードを渡すと、Webの入力欄にコードが入る
-func open_web(code: String = "") -> void:
-	var url := WEB_URL
+## 表示の言葉を変える。日本語("ja")以外は、英語になる
+func set_language(value: String) -> void:
+	var next := _normalize_language(value)
+	if next == language:
+		return
+	language = next
+	language_changed.emit()
+
+
+static func _normalize_language(value: String) -> String:
+	return "ja" if value.to_lower().begins_with("ja") else "en"
+
+
+## ポイントのページのアドレス。ページの言葉も、ゲームに合わせる
+func page_url(code: String = "") -> String:
+	var url := WEB_URL + "?lang=" + language
 	if not code.is_empty():
-		url += "?pair=" + code.uri_encode()
-	OS.shell_open(url)
+		url += "&pair=" + code.uri_encode()
+	return url
+
+
+## ポイントのページを開く。コードを渡すと、ページの入力欄にコードが入る
+func open_web(code: String = "") -> void:
+	OS.shell_open(page_url(code))
 
 
 ## このゲームでの紐づけを解除する。サーバーにも伝えて、Webの端末一覧からも消す

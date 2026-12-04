@@ -5,6 +5,45 @@ extends VBoxContainer
 ##
 ## 前提: Autoload に PointsClient を「Points」という名前で登録している。
 
+# 画面の文言(日本語と英語)。使うのは Points.language の言葉
+const TEXTS := {
+	"description": [
+		"ポイントのページでポイントをトークンに交換すると、AIが日記を書いてくれるアプリ「あなたの軌跡」で、AIを使える量が増えます。アカウントの作成と交換は、ポイントのページで行います。アカウントがなくても、アプリは毎月の枠の中で使えます。",
+		"Exchange points for tokens on the points page to use more AI in \"Your Trail\", a diary app where AI writes your diary. You create an account and exchange points on that page. The app also works without an account, within its monthly allowance.",
+	],
+	"steps": [
+		"1. 下のボタンで、6桁のコードを発行します\n2. ポイントのページにログインして、コードを入力します\n3. 確認画面で、この端末であることを確かめて、紐づけます",
+		"1. Get a 6-digit code with the button below\n2. Log in to the points page and enter the code\n3. Check that it is this device, then link",
+	],
+	"start": ["コードを発行する", "Get a code"],
+	"open_page": ["ポイントのページを開く", "Open the points page"],
+	"copy": ["コードをコピー", "Copy code"],
+	"pair_page": ["ページを開いて紐づける", "Open the page and link"],
+	"cancel": ["キャンセル", "Cancel"],
+	"exchange": ["ポイントを交換する", "Exchange points"],
+	"unlink": ["この端末の紐づけを解除", "Unlink this device"],
+	"unlink_title": ["紐づけを解除しますか？", "Unlink this device?"],
+	"unlink_text": [
+		"この端末では、アカウントのトークンを使えなくなります。トークンの残高は、アカウントに残ります。ポイントのページの端末一覧からも、この端末が消えます。",
+		"This device will no longer be able to use the account's tokens. Your token balance stays in the account. This device is also removed from the list on the points page.",
+	],
+	"unlink_ok": ["解除する", "Unlink"],
+	"unlink_no": ["やめる", "Keep"],
+	"link_title": ["アカウントと紐づける", "Link your account"],
+	"enter_code": ["ポイントのページにログインして、このコードを入力してください。", "Log in to the points page and enter this code."],
+	"code_note": [
+		"有効期限は10分です。紐づけると、この画面が自動で切り替わります。自分で発行したコード以外は、入力しないでください。",
+		"The code expires in 10 minutes. This screen changes automatically once linked. Never enter a code you did not get yourself.",
+	],
+	"linked_title": ["アカウントと紐づけ済み", "Account linked"],
+	"linked_status": ["遊ぶとポイントが貯まります。", "Play to earn points."],
+	"linked_note": ["ポイントの確認とトークンへの交換は、ポイントのページで行います。", "Check your points and exchange them for tokens on the points page."],
+	"expired": ["コードの有効期限が切れました。もう一度発行してください。", "The code has expired. Please get a new one."],
+	"invalid_app": ["このゲームの設定が正しくありません。", "This game is not set up correctly."],
+	"failed": ["コードを発行できませんでした。通信を確認して、もう一度お試しください。", "Could not get a code. Check your connection and try again."],
+}
+
+var _description: Label
 var _title: Label
 var _error: Label
 var _status: Label
@@ -20,17 +59,14 @@ var _exchange_button: Button
 var _unlink_button: Button
 var _unlink_dialog: ConfirmationDialog
 var _current_code: String = ""
+var _error_key: String = ""
 
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 8)
 
-	var description := _add_label(
-		"Webのアカウントでポイントをトークンに交換すると、AIに日記を書いてもらえる量が増えます。"
-		+ "アカウントの作成と、ポイントの交換は、Webで行います。"
-		+ "アカウントがなくても、アプリは毎月の枠の中で使えます。"
-	)
-	description.name = "Description"
+	_description = _add_label("")
+	_description.name = "Description"
 
 	_title = _add_label("")
 	_title.name = "Title"
@@ -43,11 +79,7 @@ func _ready() -> void:
 	_status = _add_label("")
 	_status.name = "Status"
 
-	_steps = _add_label(
-		"1. 下のボタンで、6桁のコードを発行します\n"
-		+ "2. Webにログインして、コードを入力します\n"
-		+ "3. 確認画面で、この端末であることを確かめて、紐づけます"
-	)
+	_steps = _add_label("")
 	_steps.name = "Steps"
 
 	_code = Label.new()
@@ -59,24 +91,16 @@ func _ready() -> void:
 	_note = _add_label("")
 	_note.name = "Note"
 
-	_start_button = _add_button("コードを発行する", _on_start)
-	_open_web_button = _add_button("Webを開く", _on_open_web)
-	_copy_button = _add_button("コードをコピー", _on_copy)
-	_pair_web_button = _add_button("Webを開いて紐づける", _on_pair_web)
-	_cancel_button = _add_button("キャンセル", _on_cancel)
-	_exchange_button = _add_button("Webでポイントを交換する", _on_open_web)
-	_unlink_button = _add_button("この端末の紐づけを解除", _on_unlink)
+	_start_button = _add_button("", _on_start)
+	_open_web_button = _add_button("", _on_open_web)
+	_copy_button = _add_button("", _on_copy)
+	_pair_web_button = _add_button("", _on_pair_web)
+	_cancel_button = _add_button("", _on_cancel)
+	_exchange_button = _add_button("", _on_open_web)
+	_unlink_button = _add_button("", _on_unlink)
 
 	_unlink_dialog = ConfirmationDialog.new()
-	_unlink_dialog.title = "紐づけを解除しますか？"
-	_unlink_dialog.dialog_text = (
-		"この端末では、アカウントのトークンを使えなくなります。"
-		+ "トークンの残高は、アカウントに残ります。"
-		+ "Webの端末一覧からも、この端末が消えます。"
-	)
 	_unlink_dialog.dialog_autowrap = true
-	_unlink_dialog.ok_button_text = "解除する"
-	_unlink_dialog.cancel_button_text = "やめる"
 	_unlink_dialog.confirmed.connect(_on_unlink_confirmed)
 	add_child(_unlink_dialog)
 
@@ -84,7 +108,30 @@ func _ready() -> void:
 	Points.pairing_linked.connect(_on_linked)
 	Points.pairing_failed.connect(_on_failed)
 	Points.linked_changed.connect(func(_linked: bool) -> void: _refresh())
+	Points.language_changed.connect(_apply_texts)
 
+	_apply_texts()
+
+
+func _t(key: String) -> String:
+	return TEXTS[key][0 if Points.language == "ja" else 1]
+
+
+## 状態で変わらない文言を入れて、表示を作り直す
+func _apply_texts() -> void:
+	_description.text = _t("description")
+	_steps.text = _t("steps")
+	_start_button.text = _t("start")
+	_open_web_button.text = _t("open_page")
+	_copy_button.text = _t("copy")
+	_pair_web_button.text = _t("pair_page")
+	_cancel_button.text = _t("cancel")
+	_exchange_button.text = _t("exchange")
+	_unlink_button.text = _t("unlink")
+	_unlink_dialog.title = _t("unlink_title")
+	_unlink_dialog.dialog_text = _t("unlink_text")
+	_unlink_dialog.ok_button_text = _t("unlink_ok")
+	_unlink_dialog.cancel_button_text = _t("unlink_no")
 	_refresh()
 
 
@@ -127,28 +174,27 @@ func _refresh() -> void:
 	_unlink_button.visible = linked and not waiting
 
 	if waiting:
-		_title.text = "アカウントと紐づける"
-		_status.text = "Webにログインして、このコードを入力してください。"
-		_note.text = (
-			"有効期限は10分です。Webで紐づけると、この画面が自動で切り替わります。"
-			+ "自分で発行したコード以外は、入力しないでください。"
-		)
+		_title.text = _t("link_title")
+		_status.text = _t("enter_code")
+		_note.text = _t("code_note")
 	elif linked:
-		_title.text = "アカウントと紐づけ済み"
-		_status.text = "遊ぶとポイントが貯まります。"
-		_note.text = "ポイントの確認とトークンへの交換は、Webで行います。"
-		_error.text = ""
+		_title.text = _t("linked_title")
+		_status.text = _t("linked_status")
+		_note.text = _t("linked_note")
+		_error_key = ""
 	else:
-		_title.text = "アカウントと紐づける"
+		_title.text = _t("link_title")
 		_status.text = ""
 		_note.text = ""
 
+	_error.text = "" if _error_key.is_empty() else _t(_error_key)
 	_status.visible = not _status.text.is_empty()
 	_note.visible = not _note.text.is_empty()
 	_error.visible = not _error.text.is_empty()
 
 
 func _on_start() -> void:
+	_error_key = ""
 	_error.text = ""
 	_start_button.visible = false
 	Points.start_pairing()
@@ -161,19 +207,17 @@ func _on_code_ready(code: String, _expires_at: int) -> void:
 
 func _on_linked() -> void:
 	_current_code = ""
-	_error.text = ""
+	_error_key = ""
 	_refresh()
 
 
 func _on_failed(reason: String) -> void:
 	_current_code = ""
 	match reason:
-		"expired":
-			_error.text = "コードの有効期限が切れました。もう一度発行してください。"
-		"invalid_app":
-			_error.text = "このゲームの設定が正しくありません。"
+		"expired", "invalid_app":
+			_error_key = reason
 		_:
-			_error.text = "コードを発行できませんでした。通信を確認して、もう一度お試しください。"
+			_error_key = "failed"
 	_refresh()
 
 

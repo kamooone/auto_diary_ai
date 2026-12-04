@@ -42,23 +42,24 @@ func _run() -> void:
 	points.configure("kamoooneshot", "test-key")
 
 	var panel: VBoxContainer = load("res://auto_diary_points/points_panel.gd").new()
+	points.set_language("ja")
 	root.add_child(panel)
 	await process_frame
 
 	print("[未紐づけ]")
 	var b := buttons(panel)
 	check(b["コードを発行する"].visible, "発行ボタンが出る")
-	check(b["Webを開く"].visible, "Webを開くボタンが出る")
-	check(not b["Webでポイントを交換する"].visible, "交換ボタンは出ない")
+	check(b["ポイントのページを開く"].visible, "ページを開くボタンが出る")
+	check(not b["ポイントを交換する"].visible, "交換ボタンは出ない")
 	check(not b["この端末の紐づけを解除"].visible, "解除ボタンは出ない")
-	check(not b["Webを開いて紐づける"].visible, "コード発行前は、Webボタンが出ない")
+	check(not b["ページを開いて紐づける"].visible, "コード発行前は、ページのボタンが出ない")
 
 	print("[コード表示]")
 	b["コードを発行する"].pressed.emit()
 	var code_label: Label = panel.get_node("Code")
 	await wait_until(func() -> bool: return code_label.text == "123456")
 	check(code_label.text == "123456", "コードが画面に出る")
-	check(b["Webを開いて紐づける"].visible and b["キャンセル"].visible, "Webボタンとキャンセルが出る")
+	check(b["ページを開いて紐づける"].visible and b["キャンセル"].visible, "ページのボタンとキャンセルが出る")
 	check(b["コードをコピー"].visible, "コピーボタンが出る")
 	check(not b["コードを発行する"].visible, "発行ボタンは消える")
 
@@ -67,7 +68,7 @@ func _run() -> void:
 	await process_frame
 	check(panel.get_node("Title").text == "アカウントと紐づけ済み", "紐づけ済みの表示になる")
 	check(b["この端末の紐づけを解除"].visible, "解除ボタンが出る")
-	check(b["Webでポイントを交換する"].visible, "交換ボタンが出る")
+	check(b["ポイントを交換する"].visible, "交換ボタンが出る")
 	check(not b["コードをコピー"].visible, "コピーボタンは消える")
 	check(not code_label.visible, "コードは消える")
 
@@ -84,6 +85,18 @@ func _run() -> void:
 	await process_frame
 	check(not points.is_linked(), "解除できる")
 	check(b["コードを発行する"].visible, "発行ボタンに戻る")
+
+	print("[英語]")
+	points.set_language("en_US")
+	await process_frame
+	b = buttons(panel)
+	check(b.has("Get a code") and b.has("Open the points page"), "ボタンが英語になる")
+	check(panel.get_node("Title").text == "Link your account", "見出しが英語になる")
+	check(points.page_url("123456").ends_with("index.html?lang=en&pair=123456"), "ページに英語を指定する")
+	points.set_language("ko")
+	check(points.language == "en", "日本語以外は英語")
+	points.set_language("ja_JP")
+	check(points.page_url().ends_with("index.html?lang=ja"), "ページに日本語を指定する")
 
 	print("")
 	print("失敗: %d" % failures)

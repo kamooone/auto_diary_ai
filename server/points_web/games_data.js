@@ -13,8 +13,7 @@ window.GAMES = [
     name: "脱出させるなゲーム",
     summary: "迷路を走って塀の部品を拾い、脱獄囚の出口をふさごう。ダッシュで脱獄囚をすくませるのがコツ。",
     points: "ステージをクリアすると、ステージごとに50〜450ポイントが貯まります。敵を捕まえると、ボーナスのポイントももらえます。",
-    // 英語の名前は仮。ゲームの英語版の名前に合わせる
-    nameEn: "Don't Let Them Escape",
+    nameEn: "Don't Let Them Escape!",
     summaryEn: "Run through the maze, collect wall pieces and block the escaping prisoner's way out. Tip: dash to make the prisoner freeze.",
     pointsEn: "Clear a stage to earn 50 to 450 points, depending on the stage. Catching enemies earns bonus points.",
     icon: "escape_2.png",
