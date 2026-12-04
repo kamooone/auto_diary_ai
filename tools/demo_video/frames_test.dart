@@ -868,7 +868,7 @@ Widget _page(String name) => ColoredBox(
 Widget _flowCard() => Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        for (final (i, step) in ['ゲームで遊ぶ', 'ポイントが貯まる', 'トークンに交換', 'AIの日記に使える'].indexed) ...[
+        for (final (i, step) in ['アカウント登録', 'ゲームで遊ぶ', 'ポイントが貯まる', 'トークンに交換', 'AIの日記に使える'].indexed) ...[
           if (i > 0) Padding(padding: const EdgeInsets.symmetric(vertical: 10), child: Text('▼', style: _caption(18, const Color(0xAAFFFFFF)))),
           Text(step, textAlign: TextAlign.center, style: _caption(25, Colors.white)),
         ],
@@ -1040,7 +1040,7 @@ void main() {
     await _scroll(tester, 380, 2.4);
     await _capture(tester, 0.8);
 
-    await _show(tester, _Scene('取り込んだ投稿は、\n「過去の今日」にも', _app(XArchiveRecallPage(date: day), const [])));
+    await _show(tester, _Scene('通知で、\n過去のXの投稿をお知らせ', _app(XArchiveRecallPage(date: day), const [])));
     await _capture(tester, 1.4, fade: true);
     await _scroll(tester, 300, 2.2);
     await _capture(tester, 0.8);
@@ -1058,7 +1058,8 @@ void main() {
     // ===== ポイントとトークン =====
     await _show(tester, _Scene('', const SizedBox(), card: _flowCard()));
     await _capture(tester, 4.5, fade: true);
-    await _showCard(tester, 'AIを使うと、\nトークンを使います', '毎月、無料で使える分があります');
+    await _showCard(tester, 'AIに日記を\n書いてもらうには、\nトークンを消費します', 'トークンは毎月、\n一定の無料分が付与されます');
+    await _showCard(tester, 'ポイントを\n貯めるには、\nアカウント登録が\n必要です', 'メールアドレスとパスワードで、\nかんたん登録\nアカウントは、いつでも削除できます');
     await _show(tester, _Scene('ゲームで遊んで、\nポイントを貯める', _page('games')));
     await _capture(tester, 3.5, fade: true);
     await _show(tester, _Scene('ポイントは、\nトークンに交換できる', _page('exchange'), sub: '画面の数字は見本です'));
