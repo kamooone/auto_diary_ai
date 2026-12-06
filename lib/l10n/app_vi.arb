@@ -126,6 +126,8 @@
   "settingsChangeInDeviceSettings": "Thay đổi trong cài đặt thiết bị",
   "settingsLocationAllowHelp": "Không thể bắt đầu ghi vì chưa cho phép truy cập vị trí. Trong cài đặt thiết bị, mở \"Quyền\" → \"Vị trí\" và chọn \"Chỉ cho phép khi đang dùng ứng dụng\".\n\nKhi chọn tùy chọn này, việc ghi vẫn tiếp tục kể cả khi bạn đóng ứng dụng.",
   "settingsLocationRevokeHelp": "Hãy tắt quyền vị trí trong cài đặt thiết bị: đặt \"Quyền\" → \"Vị trí\" thành Không cho phép. Khi tắt, lịch sử hoạt động sẽ không được ghi.",
+  "settingsLocationAllowHelpIos": "Không thể ghi vì chưa cho phép truy cập vị trí. Hãy nhấn \"Mở cài đặt\", rồi ở mục \"Vị trí\" trên màn hình hiện ra, chọn cho phép khi dùng ứng dụng hoặc luôn cho phép.\n\nNếu luôn cho phép, việc ghi vẫn tiếp tục kể cả sau khi thoát hẳn ứng dụng.",
+  "settingsLocationRevokeHelpIos": "Hãy tắt quyền vị trí trong Cài đặt của thiết bị. Nhấn \"Mở cài đặt\", rồi ở mục \"Vị trí\" trên màn hình hiện ra, chọn không cho phép. Khi tắt, sẽ không thể ghi lịch sử hoạt động.",
   "commonClose": "Đóng",
   "settingsOpenSettings": "Mở cài đặt",
   "settingsActivityAllowHelp": "Hãy bật quyền hoạt động thể chất trong cài đặt thiết bị: đặt \"Quyền\" → \"Hoạt động thể chất\" thành Cho phép.",

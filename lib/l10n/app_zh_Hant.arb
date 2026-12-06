@@ -126,6 +126,8 @@
   "settingsChangeInDeviceSettings": "在裝置設定中切換",
   "settingsLocationAllowHelp": "由於未允許使用位置資訊，無法開始記錄。請在裝置設定中開啟「權限」→「位置資訊」，選擇「僅在使用該應用程式時允許」。\n\n選擇「僅在使用該應用程式時允許」後，即使關閉應用程式也會繼續記錄。",
   "settingsLocationRevokeHelp": "請在裝置設定中關閉位置資訊權限：將「權限」→「位置資訊」設為不允許。關閉後將無法記錄行動紀錄。",
+  "settingsLocationAllowHelpIos": "由於未允許使用位置資訊，無法記錄。請點按「開啟設定」，在顯示的頁面的「位置」中，選擇使用App期間允許或永遠允許。\n\n選擇永遠允許後，即使完全結束應用程式也會繼續記錄。",
+  "settingsLocationRevokeHelpIos": "請在裝置的設定中關閉位置資訊權限。點按「開啟設定」，在顯示的頁面的「位置」中，選擇不允許。關閉後將無法記錄行動紀錄。",
   "commonClose": "關閉",
   "settingsOpenSettings": "開啟設定",
   "settingsActivityAllowHelp": "請在裝置設定中開啟體能活動權限：將「權限」→「體能活動」設為允許。",

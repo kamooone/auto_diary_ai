@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:auto_diary_ai/common/constants/app_colors.dart';
 import 'package:auto_diary_ai/common/constants/app_sizes.dart';
@@ -150,8 +151,10 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
             ),
           ),
 
-          // ---------- 行動履歴(オン・オフを切り替えられる端末でだけ表示する)
-          if (recording != null && recording.isSupported) ...[
+          // ---------- 行動履歴
+          // オン・オフを切り替えられる端末(Android)は、すべての行を出す。
+          // iOSは、位置情報を許可していれば記録するため、位置情報の許可の行だけを出す
+          if (recording != null && (recording.isSupported || Platform.isIOS)) ...[
             const SizedBox(height: AppSizes.space24),
             SectionTitle(context.l10n.homeActivityHistory),
             AppCard(
@@ -167,45 +170,47 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                     ),
                     onTap: () => _setLocation(!recording.isLocationGranted),
                   ),
-                  const RowDivider(),
-                  SettingsRow(
-                    icon: Icons.timeline,
-                    title: context.l10n.settingsRecord,
-                    subtitle: context.l10n.settingsRecordSubtitle,
-                    trailing: Switch(
-                      value: recording.isEnabled,
-                      onChanged: _setEnabled,
+                  if (recording.isSupported) ...[
+                    const RowDivider(),
+                    SettingsRow(
+                      icon: Icons.timeline,
+                      title: context.l10n.settingsRecord,
+                      subtitle: context.l10n.settingsRecordSubtitle,
+                      trailing: Switch(
+                        value: recording.isEnabled,
+                        onChanged: _setEnabled,
+                      ),
+                      onTap: () => _setEnabled(!recording.isEnabled),
                     ),
-                    onTap: () => _setEnabled(!recording.isEnabled),
-                  ),
-                  const RowDivider(),
-                  SettingsRow(
-                    icon: Icons.directions_walk,
-                    title: context.l10n.settingsActivity,
-                    subtitle: context.l10n.settingsActivitySubtitle,
-                    trailing: Switch(
-                      value: recording.isActivityGranted,
-                      onChanged: _setActivity,
+                    const RowDivider(),
+                    SettingsRow(
+                      icon: Icons.directions_walk,
+                      title: context.l10n.settingsActivity,
+                      subtitle: context.l10n.settingsActivitySubtitle,
+                      trailing: Switch(
+                        value: recording.isActivityGranted,
+                        onChanged: _setActivity,
+                      ),
+                      onTap: () => _setActivity(!recording.isActivityGranted),
                     ),
-                    onTap: () => _setActivity(!recording.isActivityGranted),
-                  ),
-                  const RowDivider(),
-                  SettingsRow(
-                    icon: Icons.widgets_outlined,
-                    title: context.l10n.settingsWidget,
-                    subtitle: recording.isWidgetPinned
-                        ? context.l10n.settingsWidgetShown
-                        : context.l10n.settingsWidgetSubtitle,
-                    extra: SettingsPillButton(
-                      label: recording.isWidgetPinned ? context.l10n.settingsHide : context.l10n.settingsShow,
-                      onPressed: () => recording.isWidgetPinned
+                    const RowDivider(),
+                    SettingsRow(
+                      icon: Icons.widgets_outlined,
+                      title: context.l10n.settingsWidget,
+                      subtitle: recording.isWidgetPinned
+                          ? context.l10n.settingsWidgetShown
+                          : context.l10n.settingsWidgetSubtitle,
+                      extra: SettingsPillButton(
+                        label: recording.isWidgetPinned ? context.l10n.settingsHide : context.l10n.settingsShow,
+                        onPressed: () => recording.isWidgetPinned
+                            ? _showHowToRemoveWidget()
+                            : _addWidget(recording),
+                      ),
+                      onTap: () => recording.isWidgetPinned
                           ? _showHowToRemoveWidget()
                           : _addWidget(recording),
                     ),
-                    onTap: () => recording.isWidgetPinned
-                        ? _showHowToRemoveWidget()
-                        : _addWidget(recording),
-                  ),
+                  ],
                 ],
               ),
             ),
@@ -373,9 +378,13 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
         scrollable: true,
         title: Text(enabled ? context.l10n.settingsAllowInDeviceSettings : context.l10n.settingsChangeInDeviceSettings),
         content: Text(
-          enabled
-              ? context.l10n.settingsLocationAllowHelp
-              : context.l10n.settingsLocationRevokeHelp,
+          // iOSは、端末の設定の画面の作りと、選択肢の名前が違うため、別の案内にする
+          switch ((enabled, Platform.isIOS)) {
+            (true, false) => context.l10n.settingsLocationAllowHelp,
+            (false, false) => context.l10n.settingsLocationRevokeHelp,
+            (true, true) => context.l10n.settingsLocationAllowHelpIos,
+            (false, true) => context.l10n.settingsLocationRevokeHelpIos,
+          },
         ),
         actions: [
           TextButton(

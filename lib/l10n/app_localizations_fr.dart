@@ -449,6 +449,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Désactivez l\'accès à la position dans les réglages de l\'appareil : réglez Autorisations → Position sur « Ne pas autoriser ». Une fois désactivé, l\'historique des activités ne peut plus être enregistré.';
 
   @override
+  String get settingsLocationAllowHelpIos =>
+      'L\'enregistrement est impossible, car l\'accès à la position n\'est pas autorisé. Touchez « Ouvrir les réglages », puis, dans « Position » sur l\'écran qui s\'affiche, choisissez d\'autoriser l\'accès pendant l\'utilisation de l\'app ou toujours.\n\nSi vous l\'autorisez toujours, l\'enregistrement continue même après avoir complètement quitté l\'application.';
+
+  @override
+  String get settingsLocationRevokeHelpIos =>
+      'Désactivez l\'accès à la position dans les Réglages de l\'appareil. Touchez « Ouvrir les réglages », puis, dans « Position » sur l\'écran qui s\'affiche, choisissez de ne pas autoriser l\'accès. Une fois désactivé, l\'historique des activités ne peut plus être enregistré.';
+
+  @override
   String get commonClose => 'Fermer';
 
   @override

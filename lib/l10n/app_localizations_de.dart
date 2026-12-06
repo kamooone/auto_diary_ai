@@ -445,6 +445,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Schalten Sie den Standortzugriff in den Geräteeinstellungen aus: „Berechtigungen“ → „Standort“ auf „Nicht zulassen“. Danach kann der Aktivitätsverlauf nicht mehr aufgezeichnet werden.';
 
   @override
+  String get settingsLocationAllowHelpIos =>
+      'Die Aufzeichnung ist nicht möglich, weil der Standortzugriff nicht erlaubt ist. Tippen Sie auf „Einstellungen öffnen“ und wählen Sie auf dem angezeigten Bildschirm unter „Standort“, dass der Zugriff beim Verwenden der App oder immer erlaubt ist.\n\nWenn Sie den Zugriff immer erlauben, läuft die Aufzeichnung auch weiter, nachdem die App vollständig beendet wurde.';
+
+  @override
+  String get settingsLocationRevokeHelpIos =>
+      'Schalten Sie den Standortzugriff in den Einstellungen des Geräts aus. Tippen Sie auf „Einstellungen öffnen“ und wählen Sie auf dem angezeigten Bildschirm unter „Standort“, dass der Zugriff nicht erlaubt ist. Danach kann kein Aktivitätsverlauf aufgezeichnet werden.';
+
+  @override
   String get commonClose => 'Schließen';
 
   @override

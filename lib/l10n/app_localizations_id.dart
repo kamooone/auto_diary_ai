@@ -435,6 +435,14 @@ class AppLocalizationsId extends AppLocalizations {
       'Matikan akses lokasi di pengaturan perangkat: atur Izin → Lokasi menjadi \"Jangan izinkan\". Jika dimatikan, riwayat aktivitas tidak dapat dicatat.';
 
   @override
+  String get settingsLocationAllowHelpIos =>
+      'Pencatatan tidak bisa dilakukan karena akses lokasi tidak diizinkan. Ketuk \"Buka pengaturan\", lalu di \"Lokasi\" pada layar yang muncul, pilih untuk mengizinkan saat aplikasi digunakan atau selalu.\n\nJika selalu diizinkan, pencatatan tetap berjalan meskipun aplikasi ditutup sepenuhnya.';
+
+  @override
+  String get settingsLocationRevokeHelpIos =>
+      'Matikan akses lokasi di Pengaturan perangkat. Ketuk \"Buka pengaturan\", lalu di \"Lokasi\" pada layar yang muncul, pilih untuk tidak mengizinkan. Jika dimatikan, riwayat aktivitas tidak bisa dicatat.';
+
+  @override
   String get commonClose => 'Tutup';
 
   @override

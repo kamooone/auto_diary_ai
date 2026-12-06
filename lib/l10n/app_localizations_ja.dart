@@ -407,6 +407,14 @@ class AppLocalizationsJa extends AppLocalizations {
       '位置情報の許可は、端末の設定から、オフにしてください。「権限」→「位置情報」を、許可しないにします。オフにすると、行動履歴は記録できなくなります。';
 
   @override
+  String get settingsLocationAllowHelpIos =>
+      '位置情報が許可されていないため、記録できません。「設定を開く」を押して、表示された画面の「位置情報」で、アプリの使用中に許可する設定か、常に許可する設定を選んでください。\n\n常に許可する設定にすると、アプリを完全に終了したあとも、記録を続けます。';
+
+  @override
+  String get settingsLocationRevokeHelpIos =>
+      '位置情報の許可は、端末の設定から、オフにしてください。「設定を開く」を押して、表示された画面の「位置情報」で、許可しない設定を選びます。オフにすると、行動履歴は記録できなくなります。';
+
+  @override
   String get commonClose => '閉じる';
 
   @override

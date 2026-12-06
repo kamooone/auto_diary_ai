@@ -411,6 +411,14 @@ class AppLocalizationsKo extends AppLocalizations {
       '위치 정보 허용은 기기 설정에서 꺼 주세요. 「권한」→「위치」를 허용 안 함으로 바꿉니다. 끄면 행동 기록을 할 수 없게 됩니다.';
 
   @override
+  String get settingsLocationAllowHelpIos =>
+      '위치 정보가 허용되지 않아 기록할 수 없습니다. 「설정 열기」를 누른 뒤, 표시되는 화면의 「위치」에서 앱을 사용하는 동안 허용하거나 항상 허용하는 설정을 선택해 주세요.\n\n항상 허용하면 앱을 완전히 종료한 뒤에도 기록이 계속됩니다.';
+
+  @override
+  String get settingsLocationRevokeHelpIos =>
+      '위치 정보 허용은 기기 설정에서 꺼 주세요. 「설정 열기」를 누른 뒤, 표시되는 화면의 「위치」에서 허용하지 않는 설정을 선택합니다. 끄면 행동 기록을 할 수 없게 됩니다.';
+
+  @override
   String get commonClose => '닫기';
 
   @override

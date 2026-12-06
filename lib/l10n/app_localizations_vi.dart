@@ -431,6 +431,14 @@ class AppLocalizationsVi extends AppLocalizations {
       'Hãy tắt quyền vị trí trong cài đặt thiết bị: đặt \"Quyền\" → \"Vị trí\" thành Không cho phép. Khi tắt, lịch sử hoạt động sẽ không được ghi.';
 
   @override
+  String get settingsLocationAllowHelpIos =>
+      'Không thể ghi vì chưa cho phép truy cập vị trí. Hãy nhấn \"Mở cài đặt\", rồi ở mục \"Vị trí\" trên màn hình hiện ra, chọn cho phép khi dùng ứng dụng hoặc luôn cho phép.\n\nNếu luôn cho phép, việc ghi vẫn tiếp tục kể cả sau khi thoát hẳn ứng dụng.';
+
+  @override
+  String get settingsLocationRevokeHelpIos =>
+      'Hãy tắt quyền vị trí trong Cài đặt của thiết bị. Nhấn \"Mở cài đặt\", rồi ở mục \"Vị trí\" trên màn hình hiện ra, chọn không cho phép. Khi tắt, sẽ không thể ghi lịch sử hoạt động.';
+
+  @override
   String get commonClose => 'Đóng';
 
   @override

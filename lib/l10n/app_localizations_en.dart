@@ -439,6 +439,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Turn off location access in your device settings: set Permissions → Location to \"Don\'t allow\". When it\'s off, your activity history can\'t be recorded.';
 
   @override
+  String get settingsLocationAllowHelpIos =>
+      'Recording isn\'t possible because location access isn\'t allowed. Tap \"Open settings\", then under \"Location\" on the screen that appears, choose to allow access while using the app or always.\n\nIf you always allow it, recording continues even after the app is fully quit.';
+
+  @override
+  String get settingsLocationRevokeHelpIos =>
+      'Turn off location access in your device\'s Settings. Tap \"Open settings\", then under \"Location\" on the screen that appears, choose not to allow access. When it\'s off, your activity history can\'t be recorded.';
+
+  @override
   String get commonClose => 'Close';
 
   @override

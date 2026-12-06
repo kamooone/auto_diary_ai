@@ -873,6 +873,18 @@ abstract class AppLocalizations {
   /// **'Turn off location access in your device settings: set Permissions → Location to \"Don\'t allow\". When it\'s off, your activity history can\'t be recorded.'**
   String get settingsLocationRevokeHelp;
 
+  /// No description provided for @settingsLocationAllowHelpIos.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording isn\'t possible because location access isn\'t allowed. Tap \"Open settings\", then under \"Location\" on the screen that appears, choose to allow access while using the app or always.\n\nIf you always allow it, recording continues even after the app is fully quit.'**
+  String get settingsLocationAllowHelpIos;
+
+  /// No description provided for @settingsLocationRevokeHelpIos.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off location access in your device\'s Settings. Tap \"Open settings\", then under \"Location\" on the screen that appears, choose not to allow access. When it\'s off, your activity history can\'t be recorded.'**
+  String get settingsLocationRevokeHelpIos;
+
   /// No description provided for @commonClose.
   ///
   /// In en, this message translates to:

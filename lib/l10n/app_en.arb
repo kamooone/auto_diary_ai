@@ -185,6 +185,8 @@
   "settingsChangeInDeviceSettings": "Change it in your device settings",
   "settingsLocationAllowHelp": "Recording can't start because location access isn't allowed. In your device settings, open Permissions → Location and choose \"Allow only while using the app\".\n\nWith \"Allow only while using the app\", recording continues even after you close the app.",
   "settingsLocationRevokeHelp": "Turn off location access in your device settings: set Permissions → Location to \"Don't allow\". When it's off, your activity history can't be recorded.",
+  "settingsLocationAllowHelpIos": "Recording isn't possible because location access isn't allowed. Tap \"Open settings\", then under \"Location\" on the screen that appears, choose to allow access while using the app or always.\n\nIf you always allow it, recording continues even after the app is fully quit.",
+  "settingsLocationRevokeHelpIos": "Turn off location access in your device's Settings. Tap \"Open settings\", then under \"Location\" on the screen that appears, choose not to allow access. When it's off, your activity history can't be recorded.",
   "commonClose": "Close",
   "settingsOpenSettings": "Open settings",
   "settingsActivityAllowHelp": "Turn on physical activity access in your device settings: set Permissions → Physical activity to \"Allow\".",

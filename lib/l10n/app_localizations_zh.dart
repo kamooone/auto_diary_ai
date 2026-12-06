@@ -406,6 +406,14 @@ class AppLocalizationsZh extends AppLocalizations {
       '请在设备设置中关闭位置信息权限：将“权限”→“位置信息”设为不允许。关闭后将无法记录行动记录。';
 
   @override
+  String get settingsLocationAllowHelpIos =>
+      '由于未允许使用位置信息，无法记录。请点按“打开设置”，在显示的页面的“位置”中，选择使用App时允许或始终允许。\n\n选择始终允许后，即使完全退出应用也会继续记录。';
+
+  @override
+  String get settingsLocationRevokeHelpIos =>
+      '请在设备的设置中关闭位置信息权限。点按“打开设置”，在显示的页面的“位置”中，选择不允许。关闭后将无法记录行动记录。';
+
+  @override
   String get commonClose => '关闭';
 
   @override
@@ -2362,6 +2370,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get settingsLocationRevokeHelp =>
       '請在裝置設定中關閉位置資訊權限：將「權限」→「位置資訊」設為不允許。關閉後將無法記錄行動紀錄。';
+
+  @override
+  String get settingsLocationAllowHelpIos =>
+      '由於未允許使用位置資訊，無法記錄。請點按「開啟設定」，在顯示的頁面的「位置」中，選擇使用App期間允許或永遠允許。\n\n選擇永遠允許後，即使完全結束應用程式也會繼續記錄。';
+
+  @override
+  String get settingsLocationRevokeHelpIos =>
+      '請在裝置的設定中關閉位置資訊權限。點按「開啟設定」，在顯示的頁面的「位置」中，選擇不允許。關閉後將無法記錄行動紀錄。';
 
   @override
   String get commonClose => '關閉';
