@@ -443,6 +443,14 @@ class AppLocalizationsPt extends AppLocalizations {
       'Desative o acesso à localização nas configurações do aparelho: em Permissões → Localização, escolha \"Não permitir\". Desativado, o histórico de atividades não poderá ser registrado.';
 
   @override
+  String get settingsLocationAllowHelpIos =>
+      'Não é possível registrar porque o acesso à localização não está permitido. Toque em \"Abrir configurações\" e, em \"Localização\" na tela que aparecer, escolha permitir durante o uso do app ou sempre.\n\nSe você permitir sempre, o registro continua mesmo depois de encerrar o app por completo.';
+
+  @override
+  String get settingsLocationRevokeHelpIos =>
+      'Desative o acesso à localização nos Ajustes do aparelho. Toque em \"Abrir configurações\" e, em \"Localização\" na tela que aparecer, escolha não permitir. Desativado, o histórico de atividades não poderá ser registrado.';
+
+  @override
   String get commonClose => 'Fechar';
 
   @override

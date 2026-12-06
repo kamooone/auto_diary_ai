@@ -126,6 +126,8 @@
   "settingsChangeInDeviceSettings": "Ubah di pengaturan perangkat",
   "settingsLocationAllowHelp": "Pencatatan tidak dapat dimulai karena akses lokasi belum diizinkan. Di pengaturan perangkat, buka Izin → Lokasi lalu pilih \"Izinkan hanya saat aplikasi digunakan\".\n\nDengan pilihan ini, pencatatan tetap berjalan meskipun aplikasi ditutup.",
   "settingsLocationRevokeHelp": "Matikan akses lokasi di pengaturan perangkat: atur Izin → Lokasi menjadi \"Jangan izinkan\". Jika dimatikan, riwayat aktivitas tidak dapat dicatat.",
+  "settingsLocationAllowHelpIos": "Pencatatan tidak bisa dilakukan karena akses lokasi tidak diizinkan. Ketuk \"Buka pengaturan\", lalu di \"Lokasi\" pada layar yang muncul, pilih untuk mengizinkan saat aplikasi digunakan atau selalu.\n\nJika selalu diizinkan, pencatatan tetap berjalan meskipun aplikasi ditutup sepenuhnya.",
+  "settingsLocationRevokeHelpIos": "Matikan akses lokasi di Pengaturan perangkat. Ketuk \"Buka pengaturan\", lalu di \"Lokasi\" pada layar yang muncul, pilih untuk tidak mengizinkan. Jika dimatikan, riwayat aktivitas tidak bisa dicatat.",
   "commonClose": "Tutup",
   "settingsOpenSettings": "Buka pengaturan",
   "settingsActivityAllowHelp": "Aktifkan akses aktivitas fisik di pengaturan perangkat: atur Izin → Aktivitas fisik menjadi \"Izinkan\".",

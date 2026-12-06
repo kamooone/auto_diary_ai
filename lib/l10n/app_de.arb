@@ -126,6 +126,8 @@
   "settingsChangeInDeviceSettings": "In den Geräteeinstellungen ändern",
   "settingsLocationAllowHelp": "Die Aufzeichnung kann nicht starten, weil der Standortzugriff nicht erlaubt ist. Öffnen Sie in den Geräteeinstellungen „Berechtigungen“ → „Standort“ und wählen Sie „Nur während der Nutzung der App zulassen“.\n\nMit dieser Option läuft die Aufzeichnung auch weiter, wenn Sie die App schließen.",
   "settingsLocationRevokeHelp": "Schalten Sie den Standortzugriff in den Geräteeinstellungen aus: „Berechtigungen“ → „Standort“ auf „Nicht zulassen“. Danach kann der Aktivitätsverlauf nicht mehr aufgezeichnet werden.",
+  "settingsLocationAllowHelpIos": "Die Aufzeichnung ist nicht möglich, weil der Standortzugriff nicht erlaubt ist. Tippen Sie auf „Einstellungen öffnen“ und wählen Sie auf dem angezeigten Bildschirm unter „Standort“, dass der Zugriff beim Verwenden der App oder immer erlaubt ist.\n\nWenn Sie den Zugriff immer erlauben, läuft die Aufzeichnung auch weiter, nachdem die App vollständig beendet wurde.",
+  "settingsLocationRevokeHelpIos": "Schalten Sie den Standortzugriff in den Einstellungen des Geräts aus. Tippen Sie auf „Einstellungen öffnen“ und wählen Sie auf dem angezeigten Bildschirm unter „Standort“, dass der Zugriff nicht erlaubt ist. Danach kann kein Aktivitätsverlauf aufgezeichnet werden.",
   "commonClose": "Schließen",
   "settingsOpenSettings": "Einstellungen öffnen",
   "settingsActivityAllowHelp": "Schalten Sie den Zugriff auf körperliche Aktivität in den Geräteeinstellungen ein: „Berechtigungen“ → „Körperliche Aktivität“ auf „Zulassen“.",

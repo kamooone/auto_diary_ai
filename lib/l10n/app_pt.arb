@@ -126,6 +126,8 @@
   "settingsChangeInDeviceSettings": "Altere nas configurações do aparelho",
   "settingsLocationAllowHelp": "Não é possível iniciar o registro porque o acesso à localização não foi permitido. Nas configurações do aparelho, abra Permissões → Localização e escolha \"Permitir apenas durante o uso do app\".\n\nCom essa opção, o registro continua mesmo depois que você fecha o app.",
   "settingsLocationRevokeHelp": "Desative o acesso à localização nas configurações do aparelho: em Permissões → Localização, escolha \"Não permitir\". Desativado, o histórico de atividades não poderá ser registrado.",
+  "settingsLocationAllowHelpIos": "Não é possível registrar porque o acesso à localização não está permitido. Toque em \"Abrir configurações\" e, em \"Localização\" na tela que aparecer, escolha permitir durante o uso do app ou sempre.\n\nSe você permitir sempre, o registro continua mesmo depois de encerrar o app por completo.",
+  "settingsLocationRevokeHelpIos": "Desative o acesso à localização nos Ajustes do aparelho. Toque em \"Abrir configurações\" e, em \"Localização\" na tela que aparecer, escolha não permitir. Desativado, o histórico de atividades não poderá ser registrado.",
   "commonClose": "Fechar",
   "settingsOpenSettings": "Abrir configurações",
   "settingsActivityAllowHelp": "Ative o acesso à atividade física nas configurações do aparelho: em Permissões → Atividade física, escolha \"Permitir\".",

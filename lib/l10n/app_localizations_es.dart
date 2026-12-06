@@ -445,6 +445,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Desactiva el acceso a la ubicación en los ajustes del dispositivo: en Permisos → Ubicación, elige \"No permitir\". Si lo desactivas, no se podrá registrar el historial de actividad.';
 
   @override
+  String get settingsLocationAllowHelpIos =>
+      'No se puede registrar porque el acceso a la ubicación no está permitido. Toca \"Abrir ajustes\" y, en \"Ubicación\" de la pantalla que aparece, elige permitirlo al usar la app o siempre.\n\nSi lo permites siempre, el registro continúa incluso después de cerrar la app por completo.';
+
+  @override
+  String get settingsLocationRevokeHelpIos =>
+      'Desactiva el acceso a la ubicación en los Ajustes del dispositivo. Toca \"Abrir ajustes\" y, en \"Ubicación\" de la pantalla que aparece, elige no permitirlo. Si lo desactivas, no se podrá registrar el historial de actividad.';
+
+  @override
   String get commonClose => 'Cerrar';
 
   @override
