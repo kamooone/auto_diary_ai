@@ -1,12 +1,14 @@
-// frames_test.dart が作ったコマを、動画にする(音は入れない)
-//   swift tools/demo_video/encode.swift
+// frames_test.dart が作ったコマを、動画にする
+//   swift tools/demo_video/encode.swift                 (Google Play用: 1080×1920、音なし)
+//   IOS=1 swift tools/demo_video/encode.swift           (App Store用: 886×1920、H.264 High 4.0、無音のAAC付き)
 import AVFoundation
 import AppKit
 
-let W = 1080, H = 1920, fps = 30
+let ios = ProcessInfo.processInfo.environment["IOS"] != nil
+let W = ios ? 886 : 1080, H = 1920, fps = 30
 let fade = 0.35
-let dir = "build/demo_video/frames/"
-let output = URL(fileURLWithPath: "build/demo_video/demo_ja_moving.mp4")
+let dir = ios ? "build/demo_video/frames_ios/" : "build/demo_video/frames/"
+let output = URL(fileURLWithPath: ios ? "build/demo_video/demo_ios_886x1920.mp4" : "build/demo_video/demo_ja_moving.mp4")
 
 let list = try! String(contentsOfFile: dir + "list.tsv", encoding: .utf8)
   .split(separator: "\n").map { $0.split(separator: "\t").map(String.init) }
@@ -18,15 +20,63 @@ func load(_ name: String) -> CGImage {
 
 try? FileManager.default.removeItem(at: output)
 let writer = try! AVAssetWriter(outputURL: output, fileType: .mp4)
+var compression: [String: Any] = [AVVideoAverageBitRateKey: ios ? 10_000_000 : 8_000_000]
+if ios {
+  // App Storeの決まり: H.264、High Profile Level 4.0まで、30fpsまで、10〜12Mbps
+  compression[AVVideoProfileLevelKey] = AVVideoProfileLevelH264High40
+  compression[AVVideoExpectedSourceFrameRateKey] = fps
+  compression[AVVideoMaxKeyFrameIntervalKey] = fps
+}
 let input = AVAssetWriterInput(mediaType: .video, outputSettings: [
   AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: W, AVVideoHeightKey: H,
-  AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: 8_000_000],
+  AVVideoCompressionPropertiesKey: compression,
 ])
 let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: [
   kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32ARGB,
   kCVPixelBufferWidthKey as String: W, kCVPixelBufferHeightKey as String: H,
 ])
 writer.add(input)
+
+let totalSeconds = list.reduce(0.0) { $0 + Double($1[1])! }
+
+// App Storeのアプリのプレビューは、ステレオのAAC(48kHz、256kbps)の音が付いている形にする。中身は無音
+var pcm = AudioStreamBasicDescription(
+  mSampleRate: 48000, mFormatID: kAudioFormatLinearPCM,
+  mFormatFlags: kAudioFormatFlagIsSignedInteger | kAudioFormatFlagIsPacked,
+  mBytesPerPacket: 4, mFramesPerPacket: 1, mBytesPerFrame: 4, mChannelsPerFrame: 2, mBitsPerChannel: 16, mReserved: 0)
+var pcmFormat: CMAudioFormatDescription?
+CMAudioFormatDescriptionCreate(allocator: nil, asbd: &pcm, layoutSize: 0, layout: nil, magicCookieSize: 0,
+  magicCookie: nil, extensions: nil, formatDescriptionOut: &pcmFormat)
+let audioInput = AVAssetWriterInput(mediaType: .audio, outputSettings: [
+  AVFormatIDKey: kAudioFormatMPEG4AAC, AVNumberOfChannelsKey: 2, AVSampleRateKey: 48000, AVEncoderBitRateKey: 256_000,
+], sourceFormatHint: pcmFormat)
+if ios { writer.add(audioInput) }
+var audioFrames: Int64 = 0
+
+/// 無音を、[seconds]秒の位置まで書き足す
+func writeSilence(upTo target: Double, wait: Bool = false) {
+  guard ios else { return }
+  // 音声は、映像の長さまで(それより長くしない)
+  let seconds = min(target, totalSeconds)
+  let chunk = 4800
+  while Double(audioFrames) / 48000 < seconds {
+    var block: CMBlockBuffer?
+    CMBlockBufferCreateWithMemoryBlock(allocator: nil, memoryBlock: nil, blockLength: chunk * 4, blockAllocator: nil,
+      customBlockSource: nil, offsetToData: 0, dataLength: chunk * 4, flags: kCMBlockBufferAssureMemoryNowFlag, blockBufferOut: &block)
+    CMBlockBufferFillDataBytes(with: 0, blockBuffer: block!, offsetIntoDestination: 0, dataLength: chunk * 4)
+    var sample: CMSampleBuffer?
+    CMAudioSampleBufferCreateReadyWithPacketDescriptions(allocator: nil, dataBuffer: block!, formatDescription: pcmFormat!,
+      sampleCount: chunk, presentationTimeStamp: CMTime(value: audioFrames, timescale: 48000), packetDescriptions: nil, sampleBufferOut: &sample)
+    // 動画の書き込みを止めないよう、準備ができていないときは、あとで書き足す(最後だけ待つ)
+    while !audioInput.isReadyForMoreMediaData {
+      if !wait { return }
+      Thread.sleep(forTimeInterval: 0.005)
+    }
+    if !audioInput.append(sample!) { fatalError("音声の書き込みに失敗: \(String(describing: writer.error))") }
+    audioFrames += Int64(chunk)
+  }
+}
+
 guard writer.startWriting() else { fatalError("\(writer.error!)") }
 writer.startSession(atSourceTime: .zero)
 
@@ -55,14 +105,24 @@ for item in list {
         ctx.draw(old, in: all)
       }
       CVPixelBufferUnlockBaseAddress(buffer!, [])
-      while !input.isReadyForMoreMediaData { Thread.sleep(forTimeInterval: 0.005) }
+      // 映像と音声は、お互いの進みを待つので、映像を待つあいだにも、音声を書き足す
+      writeSilence(upTo: Double(frame) / Double(fps) + 0.5)
+      while !input.isReadyForMoreMediaData {
+        if writer.status == .failed { fatalError("書き込みに失敗: \(String(describing: writer.error))") }
+        // 書き出しが、音声の進みを待っているときは、音声をさらに先まで書く
+        writeSilence(upTo: Double(audioFrames) / 48000 + 0.1)
+        Thread.sleep(forTimeInterval: 0.005)
+      }
       adaptor.append(buffer!, withPresentationTime: CMTime(value: CMTimeValue(frame), timescale: CMTimeScale(fps)))
       frame += 1
+      if frame % 30 == 0 { FileHandle.standardError.write("frame \(frame) audio \(Double(audioFrames) / 48000)\n".data(using: .utf8)!) }
     }
     previous = image
   }
 }
 input.markAsFinished()
+writeSilence(upTo: elapsed, wait: true)
+if ios { audioInput.markAsFinished() }
 let done = DispatchSemaphore(value: 0)
 writer.finishWriting { done.signal() }
 done.wait()

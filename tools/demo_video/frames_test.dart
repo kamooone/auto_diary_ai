@@ -531,8 +531,12 @@ const _ja = StoreTexts(
 );
 
 // ---------- 録画 ----------
-const _frames = 'build/demo_video/frames';
+// iOS(App Storeのアプリのプレビュー)用: --dart-define=IOS=true で、886×1920・30秒以内の短い版を作る
+const _ios = bool.fromEnvironment('IOS');
+const _frames = _ios ? 'build/demo_video/frames_ios' : 'build/demo_video/frames';
 const _fps = 30;
+// 画面の幅(論理px。縦は640)。iOSは886/3で、横が少し狭い
+const _stageWidth = _ios ? 886 / 3 : 360.0;
 final _manifest = <String>[];
 final _shot = GlobalKey();
 final _stage = ValueNotifier<_Scene>(const _Scene('', SizedBox()));
@@ -589,6 +593,8 @@ Widget _app(Widget home, List<Override> extra) => ProviderScope(
 TextStyle _caption(double size, Color color, {FontWeight weight = FontWeight.w700}) =>
     TextStyle(fontFamily: _font, fontFamilyFallback: _fallback, fontSize: size, color: color, fontWeight: weight, height: 1.45, decoration: TextDecoration.none);
 
+Widget _fit(Widget child) => _ios ? FittedBox(fit: BoxFit.scaleDown, child: child) : child;
+
 Widget _root() => RepaintBoundary(
       key: _shot,
       child: Directionality(
@@ -599,17 +605,23 @@ Widget _root() => RepaintBoundary(
               child: ValueListenableBuilder(
                 valueListenable: _stage,
                 builder: (context, scene, _) {
-                  if (scene.card != null) return ColoredBox(color: AppColors.navy, child: scene.card);
+                  if (scene.card != null) {
+                    return ColoredBox(
+                      color: AppColors.navy,
+                      child: _ios ? Padding(padding: const EdgeInsets.symmetric(horizontal: 12), child: FittedBox(fit: BoxFit.scaleDown, child: scene.card)) : scene.card,
+                    );
+                  }
                   return ColoredBox(
                     color: AppColors.pageBackground,
                     child: Stack(
                       children: [
                         Positioned(left: 16, right: 16, top: 24, height: 100, child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                          Text(scene.caption, textAlign: TextAlign.center, style: _caption(23, AppColors.navyDark)),
-                          if (scene.sub != null) Text(scene.sub!, textAlign: TextAlign.center, style: _caption(13, AppColors.textSub, weight: FontWeight.w400)),
+                          // 狭い画面では、長い行を、収まる大きさまで小さくする
+                          _fit(Text(scene.caption, textAlign: TextAlign.center, style: _caption(23, AppColors.navyDark))),
+                          if (scene.sub != null) _fit(Text(scene.sub!, textAlign: TextAlign.center, style: _caption(13, AppColors.textSub, weight: FontWeight.w400))),
                         ])),
                         Positioned(
-                          left: (360 - 260) / 2,
+                          left: (_stageWidth - 260) / 2,
                           top: 132,
                           child: Container(
                             width: 260,
@@ -769,6 +781,29 @@ class _PickState extends DiaryCreateViewModel {
   Future<void> loadSources() async {}
 }
 
+/// 材料を選び終えた状態(iOSの短い版で使う)
+class _FilledState extends DiaryCreateViewModel {
+  @override
+  DiaryCreateState build() => DiaryCreateState(
+        startDate: day,
+        endDate: day,
+        aiStartDate: day,
+        aiEndDate: day,
+        timeline: _dayItems,
+        selectedTimeline: _dayItems,
+        posts: _shared,
+        selectedPosts: _shared,
+        memos: _memos,
+        selectedMemos: _memos.take(3).toList(),
+        aiPhotos: photos,
+        selectedPhotos: photos,
+        diaryStyle: DiaryStyle.diary,
+      );
+
+  @override
+  Future<void> loadSources() async {}
+}
+
 class _PickSummary extends DiaryCreateViewModel {
   @override
   DiaryCreateState build() => DiaryCreateState(
@@ -884,17 +919,84 @@ Widget _titleCard() => Column(
       ],
     );
 
-Widget _endCard() => Column(
+Widget _endCard({bool store = true}) => Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         _icon(120),
         const SizedBox(height: 28),
         Text('あなたの軌跡', style: _caption(34, Colors.white)),
         Text('サクッと記録・日記・振り返り', style: _caption(16, const Color(0xDDFFFFFF), weight: FontWeight.w400)),
-        const SizedBox(height: 40),
-        Text('Google Playで\n「あなたの軌跡」を検索', textAlign: TextAlign.center, style: _caption(19, Colors.white)),
+        if (store) ...[
+          const SizedBox(height: 40),
+          Text('Google Playで\n「あなたの軌跡」を検索', textAlign: TextAlign.center, style: _caption(19, Colors.white)),
+        ],
       ],
     );
+
+
+// ---------- iOS(App Storeのアプリのプレビュー): 30秒以内 ----------
+// 15〜30秒の決まり。ポイントやトークンの場面は入れない。ストアの名前も出さない
+
+Future<void> _storyIos(WidgetTester tester) async {
+  final l10n = lookupAppLocalizations(const Locale('ja'));
+
+  await _show(tester, _Scene('', const SizedBox(), card: _titleCard()));
+  await _capture(tester, 1.8);
+
+  // 材料を選んだ状態から、AIにおまかせ
+  await _show(tester, _Scene('材料を選んで、\nAIにおまかせ', _app(const DiaryAiScreen(), [diaryCreateProvider.overrideWith(_FilledState.new)])));
+  await _capture(tester, 1.0, fade: true);
+  final button = find.text(l10n.dcGenerateWith('Gemini'), skipOffstage: false);
+  await _reveal(tester, button, alignment: 0.9, seconds: 1.6);
+  _finger.value = tester.getCenter(button);
+  await tester.pump();
+  await _capture(tester, 0.7);
+
+  await _show(tester, _Scene('AIが、\n日記を書きます', _app(const DiaryResultScreen(), [diaryCreateProvider.overrideWith(_GenState.new)])));
+  await _record(tester, 2.2);
+
+  await _show(tester, _Scene('日記の\nできあがり', _app(DiaryDetailScreen(diary: _saved(_longTitle, _longBody, const ['autumn', 'coffee', 'bread'])), const [])));
+  await _capture(tester, 1.6, fade: true);
+  await _scroll(tester, 2000, 3.0);
+
+  // たまった日記から、振り返り日記
+  await _show(tester, _Scene('たまった日記から、\n振り返り日記も', _app(DiaryDetailScreen(diary: _saved(_summaryTitle, _summaryBody, const ['autumn', 'lunch', 'book'])), const [])));
+  await _capture(tester, 1.8, fade: true);
+  await _scroll(tester, 2000, 2.4);
+
+  // そのほかの材料と、見返し
+  final map = GlobalKey<_MapState>();
+  await _show(tester, _Scene('行動履歴\n行った場所や移動を記録', _app(_Map(key: map), const [])));
+  final sheet = map.currentState!.controller;
+  sheet.jumpTo((666 - 369) / 666);
+  await tester.pump(const Duration(milliseconds: 300));
+  await _capture(tester, 1.4, fade: true);
+  sheet.animateTo(0.85, duration: const Duration(milliseconds: 1200), curve: Curves.easeInOut);
+  await _record(tester, 1.3);
+
+  await _show(tester, _Scene('ひとことメモ\n思いついたときに、サッと', _app(_home(memoTab: true), const [])));
+  await tester.tap(find.byIcon(Icons.chevron_left).first);
+  for (var i = 0; i < 8; i++) {
+    await tester.pump(const Duration(milliseconds: 150));
+  }
+  await _show(tester, _Scene(_stage.value.caption, _stage.value.screen, sub: _stage.value.sub));
+  await _capture(tester, 2.0, fade: true);
+
+  await _show(tester, _Scene('Xの過去の投稿も、\n取り込んで見返せる', _app(const XArchivePostListPage(), const []), sub: 'Xのアーカイブを選ぶだけで、かんたん取り込み'));
+  await _capture(tester, 1.2, fade: true);
+  await _scroll(tester, 380, 1.4);
+
+  await _show(tester, _Scene('カレンダーで、\nあの日をかんたんに振り返れる', _app(const CalendarScreen(), const [])));
+  await tester.tap(find.byIcon(Icons.chevron_left).first);
+  for (var i = 0; i < 8; i++) {
+    await tester.pump(const Duration(milliseconds: 150));
+  }
+  await _show(tester, _Scene(_stage.value.caption, _stage.value.screen, sub: _stage.value.sub));
+  await _capture(tester, 2.4, fade: true);
+
+  await _show(tester, _Scene('', const SizedBox(), card: _endCard(store: false)));
+  await _capture(tester, 1.8, fade: true);
+}
 
 void main() {
   setUpAll(() async {
@@ -918,9 +1020,19 @@ void main() {
     dir.createSync(recursive: true);
 
     debugDisableShadows = false;
-    tester.view.physicalSize = const Size(1080, 1920);
+    tester.view.physicalSize = Size(_ios ? 886 : 1080, 1920);
     tester.view.devicePixelRatio = 3;
     await tester.pumpWidget(_root());
+
+    if (_ios) {
+      await _storyIos(tester);
+      File('$_frames/list.tsv').writeAsStringSync(_manifest.join('\n'));
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 30));
+      debugDisableShadows = true;
+      tester.view.reset();
+      return;
+    }
 
     // 1. 題
     await _show(tester, _Scene('', const SizedBox(), card: _titleCard()));
