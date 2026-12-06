@@ -23,6 +23,8 @@
 			<key>NSPrivacyAccessedAPITypeReasons</key>
 			<array>
 				<string>CA92.1</string>
+				<!-- 共有の拡張と、App Group の UserDefaults で受け渡す(1C8F.1) -->
+				<string>1C8F.1</string>
 			</array>
 		</dict>
 	</array>
