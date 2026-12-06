@@ -35,6 +35,9 @@
 	<string>行動履歴を自動記録するために位置情報を使用します</string>
 	<key>NSMotionUsageDescription</key>
 	<string>徒歩や乗り物などの移動手段を行動履歴に記録するために使用します</string>
+	<!-- 日本語以外は、ja.lproj / en.lproj の InfoPlist.strings で切り替える -->
+	<key>NSUserTrackingUsageDescription</key>
+	<string>あなたに合った広告を表示するために使用します。許可しなくても、アプリの機能はすべて使えます。</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>写真を日記生成に利用するため使用します。</string>
 	<key>UIBackgroundModes</key>

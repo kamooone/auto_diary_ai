@@ -4,6 +4,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../../../core/logging/app_log.dart';
 import '../domain/ad_gateway.dart';
 import 'ad_unit_ids.dart';
+import 'tracking_authorization.dart';
 
 /// AdMobの広告を表示する
 ///
@@ -95,6 +96,10 @@ class AdMobAdGateway implements AdGateway {
   /// 広告を読み込んでよければ、SDKを初期化して、広告を先に読み込む
   Future<bool> _prepare() async {
     if (!await ConsentInformation.instance.canRequestAds()) return false;
+
+    // iOSでは、広告を読み込む前に、トラッキングの許可(ATT)を求める。
+    // 欧州では、同意の画面で選ぶまで canRequestAds が false なので、同意の画面のあとになる
+    await TrackingAuthorization.request();
 
     await (_initializing ??= _initialize());
     return true;

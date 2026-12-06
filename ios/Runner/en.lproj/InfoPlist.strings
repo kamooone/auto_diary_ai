@@ -1,0 +1,2 @@
+/* 広告のためのトラッキングの許可(ATT)の説明 */
+"NSUserTrackingUsageDescription" = "This is used to show ads that are more relevant to you. You can use all features of the app even if you don't allow it.";

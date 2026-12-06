@@ -1,6 +1,8 @@
+import AppTrackingTransparency
 import CoreLocation
 import CoreMotion
 import Flutter
+import GoogleMobileAds
 import UIKit
 
 @main
@@ -9,6 +11,10 @@ import UIKit
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
+    // 広告SDK(13.12.0以降)が、位置情報の許可を使って、おおよその位置情報を集めないようにする
+    // (位置情報は端末に保存し、AI日記の材料に選んだときだけAIに送る、という説明と食い違わないため)
+    MobileAds.shared.requestConfiguration.coarseLocationCollectionEnabled = false
+
     // 完全終了後にOSが位置情報イベントで再起動した場合も含め、記録を再開する
     LocationRecorder.shared.resumeIfEnabled()
 
@@ -25,6 +31,99 @@ import UIKit
     ActivityRecorder.shared.registerChannel(
       messenger: engineBridge.applicationRegistrar.messenger()
     )
+
+    TrackingAuthorization.shared.registerChannel(
+      messenger: engineBridge.applicationRegistrar.messenger()
+    )
+  }
+}
+
+/// 広告のためのトラッキングの許可(ATT)を求める
+///
+/// 許可のダイアログは、アプリが前面で動いている(active)ときにしか表示されない。
+/// 通知の許可など、ほかのダイアログが出ている間に求めると、表示されないまま終わるため、
+/// activeになるのを待ってから求める。
+final class TrackingAuthorization {
+  static let shared = TrackingAuthorization()
+
+  private static let channelName = "auto_diary_ai/tracking_authorization"
+
+  private var channel: FlutterMethodChannel?
+  private var waiters = [FlutterResult]()
+  private var observer: NSObjectProtocol?
+
+  private init() {}
+
+  func registerChannel(messenger: FlutterBinaryMessenger) {
+    let channel = FlutterMethodChannel(
+      name: TrackingAuthorization.channelName,
+      binaryMessenger: messenger
+    )
+
+    channel.setMethodCallHandler { [weak self] call, result in
+      guard let self = self else {
+        result(nil)
+        return
+      }
+
+      switch call.method {
+      case "request":
+        self.request(result: result)
+      default:
+        result(FlutterMethodNotImplemented)
+      }
+    }
+
+    self.channel = channel
+  }
+
+  /// まだ選ばれていなければダイアログを出し、選ばれた結果を返す
+  private func request(result: @escaping FlutterResult) {
+    guard ATTrackingManager.trackingAuthorizationStatus == .notDetermined else {
+      result(TrackingAuthorization.name(of: ATTrackingManager.trackingAuthorizationStatus))
+      return
+    }
+
+    waiters.append(result)
+
+    if UIApplication.shared.applicationState == .active {
+      ask()
+    } else if observer == nil {
+      observer = NotificationCenter.default.addObserver(
+        forName: UIApplication.didBecomeActiveNotification,
+        object: nil,
+        queue: .main
+      ) { [weak self] _ in
+        self?.ask()
+      }
+    }
+  }
+
+  private func ask() {
+    if let observer = observer {
+      NotificationCenter.default.removeObserver(observer)
+      self.observer = nil
+    }
+
+    ATTrackingManager.requestTrackingAuthorization { status in
+      DispatchQueue.main.async {
+        let waiters = self.waiters
+        self.waiters.removeAll()
+        for waiter in waiters {
+          waiter(TrackingAuthorization.name(of: status))
+        }
+      }
+    }
+  }
+
+  private static func name(of status: ATTrackingManager.AuthorizationStatus) -> String {
+    switch status {
+    case .authorized: return "authorized"
+    case .denied: return "denied"
+    case .restricted: return "restricted"
+    case .notDetermined: return "notDetermined"
+    @unknown default: return "unknown"
+    }
   }
 }
 
