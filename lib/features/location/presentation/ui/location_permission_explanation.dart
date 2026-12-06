@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
@@ -14,7 +15,12 @@ Future<bool> showLocationPermissionExplanation(BuildContext context) async {
     builder: (context) => AlertDialog(
       scrollable: true,
       title: Text(context.l10n.locationPermTitle),
-      content: Text(context.l10n.locationPermBody),
+      // iOSは、記録のオン・オフがなく、OSのダイアログの選択肢や、記録中の表示も違うため、別の説明にする
+      content: Text(
+        Platform.isIOS
+            ? context.l10n.locationPermBodyIos
+            : context.l10n.locationPermBody,
+      ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),

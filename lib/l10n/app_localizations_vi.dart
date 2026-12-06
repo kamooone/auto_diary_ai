@@ -938,6 +938,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Khi bật \"Ghi lịch sử hoạt động\", ứng dụng sẽ lấy vị trí ở chế độ nền, kể cả khi đã đóng ứng dụng.\n\nVị trí được dùng để tạo bản ghi nơi bạn dừng chân và di chuyển (lịch sử hoạt động), và được lưu trên thiết bị. Lịch sử hoạt động có thể dùng làm tư liệu khi nhờ AI viết nhật ký.\n\nLịch sử hoạt động chỉ được gửi cho dịch vụ AI khi bạn chọn nó làm tư liệu và nhờ AI viết nhật ký. Nếu không chọn thì sẽ không gửi.\n\nKhi đang ghi, thông báo sẽ hiện \"Đang ghi vị trí\". Bạn có thể tắt bất cứ lúc nào trong Cài đặt.\n\nHãy cho phép truy cập vị trí ở hộp xác nhận hiện ra tiếp theo.\n• Chọn \"Trong khi dùng ứng dụng\" thì việc ghi vẫn tiếp tục kể cả khi đóng ứng dụng.\n• Nếu không muốn lấy vị trí khi không mở ứng dụng, hãy chọn \"Chỉ lần này\" (đóng ứng dụng thì việc ghi sẽ dừng).';
 
   @override
+  String get locationPermBodyIos =>
+      'Trong thời gian bạn cho phép truy cập vị trí, ứng dụng sẽ lấy vị trí ở chế độ nền, kể cả khi đã đóng ứng dụng.\n\nVị trí được dùng để tạo bản ghi nơi bạn dừng chân và di chuyển (lịch sử hoạt động), và được lưu trên thiết bị. Lịch sử hoạt động có thể dùng làm tư liệu khi nhờ AI viết nhật ký.\n\nLịch sử hoạt động chỉ được gửi cho dịch vụ AI khi bạn chọn nó làm tư liệu và nhờ AI viết nhật ký. Nếu không chọn thì sẽ không gửi.\n\nKhi đang ghi, phía trên màn hình sẽ có dấu hiệu cho biết vị trí đang được sử dụng. Muốn dừng ghi, hãy đổi quyền truy cập vị trí của ứng dụng này thành không cho phép trong Cài đặt của thiết bị.\n\nHãy cho phép truy cập vị trí ở hộp xác nhận hiện ra tiếp theo.\n• Chọn \"Cho phép khi dùng ứng dụng\" thì việc ghi vẫn tiếp tục kể cả khi đóng ứng dụng.\n• Sau đó, có thể sẽ hiện câu hỏi có đổi sang \"Luôn cho phép\" hay không. Với \"Luôn cho phép\", việc ghi vẫn tiếp tục kể cả sau khi thoát hẳn ứng dụng.\n• Nếu không muốn lấy vị trí khi không mở ứng dụng, hãy chọn \"Cho phép một lần\" (đóng ứng dụng thì việc ghi sẽ dừng).';
+
+  @override
   String get permAgreeContinue => 'Đồng ý và tiếp tục';
 
   @override

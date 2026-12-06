@@ -123,7 +123,10 @@ class _MapPageState extends ConsumerState<MapPage> {
       if (!mounted) return;
 
       if (granted && consented) {
-        final startRecording = await showRecordingStartConfirmation(context);
+        // 記録のオン・オフがない端末(iOS)は、位置情報を許可すれば記録するため、尋ねない
+        final startRecording =
+            !ref.read(recordingStateDataSourceProvider).isSupported ||
+            await showRecordingStartConfirmation(context);
         if (!mounted) return;
 
         if (startRecording) {
