@@ -3,7 +3,6 @@ import 'dart:io';
 /// AdMobの広告ユニットID(本番)
 ///
 /// IDを返さない(null)場合は、その広告を出さない。
-/// - iOS: リワードは、まだ広告ユニットのIDを入れていないため、出さない
 ///
 /// アプリIDは、AndroidManifest.xml(Android)と ios/Runner/Info.plist(iOS)にも入っている。
 /// 開発の端末は、AdMobの管理画面で「テスト端末」に登録してあるため、本番のIDでも、
@@ -22,6 +21,7 @@ class AdUnitIds {
       : 'ca-app-pub-2678597473306441/3987198969';
 
   /// リワード広告(diary_ai_rewarded)。AIに日記を書いてもらう前に出す
-  static String? get rewarded =>
-      Platform.isAndroid ? 'ca-app-pub-2678597473306441/7745391867' : null;
+  static String? get rewarded => Platform.isAndroid
+      ? 'ca-app-pub-2678597473306441/7745391867'
+      : 'ca-app-pub-2678597473306441/9308467548';
 }
