@@ -1,8 +1,9 @@
 // Google Playの掲載画像(スクリーンショット8枚と、フィーチャーグラフィック)を作る
 //
 //   flutter test tools/store_images/store_images_test.dart
+//   flutter test tools/store_images/store_images_test.dart --dart-define=IOS=true   (App Store用の6.9インチ・10枚)
 //
-// 出力は build/store_screenshots/listing/<言語>/。画面は、実際のアプリの部品を、見本のデータで描く。
+// 出力は build/store_screenshots/listing/<言語>/(iOSは listing_ios/<言語>/)。画面は、実際のアプリの部品を、見本のデータで描く。
 // 写真と地図は assets/(日本語版の掲載画像から切り出したもの)を使う。日本語以外の11言語(文章は texts.dart)。
 // 出力のフォルダ名は、Google Playの言語コード。
 import 'dart:io';
@@ -18,15 +19,19 @@ import 'package:auto_diary_ai/core/language/language_quality_notice.dart';
 import 'package:auto_diary_ai/features/calendar/presentation/ui/calendar_screen.dart';
 import 'package:auto_diary_ai/features/diary/application/providers/diary_providers.dart';
 import 'package:auto_diary_ai/features/diary_create/application/providers/diary_usecase_providers.dart';
+import 'package:auto_diary_ai/features/diary/domain/entities/diary.dart';
 import 'package:auto_diary_ai/features/diary_create/domain/entities/diary_style.dart';
 import 'package:auto_diary_ai/features/diary_create/domain/entities/photo.dart';
 import 'package:auto_diary_ai/features/diary_create/domain/entities/summary_style.dart';
+import 'package:auto_diary_ai/features/diary_create/domain/services/consult_message.dart';
 import 'package:auto_diary_ai/features/diary_create/domain/usecases/get_photo_thumbnail_usecase.dart';
 import 'package:auto_diary_ai/features/diary_create/presentation/providers/diary_create_provider.dart';
 import 'package:auto_diary_ai/features/diary_create/presentation/ui/diary_ai_screen.dart';
 import 'package:auto_diary_ai/features/diary_create/presentation/ui/diary_result_screen.dart';
+import 'package:auto_diary_ai/features/diary_create/presentation/ui/summary_consult_screen.dart';
 import 'package:auto_diary_ai/features/diary_create/presentation/ui/summary_diary_screen.dart';
 import 'package:auto_diary_ai/features/diary_create/presentation/viewmodel/diary_create_view_model.dart';
+import 'package:auto_diary_ai/features/diary_create/presentation/viewmodel/summary_consult_view_model.dart';
 import 'package:auto_diary_ai/features/home/domain/services/timeline_entries.dart';
 import 'package:auto_diary_ai/features/home/presentation/ui/widgets/diary_timeline_view.dart';
 import 'package:auto_diary_ai/features/home/presentation/ui/widgets/home_fab.dart';
@@ -55,10 +60,23 @@ import 'package:intl/date_symbol_data_local.dart';
 
 import 'demo_data.dart';
 import 'fakes.dart';
+import 'ios_texts.dart';
 import 'texts.dart';
 
 late AppLanguage _language;
-String get _out => 'build/store_screenshots/listing/${texts.folder}';
+// iOS(App Store)用: 6.9インチ(1320×2868)・10枚。--dart-define=IOS=true で作る
+const _ios = bool.fromEnvironment('IOS');
+const _iosWidth = 1320.0, _iosHeight = 2868.0;
+// 画像の高さ(1080を幅とした単位)。iOSは縦に長いので、そのぶん余白が増える
+const _canvasWidth = 1080.0;
+final _canvasHeight = _ios ? _iosHeight * _canvasWidth / _iosWidth : 1920.0;
+// 画像を書き出すときの倍率(iOSは1320/1080)
+final _ratio = _ios ? _iosWidth / _canvasWidth : 1.0;
+// 組み立てた画像の中身を、縦に下げる量(iOSは、同じ大きさのスマホを、縦長の画像の中央寄りに置く)
+final _introShift = _ios ? 254.0 : 0.0;
+final _singleShift = _ios ? 121.0 : 0.0;
+
+String get _out => 'build/store_screenshots/${_ios ? 'listing_ios' : 'listing'}/${texts.folder}';
 const _assets = 'tools/store_images/assets';
 const _font = 'Shot';
 
@@ -82,7 +100,7 @@ List<String> get _fallback => [
 String get _appName => lookupAppLocalizations(_language.locale).appTitle;
 
 // 2〜8枚目の画面の高さ(px)。スマホの下端が、画像の外になる
-const _bigHeight = 1520.0;
+final _bigHeight = _ios ? 1800.0 : 1520.0;
 
 // ---------- 準備 ----------
 
@@ -195,6 +213,17 @@ class _SummaryState extends DiaryCreateViewModel {
       );
 }
 
+// iOSの10枚目: AIに構成を相談した画面(AIの返答と提案だけが並んだ状態)
+class _ConsultState extends SummaryConsultViewModel {
+  @override
+  SummaryConsultState build() => SummaryConsultState(
+        messages: [ConsultMessage(fromUser: false, text: iosExtraTexts[_language]!.reply, proposal: iosExtraTexts[_language]!.proposal)],
+      );
+
+  @override
+  Future<void> start(List<Diary> diaries) async {}
+}
+
 List<Override> _overrides(List<Override> extra) => [
       appLanguageProvider.overrideWithValue(_language),
       languageQualityNoticeStoreProvider.overrideWithValue(_Notice()),
@@ -271,8 +300,8 @@ Future<ui.Image> _screen(
 
 /// 組み立てた画像を、1pxを1として描いて、ファイルに書き出す
 Future<void> _save(WidgetTester tester, String name, Size size, Widget child) async {
-  tester.view.physicalSize = size;
-  tester.view.devicePixelRatio = 1;
+  tester.view.physicalSize = size * _ratio;
+  tester.view.devicePixelRatio = _ratio;
 
   final key = GlobalKey();
   await tester.pumpWidget(const SizedBox());
@@ -293,7 +322,7 @@ Future<void> _save(WidgetTester tester, String name, Size size, Widget child) as
 
   final boundary = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
   await tester.runAsync(() async {
-    final image = await boundary.toImage();
+    final image = await boundary.toImage(pixelRatio: _ratio);
     final png = await image.toByteData(format: ui.ImageByteFormat.png);
     File('$_out/$name.png')
       ..createSync(recursive: true)
@@ -303,6 +332,11 @@ Future<void> _save(WidgetTester tester, String name, Size size, Widget child) as
     final result = await Process.run('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '95', '$_out/$name.png', '--out', '$_out/$name.jpg']);
     expect(result.exitCode, 0, reason: '${result.stderr}');
     File('$_out/$name.png').deleteSync();
+    if (_ios) {
+      // 端数で1pxずれても、App Storeの決まった大きさ(1320×2868)にそろえる
+      final crop = await Process.run('sips', ['--cropToHeightWidth', '${_iosHeight.toInt()}', '${_iosWidth.toInt()}', '$_out/$name.jpg']);
+      expect(crop.exitCode, 0, reason: '${crop.stderr}');
+    }
   });
 }
 
@@ -363,13 +397,20 @@ Widget _phone({required double left, required double top, required ui.Image scre
   );
 }
 
-/// 2〜8枚目: 薄いピンクの背景に、見出しと、大きなスマホ(下は画面の外)
-Future<void> _single(WidgetTester tester, String number, ui.Image screen) {
-  final copy = texts.copies[int.parse(number) - 1];
+/// 見出し。0〜7はAndroidと同じ8枚、8と9はiOSだけの2枚(ひとことメモ、AIに相談)
+(String, String) _copy(int index) {
+  if (index < texts.copies.length) return texts.copies[index];
+  final extra = iosExtraTexts[_language]!;
+  return index == 8 ? extra.memo : extra.consult;
+}
+
+/// 2枚目以降: 薄いピンクの背景に、見出しと、大きなスマホ(下は画面の外)
+Future<void> _single(WidgetTester tester, String number, int copyIndex, ui.Image screen) {
+  final copy = _copy(copyIndex);
   return _save(
     tester,
     number,
-    const Size(1080, 1920),
+    Size(_canvasWidth, _canvasHeight),
     ColoredBox(
       color: AppColors.pageBackground,
       child: Stack(
@@ -379,16 +420,16 @@ Future<void> _single(WidgetTester tester, String number, ui.Image screen) {
               painter: _Dots(
                 AppColors.timelineDots,
                 (size) => Path()
-                  ..moveTo(0, 1165)
-                  ..cubicTo(150, 1075, 260, 1170, 420, 1200)
-                  ..moveTo(940, 985)
-                  ..quadraticBezierTo(1020, 925, 1080, 950),
+                  ..moveTo(0, 1165 + _singleShift * 1.6)
+                  ..cubicTo(150, 1075 + _singleShift * 1.6, 260, 1170 + _singleShift * 1.6, 420, 1200 + _singleShift * 1.6)
+                  ..moveTo(940, 985 + _singleShift * 1.4)
+                  ..quadraticBezierTo(1020, 925 + _singleShift * 1.4, 1080, 950 + _singleShift * 1.4),
               ),
             ),
           ),
           _line(copy.$1, 150, 76, AppColors.navyDark, weight: FontWeight.w700, height: 1.42),
           _line(copy.$2, 396, 38, AppColors.textSub),
-          _phone(left: 160, top: 560, screen: screen, bezel: 23, radius: 98),
+          _phone(left: 160, top: 560 + _singleShift, screen: screen, bezel: 23, radius: 98),
         ],
       ),
     ),
@@ -403,7 +444,7 @@ Widget _icon(double size) => ClipRRect(
 Widget _pill(String text, double center) => Positioned(
       left: center - 150,
       width: 300,
-      top: 1725,
+      top: 1725 + _introShift,
       child: Center(
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 12),
@@ -552,7 +593,7 @@ void main() {
     await _save(
       tester,
       '01',
-      const Size(1080, 1920),
+      Size(_canvasWidth, _canvasHeight),
       ColoredBox(
         color: AppColors.navy,
         child: Stack(
@@ -562,8 +603,8 @@ void main() {
                 painter: _Dots(
                   const Color(0x40FFFFFF),
                   (size) => Path()
-                    ..moveTo(0, 1165)
-                    ..cubicTo(300, 1000, 700, 1480, 1080, 950),
+                    ..moveTo(0, 1165 + _introShift)
+                    ..cubicTo(300, 1000 + _introShift, 700, 1480 + _introShift, 1080, 950 + _introShift),
                 ),
               ),
             ),
@@ -584,8 +625,8 @@ void main() {
             ),
             _line(texts.copies[0].$1, 292, 78, Colors.white, weight: FontWeight.w700, height: 1.4),
             _line(texts.copies[0].$2, 538, 40, const Color(0xFFE3E7EF)),
-            _phone(left: 57, top: 715, screen: left, bezel: 13, radius: 56),
-            _phone(left: 568, top: 715, screen: right, bezel: 13, radius: 56),
+            _phone(left: 57, top: 715 + _introShift, screen: left, bezel: 13, radius: 56),
+            _phone(left: 568, top: 715 + _introShift, screen: right, bezel: 13, radius: 56),
             _pill(lookupAppLocalizations(_language.locale).homeTabDiary, 284),
             _pill(lookupAppLocalizations(_language.locale).homeTabMemo, 796),
           ],
@@ -593,30 +634,46 @@ void main() {
       ),
     );
 
-    await _single(tester, '02', await big(const DiaryAiScreen(), extra: [diaryCreateProvider.overrideWith(_AiState.new)]));
-    await _single(tester, '03', await big(const DiaryResultScreen(), extra: [diaryCreateProvider.overrideWith(_ResultState.new)]));
-
     final mapKey = GlobalKey<_MapState>();
-    await _single(
-      tester,
-      '04',
-      await big(
-        _Map(key: mapKey),
-        before: () async {
-          // 地図の下(画面の上から369)に、一覧を合わせる
-          const body = _bigHeight * 360 / 760 - 56;
-          mapKey.currentState!.controller.jumpTo((body - 369) / body);
-          await tester.pumpAndSettle();
-        },
-      ),
-    );
+    Future<ui.Image> mapScreen() => big(
+          _Map(key: mapKey),
+          before: () async {
+            // 地図の下(画面の上から369)に、一覧を合わせる
+            final body = _bigHeight * 360 / 760 - 56;
+            mapKey.currentState!.controller.jumpTo((body - 369) / body);
+            await tester.pumpAndSettle();
+          },
+        );
 
-    await _single(tester, '05', await big(const XArchivePostListPage()));
-    await _single(tester, '06', await big(XArchiveRecallPage(date: day)));
-    await _single(tester, '07', await big(const SummaryDiaryScreen(), extra: [diaryCreateProvider.overrideWith(_SummaryState.new)]));
-    await _single(tester, '08', await big(const CalendarScreen(), before: previousMonth));
+    // 画面ごとの見出しの番号(texts.copies の位置)と、AndroidとiOSでの順番
+    //   Android: 02 AI→03 結果→04 地図→05 X→06 過去の投稿→07 振り返り→08 カレンダー
+    //   iOS    : 02 AI→03 結果→04 カレンダー→05 X→06 地図→07 振り返り→08 過去の投稿→09 ひとことメモ→10 AIに相談
+    final ai = await big(const DiaryAiScreen(), extra: [diaryCreateProvider.overrideWith(_AiState.new)]);
+    final result = await big(const DiaryResultScreen(), extra: [diaryCreateProvider.overrideWith(_ResultState.new)]);
+    await _single(tester, '02', 1, ai);
+    await _single(tester, '03', 2, result);
+    if (_ios) {
+      await _single(tester, '04', 7, await big(const CalendarScreen(), before: previousMonth));
+      await _single(tester, '05', 4, await big(const XArchivePostListPage()));
+      await _single(tester, '06', 3, await mapScreen());
+      await _single(tester, '07', 6, await big(const SummaryDiaryScreen(), extra: [diaryCreateProvider.overrideWith(_SummaryState.new)]));
+      await _single(tester, '08', 5, await big(XArchiveRecallPage(date: day)));
+      await _single(tester, '09', 8, await big(_home(memoTab: true), before: previousMonth));
+      await _single(
+        tester,
+        '10',
+        9,
+        await big(const SummaryConsultScreen(diaries: <Diary>[]), extra: [summaryConsultProvider.overrideWith(_ConsultState.new)]),
+      );
+    } else {
+      await _single(tester, '04', 3, await mapScreen());
+      await _single(tester, '05', 4, await big(const XArchivePostListPage()));
+      await _single(tester, '06', 5, await big(XArchiveRecallPage(date: day)));
+      await _single(tester, '07', 6, await big(const SummaryDiaryScreen(), extra: [diaryCreateProvider.overrideWith(_SummaryState.new)]));
+      await _single(tester, '08', 7, await big(const CalendarScreen(), before: previousMonth));
+    }
 
-    await _save(
+    if (!_ios) await _save(
       tester,
       'feature_graphic_1024x500',
       const Size(1024, 500),
