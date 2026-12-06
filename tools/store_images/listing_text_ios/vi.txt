@@ -11,7 +11,7 @@ Ghi nhanh, nhật ký, nhìn lại
 AI viết nhật ký từ lịch sử hoạt động, ảnh và bài đăng X. Xem lại mọi ngày bằng bản đồ và lịch, để mỗi ngày trở thành hành trình của bạn.
 
 ■キーワード(100文字まで。カンマ区切り)
-nhật ký,AI,lifelog,vị trí,ảnh,ghi chú,X,tweet,lịch,nhìn lại,dòng thời gian,hoạt động
+nhật ký,AI,lifelog,vị trí,ảnh,ghi chú,lịch,nhìn lại,dòng thời gian,hoạt động
 
 ■このバージョンの最新情報
 Phiên bản đầu tiên.

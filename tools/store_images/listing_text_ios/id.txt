@@ -11,7 +11,7 @@ Catat, diari, dan kilas balik
 AI menulis diarimu dari riwayat aktivitas, foto, dan post X. Lihat kembali setiap hari lewat peta dan kalender, dan jadikan harimu sebagai jejakmu.
 
 ■キーワード(100文字まで。カンマ区切り)
-diari,jurnal,AI,lifelog,lokasi,foto,catatan,X,tweet,kalender,kilas balik,linimasa,aktivitas
+diari,jurnal,AI,lifelog,lokasi,foto,catatan,kalender,kilas balik,linimasa,aktivitas
 
 ■このバージョンの最新情報
 Rilis pertama.
