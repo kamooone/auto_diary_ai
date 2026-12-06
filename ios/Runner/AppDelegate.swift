@@ -501,6 +501,10 @@ final class ActivityRecorder {
       case "start":
         // iOSは履歴を後から取得するため、記録の開始処理は不要
         result(CMMotionActivityManager.isActivityAvailable())
+      case "status":
+        result(ActivityRecorder.statusName())
+      case "request":
+        self.request(result: result)
       case "fetchNew":
         let arguments = call.arguments as? [String: Any]
         let since = (arguments?["since"] as? NSNumber)?.int64Value
@@ -515,9 +519,47 @@ final class ActivityRecorder {
     self.channel = channel
   }
 
-  /// [sinceMilliseconds]以降の行動の変化を取得する(初回は許可ダイアログが表示される)
-  private func fetch(sinceMilliseconds: Int64?, result: @escaping FlutterResult) {
+  /// 許可の状態(authorized / denied / restricted / notDetermined / unavailable)
+  static func statusName() -> String {
     guard CMMotionActivityManager.isActivityAvailable() else {
+      return "unavailable"
+    }
+
+    switch CMMotionActivityManager.authorizationStatus() {
+    case .authorized: return "authorized"
+    case .denied: return "denied"
+    case .restricted: return "restricted"
+    case .notDetermined: return "notDetermined"
+    @unknown default: return "unknown"
+    }
+  }
+
+  /// まだ尋ねていなければ、許可を求め、答えたあとの状態を返す
+  ///
+  /// iOSには許可だけを求める方法がないため、履歴を問い合わせて、OSにダイアログを出させる
+  /// (答えるまで、結果は返らない)
+  private func request(result: @escaping FlutterResult) {
+    guard CMMotionActivityManager.isActivityAvailable(),
+      CMMotionActivityManager.authorizationStatus() == .notDetermined
+    else {
+      result(ActivityRecorder.statusName())
+      return
+    }
+
+    let now = Date()
+    manager.queryActivityStarting(from: now.addingTimeInterval(-60), to: now, to: .main) { _, _ in
+      result(ActivityRecorder.statusName())
+    }
+  }
+
+  /// [sinceMilliseconds]以降の行動の変化を取得する
+  ///
+  /// 許可されていないときは、何も取得しない(問い合わせると、OSがその場で許可のダイアログを出すため。
+  /// ダイアログは、マップ画面で説明をしたあとに、request で出す)
+  private func fetch(sinceMilliseconds: Int64?, result: @escaping FlutterResult) {
+    guard CMMotionActivityManager.isActivityAvailable(),
+      CMMotionActivityManager.authorizationStatus() == .authorized
+    else {
       result([[String: Any]]())
       return
     }

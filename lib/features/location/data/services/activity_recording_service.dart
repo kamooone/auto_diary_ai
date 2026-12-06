@@ -14,14 +14,17 @@ const _fetchTimeout = Duration(seconds: 30);
 
 bool get _isSupported => Platform.isAndroid || Platform.isIOS;
 
-/// 身体活動の許可を、これから尋ねられるか(Androidのみ)
+/// 身体活動の許可を、これから尋ねられるか
 ///
-/// まだ尋ねていない(または、前に断っただけで、「今後は表示しない」にはしていない)ときだけ true
-/// 許可済みのときや、「今後は表示しない」にされたとき(OSのダイアログが、もう出ない)は false
+/// Android: まだ尋ねていない(または、前に断っただけで、「今後は表示しない」にはしていない)ときだけ true
+///          許可済みのときや、「今後は表示しない」にされたとき(OSのダイアログが、もう出ない)は false
+/// iOS: まだ一度も尋ねていないときだけ true(iOSは、一度答えると、もうダイアログが出ない)
 Future<bool> canAskActivityPermission() async {
-  if (!Platform.isAndroid) return false;
+  if (!_isSupported) return false;
 
   try {
+    if (Platform.isIOS) return await _recorder.status() == 'notDetermined';
+
     return (await Permission.activityRecognition.status).isDenied;
   } catch (e) {
     debugPrint('身体活動の許可の状態を調べられませんでした: $e');
@@ -29,11 +32,13 @@ Future<bool> canAskActivityPermission() async {
   }
 }
 
-/// 身体活動が許可されているか(Androidのみ。それ以外は false)
+/// 身体活動が許可されているか
 Future<bool> hasActivityPermission() async {
-  if (!Platform.isAndroid) return false;
+  if (!_isSupported) return false;
 
   try {
+    if (Platform.isIOS) return await _recorder.status() == 'authorized';
+
     return (await Permission.activityRecognition.status).isGranted;
   } catch (e) {
     debugPrint('身体活動の許可の状態を調べられませんでした: $e');
@@ -50,11 +55,19 @@ Future<void> openActivitySettings() async {
   }
 }
 
-/// 身体活動の許可を求める(Androidのみ。iOSは最初の取り込みのときにOSが尋ねる)
+/// 身体活動の許可を求める
+///
+/// iOSは、許可されるまで行動の記録を取り込まない(取り込みのときに、OSがダイアログを出さないように)。
+/// そのため、ここで許可されたら、そのまま取り込める
 Future<void> requestActivityPermission() async {
-  if (!Platform.isAndroid) return;
+  if (!_isSupported) return;
 
   try {
+    if (Platform.isIOS) {
+      await _recorder.request();
+      return;
+    }
+
     await Permission.activityRecognition.request();
   } catch (e) {
     debugPrint('身体活動の許可を求められませんでした: $e');
@@ -66,8 +79,8 @@ Future<void> requestActivityPermission() async {
 /// 許可のダイアログは出さない。許可済みのときだけ開始する
 ///
 /// Android: 身体活動が許可されていれば、行動の変化の通知を登録する
-/// iOS: 履歴を後から取得するため登録は不要。最初の取り込みで許可のダイアログが
-///      表示されるので、ここでは何もしない(取り込みは、行動を表示するときに行う)
+/// iOS: 履歴を後から取得するため登録は不要。ここでは何もしない
+///      (取り込みは、行動を表示するときに行う。許可は、マップ画面で求める)
 Future<void> startActivityRecording(Isar isar) async {
   if (!Platform.isAndroid) return;
 

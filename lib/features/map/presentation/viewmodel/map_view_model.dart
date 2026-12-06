@@ -326,7 +326,7 @@ class MapViewModel extends Notifier<MapState> {
         .requestPermission(explain: explain);
   }
 
-  /// 身体活動の許可を、一度だけ尋ねる(Android。位置情報を許可した人に、位置情報の許可のあとで)
+  /// 身体活動の許可を、一度だけ尋ねる(位置情報を許可した人に、位置情報の許可のあとで)
   ///
   /// OSのダイアログの前に、[explain]で、何のために使うのかを、説明する。
   /// [explain]が false を返したとき(「あとで」)は、OSのダイアログを出さない。

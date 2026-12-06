@@ -13,6 +13,16 @@ class ActivityRecorderDataSource {
     return await _channel.invokeMethod<bool>('start') ?? false;
   }
 
+  /// 許可の状態(iOSのみ。authorized / denied / restricted / notDetermined / unavailable)
+  Future<String> status() async {
+    return await _channel.invokeMethod<String>('status') ?? 'unknown';
+  }
+
+  /// まだ尋ねていなければ、OSの許可のダイアログを出し、答えたあとの状態を返す(iOSのみ)
+  Future<String> request() async {
+    return await _channel.invokeMethod<String>('request') ?? 'unknown';
+  }
+
   /// まだ取り込んでいない行動の変化を取得する
   /// 保存が完了したら[confirm]を呼ぶこと
   Future<List<ActivityLog>> fetchNew(DateTime? since) async {
