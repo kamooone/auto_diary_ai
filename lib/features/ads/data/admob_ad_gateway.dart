@@ -106,6 +106,12 @@ class AdMobAdGateway implements AdGateway {
   }
 
   Future<void> _initialize() async {
+    if (AdUnitIds.testDeviceIds.isNotEmpty) {
+      await MobileAds.instance.updateRequestConfiguration(
+        RequestConfiguration(testDeviceIds: AdUnitIds.testDeviceIds),
+      );
+    }
+
     await MobileAds.instance.initialize();
     AppLog.add('広告', 'AdMobを初期化しました');
 

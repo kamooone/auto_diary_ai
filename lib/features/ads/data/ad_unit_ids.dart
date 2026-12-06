@@ -10,6 +10,17 @@ import 'dart:io';
 class AdUnitIds {
   AdUnitIds._();
 
+  /// 開発者の端末を、テスト端末として扱うためのID(テスト広告が出る)
+  ///
+  /// iOSでは、AdMobの管理画面に登録した端末は、広告ID(IDFA)で見分けられるため、
+  /// トラッキングの許可(ATT)で「許可しない」を選ぶと、本番の広告が出てしまう。
+  /// ここに入れたIDの端末は、ATTの選び方に関係なく、テスト広告になる。
+  ///
+  /// IDは、App Storeの署名のアプリ(TestFlightか本番)を、ATTで「許可しない」にして
+  /// 広告を読み込んだときに、端末のログに出る(「To get test ads on this device」の行)。
+  /// 同じチームのアプリを、端末からすべて削除すると、IDが変わる。
+  static const testDeviceIds = <String>[];
+
   /// バナー広告(diary_banner)
   static String? get banner => Platform.isAndroid
       ? 'ca-app-pub-2678597473306441/4955576993'
