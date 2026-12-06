@@ -1,70 +1,89 @@
-# 引き継ぎ:iOS版の申請(2026-12-03 作成)
+# 引き継ぎ:iOS版の申請(2026-12-06 更新)
 
-別のPC・新しいセッションで作業するための引き継ぎ。**最初にこのファイルを読む。**
+別のPC(iMac)・新しいセッションで作業するための引き継ぎ。**最初にこのファイルを読む。**
 前のPCの Claude の記憶は引き継がれないので、必要なことはここに書いてある。
 
 ## ユーザーとの約束(必ず守る)
 
-- 返事は日本語。
+- 返事は日本語。人を指すときは、性別を決めつけない言い方にする。
 - 修正したら**コミットまで**。**プッシュはユーザーが行う。プッシュのコマンドも提案しない。**
 - 内部テスト等へのアップロードは、頼まれたときだけ。
-- 質問には答えるだけ。**実装は「実装して」などと言われてから。**
+- 質問には答えるだけ。**実装は「実装して」などと言われてから。** 頼まれていないことは「実装していいですか?」と聞く。
+- 「まだ修正しないで」と言われたら、指摘を集めるだけにする。
 - `dart format` をプロジェクト全体にかけない。
 - 画面の文言に「Web」を出さない(「ポイントのページ」と言う)。
 - サンドボックスの外で実行する前に、目的・理由・影響を日本語で説明する。
-- Lambdaのコードは、ユーザーが1ファイルずつ貼る(zipにしない)。
+- Lambdaのコードは、ユーザーが1ファイルずつ貼る(zipにしない)。月の上限の2か所は、ユーザーが直接入力する。
 - サーバーの .py の分割は、提案も実行もしない(後で)。
 - AIは選んだ言語で答える(指示文だけで行う。返答の言語をサーバーで調べない)。日本語以外の品質は保証しない。
 - 利用規約は作らない。有料プランは今はなし(「有料のみ」と話さない)。
+- 当たり前のことを確認で聞かない(「バカにしすぎ」と言われたことがある)。
+- 秘密(`.env`、`google-services.json`、署名の鍵、サービスアカウントの鍵)は、チャットやメールに貼らない。Gitにも入れない。
+- コミットメッセージの末尾に、次の2行を付ける。
+  `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`
+  `Claude-Session: <そのセッションのURL>`
+
+## 役割分担(2026-12-05 決定)
+
+- **Claude は ipa を作るところまで。App Store へのアップロードはユーザーが行う。**
+- Apple の画面(Developer、App Store Connect)の操作はユーザーが行う。Claude は手順を案内する。
 
 ## 今の状態
 
-- ブランチ `feature/localization`(main よりかなり先。**作成時点でリモートに無い**)。
-- Android:**1.1.0(233)を製品版の審査に提出済み**(2026-12-03)。12言語、欧州向けの広告の同意画面(UMP)、ポリシー更新。
+- ブランチ `feature/localization`(main よりかなり先。**未プッシュのコミットがある**。プッシュはユーザーの作業)。
+- Android:**1.1.0(234)を製品版の審査に提出済み**(2026-12-05)。12言語、欧州向けの広告の同意画面(UMP)、ポリシー更新。内部テストの実機確認は済み。
   - 配信国:欧州と韓国を含む。中国本土・香港・ロシア・イラン・キューバと「その他の地域」は外した。
-  - 公開を確認したら(頼まれたら)、`main` への反映とタグ `v1.1.0`。
-- 掲載情報:11言語を登録済み。文章は `tools/store_images/listing_text/`、画像の作成は `flutter test tools/store_images/store_images_test.dart`(出力は `build/` で、Gitに入らない。フォントは前のMacのパスを使っている)。全画面の途切れの調査は `tools/store_images/audit_test.dart`。
+  - 公開を確認したら(頼まれたら)、`main` への反映とタグ `v1.1.0`(今のタグは233のコミット 9acc87c にあるので、234のコミットに付け直す)。
+- 紹介動画(約135秒)は完成。YouTubeに限定公開でアップロード済み。審査に通って公開されたら、ユーザーがPlayの掲載情報に動画のURLを足す。動画の作り方は `tools/demo_video/`(出力は `build/` で Git に入らない)。
+- 掲載情報:11言語を登録済み。文章は `tools/store_images/listing_text/`、画像の作成は `flutter test tools/store_images/store_images_test.dart`(出力は `build/`。フォントは前のMacのパスを使っている)。
 - ポリシー:`assets/privacy_policy.md`(日本語)と `docs/privacy_policy_en.md`(英語)。`python3 tools/make_privacy_html.py` でページを作り、ユーザーがS3に上げて CloudFront のキャッシュを削除する。
   https://dq2edjyr3ccb9.cloudfront.net/privacy.html(日本語以外の端末は privacy_en.html に移る)
-- サーバー:ai_chat の Lambda は反映済み(言語ごとの指示文、写真は失敗時も削除)。貼るときは月の上限の2か所を直接入力する。ログの保持は3か月、写真のバケットは1日で削除のルールあり。
+- ポイントのページ(S3 + CloudFront):`server/points_web/`。ゲーム一覧に「国によって利用できないゲームがある」旨の一文を追加済み・反映済み。
+- サーバー:ai_chat の Lambda は反映済み。ログの保持は3か月、写真のバケットは1日で削除のルールあり。
+- ゲーム側(Godot):`godot/auto_diary_points/` の部品を日本語と英語にした。ゲームの方の取り込みは、ユーザーとゲームの Claude の作業。
 
-## 新しいPCで最初にすること
+## iOS:Apple の状態(2026-12-06)
 
-作業するのは、ユーザーが普段使っている iMac。
+- Apple Developer Program の年会費(12,980円)を **2026-12-06 にクレジットカードで更新の支払い済み**。メンバーシップの反映待ち(反映されたらユーザーが知らせる)。
+  - 年会費は日本では Apple Account の残高(ギフトカード)で払えない(インドのみ)。
+- Xcode に出ているチーム:`M62AGH5W92`(Kazusa Kondou、個人)。プロジェクトの `DEVELOPMENT_TEAM` もこれ。
+- 前のMacで確認した範囲:`M62AGH5W92` の配布証明書と、このアプリのプロファイルは**ない**。キーチェーンにある「Apple Distribution」は別の方のチーム(88T8Y7GLSV)のもので、**使わない**。
+- なので、反映されたら:Xcode の「Settings」→「Accounts」でサインイン → 配布用の証明書(Apple Distribution)を作る → App Store Connect でアプリを登録 → 署名の方式は自動(`CODE_SIGN_STYLE = Automatic`)のまま、ipa を作る。
+- Bundle ID は `com.kazusa.autodiaryai.autoDiaryAi`(Androidの `com.kazusa.auto_diary_ai` と違う)。**公開後は変えられないので、登録前に、このままでよいかユーザーに確認する。**
 
-1. 前のMacで `feature/localization` をリモートに上げてから(ユーザーの作業)、新しいPCで取得する。
+## 新しいPC(iMac)で最初にすること
+
+1. 前のMacで `feature/localization` をリモートに上げてから(ユーザーの作業)、iMacで取得する。
 2. **Gitに入らないファイルを、安全な方法でコピーする**(チャットやメールに貼らない)。
    - `.env`(必須。無いと起動できない)
-   - `android/app/google-services.json`(Androidもビルドする場合)
-   - Androidの署名の鍵と `key.properties`、Playのサービスアカウント(Androidのアップロードもする場合。`tools/build_aab.sh`・`tools/deploy_play.sh` に場所が書いてある)
+   - iOSだけなら、Androidの鍵・`key.properties`・Playのサービスアカウントは不要。
 3. Flutter(前のPCは 3.47.3 stable)、Xcode、CocoaPods を入れる。空き容量は30GB以上が目安。
+   - 前のMacの確認:Xcode 27.0、iOS SDK 27.0、CocoaPods 1.16.2。空きは約4.6GBで足りない。
+4. `flutter pub get` のあと、`cd ios && pod install` が通るか確認する。
+5. 実機の iPhone があるかを、ユーザーに聞く。
 
-## iOS:決まっていること
+## iOS:必ずやること(ipaの前に)
 
-- 申請は **2026-12-06 以降**(Apple Developer Program の登録がそれ以降)。
-- Android の公開後に iOS を出す。
-
-## iOS:必ずやること
-
-1. **広告SDKの位置情報の収集を止める(最優先)。** `google_mobile_ads` 9.1.0 の iOS は `Google-Mobile-Ads-SDK ~> 13.7` を指定するので、13.12.0 以降(位置情報を集める版)が入りうる。ビルド後に `ios/Podfile.lock` で版を確認し、無効化の設定を入れる。**設定の名前は未確認**。AdMobの通知「Google Mobile Ads SDK でのおおよその位置情報の収集に関する今後の変更」(2026-12-01)のiOSのリンク先で確かめる(推測で書かない)。理由:アプリの位置情報の説明と食い違わせないため。
-2. **ATT**(トラッキングの許可)と `NSUserTrackingUsageDescription`。
-3. **iOSの広告ユニット**:`lib/features/ads/data/ad_unit_ids.dart` は iOS が null(広告を出さない)。AdMobで「既存のアプリに追加」を選んで作り、App Store にリンクする。`ios/Runner/Info.plist` の `GADApplicationIdentifier` も確認する。
-   - 同意画面(UMP)の処理は `AdUnitIds.banner == null` だと何もしないので、ユニットを入れると iOS でも動き出す。AdMobの欧州の同意メッセージの対象に iOS アプリを追加する。
-4. **プライバシーの申告**(App Store)と、ポリシーの食い違いがないか。ポリシーの「18歳未満」に関する修正も未了。
-5. **app-ads.txt**:全アプリで共有の置き場所(ルーティン管理のS3の静的サイト)を使う。そのバケットは消さない。
+1. **広告SDKの位置情報の収集を止める(最優先)。** `google_mobile_ads` 9.1.0 の iOS は `Google-Mobile-Ads-SDK ~> 13.7` を指定するので、13.12.0 以降(位置情報を集める版)が入りうる。`ios/Podfile.lock` には広告SDKの記載がまだ無い(iOSを現在の依存でビルドしていない)。`pod install` のあと版を確認し、13.12.0 以降なら無効化の設定を入れる。**設定の名前は未確認**。AdMobの通知「Google Mobile Ads SDK でのおおよその位置情報の収集に関する今後の変更」(2026-12-01)のiOSのリンク先で確かめる(推測で書かない)。理由:アプリ内の位置情報の説明(「端末に保存し、AI日記の材料に選んだときだけAIに送る」)と食い違わせないため。
+2. **AdMobのアプリID**:`ios/Runner/Info.plist` の `GADApplicationIdentifier` は、Googleの**テスト用ID**(`ca-app-pub-3940256099942544~1458002511`)のまま。AdMobで iOS アプリを作り(**「既存のアプリに追加」を選ぶ**。Androidでは間違って新規を作った)、本物のIDに替える。
+3. **iOSの広告ユニット**:`lib/features/ads/data/ad_unit_ids.dart` は iOS が null(広告を出さない)。バナー・インタースティシャル・リワードを作って入れる。同意画面(UMP)の処理は `AdUnitIds.banner == null` だと何もしないので、ユニットを入れると iOS でも動き出す。AdMobの欧州の同意メッセージの対象に iOS アプリを追加する。
+4. **ATT**(トラッキングの許可のダイアログ)と `NSUserTrackingUsageDescription`。
+5. **プライバシーの申告**(App Store)と、ポリシーの食い違いがないか。ポリシーの「18歳未満」に関する修正も未了。
+6. **app-ads.txt**:全アプリで共有の置き場所(ルーティン管理のS3の静的サイト)を使う。そのバケットは消さない。
 
 ## iOS:未確認・リスク
 
-- **iOSではビルドも起動も確かめていない。** Bundle ID は `com.kazusa.autodiaryai.autoDiaryAi`(Androidの `com.kazusa.auto_diary_ai` と違う。登録前に、このままでよいかユーザーに確認)。対象は iOS 15.6 以降。
+- **iOSではビルドも起動も確かめていない。** 対象は iOS 15.6 以降。`ios/Runner` に entitlements、PrivacyInfo、Firebaseの設定ファイルは見当たらない。
 - Android向けに作った機能が iOS で動くか不明:ホーム画面の切り替えボタン、バックグラウンドの位置情報の記録、Xからの共有(Share Extensionが必要な可能性)、通知(Firebaseの iOS の設定ファイルは無い)。
-- **ポイント・トークンの仕組みが審査で指摘される可能性**:別のゲームで貯めたポイントで機能の利用量が増える点が、アプリ内課金の決まりに触れると判断されるかもしれない。**指針は未調査**。着手の前に調べる。
+- **ポイント・トークンの仕組みが審査で指摘される可能性**:別のゲームで貯めたポイントで機能の利用量が増える点が、アプリ内課金の決まりに触れると判断されるかもしれない。**指針は未調査**。着手の前に調べる。指摘されると作り直しになりうる。
 - 多言語:Info.plist の許可の説明文の翻訳、ランチャーのアプリ名が未対応。
-- EUのトレーダーの申告は Apple にもある。事業者だと住所などが公開される。
-- 実機の iPhone があるか未確認。
+- EUのトレーダーの申告は Apple にもある。事業者だと住所などが公開される。個人でも公開される場合がある。
+- 申請に使う画像・動画:App Store のスクリーンショットとアプリのプレビュー(動画)は、バージョンに紐づく。Android用に作った画像・動画の流用可否と必要なサイズは、公式で確認する(未確認)。
 
 ## そのほかの残り
 
 - Google Playの**トレーダーの申告は 2027-02-01 まで**(既存アカウント。検索で調べた情報なので、公式で確認)。連絡先の公開は 2027-03-01 ごろからとの情報。
 - ほかのアプリ(ルーティン管理、ゲーム)を欧州で広告配信しているなら、同意画面が未対応(急ぎではない)。
+- ポイントのページ:統計カードの並びのずれ(`.card + .card` の余白でトークンのカードがずれる)。1行の直しを提案済み、未実施。
 - アプリ側の残り:時刻の範囲の「〜」が全言語で出る、Xのアーカイブの日付が日本時間固定、トークンの見積もりの係数が日本語向け。
 - 前からのテストの失敗:`test/features/memo/memo_test.dart` の「修正すると、同じメモが更新される」(原因未調査)。`test/_preview` の画像比較も失敗する。
