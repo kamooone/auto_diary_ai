@@ -1,0 +1,61 @@
+■言語(App Store Connect)
+英語(米国)
+
+■アプリ名(30文字まで)
+Your Trail: AI Diary & Journal
+
+■サブタイトル(30文字まで)
+Quick notes, diary & recaps
+
+■プロモーション用テキスト(170文字まで。いつでも変更できる)
+AI writes your diary from your location history, photos and X posts. Look back on any day with the map and calendar, and keep every day as your trail.
+
+■キーワード(100文字まで。カンマ区切り)
+diary,journal,AI,lifelog,location,tracker,photo,memo,X,tweet,calendar,recap,timeline,log
+
+■このバージョンの最新情報
+First release.
+
+■概要(4000文字まで)
+Your Trail is an app that keeps a diary of where you went and what you did each day. AI writes it from your location history, photos, X posts and quick notes. Of course, you can also write it yourself.
+
+■ What you can do
+
+[Let AI write your diary]
+・AI creates a diary from that day's location history, photos, X posts and quick notes
+・Choose a style: diary, blog, timeline, bullet points, or your own instructions
+・Set a target length and add requests such as "focus on the fun moments"
+・Choose between Gemini and GPT
+・Review and edit what the AI wrote before saving
+
+[Record your activity automatically]
+・Records the places you stayed and your movements from location data
+・Also records how you moved (walking, cycling, vehicle)
+・See your day on a map
+
+[Turn photos and posts into a diary]
+・Use your photos, with the time they were taken, as material
+・Import past posts from your X archive
+・Get a daily reminder of your imported past posts (tweets)
+
+[Create a retrospective]
+・Pick saved diaries and AI writes a review of your month or year
+・Choose a format, such as a list of events or a story
+・You can also ask AI for advice on the format
+
+■ Your diary stays on your device
+Diaries, notes, location history and X posts are stored on your device. Only the material you choose is sent to AI, and only when you ask AI to write a diary or a retrospective. Addresses are not sent by default. You can check what will be sent on screen.
+
+■ About AI use
+・You can use AI for free up to a set amount each month
+・After you use it up, it resets on the 1st of the next month
+
+■ About location
+While you allow location access, the app records your activity in the background, even when it is closed. If you choose "Allow Once", recording stops when you close the app. You can change the permission at any time in Settings.
+
+■ Please note
+・AI-written text may contain mistakes. Always check it before using it
+・The app shows ads. In some cases, such as when AI writes a diary, you need to watch a video ad to the end
+・Do not select photos showing personal information such as addresses or documents, or other people's personal information
+
+Privacy policy: https://dq2edjyr3ccb9.cloudfront.net/privacy_en.html

@@ -1,0 +1,61 @@
+■言語(App Store Connect)
+ベトナム語
+
+■アプリ名(30文字まで)
+Hành trình của bạn: Nhật ký AI
+
+■サブタイトル(30文字まで)
+Ghi nhanh, nhật ký, nhìn lại
+
+■プロモーション用テキスト(170文字まで。いつでも変更できる)
+AI viết nhật ký từ lịch sử hoạt động, ảnh và bài đăng X. Xem lại mọi ngày bằng bản đồ và lịch, để mỗi ngày trở thành hành trình của bạn.
+
+■キーワード(100文字まで。カンマ区切り)
+nhật ký,AI,lifelog,vị trí,ảnh,ghi chú,X,tweet,lịch,nhìn lại,dòng thời gian,hoạt động
+
+■このバージョンの最新情報
+Phiên bản đầu tiên.
+
+■概要(4000文字まで)
+“Hành trình của bạn” là ứng dụng ghi lại vào nhật ký những nơi bạn đã đến và những việc bạn đã làm trong ngày. AI viết nhật ký từ lịch sử hoạt động, ảnh, bài đăng X và ghi chú ngắn. Tất nhiên, bạn cũng có thể tự viết.
+
+■ Bạn có thể làm gì
+
+【Để AI viết nhật ký】
+・AI tạo nhật ký từ lịch sử hoạt động, ảnh, bài đăng X và ghi chú trong ngày
+・Chọn cách viết: nhật ký, kiểu blog, theo dòng thời gian, gạch đầu dòng hoặc tự chỉ định
+・Đặt độ dài mong muốn và thêm yêu cầu như “tập trung vào niềm vui”
+・Chọn AI: Gemini hoặc GPT
+・Xem lại và chỉnh sửa trước khi lưu
+
+【Tự động ghi lại hoạt động】
+・Ghi lại nơi bạn dừng chân và việc di chuyển từ dữ liệu vị trí
+・Ghi cả cách di chuyển (đi bộ, xe đạp, phương tiện)
+・Xem một ngày của bạn trên bản đồ
+
+【Đưa ảnh và bài đăng vào nhật ký】
+・Dùng ảnh đã chụp, kèm thời gian chụp, làm tư liệu
+・Nhập các bài đăng cũ từ kho lưu trữ X của bạn
+・Nhận thông báo hằng ngày về các bài đăng (tweet) cũ đã nhập
+
+【Tạo bài nhìn lại】
+・Chọn các nhật ký đã viết, AI tạo bài nhìn lại tháng hoặc năm
+・Chọn hình thức như danh sách sự kiện hoặc bài đọc
+・Có thể hỏi AI nên làm theo hình thức nào
+
+■ Nhật ký nằm trên thiết bị của bạn
+Nhật ký, ghi chú, lịch sử hoạt động và bài đăng X được lưu trên thiết bị. Chỉ tư liệu bạn chọn mới được gửi đến AI, và chỉ khi bạn yêu cầu AI viết nhật ký hoặc bài nhìn lại. Mặc định không gửi địa chỉ. Bạn có thể kiểm tra nội dung gửi trên màn hình.
+
+■ Về việc sử dụng AI
+・Mỗi tháng bạn được dùng AI miễn phí trong một mức nhất định
+・Khi dùng hết, hạn mức được đặt lại vào ngày 1 tháng sau
+
+■ Về vị trí
+Trong thời gian bạn cho phép truy cập vị trí, ứng dụng ghi lại hoạt động của bạn ở chế độ nền, kể cả khi đã đóng. Nếu chọn "Cho phép một lần", việc ghi sẽ dừng khi bạn đóng ứng dụng. Bạn có thể đổi quyền bất cứ lúc nào trong Cài đặt.
+
+■ Lưu ý
+・Nội dung AI viết có thể sai. Hãy luôn kiểm tra trước khi dùng
+・Ứng dụng có quảng cáo. Trong một số trường hợp, như khi AI viết nhật ký, bạn cần xem hết quảng cáo video
+・Đừng chọn ảnh có thông tin cá nhân như địa chỉ, giấy tờ, hoặc thông tin cá nhân của người khác
+
+Chính sách quyền riêng tư: https://dq2edjyr3ccb9.cloudfront.net/privacy_en.html

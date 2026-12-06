@@ -1,0 +1,61 @@
+■言語(App Store Connect)
+ポルトガル語(ブラジル)
+
+■アプリ名(30文字まで)
+Sua trajetória: Diário com IA
+
+■サブタイトル(30文字まで)
+Registre, escreva e relembre
+
+■プロモーション用テキスト(170文字まで。いつでも変更できる)
+A IA escreve seu diário com seu histórico de atividades, fotos e posts do X. Reveja cada dia no mapa e no calendário e transforme seus dias na sua trajetória.
+
+■キーワード(100文字まで。カンマ区切り)
+diário,IA,lifelog,localização,fotos,notas,X,tweet,calendário,resumo,linha do tempo,registro
+
+■このバージョンの最新情報
+Primeira versão.
+
+■概要(4000文字まで)
+“Sua trajetória” é um app que registra em um diário aonde você foi e o que fez em cada dia. A IA escreve o diário a partir do histórico de atividades, fotos, posts do X e notas rápidas. Claro, você também pode escrever por conta própria.
+
+■ O que você pode fazer
+
+【Peça à IA para escrever o diário】
+・A IA cria o diário com o histórico, as fotos, os posts do X e as notas do dia
+・Escolha o estilo: diário, blog, linha do tempo, tópicos ou instruções próprias
+・Defina o tamanho aproximado e faça pedidos como “foque nos momentos felizes”
+・Escolha entre Gemini e GPT
+・Revise e edite o texto antes de salvar
+
+【Registro automático de atividades】
+・Registra os lugares onde você ficou e seus deslocamentos pela localização
+・Registra também como você se deslocou (a pé, de bicicleta, de veículo)
+・Veja seu dia no mapa
+
+【Fotos e posts no diário】
+・Use suas fotos, com a data e a hora, como material
+・Importe posts antigos do seu arquivo do X
+・Receba um aviso diário dos posts (tweets) antigos importados
+
+【Crie retrospectivas】
+・Escolha diários salvos e a IA cria a retrospectiva do mês ou do ano
+・Escolha o formato, como lista de acontecimentos ou texto corrido
+・Você também pode pedir conselhos à IA sobre o formato
+
+■ O diário fica no seu aparelho
+Diários, notas, histórico de atividades e posts do X são guardados no seu aparelho. Só o material que você escolher é enviado à IA, e apenas quando você pedir um diário ou uma retrospectiva. Endereços não são enviados por padrão. Você pode conferir na tela o que será enviado.
+
+■ Sobre o uso da IA
+・Você pode usar a IA de graça até um certo limite por mês
+・Quando acabar, o limite volta no dia 1º do mês seguinte
+
+■ Sobre a localização
+Enquanto você permitir o acesso à localização, o app registra sua atividade em segundo plano, mesmo fechado. Se você escolher "Permitir uma vez", o registro para quando você fecha o app. Você pode alterar a permissão quando quiser nos Ajustes.
+
+■ Atenção
+・O texto escrito pela IA pode conter erros. Sempre confira antes de usar
+・O app exibe anúncios. Em alguns casos, como ao pedir um diário à IA, é preciso assistir a um anúncio em vídeo até o fim
+・Não selecione fotos com dados pessoais, como endereços ou documentos, nem dados de outras pessoas
+
+Política de Privacidade: https://dq2edjyr3ccb9.cloudfront.net/privacy_en.html
