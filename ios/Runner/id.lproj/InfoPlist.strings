@@ -1,0 +1,12 @@
+/* 位置情報の許可の説明 */
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Lokasi digunakan untuk mencatat riwayat aktivitas secara otomatis.";
+"NSLocationWhenInUseUsageDescription" = "Lokasi digunakan untuk mencatat riwayat aktivitas secara otomatis.";
+
+/* 身体活動(移動の手段)の許可の説明 */
+"NSMotionUsageDescription" = "Digunakan untuk mencatat cara bepergian, seperti berjalan atau naik kendaraan, di riwayat aktivitas.";
+
+/* 写真の許可の説明 */
+"NSPhotoLibraryUsageDescription" = "Digunakan untuk membuat buku harian dari foto.";
+
+/* 広告のためのトラッキングの許可(ATT)の説明 */
+"NSUserTrackingUsageDescription" = "Digunakan untuk menampilkan iklan yang lebih relevan. Semua fitur aplikasi tetap bisa digunakan meskipun tidak diizinkan.";

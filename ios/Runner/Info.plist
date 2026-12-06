@@ -9,6 +9,22 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<!-- アプリが対応する言語(lib/l10n と揃える。許可の説明文は各言語の InfoPlist.strings) -->
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>ja</string>
+		<string>en</string>
+		<string>de</string>
+		<string>es</string>
+		<string>fr</string>
+		<string>hi</string>
+		<string>id</string>
+		<string>ko</string>
+		<string>pt</string>
+		<string>vi</string>
+		<string>zh-Hans</string>
+		<string>zh-Hant</string>
+	</array>
 	<key>CFBundleDisplayName</key>
 	<string>あなたの軌跡</string>
 	<key>CFBundleExecutable</key>
@@ -35,7 +51,6 @@
 	<string>行動履歴を自動記録するために位置情報を使用します</string>
 	<key>NSMotionUsageDescription</key>
 	<string>徒歩や乗り物などの移動手段を行動履歴に記録するために使用します</string>
-	<!-- 日本語以外は、ja.lproj / en.lproj の InfoPlist.strings で切り替える -->
 	<key>NSUserTrackingUsageDescription</key>
 	<string>あなたに合った広告を表示するために使用します。許可しなくても、アプリの機能はすべて使えます。</string>
 	<key>NSPhotoLibraryUsageDescription</key>

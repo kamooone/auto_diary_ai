@@ -1,0 +1,12 @@
+/* 位置情報の許可の説明 */
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Vị trí được dùng để tự động ghi lịch sử hoạt động.";
+"NSLocationWhenInUseUsageDescription" = "Vị trí được dùng để tự động ghi lịch sử hoạt động.";
+
+/* 身体活動(移動の手段)の許可の説明 */
+"NSMotionUsageDescription" = "Dùng để ghi phương tiện di chuyển như đi bộ hay đi xe vào lịch sử hoạt động.";
+
+/* 写真の許可の説明 */
+"NSPhotoLibraryUsageDescription" = "Dùng để tạo nhật ký từ ảnh của bạn.";
+
+/* 広告のためのトラッキングの許可(ATT)の説明 */
+"NSUserTrackingUsageDescription" = "Dùng để hiển thị quảng cáo phù hợp hơn với bạn. Dù không cho phép, bạn vẫn dùng được mọi tính năng của ứng dụng.";

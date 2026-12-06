@@ -1,0 +1,12 @@
+/* 位置情報の許可の説明 */
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "为了自动记录行动记录，会使用位置信息。";
+"NSLocationWhenInUseUsageDescription" = "为了自动记录行动记录，会使用位置信息。";
+
+/* 身体活動(移動の手段)の許可の説明 */
+"NSMotionUsageDescription" = "用于在行动记录中记录步行、乘坐交通工具等交通方式。";
+
+/* 写真の許可の説明 */
+"NSPhotoLibraryUsageDescription" = "用于根据照片生成日记。";
+
+/* 広告のためのトラッキングの許可(ATT)の説明 */
+"NSUserTrackingUsageDescription" = "用于显示更适合你的广告。即使不允许，也可以使用应用的所有功能。";

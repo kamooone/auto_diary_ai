@@ -1,0 +1,12 @@
+/* 位置情報の許可の説明 */
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Ihr Standort wird verwendet, um Ihren Aktivitätsverlauf automatisch aufzuzeichnen.";
+"NSLocationWhenInUseUsageDescription" = "Ihr Standort wird verwendet, um Ihren Aktivitätsverlauf automatisch aufzuzeichnen.";
+
+/* 身体活動(移動の手段)の許可の説明 */
+"NSMotionUsageDescription" = "Wird verwendet, um im Aktivitätsverlauf aufzuzeichnen, wie Sie unterwegs sind, z. B. zu Fuß oder mit einem Fahrzeug.";
+
+/* 写真の許可の説明 */
+"NSPhotoLibraryUsageDescription" = "Wird verwendet, um aus Ihren Fotos ein Tagebuch zu erstellen.";
+
+/* 広告のためのトラッキングの許可(ATT)の説明 */
+"NSUserTrackingUsageDescription" = "Wird verwendet, um Ihnen relevantere Werbung anzuzeigen. Alle Funktionen der App können Sie auch ohne Erlaubnis nutzen.";
