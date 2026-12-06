@@ -39,7 +39,13 @@ class XArchiveRecallNotifier {
     await _plugin.initialize(
       const InitializationSettings(
         android: AndroidInitializationSettings('@drawable/ic_notification'),
-        iOS: DarwinInitializationSettings(),
+        // iOSは、準備のときに許可を求めない(起動直後に、説明なしでダイアログが出ないように)。
+        // 許可は、Xの通知をオンにするときに、[requestPermission]で求める
+        iOS: DarwinInitializationSettings(
+          requestAlertPermission: false,
+          requestBadgePermission: false,
+          requestSoundPermission: false,
+        ),
       ),
       onDidReceiveNotificationResponse: (response) => onTap(response.payload),
     );
@@ -54,7 +60,17 @@ class XArchiveRecallNotifier {
   }
 
   /// 通知を出してよいか、許可を求める。許可されたらtrue
+  ///
+  /// まだ尋ねていなければOSのダイアログを出す。すでに答えていれば、ダイアログは出さずに結果を返す
   Future<bool> requestPermission() async {
+    final ios = _plugin
+        .resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin
+        >();
+    if (ios != null) {
+      return await ios.requestPermissions(alert: true, sound: true) ?? false;
+    }
+
     final android = _plugin
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
