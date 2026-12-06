@@ -537,6 +537,7 @@ const _frames = _ios ? 'build/demo_video/frames_ios' : 'build/demo_video/frames'
 const _fps = 30;
 // 画面の幅(論理px。縦は640)。iOSは886/3で、横が少し狭い
 const _stageWidth = _ios ? 886 / 3 : 360.0;
+const _appHeight = _ios ? 780.0 : 722.0;
 final _manifest = <String>[];
 final _shot = GlobalKey();
 final _stage = ValueNotifier<_Scene>(const _Scene('', SizedBox()));
@@ -583,7 +584,7 @@ Widget _app(Widget home, List<Override> extra) => ProviderScope(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(context).copyWith(size: const Size(360, 720), padding: EdgeInsets.zero, viewPadding: EdgeInsets.zero),
+          data: MediaQuery.of(context).copyWith(size: const Size(360, _appHeight - 2), padding: EdgeInsets.zero, viewPadding: EdgeInsets.zero),
           child: child!,
         ),
         home: home,
@@ -592,6 +593,34 @@ Widget _app(Widget home, List<Override> extra) => ProviderScope(
 
 TextStyle _caption(double size, Color color, {FontWeight weight = FontWeight.w700}) =>
     TextStyle(fontFamily: _font, fontFamilyFallback: _fallback, fontSize: size, color: color, fontWeight: weight, height: 1.45, decoration: TextDecoration.none);
+
+/// iOS(App Storeのプレビュー): 端末の枠は付けず、アプリの画面を、そのまま画面いっぱいに出す。
+/// 説明は、アプリのバーの下に、短い文だけを重ねる
+Widget _iosStage(_Scene scene) => ColoredBox(
+      color: AppColors.pageBackground,
+      child: Stack(
+        children: [
+          Positioned.fill(child: FittedBox(fit: BoxFit.fill, child: SizedBox(width: 360, height: _appHeight, child: scene.screen))),
+          if (scene.caption.isNotEmpty)
+            Positioned(
+              left: 14,
+              right: 14,
+              top: 54,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                decoration: BoxDecoration(color: const Color(0xE62A3E5C), borderRadius: BorderRadius.circular(14)),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _fit(Text(scene.caption, textAlign: TextAlign.center, style: _caption(15, Colors.white))),
+                    if (scene.sub != null) _fit(Text(scene.sub!, textAlign: TextAlign.center, style: _caption(10, const Color(0xDDFFFFFF), weight: FontWeight.w400))),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
 
 Widget _fit(Widget child) => _ios ? FittedBox(fit: BoxFit.scaleDown, child: child) : child;
 
@@ -605,6 +634,7 @@ Widget _root() => RepaintBoundary(
               child: ValueListenableBuilder(
                 valueListenable: _stage,
                 builder: (context, scene, _) {
+                  if (_ios && scene.card == null) return _iosStage(scene);
                   if (scene.card != null) {
                     return ColoredBox(
                       color: AppColors.navy,
@@ -940,12 +970,9 @@ Widget _endCard({bool store = true}) => Column(
 Future<void> _storyIos(WidgetTester tester) async {
   final l10n = lookupAppLocalizations(const Locale('ja'));
 
-  await _show(tester, _Scene('', const SizedBox(), card: _titleCard()));
-  await _capture(tester, 1.8);
-
-  // 材料を選んだ状態から、AIにおまかせ
+  // 材料を選んだ状態から、AIにおまかせ(最初のコマは、代表の1コマにもなる)
   await _show(tester, _Scene('材料を選んで、\nAIにおまかせ', _app(const DiaryAiScreen(), [diaryCreateProvider.overrideWith(_FilledState.new)])));
-  await _capture(tester, 1.0, fade: true);
+  await _capture(tester, 1.6);
   final button = find.text(l10n.dcGenerateWith('Gemini'), skipOffstage: false);
   await _reveal(tester, button, alignment: 0.9, seconds: 1.6);
   _finger.value = tester.getCenter(button);
@@ -968,7 +995,7 @@ Future<void> _storyIos(WidgetTester tester) async {
   final map = GlobalKey<_MapState>();
   await _show(tester, _Scene('行動履歴\n行った場所や移動を記録', _app(_Map(key: map), const [])));
   final sheet = map.currentState!.controller;
-  sheet.jumpTo((666 - 369) / 666);
+  sheet.jumpTo((_appHeight - 56 - 369) / (_appHeight - 56));
   await tester.pump(const Duration(milliseconds: 300));
   await _capture(tester, 1.4, fade: true);
   sheet.animateTo(0.85, duration: const Duration(milliseconds: 1200), curve: Curves.easeInOut);
@@ -994,8 +1021,6 @@ Future<void> _storyIos(WidgetTester tester) async {
   await _show(tester, _Scene(_stage.value.caption, _stage.value.screen, sub: _stage.value.sub));
   await _capture(tester, 2.4, fade: true);
 
-  await _show(tester, _Scene('', const SizedBox(), card: _endCard(store: false)));
-  await _capture(tester, 1.8, fade: true);
 }
 
 void main() {
