@@ -46,7 +46,8 @@ void main() async {
     );
 
     // Firebase(お問い合わせの返信のプッシュ通知に使う)。使えなくても、アプリは動かす
-    if (Platform.isAndroid) {
+    // (iOSは、GoogleService-Info.plist がないと失敗するが、そのときも、アプリは動かす)
+    if (Platform.isAndroid || Platform.isIOS) {
         try {
             await Firebase.initializeApp();
         } catch (_) {}

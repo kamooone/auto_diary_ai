@@ -128,3 +128,6 @@ app.*.symbols
 # Flutter iOS/macOS generated xcconfig
 **/ios/Flutter/*.xcconfig
 **/macos/Flutter/*.xcconfig
+# Firebaseの設定ファイル(鍵を含むため、Gitに入れない。各PCに置く)
+ios/Runner/GoogleService-Info.plist
+android/app/google-services.json

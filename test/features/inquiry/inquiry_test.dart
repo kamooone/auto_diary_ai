@@ -82,6 +82,11 @@ class FakePushGateway implements PushMessagingGateway {
 
   @override
   Future<bool> openedFromNotification() async => openedFromNotificationAtStart;
+
+  var permissionRequested = 0;
+
+  @override
+  Future<void> requestPermission() async => permissionRequested++;
 }
 
 class FakePushTokens implements PushTokenRepository {
@@ -503,6 +508,22 @@ void main() {
       gateway.token = 'token-1';
       await registrar.sync();
       expect(tokens.registered, isEmpty);
+    });
+
+    test('お問い合わせを送った直後は、通知の許可を求めてから登録する(起動時は求めない)', () async {
+      await store.markSent();
+
+      await registrar.start();
+      expect(gateway.permissionRequested, 0);
+
+      await registrar.sync(askPermission: true);
+      expect(gateway.permissionRequested, 1);
+      expect(tokens.registered, ['token-1', 'token-1']);
+    });
+
+    test('送ったことがない端末は、許可を求めない', () async {
+      await registrar.sync(askPermission: true);
+      expect(gateway.permissionRequested, 0);
     });
 
     test('通知をタップして開いたとき・起動したときは、お問い合わせを開く', () async {

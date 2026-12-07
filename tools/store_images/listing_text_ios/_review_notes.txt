@@ -10,7 +10,7 @@ Permissions
 - Location (Always / While Using): to record the places the user stayed and moved through as an activity history. The app shows its own explanation screen before the system prompt (when the map is first opened). It is recorded in the background (UIBackgroundModes: location) while the user allows location access, and stored on the device. The user can stop it at any time in the iOS Settings app (Settings > "あなたの軌跡" (this app's name on the device) > Location); the app's own Settings screen has an "Allow location access" row that opens this page. Activity history is sent to the AI service only when the user selects it as material for a diary.
 - Motion & Fitness: to label how the user moved (walking, vehicle) in the activity history. The app shows its own explanation screen before the system prompt (on the map screen, after the location permission).
 - Photo Library: so the user can pick photos as diary material. The system prompt appears when the user opens the photo picker for a diary.
-- Notifications: an optional daily reminder of the user's own past X posts. The system prompt appears when the user turns this reminder on.
+- Notifications: (1) an optional daily reminder of the user's own past X posts (local notifications); the system prompt appears when the user turns this reminder on. (2) a push notification when the developer replies to the user's inquiry (Settings > Contact us); the system prompt appears right after the user sends an inquiry. No other push notifications are sent.
 - App Tracking Transparency: requested for Google AdMob ads, before ads are loaded. All features work if the user does not allow it.
 
 Ads

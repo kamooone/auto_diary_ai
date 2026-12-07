@@ -4,6 +4,7 @@ import CoreMotion
 import Flutter
 import GoogleMobileAds
 import UIKit
+import UserNotifications
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
@@ -14,6 +15,10 @@ import UIKit
     // 広告SDK(13.12.0以降)が、位置情報の許可を使って、おおよその位置情報を集めないようにする
     // (位置情報は端末に保存し、AI日記の材料に選んだときだけAIに送る、という説明と食い違わないため)
     MobileAds.shared.requestConfiguration.coarseLocationCollectionEnabled = false
+
+    // 通知の表示とタップを、このクラス(FlutterAppDelegate)経由で各プラグインに渡す
+    // (ローカル通知の flutter_local_notifications と、プッシュ通知の firebase_messaging の両方が使う)
+    UNUserNotificationCenter.current().delegate = self
 
     // 完全終了後にOSが位置情報イベントで再起動した場合も含め、記録を再開する
     LocationRecorder.shared.resumeIfEnabled()

@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import '../domain/services/push_messaging_gateway.dart';
 
@@ -26,4 +27,12 @@ class FirebasePushMessagingGateway implements PushMessagingGateway {
   @override
   Future<bool> openedFromNotification() async =>
       await _messaging.getInitialMessage() != null;
+
+  // iOSは、許可されないと通知が表示されないため、お問い合わせを送ったときに求める。
+  // (Androidは、これまでどおり、ここでは求めない)
+  @override
+  Future<void> requestPermission() async {
+    if (!Platform.isIOS) return;
+    await _messaging.requestPermission();
+  }
 }
