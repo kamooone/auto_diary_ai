@@ -594,5 +594,8 @@
   "errGenerate": "生成に失敗しました",
   "errTimeoutSend": "時間がかかりすぎて、送信できませんでした。少し時間をおいて、もう一度お試しください",
   "errSend": "送信に失敗しました",
+  "settingsNotificationSection": "通知",
+  "settingsNotificationAllow": "通知を許可する",
+  "settingsNotificationAllowSubtitle": "お問い合わせへの返信などを、お知らせします",
   "settingsLanguage": "言語"
 }

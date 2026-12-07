@@ -10,6 +10,11 @@ import '../services/x_archive_recall_notifier.dart';
 import 'x_archive_providers.dart';
 import 'package:auto_diary_ai/l10n/app_localizations.dart';
 
+/// 通知が許可されているか(設定画面の「通知を許可する」に使う)。端末の設定から戻ったときは、invalidate して読み直す
+final notificationPermissionProvider = FutureProvider.autoDispose<bool>((ref) {
+  return ref.watch(xArchiveRecallNotifierProvider).isPermissionGranted();
+});
+
 final xArchiveRecallNotifierProvider = Provider<XArchiveRecallNotifier>((ref) {
   return XArchiveRecallNotifier();
 });

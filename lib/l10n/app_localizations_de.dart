@@ -2131,5 +2131,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get errSend => 'Senden fehlgeschlagen';
 
   @override
+  String get settingsNotificationSection => 'Benachrichtigungen';
+
+  @override
+  String get settingsNotificationAllow => 'Benachrichtigungen erlauben';
+
+  @override
+  String get settingsNotificationAllowSubtitle =>
+      'Erhalte Hinweise zu Antworten auf deine Anfragen und mehr';
+
+  @override
   String get settingsLanguage => 'Sprache';
 }

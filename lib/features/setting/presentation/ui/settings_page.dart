@@ -10,6 +10,7 @@ import 'package:auto_diary_ai/core/app_info/app_version_provider.dart';
 import 'package:auto_diary_ai/core/language/app_language_provider.dart';
 import 'package:auto_diary_ai/core/language/language_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:permission_handler/permission_handler.dart' show openAppSettings;
 import 'package:go_router/go_router.dart';
 import '../../../../app/router/app_routes.dart';
 import '../../../ads/application/ads_provider.dart';
@@ -23,6 +24,7 @@ import '../../../location/presentation/ui/activity_permission_explanation.dart';
 import '../../../location/presentation/ui/location_permission_explanation.dart';
 import '../../../privacy/presentation/ui/privacy_policy_page.dart';
 import '../../../tutorial/application/tutorial_providers.dart';
+import '../../../x_archive/application/providers/x_archive_recall_providers.dart';
 import 'widgets/settings_row.dart';
 import '../providers/recording_settings_provider.dart';
 import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
@@ -48,6 +50,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     _lifecycleListener = AppLifecycleListener(
       onResume: () {
         ref.invalidate(recordingSettingsProvider);
+        // 端末の設定で、通知を変えて戻ってきたときのため
+        ref.invalidate(notificationPermissionProvider);
         ref.read(usageProvider.notifier).refresh();
       },
     );
@@ -217,6 +221,24 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           ],
           const SizedBox(height: AppSizes.space24),
 
+          // ---------- 通知(端末の設定と同じ状態を出す)
+          SectionTitle(context.l10n.settingsNotificationSection),
+          AppCard(
+            child: SettingsRow(
+              icon: Icons.notifications_active_outlined,
+              title: context.l10n.settingsNotificationAllow,
+              subtitle: context.l10n.settingsNotificationAllowSubtitle,
+              trailing: Switch(
+                value: ref.watch(notificationPermissionProvider).valueOrNull ?? false,
+                onChanged: _setNotification,
+              ),
+              onTap: () => _setNotification(
+                !(ref.read(notificationPermissionProvider).valueOrNull ?? false),
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSizes.space24),
+
           // ---------- 言語(選んでいる言語で表示する)
           SectionTitle(context.l10n.settingsLanguage),
           AppCard(
@@ -344,6 +366,19 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   // 位置情報の許可を、オン・オフする
   // オンにするときは、説明のあと、OSに尋ねる。OSが尋ねてくれないとき(「今後は表示しない」にした
   // 場合など)と、オフにするときは、アプリからは切り替えられないので、端末の設定を開く案内を出す
+  // 通知の許可。オンにするときは、OSが尋ねてくれるなら許可を求め、尋ねてくれない(すでに答えた)ときと、
+  // オフにするときは、端末の設定(このアプリの設定)を開く
+  Future<void> _setNotification(bool enabled) async {
+    final notifier = ref.read(xArchiveRecallNotifierProvider);
+
+    if (enabled && notifier.isReady && await notifier.requestPermission()) {
+      ref.invalidate(notificationPermissionProvider);
+      return;
+    }
+
+    await openAppSettings();
+  }
+
   Future<void> _setLocation(bool enabled) async {
     final dataSource = ref.read(gpsLocationDataSourceProvider);
 

@@ -59,6 +59,22 @@ class XArchiveRecallNotifier {
     return details?.notificationResponse?.payload;
   }
 
+  /// 通知が、いま許可されているか(ダイアログは出さない)
+  Future<bool> isPermissionGranted() async {
+    final ios = _plugin
+        .resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin
+        >();
+    if (ios != null) return (await ios.checkPermissions())?.isEnabled ?? false;
+
+    final android = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+    if (android == null) return true;
+    return await android.areNotificationsEnabled() ?? false;
+  }
+
   /// 通知を出してよいか、許可を求める。許可されたらtrue
   ///
   /// まだ尋ねていなければOSのダイアログを出す。すでに答えていれば、ダイアログは出さずに結果を返す

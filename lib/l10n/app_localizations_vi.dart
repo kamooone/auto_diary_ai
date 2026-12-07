@@ -2080,5 +2080,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String get errSend => 'Gửi thất bại';
 
   @override
+  String get settingsNotificationSection => 'Thông báo';
+
+  @override
+  String get settingsNotificationAllow => 'Cho phép thông báo';
+
+  @override
+  String get settingsNotificationAllowSubtitle =>
+      'Nhận thông báo về phản hồi cho yêu cầu của bạn và hơn thế nữa';
+
+  @override
   String get settingsLanguage => 'Ngôn ngữ';
 }

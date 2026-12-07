@@ -2110,5 +2110,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errSend => 'Couldn\'t send';
 
   @override
+  String get settingsNotificationSection => 'Notifications';
+
+  @override
+  String get settingsNotificationAllow => 'Allow notifications';
+
+  @override
+  String get settingsNotificationAllowSubtitle =>
+      'Get notified about replies to your enquiries and more';
+
+  @override
   String get settingsLanguage => 'Language';
 }

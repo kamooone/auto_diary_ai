@@ -594,5 +594,8 @@
   "errGenerate": "Gagal membuat",
   "errTimeoutSend": "Terlalu lama sehingga gagal dikirim. Tunggu sebentar lalu coba lagi.",
   "errSend": "Gagal mengirim",
+  "settingsNotificationSection": "Notifikasi",
+  "settingsNotificationAllow": "Izinkan notifikasi",
+  "settingsNotificationAllowSubtitle": "Dapatkan pemberitahuan tentang balasan atas pertanyaan Anda dan lainnya",
   "settingsLanguage": "Bahasa"
 }

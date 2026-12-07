@@ -3681,6 +3681,24 @@ abstract class AppLocalizations {
   /// **'Couldn\'t send'**
   String get errSend;
 
+  /// 設定の通知の区切りの題名
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get settingsNotificationSection;
+
+  /// 設定の、通知を許可するスイッチの題名
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications'**
+  String get settingsNotificationAllow;
+
+  /// 通知を許可するスイッチの説明
+  ///
+  /// In en, this message translates to:
+  /// **'Get notified about replies to your enquiries and more'**
+  String get settingsNotificationAllowSubtitle;
+
   /// 設定の言語の項目の題名
   ///
   /// In en, this message translates to:

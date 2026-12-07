@@ -17,6 +17,7 @@ import '../../../memo/presentation/ui/memo_list_view.dart';
 import '../../../../core/language/app_language_provider.dart';
 import '../../../../core/language/language_picker.dart';
 import '../../../tutorial/application/tutorial_providers.dart';
+import '../../../x_archive/application/providers/x_archive_recall_providers.dart';
 import '../../../tutorial/domain/tutorial_step.dart';
 import '../../../tutorial/presentation/tutorial_runner.dart';
 import '../viewmodel/home_view_model.dart';
@@ -60,9 +61,39 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       await ref.read(adGatewayProvider).start();
       if (!mounted) return;
 
+      // 通知の許可を求める(チュートリアルの前に、一度だけ)
+      await _askNotificationOnce();
+      if (!mounted) return;
+
       // 初めて表示したときは、チュートリアルを出す
       await _showTutorialOnce();
     });
+  }
+
+  static const _notificationAskedId = 'notification_permission_asked';
+
+  // 通知の許可を、まだ求めたことがなければ、一度だけ求める(断られても、二度と自動では求めない。
+  // あとから変えるときは、設定画面の「通知を許可する」を使う)
+  Future<void> _askNotificationOnce() async {
+    try {
+      final store = ref.read(tutorialSeenStoreProvider);
+      if (await store.hasSeen(_notificationAskedId)) return;
+
+      final notifier = ref.read(xArchiveRecallNotifierProvider);
+
+      // 通知の準備(アプリの起動時に始まる)が終わるのを、少し待つ
+      for (var i = 0; i < 30 && !notifier.isReady; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      }
+      if (!mounted || !notifier.isReady) return;
+
+      if (!await notifier.isPermissionGranted()) {
+        await notifier.requestPermission();
+      }
+      await store.markSeen(_notificationAskedId);
+    } catch (_) {
+      // 通知の許可が求められなくても、アプリは普通に使えるようにする
+    }
   }
 
   // 言語をまだ選んだことがない人(初めて起動した人と、言語を選べるようになる前から使っている人)に、選んでもらう

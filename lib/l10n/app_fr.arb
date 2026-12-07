@@ -594,5 +594,8 @@
   "errGenerate": "Échec de la rédaction",
   "errTimeoutSend": "Cela a pris trop de temps. Réessayez un peu plus tard.",
   "errSend": "Échec de l'envoi",
+  "settingsNotificationSection": "Notifications",
+  "settingsNotificationAllow": "Autoriser les notifications",
+  "settingsNotificationAllowSubtitle": "Recevez des alertes pour les réponses à vos demandes et plus encore",
   "settingsLanguage": "Langue"
 }

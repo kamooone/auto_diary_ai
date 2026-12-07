@@ -2121,5 +2121,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get errSend => 'Falha ao enviar';
 
   @override
+  String get settingsNotificationSection => 'Notificações';
+
+  @override
+  String get settingsNotificationAllow => 'Permitir notificações';
+
+  @override
+  String get settingsNotificationAllowSubtitle =>
+      'Receba avisos sobre as respostas às suas mensagens e muito mais';
+
+  @override
   String get settingsLanguage => 'Idioma';
 }

@@ -594,5 +594,8 @@
   "errGenerate": "생성에 실패했습니다",
   "errTimeoutSend": "시간이 너무 걸려 보내지 못했습니다. 잠시 후 다시 시도해 주세요",
   "errSend": "보내기에 실패했습니다",
+  "settingsNotificationSection": "알림",
+  "settingsNotificationAllow": "알림 허용",
+  "settingsNotificationAllowSubtitle": "문의 답변 등을 알려 드립니다",
   "settingsLanguage": "언어"
 }

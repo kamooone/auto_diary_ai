@@ -2074,5 +2074,15 @@ class AppLocalizationsHi extends AppLocalizations {
   String get errSend => 'भेजा नहीं जा सका';
 
   @override
+  String get settingsNotificationSection => 'सूचनाएँ';
+
+  @override
+  String get settingsNotificationAllow => 'सूचनाओं की अनुमति दें';
+
+  @override
+  String get settingsNotificationAllowSubtitle =>
+      'पूछताछ के जवाब आदि की सूचना पाएँ';
+
+  @override
   String get settingsLanguage => 'भाषा';
 }

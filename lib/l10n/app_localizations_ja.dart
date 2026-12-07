@@ -2002,5 +2002,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get errSend => '送信に失敗しました';
 
   @override
+  String get settingsNotificationSection => '通知';
+
+  @override
+  String get settingsNotificationAllow => '通知を許可する';
+
+  @override
+  String get settingsNotificationAllowSubtitle => 'お問い合わせへの返信などを、お知らせします';
+
+  @override
   String get settingsLanguage => '言語';
 }

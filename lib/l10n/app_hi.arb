@@ -594,5 +594,8 @@
   "errGenerate": "नहीं बन सका",
   "errTimeoutSend": "बहुत समय लगा, इसलिए नहीं भेजा जा सका। थोड़ी देर बाद फिर कोशिश करें।",
   "errSend": "भेजा नहीं जा सका",
+  "settingsNotificationSection": "सूचनाएँ",
+  "settingsNotificationAllow": "सूचनाओं की अनुमति दें",
+  "settingsNotificationAllowSubtitle": "पूछताछ के जवाब आदि की सूचना पाएँ",
   "settingsLanguage": "भाषा"
 }

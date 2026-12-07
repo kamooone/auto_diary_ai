@@ -594,5 +594,8 @@
   "errGenerate": "生成失敗",
   "errTimeoutSend": "耗時過長，未能傳送。請稍後再試",
   "errSend": "傳送失敗",
+  "settingsNotificationSection": "通知",
+  "settingsNotificationAllow": "允許通知",
+  "settingsNotificationAllowSubtitle": "接收諮詢回覆等通知",
   "settingsLanguage": "語言"
 }

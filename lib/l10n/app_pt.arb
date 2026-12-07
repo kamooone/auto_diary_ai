@@ -594,5 +594,8 @@
   "errGenerate": "Não foi possível criar",
   "errTimeoutSend": "Demorou demais e não foi possível enviar. Espere um pouco e tente de novo.",
   "errSend": "Falha ao enviar",
+  "settingsNotificationSection": "Notificações",
+  "settingsNotificationAllow": "Permitir notificações",
+  "settingsNotificationAllowSubtitle": "Receba avisos sobre as respostas às suas mensagens e muito mais",
   "settingsLanguage": "Idioma"
 }

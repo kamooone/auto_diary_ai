@@ -594,5 +594,8 @@
   "errGenerate": "Erstellen fehlgeschlagen",
   "errTimeoutSend": "Es hat zu lange gedauert. Bitte später erneut versuchen.",
   "errSend": "Senden fehlgeschlagen",
+  "settingsNotificationSection": "Benachrichtigungen",
+  "settingsNotificationAllow": "Benachrichtigungen erlauben",
+  "settingsNotificationAllowSubtitle": "Erhalte Hinweise zu Antworten auf deine Anfragen und mehr",
   "settingsLanguage": "Sprache"
 }

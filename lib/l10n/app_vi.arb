@@ -594,5 +594,8 @@
   "errGenerate": "Tạo thất bại",
   "errTimeoutSend": "Mất quá nhiều thời gian nên không thể gửi. Hãy đợi một chút rồi thử lại.",
   "errSend": "Gửi thất bại",
+  "settingsNotificationSection": "Thông báo",
+  "settingsNotificationAllow": "Cho phép thông báo",
+  "settingsNotificationAllowSubtitle": "Nhận thông báo về phản hồi cho yêu cầu của bạn và hơn thế nữa",
   "settingsLanguage": "Ngôn ngữ"
 }

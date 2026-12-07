@@ -594,5 +594,8 @@
   "errGenerate": "No se pudo crear",
   "errTimeoutSend": "Tardó demasiado y no se pudo enviar. Espera un poco e inténtalo de nuevo.",
   "errSend": "No se pudo enviar",
+  "settingsNotificationSection": "Notificaciones",
+  "settingsNotificationAllow": "Permitir notificaciones",
+  "settingsNotificationAllowSubtitle": "Recibe avisos sobre las respuestas a tus consultas y más",
   "settingsLanguage": "Idioma"
 }

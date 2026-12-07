@@ -1967,6 +1967,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get errSend => '发送失败';
 
   @override
+  String get settingsNotificationSection => '通知';
+
+  @override
+  String get settingsNotificationAllow => '允许通知';
+
+  @override
+  String get settingsNotificationAllowSubtitle => '接收咨询回复等通知';
+
+  @override
   String get settingsLanguage => '语言';
 }
 
@@ -3933,6 +3942,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get errSend => '傳送失敗';
+
+  @override
+  String get settingsNotificationSection => '通知';
+
+  @override
+  String get settingsNotificationAllow => '允許通知';
+
+  @override
+  String get settingsNotificationAllowSubtitle => '接收諮詢回覆等通知';
 
   @override
   String get settingsLanguage => '語言';

@@ -2089,5 +2089,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get errSend => 'Gagal mengirim';
 
   @override
+  String get settingsNotificationSection => 'Notifikasi';
+
+  @override
+  String get settingsNotificationAllow => 'Izinkan notifikasi';
+
+  @override
+  String get settingsNotificationAllowSubtitle =>
+      'Dapatkan pemberitahuan tentang balasan atas pertanyaan Anda dan lainnya';
+
+  @override
   String get settingsLanguage => 'Bahasa';
 }

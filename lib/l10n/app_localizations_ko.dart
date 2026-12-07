@@ -2014,5 +2014,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get errSend => '보내기에 실패했습니다';
 
   @override
+  String get settingsNotificationSection => '알림';
+
+  @override
+  String get settingsNotificationAllow => '알림 허용';
+
+  @override
+  String get settingsNotificationAllowSubtitle => '문의 답변 등을 알려 드립니다';
+
+  @override
   String get settingsLanguage => '언어';
 }

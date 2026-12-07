@@ -1211,6 +1211,18 @@
   "errGenerate": "Couldn't write it",
   "errTimeoutSend": "It took too long and couldn't be sent. Please wait a bit and try again.",
   "errSend": "Couldn't send",
+  "settingsNotificationSection": "Notifications",
+  "@settingsNotificationSection": {
+    "description": "設定の通知の区切りの題名"
+  },
+  "settingsNotificationAllow": "Allow notifications",
+  "@settingsNotificationAllow": {
+    "description": "設定の、通知を許可するスイッチの題名"
+  },
+  "settingsNotificationAllowSubtitle": "Get notified about replies to your enquiries and more",
+  "@settingsNotificationAllowSubtitle": {
+    "description": "通知を許可するスイッチの説明"
+  },
   "settingsLanguage": "Language",
   "@settingsLanguage": {
     "description": "設定の言語の項目の題名"
