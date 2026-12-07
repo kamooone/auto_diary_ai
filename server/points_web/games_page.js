@@ -63,7 +63,7 @@ function gameCard(game) {
 
 const list = document.getElementById("gameList");
 // iOSのアプリから開いたときは(platform=ios)、iOSのゲーム(iosUrl の項目があるもの)だけを出す
-const IOS = new URLSearchParams(location.search).get("platform") === "ios";
+// (IOS は i18n.js で決める。ログイン画面から戻ったあとも、覚えている)
 const games = (window.GAMES ?? []).filter((game) => !IOS || "iosUrl" in game);
 
 if (games.length === 0) {

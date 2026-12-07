@@ -153,7 +153,12 @@ Future<void> _openWeb(
   final opened = await launchUrl(
     games
         ? pointsGamesUri(base, language: language, ios: Platform.isIOS)
-        : pointsWebUri(base, language: language, code: code),
+        : pointsWebUri(
+            base,
+            language: language,
+            code: code,
+            ios: Platform.isIOS,
+          ),
     mode: LaunchMode.externalApplication,
   ).catchError((_) => false);
 

@@ -27,6 +27,33 @@
     }
   }
 
+  // iOSのアプリから開いたか。アドレスの ?platform=ios(アプリが付ける)→ 前に決めた値
+  // lang と同じく、ログイン画面から戻るとアドレスの値は消えるので、ブラウザに覚えておく
+  let savedPlatform = null;
+  try {
+    savedPlatform = localStorage.getItem("platform");
+  } catch {
+    // 保存できないブラウザでは、毎回決め直す
+  }
+
+  const askedPlatform = new URLSearchParams(location.search).get("platform");
+  const ios = (askedPlatform || savedPlatform) === "ios";
+
+  if (askedPlatform) {
+    try {
+      localStorage.setItem("platform", askedPlatform);
+    } catch {
+      // 保存できなくても、このページの表示は変わらない
+    }
+  }
+
+  window.IOS = ios;
+
+  // Google Play へのリンクなど、Android向けの表示は、iOSのときは隠す
+  if (ios) {
+    for (const el of document.querySelectorAll("[data-android-only]")) el.hidden = true;
+  }
+
   window.LANG = lang;
   window.t = (ja, en) => (lang === "ja" ? ja : en);
 

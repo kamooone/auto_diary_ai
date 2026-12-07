@@ -135,6 +135,15 @@ void main() {
         'https://example.com/index.html?lang=ja',
       );
     });
+
+    test('iOSのときは、platform=ios をつける', () {
+      expect(
+        pointsWebUri('https://example.com/index.html',
+                language: AppLanguage.ja, ios: true)
+            .toString(),
+        'https://example.com/index.html?lang=ja&platform=ios',
+      );
+    });
   });
 
   group('AwsPairingRepositoryImpl', () {

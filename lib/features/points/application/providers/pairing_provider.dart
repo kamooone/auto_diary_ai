@@ -47,10 +47,12 @@ Uri pointsGamesUri(
 
 /// Webのページを開くURL
 /// [code]を渡すと、Webの入力欄にコードが入った状態で開く(紐づけるかは本人が決める)
+/// [ios]がtrueのときは、iOS向けの表示にしてもらう(platform=ios)
 Uri pointsWebUri(
   String baseUrl, {
   required AppLanguage language,
   String? code,
+  bool ios = false,
 }) {
   final uri = Uri.parse(baseUrl);
 
@@ -58,6 +60,7 @@ Uri pointsWebUri(
     queryParameters: {
       ...uri.queryParameters,
       'lang': pointsPageLanguage(language),
+      if (ios) 'platform': 'ios',
       if (code != null) 'pair': code,
     },
   );
