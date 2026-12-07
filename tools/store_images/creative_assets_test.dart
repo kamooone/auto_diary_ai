@@ -129,7 +129,18 @@ Widget _universal(String name, String tagline) => _canvas(
 Widget _header(String tagline) => _canvas(
       const Size(3840, 1646),
       const Rect.fromLTWH(1097, 493, 1646, 661),
-      Center(child: _tagline(tagline, 120)),
+      // 文字の幅は、セーフエリアの幅(1646)の90%以内。収まらない長いキャッチは、2行にする
+      Center(
+        child: SizedBox(
+          width: 1646 * 0.9,
+          child: Text(
+            tagline,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            style: const TextStyle(fontSize: 120, height: 1.3, color: Color(0xFFE3E7EF)),
+          ),
+        ),
+      ),
     );
 
 Future<void> _save(WidgetTester tester, String dir, String file, Size size, AppLanguage language, Widget child) async {
