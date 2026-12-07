@@ -4,9 +4,9 @@
 //
 // 出力: build/store_screenshots/creative_assets/<言語>/
 //   universal_5244x2950.png : 16:9。上部と検索結果の、両方に使える(透明なし)
-//   header_3840x1646.png    : 21:9。プロダクトページの上部だけに使う(透明なし)
+//   header_3840x1646.png    : 21:9。プロダクトページの上部だけに使う(透明なし)。キャッチだけ(アイコンと名前は入れない)
 //
-// 大事な要素(アイコン・名前・キャッチ)は、Appleの「アートのセーフエリア」の中だけに置く(端末や向きで切れないように)
+// 大事な要素(アイコン・名前・キャッチ。headerはキャッチだけ)は、Appleの「アートのセーフエリア」の中だけに置く(端末や向きで切れないように)
 //   universal: 1402×962 (x:1921, y:660)    header: 1646×661 (x:1097, y:493)
 // 日本語以外の11言語の文章は texts.dart、日本語は、このファイルの中に書く。
 import 'dart:io';
@@ -124,28 +124,12 @@ Widget _universal(String name, String tagline) => _canvas(
       ),
     );
 
-// 21:9(上部だけ)。セーフエリアの中に、アイコンの右に、名前とキャッチを並べる
-Widget _header(String name, String tagline) => _canvas(
+// 21:9(上部だけ)。App Storeが、近くにアイコンと名前を出すことがあるので、二重にならないよう、
+// アイコンと名前は入れず、キャッチだけを、セーフエリアの中央に大きく置く
+Widget _header(String tagline) => _canvas(
       const Size(3840, 1646),
       const Rect.fromLTWH(1097, 493, 1646, 661),
-      Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          _icon(360),
-          const SizedBox(width: 60),
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _name(name, 170),
-                const SizedBox(height: 24),
-                _tagline(tagline, 66),
-              ],
-            ),
-          ),
-        ],
-      ),
+      Center(child: _tagline(tagline, 120)),
     );
 
 Future<void> _save(WidgetTester tester, String dir, String file, Size size, AppLanguage language, Widget child) async {
@@ -205,7 +189,7 @@ void main() {
       final dir = 'build/store_screenshots/creative_assets/$folder';
 
       await _save(tester, dir, 'universal_5244x2950.png', const Size(5244, 2950), language, _universal(name, tagline));
-      await _save(tester, dir, 'header_3840x1646.png', const Size(3840, 1646), language, _header(name, tagline));
+      await _save(tester, dir, 'header_3840x1646.png', const Size(3840, 1646), language, _header(tagline));
 
       tester.view.reset();
     }, timeout: const Timeout(Duration(minutes: 3)));
