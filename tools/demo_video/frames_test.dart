@@ -545,7 +545,7 @@ final _finger = ValueNotifier<Offset?>(null);
 var _count = 0;
 
 class _Scene {
-  const _Scene(this.caption, this.screen, {this.card, this.sub});
+  const _Scene(this.caption, this.screen, {this.card, this.sub, this.bottom = false});
   final String caption;
 
   /// 見出しの下の、小さい文
@@ -554,6 +554,9 @@ class _Scene {
 
   /// 端末の枠を出さない、文字だけの場面
   final Widget? card;
+
+  /// 説明の帯を、上でなく下に出す(iOS。画面の上に大事な文字があるとき)
+  final bool bottom;
 }
 
 class _GenState extends DiaryCreateViewModel {
@@ -605,8 +608,10 @@ Widget _iosStage(_Scene scene) => ColoredBox(
             Positioned(
               left: 14,
               right: 14,
-              top: 54,
-              child: Container(
+              top: scene.bottom ? null : 54,
+              bottom: scene.bottom ? 40 : null,
+              // 帯は見せるだけ。下のボタンを押す操作の邪魔をしない
+              child: IgnorePointer(child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(color: const Color(0xE62A3E5C), borderRadius: BorderRadius.circular(14)),
                 child: Column(
@@ -616,7 +621,7 @@ Widget _iosStage(_Scene scene) => ColoredBox(
                     if (scene.sub != null) _fit(Text(scene.sub!, textAlign: TextAlign.center, style: _caption(10, const Color(0xDDFFFFFF), weight: FontWeight.w400))),
                   ],
                 ),
-              ),
+              )),
             ),
         ],
       ),
@@ -982,12 +987,12 @@ Future<void> _storyIos(WidgetTester tester) async {
   await _show(tester, _Scene('AIが、\n日記を書きます', _app(const DiaryResultScreen(), [diaryCreateProvider.overrideWith(_GenState.new)])));
   await _record(tester, 2.2);
 
-  await _show(tester, _Scene('日記の\nできあがり', _app(DiaryDetailScreen(diary: _saved(_longTitle, _longBody, const ['autumn', 'coffee', 'bread'])), const [])));
+  await _show(tester, _Scene('日記の\nできあがり', _app(DiaryDetailScreen(diary: _saved(_longTitle, _longBody, const ['autumn', 'coffee', 'bread'])), const []), bottom: true));
   await _capture(tester, 1.6, fade: true);
   await _scroll(tester, 2000, 3.0);
 
   // たまった日記から、振り返り日記
-  await _show(tester, _Scene('たまった日記から、\n振り返り日記も', _app(DiaryDetailScreen(diary: _saved(_summaryTitle, _summaryBody, const ['autumn', 'lunch', 'book'])), const [])));
+  await _show(tester, _Scene('たまった日記から、\n振り返り日記も', _app(DiaryDetailScreen(diary: _saved(_summaryTitle, _summaryBody, const ['autumn', 'lunch', 'book'])), const []), bottom: true));
   await _capture(tester, 1.8, fade: true);
   await _scroll(tester, 2000, 2.4);
 
@@ -1013,12 +1018,12 @@ Future<void> _storyIos(WidgetTester tester) async {
   await _capture(tester, 1.2, fade: true);
   await _scroll(tester, 380, 1.4);
 
-  await _show(tester, _Scene('カレンダーで、\nあの日をかんたんに振り返れる', _app(const CalendarScreen(), const [])));
+  await _show(tester, _Scene('カレンダーで、\nあの日をかんたんに振り返れる', _app(const CalendarScreen(), const []), bottom: true));
   await tester.tap(find.byIcon(Icons.chevron_left).first);
   for (var i = 0; i < 8; i++) {
     await tester.pump(const Duration(milliseconds: 150));
   }
-  await _show(tester, _Scene(_stage.value.caption, _stage.value.screen, sub: _stage.value.sub));
+  await _show(tester, _Scene(_stage.value.caption, _stage.value.screen, sub: _stage.value.sub, bottom: true));
   await _capture(tester, 2.4, fade: true);
 
 }

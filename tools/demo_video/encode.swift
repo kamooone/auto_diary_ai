@@ -53,32 +53,35 @@ let audioInput = AVAssetWriterInput(mediaType: .audio, outputSettings: [
 if ios { writer.add(audioInput) }
 var audioFrames: Int64 = 0
 
-/// 無音を、[seconds]秒の位置まで書き足す
-func writeSilence(upTo target: Double, wait: Bool = false) {
+/// 無音を、[totalSeconds]秒まで、音声専用の待ち行列で書く(映像の書き込みとは、お互いを待たない)
+let audioQueue = DispatchQueue(label: "audio")
+let audioDone = DispatchSemaphore(value: 0)
+func startSilence() {
   guard ios else { return }
-  // 音声は、映像の長さまで(それより長くしない)
-  let seconds = min(target, totalSeconds)
   let chunk = 4800
-  while Double(audioFrames) / 48000 < seconds {
-    var block: CMBlockBuffer?
-    CMBlockBufferCreateWithMemoryBlock(allocator: nil, memoryBlock: nil, blockLength: chunk * 4, blockAllocator: nil,
-      customBlockSource: nil, offsetToData: 0, dataLength: chunk * 4, flags: kCMBlockBufferAssureMemoryNowFlag, blockBufferOut: &block)
-    CMBlockBufferFillDataBytes(with: 0, blockBuffer: block!, offsetIntoDestination: 0, dataLength: chunk * 4)
-    var sample: CMSampleBuffer?
-    CMAudioSampleBufferCreateReadyWithPacketDescriptions(allocator: nil, dataBuffer: block!, formatDescription: pcmFormat!,
-      sampleCount: chunk, presentationTimeStamp: CMTime(value: audioFrames, timescale: 48000), packetDescriptions: nil, sampleBufferOut: &sample)
-    // 動画の書き込みを止めないよう、準備ができていないときは、あとで書き足す(最後だけ待つ)
-    while !audioInput.isReadyForMoreMediaData {
-      if !wait { return }
-      Thread.sleep(forTimeInterval: 0.005)
+  audioInput.requestMediaDataWhenReady(on: audioQueue) {
+    while audioInput.isReadyForMoreMediaData {
+      if Double(audioFrames) / 48000 >= totalSeconds {
+        audioInput.markAsFinished()
+        audioDone.signal()
+        return
+      }
+      var block: CMBlockBuffer?
+      CMBlockBufferCreateWithMemoryBlock(allocator: nil, memoryBlock: nil, blockLength: chunk * 4, blockAllocator: nil,
+        customBlockSource: nil, offsetToData: 0, dataLength: chunk * 4, flags: kCMBlockBufferAssureMemoryNowFlag, blockBufferOut: &block)
+      CMBlockBufferFillDataBytes(with: 0, blockBuffer: block!, offsetIntoDestination: 0, dataLength: chunk * 4)
+      var sample: CMSampleBuffer?
+      CMAudioSampleBufferCreateReadyWithPacketDescriptions(allocator: nil, dataBuffer: block!, formatDescription: pcmFormat!,
+        sampleCount: chunk, presentationTimeStamp: CMTime(value: audioFrames, timescale: 48000), packetDescriptions: nil, sampleBufferOut: &sample)
+      if !audioInput.append(sample!) { fatalError("音声の書き込みに失敗: \(String(describing: writer.error))") }
+      audioFrames += Int64(chunk)
     }
-    if !audioInput.append(sample!) { fatalError("音声の書き込みに失敗: \(String(describing: writer.error))") }
-    audioFrames += Int64(chunk)
   }
 }
 
 guard writer.startWriting() else { fatalError("\(writer.error!)") }
 writer.startSession(atSourceTime: .zero)
+startSilence()
 
 var frame = 0
 var elapsed = 0.0
@@ -105,12 +108,8 @@ for item in list {
         ctx.draw(old, in: all)
       }
       CVPixelBufferUnlockBaseAddress(buffer!, [])
-      // 映像と音声は、お互いの進みを待つので、映像を待つあいだにも、音声を書き足す
-      writeSilence(upTo: Double(frame) / Double(fps) + 0.5)
       while !input.isReadyForMoreMediaData {
         if writer.status == .failed { fatalError("書き込みに失敗: \(String(describing: writer.error))") }
-        // 書き出しが、音声の進みを待っているときは、音声をさらに先まで書く
-        writeSilence(upTo: Double(audioFrames) / 48000 + 0.1)
         Thread.sleep(forTimeInterval: 0.005)
       }
       adaptor.append(buffer!, withPresentationTime: CMTime(value: CMTimeValue(frame), timescale: CMTimeScale(fps)))
@@ -121,8 +120,7 @@ for item in list {
   }
 }
 input.markAsFinished()
-writeSilence(upTo: elapsed, wait: true)
-if ios { audioInput.markAsFinished() }
+if ios { audioDone.wait() }
 let done = DispatchSemaphore(value: 0)
 writer.finishWriting { done.signal() }
 done.wait()

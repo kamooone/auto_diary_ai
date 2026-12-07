@@ -31,10 +31,19 @@ String pointsPageLanguage(AppLanguage language) =>
     language == AppLanguage.ja ? 'ja' : 'en';
 
 /// ゲームの紹介ページのURL(ポイントのWebページと同じ場所の games.html)
-Uri pointsGamesUri(String baseUrl, {required AppLanguage language}) =>
-    Uri.parse(baseUrl)
-        .resolve('games.html')
-        .replace(queryParameters: {'lang': pointsPageLanguage(language)});
+/// [ios]がtrueのときは、iOSのゲームだけを出してもらう(platform=ios)
+Uri pointsGamesUri(
+  String baseUrl, {
+  required AppLanguage language,
+  bool ios = false,
+}) => Uri.parse(baseUrl)
+    .resolve('games.html')
+    .replace(
+      queryParameters: {
+        'lang': pointsPageLanguage(language),
+        if (ios) 'platform': 'ios',
+      },
+    );
 
 /// Webのページを開くURL
 /// [code]を渡すと、Webの入力欄にコードが入った状態で開く(紐づけるかは本人が決める)

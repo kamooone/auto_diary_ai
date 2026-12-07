@@ -45,14 +45,16 @@ function gameCard(game) {
     card.append(points);
   }
 
-  // ストアのページがあるときだけ、ボタンを出す
-  if (game.storeUrl) {
+  // ストアのページがあるときだけ、ボタンを出す(iOSはApp Store、それ以外はGoogle Play)
+  const storeUrl = IOS ? game.iosUrl : game.storeUrl;
+  if (storeUrl) {
     const link = document.createElement("a");
     link.className = "primary linkButton";
-    link.href = LANG === "ja" ? game.storeUrl : `${game.storeUrl}&hl=en`;
+    // Google Play のアドレスだけ、英語のページでは hl=en をつける
+    link.href = LANG === "ja" || IOS ? storeUrl : `${storeUrl}&hl=en`;
     link.target = "_blank";
     link.rel = "noopener";
-    link.textContent = t("Google Play で見る", "View on Google Play");
+    link.textContent = IOS ? t("App Store で見る", "View on the App Store") : t("Google Play で見る", "View on Google Play");
     card.append(link);
   }
 
@@ -60,7 +62,9 @@ function gameCard(game) {
 }
 
 const list = document.getElementById("gameList");
-const games = window.GAMES ?? [];
+// iOSのアプリから開いたときは(platform=ios)、iOSのゲーム(iosUrl の項目があるもの)だけを出す
+const IOS = new URLSearchParams(location.search).get("platform") === "ios";
+const games = (window.GAMES ?? []).filter((game) => !IOS || "iosUrl" in game);
 
 if (games.length === 0) {
   document.getElementById("gameEmpty").hidden = false;

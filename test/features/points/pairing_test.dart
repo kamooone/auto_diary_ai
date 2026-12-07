@@ -108,6 +108,14 @@ void main() {
         'https://example.com/games.html?lang=en',
       );
     });
+
+    test('iOSのときは、platform=ios をつける', () {
+      expect(
+        pointsGamesUri('https://example.com/', language: AppLanguage.ja, ios: true)
+            .toString(),
+        'https://example.com/games.html?lang=ja&platform=ios',
+      );
+    });
   });
 
   group('pointsWebUri', () {
