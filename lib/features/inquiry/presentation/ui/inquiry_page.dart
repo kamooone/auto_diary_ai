@@ -47,8 +47,9 @@ class _InquiryPageState extends ConsumerState<InquiryPage> {
           .send(category: _category, message: _controller.text.trim());
       await ref.read(inquiryStateStoreProvider).markSent();
 
-      // 返信の通知を受けられるよう、この端末の宛先を登録する(失敗しても、送信は成功のまま)
-      unawaited(ref.read(pushRegistrarProvider).sync());
+      // 返信の通知を受けられるよう、通知の許可を求めて(iOS)、この端末の宛先を登録する
+      // (失敗しても、送信は成功のまま)
+      unawaited(ref.read(pushRegistrarProvider).sync(askPermission: true));
 
       _controller.clear();
       ref.invalidate(inquiryMessagesProvider);

@@ -1,6 +1,6 @@
 ■審査用のメモ(App Store Connect の「App Review に関する情報」→「メモ」に貼る。英語)
 
-Your Trail is a personal diary app. No account or sign-in is needed to use the app (no demo account is required).
+Your Trail is a personal diary app. No account or sign-in is needed to use the app (no demo account is required). An account is used only for the optional points feature described below.
 
 How the app works
 - The user can write a diary by hand, or ask an AI service to write a draft from material the user chooses (photos, notes, activity history, X posts the user imported from their own X archive file). Only the material the user selects is sent, and only when the user asks the AI to write. The user reviews and edits the text before saving.
@@ -10,7 +10,7 @@ Permissions
 - Location (Always / While Using): to record the places the user stayed and moved through as an activity history. The app shows its own explanation screen before the system prompt (when the map is first opened). It is recorded in the background (UIBackgroundModes: location) while the user allows location access, and stored on the device. The user can stop it at any time in the iOS Settings app (Settings > "あなたの軌跡" (this app's name on the device) > Location); the app's own Settings screen has an "Allow location access" row that opens this page. Activity history is sent to the AI service only when the user selects it as material for a diary.
 - Motion & Fitness: to label how the user moved (walking, vehicle) in the activity history. The app shows its own explanation screen before the system prompt (on the map screen, after the location permission).
 - Photo Library: so the user can pick photos as diary material. The system prompt appears when the user opens the photo picker for a diary.
-- Notifications: an optional daily reminder of the user's own past X posts. The system prompt appears when the user turns this reminder on.
+- Notifications: (1) an optional daily reminder of the user's own past X posts (local notifications); the system prompt appears when the user turns this reminder on. (2) a push notification when the developer replies to the user's inquiry (Settings > Contact us); the system prompt appears right after the user sends an inquiry. No other push notifications are sent.
 - App Tracking Transparency: requested for Google AdMob ads, before ads are loaded. All features work if the user does not allow it.
 
 Ads
@@ -21,4 +21,8 @@ How to see the main features
 2. On the Home tab, tap "Write diary" and choose "Have the AI write your diary".
 3. The map icon at the top right opens the activity history (needs location permission).
 
-[TODO before submitting: add an explanation of the points/tokens feature after the App Review Guidelines check is finished.]
+Points & tokens (optional feature, Settings > "Points & games")
+- The app's AI features can be used for free up to a monthly amount ("tokens"). No purchase is needed.
+- Users who want more AI usage can earn points by playing the developer's separate free game apps (for example, by clearing stages), and exchange those points for extra tokens on the developer's points web page.
+- Points cannot be bought with money, and there are no purchases or payments in this app, in the games for points, or on the points page.
+- Earning points requires an account on the points web page. This is optional; all main features of this app work without an account.

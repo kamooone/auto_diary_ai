@@ -14,4 +14,7 @@ abstract class PushMessagingGateway {
 
   /// 通知をタップして、アプリが起動したか(アプリが終了していたとき)
   Future<bool> openedFromNotification();
+
+  /// 通知を出してよいか、まだ尋ねていなければ許可を求める(iOSのみ。それ以外は何もしない)
+  Future<void> requestPermission();
 }

@@ -1,0 +1,2 @@
+// 共有の拡張のビルド設定(アプリと同じ版の番号を使うため、Flutterの設定を読み込む)
+#include "../Flutter/Generated.xcconfig"

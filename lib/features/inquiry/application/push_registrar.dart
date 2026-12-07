@@ -43,9 +43,13 @@ class PushRegistrar {
   }
 
   /// 送ったことがあれば、今の宛先をサーバーに登録する(失敗しても、アプリは止めない)
-  Future<void> sync() async {
+  ///
+  /// [askPermission]が true なら、先に通知の許可を求める(お問い合わせを送った直後に使う)
+  Future<void> sync({bool askPermission = false}) async {
     try {
       if (!(await store.load()).hasSent) return;
+
+      if (askPermission) await gateway.requestPermission();
 
       final token = await gateway.getToken();
       if (token != null) await _register(token);

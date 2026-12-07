@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+	アプリ本体のプライバシーマニフェスト
+	プラグインや広告SDKは、それぞれの中に自分のマニフェストを持っている。
+	ここには、アプリ本体と、マニフェストを持たないプラグイン(flutter_background_service_ios、
+	receive_sharing_intent)が使う、理由の申告が必要なAPIを書く。
+-->
+<dict>
+	<!-- アプリ本体は、トラッキングをしない(広告SDKのトラッキングは、SDKのマニフェストで申告している) -->
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<!-- 集めるデータ(AIに送る材料、お問い合わせなど)は、App Store Connect の「Appのプライバシー」で申告する -->
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<!-- UserDefaults: 記録の状態など、アプリの中だけで使う値を保存する(CA92.1) -->
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>CA92.1</string>
+				<!-- 共有の拡張と、App Group の UserDefaults で受け渡す(1C8F.1) -->
+				<string>1C8F.1</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>
