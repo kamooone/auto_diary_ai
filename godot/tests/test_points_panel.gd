@@ -97,6 +97,10 @@ func _run() -> void:
 	check(points.language == "en", "日本語以外は英語")
 	points.set_language("ja_JP")
 	check(points.page_url().ends_with("index.html?lang=ja"), "ページに日本語を指定する")
+	points.is_ios = true
+	check(points.page_url().ends_with("index.html?lang=ja&platform=ios"), "iOSでは、ページに platform=ios を付ける")
+	check(points.page_url("123456").ends_with("index.html?lang=ja&platform=ios&pair=123456"), "iOSでは、コードの前に platform=ios を付ける")
+	points.is_ios = false
 
 	print("")
 	print("失敗: %d" % failures)
