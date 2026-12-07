@@ -402,6 +402,45 @@ void main() {
       expect(store.state.seenReplyAt, DateTime(2026, 11, 9, 12));
     });
 
+    testWidgets('やり取りが多いときは、いちばん新しいものが見える位置で開く', (tester) async {
+      await store.markSent();
+      for (var i = 0; i < 40; i++) {
+        repository.messages.add(
+          InquiryMessage(
+            id: 'm$i',
+            fromDeveloper: i.isOdd,
+            text: 'やり取り$i',
+            createdAt: DateTime(2026, 11, 9, 9, i),
+            category: i.isOdd ? null : InquiryCategory.other,
+          ),
+        );
+      }
+
+      await tester.pumpWidget(app());
+      await tester.pumpAndSettle();
+
+      // 最後(40件目)は見えていて、最初(1件目)は画面の外
+      expect(find.text('やり取り39'), findsOneWidget);
+      expect(find.text('やり取り0'), findsNothing);
+    });
+
+    testWidgets('キーボードが出ているとき、入力欄が見える', (tester) async {
+      tester.view.physicalSize = const Size(1080, 2000);
+      tester.view.devicePixelRatio = 3;
+      tester.view.viewInsets = const FakeViewPadding(bottom: 800);
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(app());
+      await tester.pumpAndSettle();
+
+      // キーボード(高さ800の物理ピクセル)の上に、入力欄と、送信ボタンが、すべて収まる
+      final keyboardTop = tester.view.physicalSize.height - 800;
+      final field = tester.getRect(find.byKey(const Key('inquiryText')));
+      final send = tester.getRect(find.byIcon(Icons.send_outlined));
+      expect(field.bottom * 3, lessThanOrEqualTo(keyboardTop));
+      expect(send.bottom * 3, lessThanOrEqualTo(keyboardTop));
+    });
+
     testWidgets('送信に失敗したら、理由を出して、書いた内容は残す', (tester) async {
       repository.sendError = const InquiryException(InquiryFailure.tooMany);
 

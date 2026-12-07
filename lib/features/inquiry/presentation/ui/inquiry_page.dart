@@ -27,8 +27,28 @@ class _InquiryPageState extends ConsumerState<InquiryPage> {
   var _isSending = false;
   String? _error;
 
+  // 入力部分のスクロール(キーボードが出たとき、入力欄と送信ボタンが見える位置まで動かす)
+  final _formScroll = ScrollController();
+  var _keyboardWasOpen = false;
+
+  // キーボードが出た瞬間に、入力部分のいちばん下(入力欄と送信ボタン)が見えるようにする
+  void _followKeyboard(bool open) {
+    if (open && !_keyboardWasOpen) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || !_formScroll.hasClients) return;
+        _formScroll.animateTo(
+          _formScroll.position.maxScrollExtent,
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOut,
+        );
+      });
+    }
+    _keyboardWasOpen = open;
+  }
+
   @override
   void dispose() {
+    _formScroll.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -85,6 +105,8 @@ class _InquiryPageState extends ConsumerState<InquiryPage> {
   @override
   Widget build(BuildContext context) {
     final messages = ref.watch(inquiryMessagesProvider);
+    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
+    _followKeyboard(keyboardOpen);
 
     ref.listen(inquiryMessagesProvider, (_, next) {
       final data = next.valueOrNull;
@@ -113,9 +135,13 @@ class _InquiryPageState extends ConsumerState<InquiryPage> {
               ),
               ConstrainedBox(
                 constraints: BoxConstraints(
-                  maxHeight: constraints.maxHeight * 0.65,
+                  // キーボードが出ているときは、入力欄が隠れないよう、残りの高さを、すべて入力部分に使う
+                  // (やり取りの一覧は、その分、小さくなる)
+                  maxHeight: constraints.maxHeight *
+                      (keyboardOpen ? 1.0 : 0.65),
                 ),
                 child: SingleChildScrollView(
+                  controller: _formScroll,
                   child: _Form(
                     controller: _controller,
                     category: _category,
@@ -160,10 +186,18 @@ class _MessageList extends StatelessWidget {
       );
     }
 
-    return ListView.builder(
-      padding: const EdgeInsets.all(AppSizes.space16),
-      itemCount: messages.length,
-      itemBuilder: (context, index) => _Bubble(message: messages[index]),
+    // 新しいやり取りが下に来て、開いたときと、送ったあとは、いちばん新しいものが見える位置から始まる
+    // (reverse にすると、最初の位置が下端になる。少ないときは、これまでどおり上に詰める)
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ListView.builder(
+        reverse: true,
+        shrinkWrap: true,
+        padding: const EdgeInsets.all(AppSizes.space16),
+        itemCount: messages.length,
+        itemBuilder: (context, index) =>
+            _Bubble(message: messages[messages.length - 1 - index]),
+      ),
     );
   }
 }
