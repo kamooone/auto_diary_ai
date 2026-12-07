@@ -6,18 +6,19 @@ How the app works
 - The user can write a diary by hand, or ask an AI service to write a draft from material the user chooses (photos, notes, activity history, X posts the user imported from their own X archive file). Only the material the user selects is sent, and only when the user asks the AI to write. The user reviews and edits the text before saving.
 - Diaries, notes and activity history are stored on the device.
 
-Permissions (each has an explanation shown before the system prompt)
-- Location (Always / While Using): to record the places the user stayed and moved through as an activity history. It is recorded in the background (UIBackgroundModes: location) while the user allows location access, and stored on the device. The user can stop it at any time in Settings. Activity history is sent to the AI service only when the user selects it as material for a diary.
-- Motion & Fitness: to label how the user moved (walking, vehicle) in the activity history.
-- Photo Library: so the user can pick photos as diary material.
-- Notifications: an optional daily reminder of the user's own past X posts.
-- App Tracking Transparency: requested for Google AdMob ads. All features work if the user does not allow it.
+Permissions
+- Location (Always / While Using): to record the places the user stayed and moved through as an activity history. The app shows its own explanation screen before the system prompt (when the map is first opened). It is recorded in the background (UIBackgroundModes: location) while the user allows location access, and stored on the device. The user can stop it at any time in the iOS Settings app (Settings > "あなたの軌跡" (this app's name on the device) > Location); the app's own Settings screen has an "Allow location access" row that opens this page. Activity history is sent to the AI service only when the user selects it as material for a diary.
+- Motion & Fitness: to label how the user moved (walking, vehicle) in the activity history. The app shows its own explanation screen before the system prompt (on the map screen, after the location permission).
+- Photo Library: so the user can pick photos as diary material. The system prompt appears when the user opens the photo picker for a diary.
+- Notifications: an optional daily reminder of the user's own past X posts. The system prompt appears when the user turns this reminder on.
+- App Tracking Transparency: requested for Google AdMob ads, before ads are loaded. All features work if the user does not allow it.
 
 Ads
 - Banner ads, an interstitial ad before the map, and a rewarded video ad before an AI-written diary are shown (Google AdMob). In the EU/UK, the Google UMP consent form is shown first.
 
 How to see the main features
-1. Open the app. On the Home tab, tap "日記を書く" (Write a diary) and choose "AIに日記を書いてもらう" (Have AI write it).
-2. The map icon at the top right opens the activity history (needs location permission).
+1. Open the app. On first launch, a language picker appears; choose "English".
+2. On the Home tab, tap "Write diary" and choose "Have the AI write your diary".
+3. The map icon at the top right opens the activity history (needs location permission).
 
 [TODO before submitting: add an explanation of the points/tokens feature after the App Review Guidelines check is finished.]

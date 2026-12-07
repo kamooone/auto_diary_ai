@@ -11,7 +11,7 @@ Notez, écrivez, revivez
 L’IA écrit ton journal avec ton historique, tes photos et tes posts X. Revois chaque jour sur la carte et le calendrier : chaque jour devient ton parcours.
 
 ■キーワード(100文字まで。カンマ区切り)
-journal,IA,lifelog,position,photos,notes,X,tweet,calendrier,bilan,chronologie,activité
+journal,IA,lifelog,position,photos,notes,calendrier,bilan,chronologie,activité
 
 ■このバージョンの最新情報
 Première version.
@@ -51,7 +51,7 @@ Journaux, notes, historique d’activité et publications X sont enregistrés su
 ・Une fois épuisée, elle est rétablie le 1er du mois suivant
 
 ■ À propos de la position
-Tant que tu autorises l’accès à la position, l’application enregistre ton activité en arrière-plan, même fermée. Si tu choisis « Une fois », l’enregistrement s’arrête quand tu fermes l’application. Tu peux modifier l’autorisation à tout moment dans les réglages.
+Tant que tu autorises l’accès à la position, l’application enregistre ton activité en arrière-plan, même fermée. Si tu choisis d’autoriser l’accès une seule fois, l’enregistrement s’arrête quand tu fermes l’application. Tu peux modifier l’autorisation à tout moment dans les réglages.
 
 ■ À noter
 ・Les textes écrits par l’IA peuvent contenir des erreurs. Vérifie-les toujours
