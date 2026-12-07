@@ -15,7 +15,7 @@
 
 - 成功(200): `{"message": {"id", "from": "user", "category", "message", "createdAt"}}`
 - 400: `message_required` / `message_too_long` / `invalid_category` / `invalid_body`
-- 429 `too_many_inquiries`: 24時間に5件まで、端末ごとに保存200件まで(連投・荒らしの対策)
+- 429 `too_many_inquiries`: 端末ごとに保存200件まで。24時間の件数の上限は、今はなし(環境変数 `INQUIRY_MAX_PER_DAY` に件数(例: 5)を入れると、その件数まで。入れない・0 なら、上限なし。悪戯があったときに使う)
 
 ### `GET /inquiries`
 

@@ -35,7 +35,16 @@ PUSH_TOKEN_PATTERN = re.compile(r"^[A-Za-z0-9:_.\-]{20,4096}$")
 MAX_MESSAGE_LENGTH = 1000
 
 # 同じ端末から、24時間に送れる件数(連投・荒らしの対策)
-MAX_PER_DAY = 5
+# 環境変数 INQUIRY_MAX_PER_DAY で決める。なければ(または 0 なら)、上限なし。
+# 悪戯があったときは、Lambdaの環境変数に、たとえば 5 を入れるだけで、すぐに上限をかけられる。
+def _read_max_per_day():
+    try:
+        return max(0, int(os.environ.get("INQUIRY_MAX_PER_DAY", "0")))
+    except ValueError:
+        return 0
+
+
+MAX_PER_DAY = _read_max_per_day()
 
 # 端末ごとに、保存できる件数(送った分と返信の合計)
 MAX_MESSAGES_PER_CLIENT = 200
@@ -134,13 +143,14 @@ def send_inquiry(dynamodb, client_id, body, now=None):
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     inquiry = validate_inquiry(body)
 
-    # 1日の件数の上限
-    since = make_sort_key(now - timedelta(hours=24))
-    recent = query_messages(dynamodb, client_id, since=since)
-    sent = [e for e in recent if e.get("from", {}).get("S") == "user"]
+    # 1日の件数の上限(MAX_PER_DAY が 0 のときは、上限なし)
+    if MAX_PER_DAY > 0:
+        since = make_sort_key(now - timedelta(hours=24))
+        recent = query_messages(dynamodb, client_id, since=since)
+        sent = [e for e in recent if e.get("from", {}).get("S") == "user"]
 
-    if len(sent) >= MAX_PER_DAY:
-        raise InquiryError(429, "too_many_inquiries")
+        if len(sent) >= MAX_PER_DAY:
+            raise InquiryError(429, "too_many_inquiries")
 
     # 端末ごとの保存件数の上限
     total = query_messages(dynamodb, client_id, limit=MAX_MESSAGES_PER_CLIENT)

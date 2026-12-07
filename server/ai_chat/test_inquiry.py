@@ -6,6 +6,7 @@ import json
 import os
 import sys
 import unittest
+from unittest import mock
 from datetime import datetime, timedelta, timezone
 
 os.environ["INQUIRY_TABLE_NAME"] = "inquiries"
@@ -91,6 +92,23 @@ class SendInquiryTest(unittest.TestCase):
         self.send(body("あ" * 1000))
         self.assertEqual(len(self.db.rows), 1)
 
+    def test_no_daily_limit_by_default(self):
+        self.assertEqual(inquiry.MAX_PER_DAY, 0)
+
+        for i in range(20):
+            self.send(body(f"{i}"), now=NOW + timedelta(minutes=i))
+
+        self.assertEqual(len(self.db.rows), 20)
+
+    def test_limit_per_day_from_environment(self):
+        with mock.patch.dict(os.environ, {"INQUIRY_MAX_PER_DAY": "5"}):
+            self.assertEqual(inquiry._read_max_per_day(), 5)
+        with mock.patch.dict(os.environ, {"INQUIRY_MAX_PER_DAY": "abc"}):
+            self.assertEqual(inquiry._read_max_per_day(), 0)
+        with mock.patch.dict(os.environ, {"INQUIRY_MAX_PER_DAY": "-3"}):
+            self.assertEqual(inquiry._read_max_per_day(), 0)
+
+    @mock.patch.object(inquiry, "MAX_PER_DAY", 5)
     def test_limit_per_day(self):
         for i in range(inquiry.MAX_PER_DAY):
             self.send(body(f"{i}"), now=NOW + timedelta(minutes=i))
@@ -104,6 +122,7 @@ class SendInquiryTest(unittest.TestCase):
         self.send(body("翌日"), now=NOW + timedelta(hours=25))
         self.send(body("別の端末"), client=OTHER, now=NOW + timedelta(hours=1))
 
+    @mock.patch.object(inquiry, "MAX_PER_DAY", 5)
     def test_developer_replies_do_not_count_toward_daily_limit(self):
         for i in range(inquiry.MAX_PER_DAY - 1):
             self.send(body(f"{i}"), now=NOW + timedelta(minutes=i))
