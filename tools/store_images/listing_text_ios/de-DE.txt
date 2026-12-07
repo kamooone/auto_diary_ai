@@ -11,7 +11,7 @@ Notieren, Tagebuch, Rückblick
 Die KI schreibt dein Tagebuch aus Aktivitätsverlauf, Fotos und X-Posts. Blicke mit Karte und Kalender auf jeden Tag zurück und mach jeden Tag zu deiner Spur.
 
 ■キーワード(100文字まで。カンマ区切り)
-Tagebuch,Journal,KI,Lifelog,Standort,Fotos,Notizen,Kalender,Rückblick,Zeitleiste,Aktivität
+Journal,Lifelog,Erinnerungen,Reise,Standort,Fotos,Verlauf,Karte,GPS,Zeitleiste,Kalender,Notizen
 
 ■このバージョンの最新情報
 Erste Version.

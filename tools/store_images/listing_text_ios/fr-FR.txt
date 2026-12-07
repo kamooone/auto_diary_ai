@@ -11,7 +11,7 @@ Notez, écrivez, revivez
 L’IA écrit ton journal avec ton historique, tes photos et tes posts X. Revois chaque jour sur la carte et le calendrier : chaque jour devient ton parcours.
 
 ■キーワード(100文字まで。カンマ区切り)
-journal,IA,lifelog,position,photos,notes,calendrier,bilan,chronologie,activité
+souvenirs,voyage,carnet,lifelog,position,photos,historique,carte,GPS,quotidien,agenda,notes
 
 ■このバージョンの最新情報
 Première version.

@@ -17,6 +17,11 @@
 			</array>
 		</dict>
 	</array>
+	<!-- URLでアプリを開いたとき、そのURLを画面の移動先(go_router)として使わない。
+	     共有の拡張がアプリを開くURL(ShareMedia-...:share)が、存在しない画面として扱われ、エラーの画面になっていたため。
+	     共有の内容は、receive_sharing_intent が受け取る -->
+	<key>FlutterDeepLinkingEnabled</key>
+	<false/>
 	<!-- AdMobのアプリID -->
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-2678597473306441~4662645525</string>

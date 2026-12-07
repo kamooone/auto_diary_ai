@@ -11,7 +11,7 @@ Quick notes, diary & recaps
 AI writes your diary from your location history, photos and X posts. Look back on any day with the map and calendar, and keep every day as your trail.
 
 ■キーワード(100文字まで。カンマ区切り)
-diary,journal,AI,lifelog,location,tracker,photo,memo,calendar,recap,timeline,log
+lifelog,location,tracker,travel,memories,photo,daily,history,map,GPS,timeline,calendar,places
 
 ■このバージョンの最新情報
 First release.

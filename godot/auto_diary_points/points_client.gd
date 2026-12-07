@@ -139,9 +139,17 @@ static func _normalize_language(value: String) -> String:
 	return "ja" if value.to_lower().begins_with("ja") else "en"
 
 
+## iOSで動いているか。iOSのときは、ポイントのページに platform=ios を付けて、
+## Google Play の名前やリンクを出さないようにしてもらう(App Storeの決まりのため)
+## (テストでは、書き換えて確かめる)
+var is_ios: bool = OS.get_name() == "iOS"
+
+
 ## ポイントのページのアドレス。ページの言葉も、ゲームに合わせる
 func page_url(code: String = "") -> String:
 	var url := WEB_URL + "?lang=" + language
+	if is_ios:
+		url += "&platform=ios"
 	if not code.is_empty():
 		url += "&pair=" + code.uri_encode()
 	return url
