@@ -1,3 +1,4 @@
+import 'dart:io';
 import '../../../../core/language/app_language_provider.dart';
 import 'package:flutter/material.dart';
 import '../../../ads/presentation/banner_ad_view.dart';
@@ -151,7 +152,7 @@ Future<void> _openWeb(
   final language = ref.read(appLanguageProvider);
   final opened = await launchUrl(
     games
-        ? pointsGamesUri(base, language: language)
+        ? pointsGamesUri(base, language: language, ios: Platform.isIOS)
         : pointsWebUri(base, language: language, code: code),
     mode: LaunchMode.externalApplication,
   ).catchError((_) => false);
