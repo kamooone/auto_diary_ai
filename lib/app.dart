@@ -103,6 +103,13 @@ class _AppState extends ConsumerState<App> {
       supportedLocales: AppLocalizations.supportedLocales, // 対応している言語一覧
       // 設定で選んだ言語(端末の設定に合わせるときは、端末の言語。対応していない言語は英語)
       locale: ref.watch(appLanguageProvider).locale,
+      // キーボードが出ているとき、入力欄の外をタップしたら閉じる(戻るボタンがない端末でも閉じられるように)。
+      // ボタンや入力欄など、タップを受ける部品は、これまでどおり動く
+      builder: (context, child) => GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+        child: child,
+      ),
     );
   }
 }
