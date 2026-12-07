@@ -1,6 +1,8 @@
 import AppTrackingTransparency
 import CoreLocation
 import CoreMotion
+import FirebaseCore
+import FirebaseMessaging
 import Flutter
 import GoogleMobileAds
 import UIKit
@@ -20,10 +22,39 @@ import UserNotifications
     // (ローカル通知の flutter_local_notifications と、プッシュ通知の firebase_messaging の両方が使う)
     UNUserNotificationCenter.current().delegate = self
 
+    // プッシュ通知(お問い合わせの返信)のため、Firebaseを起動の最初に準備し、Appleに端末の宛先を求める。
+    // Dart側の初期化(Firebase.initializeApp)を待つと、宛先(APNsトークン)の受け渡しが漏れることがあるため。
+    // 設定ファイル(GoogleService-Info.plist)は鍵を含むためGitに入れていないので、ないときは何もしない
+    // (Dart側の Firebase.initializeApp は、ここで準備したものをそのまま使う)
+    if Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") != nil {
+      FirebaseApp.configure()
+    }
+    application.registerForRemoteNotifications()
+
     // 完全終了後にOSが位置情報イベントで再起動した場合も含め、記録を再開する
     LocationRecorder.shared.resumeIfEnabled()
 
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+  }
+
+  // Appleから端末の宛先(APNsトークン)が届いた。Firebaseに渡してから、プラグインにも渡す
+  override func application(
+    _ application: UIApplication,
+    didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data
+  ) {
+    NSLog("プッシュ通知の宛先(APNsトークン)を受け取りました")
+    if FirebaseApp.app() != nil {
+      Messaging.messaging().apnsToken = deviceToken
+    }
+    super.application(application, didRegisterForRemoteNotificationsWithDeviceToken: deviceToken)
+  }
+
+  override func application(
+    _ application: UIApplication,
+    didFailToRegisterForRemoteNotificationsWithError error: Error
+  ) {
+    NSLog("プッシュ通知の宛先を取得できません: \(error.localizedDescription)")
+    super.application(application, didFailToRegisterForRemoteNotificationsWithError: error)
   }
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
