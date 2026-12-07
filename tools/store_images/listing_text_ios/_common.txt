@@ -1,6 +1,6 @@
 ■App Store Connect の共通項目(言語ごとではないもの)
 
-・サポートURL(必須): (未定。連絡先のページが要る。決まったら入れる)
+・サポートURL(必須): https://www.facebook.com/share/1CXwDkesWo/ (開発者のFacebookのページ。全言語で同じ)
 ・マーケティングURL(任意): なし
 ・プライバシーポリシーのURL: 日本語 https://dq2edjyr3ccb9.cloudfront.net/privacy.html
                               そのほか https://dq2edjyr3ccb9.cloudfront.net/privacy_en.html
