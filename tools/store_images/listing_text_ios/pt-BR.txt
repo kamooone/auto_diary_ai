@@ -11,7 +11,7 @@ Registre, escreva e relembre
 A IA escreve seu diário com seu histórico de atividades, fotos e posts do X. Reveja cada dia no mapa e no calendário e transforme seus dias na sua trajetória.
 
 ■キーワード(100文字まで。カンマ区切り)
-diário,IA,lifelog,localização,fotos,notas,calendário,resumo,linha do tempo,registro
+memórias,viagem,lifelog,localização,fotos,histórico,mapa,GPS,agenda,notas,calendário,resumo
 
 ■このバージョンの最新情報
 Primeira versão.

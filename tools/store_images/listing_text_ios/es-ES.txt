@@ -11,7 +11,7 @@ Registra, escribe y recuerda
 La IA escribe tu diario con tu historial de actividad, fotos y posts de X. Repasa cada día en el mapa y el calendario y convierte tus días en tu trayectoria.
 
 ■キーワード(100文字まで。カンマ区切り)
-diario,IA,lifelog,ubicación,fotos,notas,calendario,resumen,cronología,registro
+recuerdos,viaje,lifelog,ubicación,fotos,historial,mapa,GPS,bitácora,agenda,notas,calendario,resumen
 
 ■このバージョンの最新情報
 Primera versión.
