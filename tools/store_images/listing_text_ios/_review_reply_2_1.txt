@@ -9,7 +9,7 @@ The attached screen recording was captured on a physical device running the late
 The app has no user-generated content that is shared with other users (diaries and notes stay on the user's device), and no paid content or In-App Purchases.
 
 2. Purpose and target audience
-Your Trail ("あなたの軌跡") is a personal diary app for adults (18+). Many people want to keep a diary but find it hard to write every day. The app records where the user stayed and how they moved (with the user's permission), and lets the user choose their own material - activity history, photos, quick notes, and their own X posts - so that an AI service can write a draft diary. The user always reviews and edits the draft before saving. Users can also write diaries by hand and look back on past days with a map and a calendar. Diaries, notes and activity history are stored on the device.
+Your Trail ("あなたの軌跡") is a personal diary app for adults (18+). Writing a diary takes a lot of time: you have to look back on what you did, remember where you went, and then organize it all into a piece of writing. This app removes that effort. It records where the user stayed and how they moved (with the user's permission), and lets the user choose their own material - activity history, photos, quick notes, and their own X posts - so that an AI service can write a draft diary. The user always reviews and edits the draft before saving. Users can also write diaries by hand and look back on past days with a map and a calendar. Diaries, notes and activity history are stored on the device.
 
 3. Setup and main features
 - No account or sign-in is required to use the main features.
