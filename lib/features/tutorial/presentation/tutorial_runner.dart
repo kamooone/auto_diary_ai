@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
@@ -45,27 +46,32 @@ Future<void> showTutorial(
         enableTargetTab: false,
         contents: [
           TargetContent(
-            align: steps[i].target == null || steps[i].bubbleCenter
-                ? ContentAlign.custom
-                : steps[i].bubbleAbove
-                ? ContentAlign.top
-                : ContentAlign.bottom,
+            // 部品を指すステップは、画面全体を置き場所にして、吹き出しの位置は _fitToScreen で決める
+            // (ライブラリの置き方だと、縦に長い部品や縦の短い画面で、ボタンが画面の外に出るため)
+            align: ContentAlign.custom,
+            padding: steps[i].target == null || steps[i].bubbleCenter
+                ? const EdgeInsets.all(_contentPadding)
+                : EdgeInsets.zero,
             customPosition: steps[i].target == null || steps[i].bubbleCenter
                 ? CustomTargetContentPosition(
                     top: screen.height * 0.28,
                     left: 16,
                     right: 16,
                   )
-                : null,
-            builder: (context, controller) => TutorialBubble(
-              title: steps[i].title,
-              body: steps[i].body,
-              page: i + 1,
-              pageCount: steps.length,
-              isFirst: i == 0,
-              isLast: i == last,
-              onPrevious: controller.previous,
-              onNext: controller.next,
+                : CustomTargetContentPosition(top: 0, bottom: 0, left: 0, right: 0),
+            builder: (context, controller) => _fitToScreen(
+              context,
+              steps[i],
+              TutorialBubble(
+                title: steps[i].title,
+                body: steps[i].body,
+                page: i + 1,
+                pageCount: steps.length,
+                isFirst: i == 0,
+                isLast: i == last,
+                onPrevious: controller.previous,
+                onNext: controller.next,
+              ),
             ),
           ),
         ],
@@ -76,7 +82,7 @@ Future<void> showTutorial(
     targets: targets,
     colorShadow: Colors.black,
     opacityShadow: 0.8,
-    paddingFocus: 6,
+    paddingFocus: _paddingFocus,
     hideSkip: true,
     disableBackButton: true,
     // 画面を縦にスクロールできるときは、部品が見える位置まで動かしてから明るくする
@@ -103,6 +109,78 @@ Future<void> showTutorial(
   ).show(context: context);
 
   return done.future;
+}
+
+// 明るくする部分の、まわりの余白(TutorialCoachMark の paddingFocus)
+const double _paddingFocus = 6;
+
+// 吹き出しと画面の端の余白
+const double _contentPadding = 20;
+
+// 吹き出しに、少なくとも確保する高さ(タイトル・説明の2〜3行・ボタン)
+const double _minBubbleHeight = 200;
+
+/// 部品を指すステップの吹き出しを、部品の下(または上)に置き、画面の中に収める
+///
+/// 置き場所は画面全体で、ここで吹き出しの位置を決める。
+/// 縦に長い部品や、縦の短い画面(iPadで動くiPhone用のアプリなど)では、部品の下(上)に置く高さが足りない。
+/// そのときは、吹き出しの高さを収め(説明は中でスクロールする)、それでも足りなければ、
+/// 部品に重ねてでも画面の中に置く(ボタンが画面の外に出て、先へ進めなくならないように)
+Widget _fitToScreen(BuildContext context, TutorialStep step, Widget bubble) {
+  final box = step.target?.currentContext?.findRenderObject() as RenderBox?;
+  if (step.target == null || step.bubbleCenter || box == null || !box.hasSize) {
+    return bubble;
+  }
+
+  final screen = MediaQuery.sizeOf(context);
+  final safe = MediaQuery.paddingOf(context);
+  final rect = box.localToGlobal(Offset.zero) & box.size;
+  final minHeight = math.min(_minBubbleHeight, screen.height * 0.7);
+
+  // 吹き出しと部品の間は、明るくした部分の外側に余白を空ける
+  final gap = _paddingFocus + _contentPadding;
+
+  if (step.bubbleAbove) {
+    var bottom = screen.height - rect.top + gap;
+    var maxHeight = screen.height - bottom - safe.top - _contentPadding;
+    if (maxHeight < minHeight) {
+      bottom = screen.height - safe.top - _contentPadding - minHeight;
+      maxHeight = minHeight;
+    }
+    return Stack(
+      children: [
+        Positioned(
+          left: _contentPadding,
+          right: _contentPadding,
+          bottom: bottom,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: maxHeight),
+            child: bubble,
+          ),
+        ),
+      ],
+    );
+  }
+
+  var top = rect.bottom + gap;
+  var maxHeight = screen.height - top - safe.bottom - _contentPadding;
+  if (maxHeight < minHeight) {
+    top = screen.height - safe.bottom - _contentPadding - minHeight;
+    maxHeight = minHeight;
+  }
+  return Stack(
+    children: [
+      Positioned(
+        left: _contentPadding,
+        right: _contentPadding,
+        top: top,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: maxHeight),
+          child: bubble,
+        ),
+      ),
+    ],
+  );
 }
 
 /// この画面を開いたときの、遷移のアニメーションが終わるまで待つ(長くても2秒)
