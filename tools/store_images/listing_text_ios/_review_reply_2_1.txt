@@ -1,9 +1,9 @@
 ■App Reviewへの返信(Guideline 2.1 - Information Needed への答え。英語)
 App Store Connect の返信と、「App Reviewに関する情報」→「メモ」の両方に貼る。
 画面の録画は、返信に添付する。
-返信の欄は4,000文字まで(「Thank you for reviewing」から最後までで、約3,900文字)。
+返信の欄・メモの欄は4,000文字まで。ビルドを替えると返信できなくなるので、そのときはメモに貼り、録画は「App Reviewに関する情報」の添付ファイルに上げる。
 
-Thank you for reviewing our app. Please find the requested information below.
+This submission includes the information requested in your previous message (Guideline 2.1 - Information Needed).
 
 1. Screen recording
 The attached screen recording was captured on a physical device running the latest OS.
@@ -11,7 +11,7 @@ The attached screen recording was captured on a physical device running the late
 It starts with launching the app and shows the typical flow:
 - choosing a language
 - writing a quick note
-- recording and viewing the activity history on the map
+- opening the map and activity history screen (location access was not granted during the recording to protect the developer's privacy; it can be allowed from the map or Settings)
 - having the AI write a diary from selected material, then reviewing and saving it
 - opening the diary from the calendar
 - the settings
