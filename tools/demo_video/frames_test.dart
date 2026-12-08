@@ -64,6 +64,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import '../store_images/demo_data.dart';
 import '../store_images/fakes.dart';
 import '../store_images/texts.dart';
+import 'video_texts.dart';
 
 late AppLanguage _language;
 String get _out => 'build/store_screenshots/listing/${texts.folder}';
@@ -534,12 +535,16 @@ const _ja = StoreTexts(
 // ---------- 録画 ----------
 // iOS(App Storeのアプリのプレビュー)用: --dart-define=IOS=true で、886×1920・30秒以内の短い版を作る
 const _ios = bool.fromEnvironment('IOS');
-// 英語の版: --dart-define=LANG=en (iOSの短い版だけ対応)
-const _en = String.fromEnvironment('LANG') == 'en';
-const _frames = _ios ? (_en ? 'build/demo_video/frames_ios_en' : 'build/demo_video/frames_ios') : 'build/demo_video/frames';
+// 日本語以外の版: --dart-define=LANG=<言語のコード(AppLanguage.code。en、zh-hans など)> (iOSの短い版だけ対応)
+const _lang = String.fromEnvironment('LANG', defaultValue: 'ja');
+final _videoLanguage = AppLanguage.values.firstWhere((l) => l.code == _lang);
+final _frames = _ios ? (_lang == 'ja' ? 'build/demo_video/frames_ios' : 'build/demo_video/frames_ios_$_lang') : 'build/demo_video/frames';
 
-/// 日本語の版と英語の版で、文言を切り替える
-String _t(String ja, String en) => _en ? en : ja;
+/// 日本語以外の版の文言(日本語の版は null)
+VideoTexts? get _v => videoTexts[_language];
+
+/// 日本語の版は[ja]、ほかの言語の版は[other]を使う
+String _t(String ja, String Function(VideoTexts v) other) => _v == null ? ja : other(_v!);
 const _fps = 30;
 // 画面の幅(論理px。縦は640)。iOSは886/3で、横が少し狭い
 const _stageWidth = _ios ? 886 / 3 : 360.0;
@@ -752,16 +757,7 @@ Future<void> _scroll(WidgetTester tester, double to, double seconds) async {
 
 // ---------- 材料(動画の中で選ぶ) ----------
 final _shared = <SharedPost>[
-  for (final (i, text) in (_en
-          ? [
-              'The autumn leaves in the park were beautiful.',
-              'The smell of fresh bread.',
-              'A short break at the cafe.',
-              'Found the book I had been looking for.',
-              'A long chat with an old friend.',
-              'Stopped to watch the sunset.',
-            ]
-          : [
+  for (final (i, text) in (_v?.shared ?? [
               '公園の紅葉がきれいだった。',
               '焼きたてのパンのいい匂い。',
               'カフェで、ほっとひと息。',
@@ -774,16 +770,7 @@ final _shared = <SharedPost>[
 ];
 
 final _memos = <Memo>[
-  for (final (i, text) in (_en
-          ? [
-              'The cool morning air felt great.',
-              'The autumn leaves were at their peak.',
-              'Sat on a bench for a while.',
-              'Read slowly at the cafe by the station.',
-              'The sandwich for lunch was great.',
-              'Bought small flowers on the way home.',
-            ]
-          : [
+  for (final (i, text) in (_v?.memos ?? [
               '朝の空気がひんやりして気持ちいい。',
               '公園の紅葉が、見頃だった。',
               'ベンチで、しばらくぼんやりした。',
@@ -799,13 +786,13 @@ Stay _stay(int from, int to, String name) => Stay(start: DateTime(2026, 11, 20, 
 Move _move(int hour, double meters) => Move(start: DateTime(2026, 11, 20, hour, 0), end: DateTime(2026, 11, 20, hour, 20), distanceMeters: meters, transport: TransportMode.walk);
 
 List<TimelineItem> get _dayItems => <TimelineItem>[
-      _stay(0, 9, _t('自宅', 'Home')),
+      _stay(0, 9, _t('自宅', (v) => v.places[0])),
       _move(9, 1800),
-      _stay(9, 11, _t('中央公園', 'Central Park')),
+      _stay(9, 11, _t('中央公園', (v) => v.places[1])),
       _move(11, 900),
-      _stay(11, 14, _t('駅前のカフェ', 'Station Cafe')),
+      _stay(11, 14, _t('駅前のカフェ', (v) => v.places[2])),
       _move(14, 400),
-      _stay(14, 15, _t('駅前の本屋', 'Station Bookstore')),
+      _stay(14, 15, _t('駅前の本屋', (v) => v.places[3])),
     ];
 
 const _longTitleJa = '紅葉の公園と、友人と過ごした一日';
@@ -814,21 +801,14 @@ const _longBodyJa = '朝は、ひんやりとした空気が気持ちよく、�
     '午後は駅前の本屋に寄り、ずっと気になっていた一冊を見つけた。久しぶりに友人とも会えて、近況から昔の話まで、気がつけば長話になっていた。\n\n'
     '帰り道では、夕焼けに思わず足を止めた。花屋で小さな花を買って帰り、部屋に飾ると、今日の余韻が少し長く続くような気がした。何でもないようで、何度も思い出したくなる一日だった。';
 
-const _longTitleEn = 'Autumn leaves in the park, and a day with a friend';
-const _longBodyEn = 'The cool morning air felt wonderful, so I walked to Central Park. The autumn leaves were at their peak, and the red and yellow trees were beautiful. I sat on a bench and watched the leaves sway in the wind for a while.\n\n'
-    'Then I went to the cafe by the station. It smelled of fresh bread, and I chose a sandwich for lunch. Reading slowly over a warm cup of coffee felt like more of a luxury than I expected.\n\n'
-    'In the afternoon, I stopped by the bookstore and found a book I had wanted for a long time. I also met an old friend for the first time in a while, and we talked about everything from recent news to old memories.\n\n'
-    'On the way home, I stopped to watch the sunset. I bought some small flowers and put them in my room, and the afterglow of the day seemed to last a little longer. An ordinary day that I want to remember again and again.';
-String get _longTitle => _t(_longTitleJa, _longTitleEn);
-String get _longBody => _t(_longBodyJa, _longBodyEn);
+String get _longTitle => _t(_longTitleJa, (v) => v.longTitle);
+String get _longBody => _t(_longBodyJa, (v) => v.longBody);
 
 // 振り返りの材料は、10月の日記も足して、2か月分にする
 List<Diary>? _diaryList;
 List<Diary> get _twoMonths => [
       ...diaries,
-      for (final (i, title) in (_en
-              ? ['A walk on a clear autumn day', 'A long walk in new shoes', 'Two movies at home', 'The scent of sweet olive', 'Helped a friend move', 'Day trip to a hot spring', 'Rearranged my room on a rainy day', 'Seasonal fruit at the morning market']
-              : ['秋晴れの商店街を散歩', '新しい靴で、少し遠くまで', '家で映画を二本', '金木犀の香りに気づいた', '友人の引っ越しを手伝った', '温泉へ日帰り旅行', '雨の日に、部屋の模様替え', '朝市で旬の果物を買った'])
+      for (final (i, title) in (_v?.months ?? ['秋晴れの商店街を散歩', '新しい靴で、少し遠くまで', '家で映画を二本', '金木犀の香りに気づいた', '友人の引っ越しを手伝った', '温泉へ日帰り旅行', '雨の日に、部屋の模様替え', '朝市で旬の果物を買った'])
           .indexed)
         Diary(id: 100 + i, date: DateTime(2026, 10, 29 - i * 3, 9), title: title, content: '', isAiGenerated: i.isEven, photoIds: const [], createdAt: DateTime(2026, 10, 29 - i * 3, 9)),
     ];
@@ -897,14 +877,8 @@ const _summaryBodyJa = '■ 季節を歩いた2か月\n10月は、金木犀の�
     '■ 静かな時間\n雨の日の模様替え、家で観た映画、図書館での読書。早めに眠る夜もあり、忙しさの合間に自分を整える時間が持てていた。\n\n'
     '■ これから\n外に出る日と、部屋で過ごす日のバランスがよい2か月だった。次の季節も、小さな発見を残していきたい。';
 
-const _summaryTitleEn = 'Looking back on October and November 2026';
-const _summaryBodyEn = '■ Two months through the seasons\nIn October, the scent of sweet olive told me autumn had come, and I walked through the shopping street on clear days. One day I went a little farther in my new shoes. In November, the leaves turned, and I went to the park to enjoy the colors.\n\n'
-    '■ Places I went\nA day trip to a hot spring, a short trip to the sea, and a museum with my family. None of them were far, but each one gave me a fresh start.\n\n'
-    '■ People and food\nI helped a friend move and enjoyed a long-awaited lunch. I picked seasonal fruit at the morning market and visited the bakery between meetings. Finding a new cafe was a happy surprise.\n\n'
-    '■ Quiet time\nRearranging my room on a rainy day, movies at home, and reading at the library. Some nights I went to bed early, and I found time to take care of myself.\n\n'
-    '■ Looking ahead\nThese two months had a good balance of days out and days at home. I want to keep noting small discoveries next season too.';
-String get _summaryTitle => _t(_summaryTitleJa, _summaryTitleEn);
-String get _summaryBody => _t(_summaryBodyJa, _summaryBodyEn);
+String get _summaryTitle => _t(_summaryTitleJa, (v) => v.summaryTitle);
+String get _summaryBody => _t(_summaryBodyJa, (v) => v.summaryBody);
 
 class _SummaryGen extends DiaryCreateViewModel {
   static _SummaryGen? last;
@@ -1018,11 +992,14 @@ Widget _endCard({bool store = true}) => Column(
 // ---------- iOS(App Storeのアプリのプレビュー): 30秒以内 ----------
 // 15〜30秒の決まり。ポイントやトークンの場面は入れない。ストアの名前も出さない
 
+/// 下の字幕に隠れないよう、本文の後ろに空きを足す(短い本文でも、最後の行まで送って見せられる)
+String _belowCaption(String body) => '$body${'\n' * 7}';
+
 Future<void> _storyIos(WidgetTester tester) async {
   final l10n = lookupAppLocalizations(_language.locale);
 
   // 材料を選んだ状態から、AIにおまかせ(最初のコマは、代表の1コマにもなる)
-  await _show(tester, _Scene(_t('材料を選んで、\nAIにおまかせ', 'Pick your material,\nlet the AI write'), _app(const DiaryAiScreen(), [diaryCreateProvider.overrideWith(_FilledState.new)])));
+  await _show(tester, _Scene(_t('材料を選んで、\nAIにおまかせ', (v) => v.pick), _app(const DiaryAiScreen(), [diaryCreateProvider.overrideWith(_FilledState.new)])));
   await _capture(tester, 1.6);
   final button = find.text(l10n.dcGenerateWith('Gemini'), skipOffstage: false);
   await _reveal(tester, button, alignment: 0.9, seconds: 1.6);
@@ -1030,21 +1007,21 @@ Future<void> _storyIos(WidgetTester tester) async {
   await tester.pump();
   await _capture(tester, 0.7);
 
-  await _show(tester, _Scene(_t('AIが、\n日記を書きます', 'The AI writes\nyour diary'), _app(const DiaryResultScreen(), [diaryCreateProvider.overrideWith(_GenState.new)])));
+  await _show(tester, _Scene(_t('AIが、\n日記を書きます', (v) => v.writes), _app(const DiaryResultScreen(), [diaryCreateProvider.overrideWith(_GenState.new)])));
   await _record(tester, 2.2);
 
-  await _show(tester, _Scene(_t('日記の\nできあがり', 'Your diary\nis ready'), _app(DiaryDetailScreen(diary: _saved(_longTitle, _longBody, const ['autumn', 'coffee', 'bread'])), const []), bottom: true));
+  await _show(tester, _Scene(_t('日記の\nできあがり', (v) => v.ready), _app(DiaryDetailScreen(diary: _saved(_longTitle, _belowCaption(_longBody), const ['autumn', 'coffee', 'bread'])), const []), bottom: true));
   await _capture(tester, 1.6, fade: true);
   await _scroll(tester, 2000, 3.0);
 
   // たまった日記から、振り返り日記
-  await _show(tester, _Scene(_t('たまった日記から、\n振り返り日記も', 'Turn your diaries\ninto a recap'), _app(DiaryDetailScreen(diary: _saved(_summaryTitle, _summaryBody, const ['autumn', 'lunch', 'book'])), const []), bottom: true));
+  await _show(tester, _Scene(_t('たまった日記から、\n振り返り日記も', (v) => v.recap), _app(DiaryDetailScreen(diary: _saved(_summaryTitle, _belowCaption(_summaryBody), const ['autumn', 'lunch', 'book'])), const []), bottom: true));
   await _capture(tester, 1.8, fade: true);
   await _scroll(tester, 2000, 2.4);
 
   // そのほかの材料と、見返し
   final map = GlobalKey<_MapState>();
-  await _show(tester, _Scene(_t('行動履歴\n行った場所や移動を記録', 'Activity history\nRecords places and moves'), _app(_Map(key: map), const [])));
+  await _show(tester, _Scene(_t('行動履歴\n行った場所や移動を記録', (v) => v.activity), _app(_Map(key: map), const [])));
   final sheet = map.currentState!.controller;
   sheet.jumpTo((_appHeight - 56 - 369) / (_appHeight - 56));
   await tester.pump(const Duration(milliseconds: 300));
@@ -1052,7 +1029,7 @@ Future<void> _storyIos(WidgetTester tester) async {
   sheet.animateTo(0.85, duration: const Duration(milliseconds: 1200), curve: Curves.easeInOut);
   await _record(tester, 1.3);
 
-  await _show(tester, _Scene(_t('ひとことメモ\n思いついたときに、サッと', 'Quick notes\nJot down ideas anytime'), _app(_home(memoTab: true), const [])));
+  await _show(tester, _Scene(_t('ひとことメモ\n思いついたときに、サッと', (v) => v.notes), _app(_home(memoTab: true), const [])));
   await tester.tap(find.byIcon(Icons.chevron_left).first);
   for (var i = 0; i < 8; i++) {
     await tester.pump(const Duration(milliseconds: 150));
@@ -1060,11 +1037,11 @@ Future<void> _storyIos(WidgetTester tester) async {
   await _show(tester, _Scene(_stage.value.caption, _stage.value.screen, sub: _stage.value.sub));
   await _capture(tester, 2.0, fade: true);
 
-  await _show(tester, _Scene(_t('Xの過去の投稿も、\n取り込んで見返せる', 'Import your past X posts\nand revisit them'), _app(const XArchivePostListPage(), const []), sub: _t('Xのアーカイブを選ぶだけで、かんたん取り込み', 'Just choose your X archive file')));
+  await _show(tester, _Scene(_t('Xの過去の投稿も、\n取り込んで見返せる', (v) => v.xTitle), _app(const XArchivePostListPage(), const []), sub: _t('Xのアーカイブを選ぶだけで、かんたん取り込み', (v) => v.xSub)));
   await _capture(tester, 1.2, fade: true);
   await _scroll(tester, 380, 1.4);
 
-  await _show(tester, _Scene(_t('カレンダーで、\nあの日をかんたんに振り返れる', 'Jump back to any day\nwith the calendar'), _app(const CalendarScreen(), const []), bottom: true));
+  await _show(tester, _Scene(_t('カレンダーで、\nあの日をかんたんに振り返れる', (v) => v.calendar), _app(const CalendarScreen(), const []), bottom: true));
   await tester.tap(find.byIcon(Icons.chevron_left).first);
   for (var i = 0; i < 8; i++) {
     await tester.pump(const Duration(milliseconds: 150));
@@ -1089,8 +1066,8 @@ void main() {
   });
 
   testWidgets('紹介動画のコマを作る', (tester) async {
-    _language = _en ? AppLanguage.en : AppLanguage.ja;
-    texts = _en ? storeTexts[AppLanguage.en]! : _ja;
+    _language = _videoLanguage;
+    texts = _language == AppLanguage.ja ? _ja : storeTexts[_language]!;
     final dir = Directory(_frames);
     if (dir.existsSync()) dir.deleteSync(recursive: true);
     dir.createSync(recursive: true);
