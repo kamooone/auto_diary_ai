@@ -1,14 +1,16 @@
 // frames_test.dart が作ったコマを、動画にする
 //   swift tools/demo_video/encode.swift                 (Google Play用: 1080×1920、音なし)
 //   IOS=1 swift tools/demo_video/encode.swift           (App Store用: 886×1920、H.264 High 4.0、無音のAAC付き)
+//   IOS=1 EN=1 swift tools/demo_video/encode.swift      (App Store用の英語の版。コマは --dart-define=LANG=en で作る)
 import AVFoundation
 import AppKit
 
 let ios = ProcessInfo.processInfo.environment["IOS"] != nil
+let en = ios && ProcessInfo.processInfo.environment["EN"] != nil
 let W = ios ? 886 : 1080, H = 1920, fps = 30
 let fade = 0.35
-let dir = ios ? "build/demo_video/frames_ios/" : "build/demo_video/frames/"
-let output = URL(fileURLWithPath: ios ? "build/demo_video/demo_ios_886x1920.mp4" : "build/demo_video/demo_ja_moving.mp4")
+let dir = ios ? (en ? "build/demo_video/frames_ios_en/" : "build/demo_video/frames_ios/") : "build/demo_video/frames/"
+let output = URL(fileURLWithPath: ios ? (en ? "build/demo_video/demo_ios_886x1920_en.mp4" : "build/demo_video/demo_ios_886x1920.mp4") : "build/demo_video/demo_ja_moving.mp4")
 
 let list = try! String(contentsOfFile: dir + "list.tsv", encoding: .utf8)
   .split(separator: "\n").map { $0.split(separator: "\t").map(String.init) }
