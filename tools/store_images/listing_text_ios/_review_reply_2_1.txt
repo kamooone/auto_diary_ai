@@ -1,6 +1,7 @@
 ■App Reviewへの返信(Guideline 2.1 - Information Needed への答え。英語)
 App Store Connect の返信と、「App Reviewに関する情報」→「メモ」の両方に貼る。
 画面の録画は、返信に添付する。
+返信の欄は4,000文字まで(「Thank you for reviewing」から最後までで、約3,900文字)。
 
 Thank you for reviewing our app. Please find the requested information below.
 
@@ -17,7 +18,7 @@ It starts with launching the app and shows the typical flow:
 
 It also shows the optional points feature: creating/logging in to an account on the points web page, linking the app, and deleting the account.
 
-The app has no user-generated content that is shared with other users (diaries and notes stay on the user's device), and no paid content or In-App Purchases.
+The app has no user-generated content shared with other users and no paid content.
 
 2. Purpose and target audience
 Your Trail ("あなたの軌跡") is a personal diary app for adults (18+).
@@ -34,50 +35,30 @@ Diaries, notes and activity history are stored on the device.
 
 3. Setup and main features
 - No account or sign-in is required to use the main features.
-- On first launch, choose a language (for example, English).
+- On first launch, choose a language.
 - Quick notes: on the Home tab, switch to "Notes" and tap the "+" button.
-- Activity history: tap the map icon at the top right and allow location access. Stays and movements appear on the map and timeline (it needs some movement to record).
-
-- AI diary: on the Home tab, tap "Write diary", choose "Have the AI write your diary", select material (photos, notes, activity history), and tap the button to generate. 
-A rewarded video ad is shown before the AI writes.
-
-- X posts (optional): users can save their own X posts through the share sheet of the X app, or import their own X archive file (Settings > Import X archive). 
-
-These are optional; all other features work without them.
-
-- Points (optional): Settings > "Points & games" opens the developer's points web page in Safari. 
-
-An account on that page is needed only for this optional feature. 
-
-The account can be deleted on the points web page ("Delete account").
-
+- Activity history: tap the map icon at the top right and allow location access. Stays and movements appear on the map and timeline.
+- AI diary: on the Home tab, tap "Write diary", choose "Have the AI write your diary", select material (photos, notes, activity history), and tap the button to generate. A rewarded video ad is shown before the AI writes.
+- X posts (optional): users can save their own X posts through the share sheet of the X app, or import their own X archive file (Settings > Import X archive). All other features work without them.
+- Points (optional): Settings > "Points & games" opens the developer's points web page in Safari. An account on that page is needed only for this feature, and it can be deleted there ("Delete account").
 - Customer support: Settings > "Contact us".
 
 4. External services used
-- AI services: Google Gemini API and OpenAI API (GPT) to write diary drafts; OpenAI Moderation API to check text before it is sent to the AI.
-
+- AI: Google Gemini API and OpenAI API (GPT) to write diary drafts; OpenAI Moderation API to check text before it is sent to the AI.
 - Developer's server: Amazon Web Services (API Gateway, AWS Lambda, Amazon S3 for temporary photo upload, Amazon DynamoDB, Amazon Cognito for the points account).
-
 - Google AdMob and Google User Messaging Platform (ads and consent).
 - Firebase Cloud Messaging (notification of replies to the user's inquiries).
-
-- OpenStreetMap (map tiles) and the OpenStreetMap Overpass API (names of nearby places).
-
+- OpenStreetMap (map tiles, and the Overpass API for nearby place names).
 - Apple's geocoding (place names from coordinates).
 
 5. Regional differences
-The app's features and content are the same in all regions where it is distributed. 
-
-The app is available in 12 languages. Users in the EEA, the UK and Switzerland see the Google consent form for ads before ads are loaded. 
-
+The app's features and content are the same in all regions where it is distributed.
+The app is available in 12 languages. Users in the EEA, the UK and Switzerland see the Google consent form for ads before ads are loaded.
 The quality of AI-written text in languages other than Japanese is not guaranteed.
 
 6. Regulated industries / third-party material
-The app does not operate in a regulated industry. 
-
-Map data is from OpenStreetMap, used under the Open Database License with the required attribution ("© OpenStreetMap contributors") shown on the map.
+The app does not operate in a regulated industry. Map data is from OpenStreetMap (Open Database License), with the attribution shown on the map.
 
 7. In-App Purchase
-The app has no In-App Purchases, and nothing can be bought in the app. 
-
+The app has no In-App Purchases, and nothing can be bought in the app.
 AI features can be used for free up to a monthly amount. As an optional bonus, users can earn points by playing the developer's own free games and exchange them for extra AI usage on the points web page. Points cannot be bought with money.
