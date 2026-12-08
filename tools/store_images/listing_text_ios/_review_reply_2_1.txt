@@ -11,14 +11,14 @@ The attached screen recording was captured on a physical device running the late
 It starts with launching the app and shows the typical flow:
 - choosing a language
 - writing a quick note
-- opening the map and activity history screen (location access was not granted during the recording to protect the developer's privacy; it can be allowed from the map or Settings)
+- opening the map and activity history screen (location access was not granted in the recording for privacy; it can be allowed from the map or Settings)
 - having the AI write a diary from selected material, then reviewing and saving it
 - opening the diary from the calendar
 - the settings
 
 It also shows the optional points feature: creating/logging in to an account on the points web page, linking the app, and deleting the account.
 
-The app has no user-generated content shared with other users and no paid content.
+There is no user-generated content shared with other users and no paid content.
 
 2. Purpose and target audience
 Your Trail ("あなたの軌跡") is a personal diary app for adults (18+).
@@ -60,5 +60,5 @@ The quality of AI-written text in languages other than Japanese is not guarantee
 The app does not operate in a regulated industry. Map data is from OpenStreetMap (Open Database License), with the attribution shown on the map.
 
 7. In-App Purchase
-The app has no In-App Purchases, and nothing can be bought in the app.
+The app has no In-App Purchases.
 AI features can be used for free up to a monthly amount. As an optional bonus, users can earn points by playing the developer's own free games and exchange them for extra AI usage on the points web page. Points cannot be bought with money.
