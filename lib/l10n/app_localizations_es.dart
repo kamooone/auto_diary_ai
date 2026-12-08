@@ -63,6 +63,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tutorialDone => 'Listo';
 
   @override
+  String get tutorialSkip => 'Omitir';
+
+  @override
   String get tutorialHelpIconTitle => 'Toca \"?\" para ver cómo se usa';
 
   @override

@@ -57,6 +57,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tutorialDone => '완료';
 
   @override
+  String get tutorialSkip => '건너뛰기';
+
+  @override
   String get tutorialHelpIconTitle => '사용법은 「?」에서 확인할 수 있습니다';
 
   @override

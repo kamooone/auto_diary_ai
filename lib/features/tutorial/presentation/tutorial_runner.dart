@@ -10,7 +10,8 @@ import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 /// スポットライト式のチュートリアルを出して、最後まで見終わったら完了する
 ///
 /// 画面を暗くして、[TutorialStep.target]の部品だけを明るくし、そばに吹き出しを出す。
-/// 「次へ」(最後は「完了」)と「戻る」で、ページをめくるように読み進める。スキップはない。
+/// 「次へ」(最後は「完了」)と「戻る」で、ページをめくるように読み進める。
+/// 画面の右上の「スキップ」で、途中で終えることもできる(最後まで見たときと同じ扱い)。
 Future<void> showTutorial(
   BuildContext context,
   List<TutorialStep> allSteps,
@@ -83,7 +84,26 @@ Future<void> showTutorial(
     colorShadow: Colors.black,
     opacityShadow: 0.8,
     paddingFocus: _paddingFocus,
-    hideSkip: true,
+    // 万が一、吹き出しのボタンが押せない画面の形でも、先へ進めなくならないよう、
+    // 吹き出しとは別に、画面の右上に「スキップ」を出す
+    hideSkip: false,
+    alignSkip: Alignment.topRight,
+    skipWidget: Container(
+      margin: const EdgeInsets.all(12),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.white70),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Text(
+        context.l10n.tutorialSkip,
+        style: const TextStyle(color: Colors.white, fontSize: 13),
+      ),
+    ),
+    onSkip: () {
+      if (!done.isCompleted) done.complete();
+      return true;
+    },
     disableBackButton: true,
     // 画面を縦にスクロールできるときは、部品が見える位置まで動かしてから明るくする
     // (吹き出しを出す側に余白ができるよう、上に出すときは下寄り、下に出すときは上寄りに置く)

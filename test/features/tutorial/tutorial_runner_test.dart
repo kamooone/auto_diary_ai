@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('次へ・戻るで読み進め、最後の完了で終わる(スキップはない)', (tester) async {
+  testWidgets('次へ・戻るで読み進め、最後の完了で終わる', (tester) async {
     final a = GlobalKey();
     final b = GlobalKey();
     var finished = false;
@@ -40,8 +40,7 @@ void main() {
     expect(find.text('一つ目'), findsOneWidget);
     expect(find.text('1 / 2'), findsOneWidget);
     expect(find.text('戻る'), findsNothing);
-    expect(find.text('スキップ'), findsNothing);
-    expect(find.text('Skip'), findsNothing);
+    expect(find.text('スキップ'), findsOneWidget);
 
     await tester.tap(find.text('次へ'));
     await tester.pumpAndSettle();
@@ -59,6 +58,53 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(finished, isTrue);
+    expect(find.text('二つ目'), findsNothing);
+  });
+
+  testWidgets('画面の右上の「スキップ」で、途中で終えられる(最後まで見たときと同じく、終わったことになる)', (tester) async {
+    final a = GlobalKey();
+    final b = GlobalKey();
+    var finished = false;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Column(
+            children: [
+              Container(key: a, width: 80, height: 40, color: Colors.red),
+              Container(key: b, width: 80, height: 40, color: Colors.blue),
+              Builder(
+                builder: (context) => TextButton(
+                  onPressed: () async {
+                    await showTutorial(context, [
+                      TutorialStep(target: a, title: '一つ目', body: '説明A'),
+                      TutorialStep(target: b, title: '二つ目', body: '説明B'),
+                    ]);
+                    finished = true;
+                  },
+                  child: const Text('開始'),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('開始'));
+    await tester.pumpAndSettle();
+    expect(find.text('一つ目'), findsOneWidget);
+
+    final skip = tester.getRect(find.text('スキップ'));
+    final screen = tester.view.physicalSize / tester.view.devicePixelRatio;
+    expect(skip.center.dx > screen.width / 2 && skip.center.dy < screen.height / 2, isTrue,
+        reason: '画面の右上にある: $skip');
+
+    await tester.tap(find.text('スキップ'));
+    await tester.pumpAndSettle();
+
+    expect(finished, isTrue);
+    expect(find.text('一つ目'), findsNothing);
     expect(find.text('二つ目'), findsNothing);
   });
 

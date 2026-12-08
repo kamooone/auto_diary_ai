@@ -63,6 +63,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tutorialDone => 'Fertig';
 
   @override
+  String get tutorialSkip => 'Überspringen';
+
+  @override
   String get tutorialHelpIconTitle =>
       'Tippe auf „?“, um die Bedienung zu sehen';
 

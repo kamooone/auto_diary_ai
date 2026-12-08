@@ -57,6 +57,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get tutorialDone => 'Selesai';
 
   @override
+  String get tutorialSkip => 'Lewati';
+
+  @override
   String get tutorialHelpIconTitle =>
       'Ketuk \"?\" untuk melihat cara penggunaan';
 

@@ -57,6 +57,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get tutorialDone => 'पूरा हुआ';
 
   @override
+  String get tutorialSkip => 'छोड़ें';
+
+  @override
   String get tutorialHelpIconTitle => 'इस्तेमाल का तरीका \"?\" पर देखें';
 
   @override

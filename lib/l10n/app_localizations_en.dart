@@ -63,6 +63,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tutorialDone => 'Done';
 
   @override
+  String get tutorialSkip => 'Skip';
+
+  @override
   String get tutorialHelpIconTitle => 'Tap \"?\" to see how to use this screen';
 
   @override

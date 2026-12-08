@@ -57,6 +57,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tutorialDone => '完了';
 
   @override
+  String get tutorialSkip => 'スキップ';
+
+  @override
   String get tutorialHelpIconTitle => '使い方は「?」で確認できます';
 
   @override

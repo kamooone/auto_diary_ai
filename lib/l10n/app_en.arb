@@ -35,6 +35,10 @@
   "tutorialBack": "Back",
   "tutorialNext": "Next",
   "tutorialDone": "Done",
+  "tutorialSkip": "Skip",
+  "@tutorialSkip": {
+    "description": "チュートリアルを飛ばすボタン(画面の右上に、吹き出しとは別に出す)"
+  },
   "tutorialHelpIconTitle": "Tap \"?\" to see how to use this screen",
   "privacyPolicyTitle": "Privacy Policy",
   "homeTutorialWelcomeTitle": "Thank you for installing the app",

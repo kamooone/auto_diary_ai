@@ -57,6 +57,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tutorialDone => '完成';
 
   @override
+  String get tutorialSkip => '跳过';
+
+  @override
   String get tutorialHelpIconTitle => '点“?”可以查看使用方法';
 
   @override
@@ -2030,6 +2033,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get tutorialDone => '完成';
+
+  @override
+  String get tutorialSkip => '略過';
 
   @override
   String get tutorialHelpIconTitle => '點「?」可以查看使用方法';

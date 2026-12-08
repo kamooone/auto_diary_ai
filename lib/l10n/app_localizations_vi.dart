@@ -57,6 +57,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tutorialDone => 'Xong';
 
   @override
+  String get tutorialSkip => 'Bỏ qua';
+
+  @override
   String get tutorialHelpIconTitle => 'Nhấn \"?\" để xem cách sử dụng';
 
   @override

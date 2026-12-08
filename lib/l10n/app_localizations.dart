@@ -207,6 +207,12 @@ abstract class AppLocalizations {
   /// **'Done'**
   String get tutorialDone;
 
+  /// チュートリアルを飛ばすボタン(画面の右上に、吹き出しとは別に出す)
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get tutorialSkip;
+
   /// No description provided for @tutorialHelpIconTitle.
   ///
   /// In en, this message translates to:
