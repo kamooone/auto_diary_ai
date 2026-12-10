@@ -21,6 +21,19 @@ window.GAMES = [
     icon: "escape_2.png",
     storeUrl: "https://play.google.com/store/apps/details?id=com.Kamooone.escapegame2",
   },
+  {
+    id: "escape_3",
+    name: "タックルの達人",
+    summary: "敵に突進して倒す、ドット絵のアクションゲーム。タックルと回避を駆使して、4種類のクエストで自己ベストを目指そう。",
+    points: "魔物退治は、クリアで300〜500ポイント、敵を1体倒すごとに50ポイントが貯まります。陣地防衛戦・トライ阻止戦・突破線は、ラウンドをクリアするごとに貯まります(1〜3ラウンド目は100ポイントずつ、そのあとは3ラウンドごとに300ポイントのボーナス)。",
+    nameEn: "Tackle Master",
+    summaryEn: "Pixel-art action. Dodge, tackle and reflect bullets across four quest types.",
+    pointsEn: "Monster Hunt quests earn 300 to 500 points per clear, plus 50 points for each enemy you defeat. In Defend the Base, Stop the Try and Break the Line, you earn points for every round you clear: 100 points each for rounds 1 to 3, then a 300-point bonus every 3 rounds.",
+    icon: "escape_3.png",
+    // 公開したら、Google Play のアドレスを入れる(空のあいだは、ボタンを出さない)
+    // https://play.google.com/store/apps/details?id=com.Kamooone.escapegame3
+    storeUrl: "",
+  },
 ];
 
 // 成果の種類(サーバーの EVENT_RULES・APP_EVENT_RULES の名前)の、英語の呼び方
@@ -30,5 +43,11 @@ window.eventLabelEn = function (type) {
   if (m) return `Stage ${m[1]}-${m[2]} clear`;
   m = /^catch_bonus_(\d+)$/.exec(type);
   if (m) return `Catch bonus (${m[1]} ${m[1] === "1" ? "enemy" : "enemies"})`;
+  const hunt = { 1: "Meadow Monster Hunt", 2: "Wasteland Monster Hunt", 3: "Dark Corridor" };
+  m = /^clear_hunt_(\d+)$/.exec(type);
+  if (m && hunt[m[1]]) return `${hunt[m[1]]} clear`;
+  if (type === "hunt_kill") return "Defeated an enemy";
+  if (type === "round_clear") return "Round clear";
+  if (type === "round_bonus") return "Bonus every 3 rounds";
   return null;
 };
