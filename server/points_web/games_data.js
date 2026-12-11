@@ -25,10 +25,10 @@ window.GAMES = [
     id: "escape_3",
     name: "タックルの達人",
     summary: "敵に突進して倒す、ドット絵のアクションゲーム。タックルと回避を駆使して、4種類のクエストで自己ベストを目指そう。",
-    points: "魔物退治をクリアしたり、陣地防衛戦・トライ阻止戦・突破線のラウンドをクリアしたりすると、ポイントが貯まります。",
+    points: "魔物退治は、クリアすると300〜1,000ポイントが貯まります。陣地防衛戦・トライ阻止戦・突破線は、1ラウンド目をクリアすると500ポイント、2ラウンド目からは1ラウンドごとに250ポイントが貯まります。1ラウンドもクリアできなくても、残念賞の100ポイントがもらえます(途中で諦めた場合を除く)。",
     nameEn: "Tackle Master",
     summaryEn: "Pixel-art action. Dodge, tackle and reflect bullets across four quest types.",
-    pointsEn: "Earn points by clearing Monster Hunt quests, and by clearing rounds in Defend the Base, Stop the Try and Break the Line.",
+    pointsEn: "Monster Hunt quests earn 300 to 1,000 points per clear. In Defend the Base, Stop the Try and Break the Line, you earn 500 points for clearing round 1, then 250 points for every round from round 2. Even if you can't clear a single round, you get a 100-point consolation prize (not if you give up partway).",
     icon: "escape_3.png",
     // 公開したら、Google Play のアドレスを入れる(空のあいだは、ボタンを出さない)
     // https://play.google.com/store/apps/details?id=com.Kamooone.escapegame3
@@ -46,8 +46,8 @@ window.eventLabelEn = function (type) {
   const hunt = { 1: "Meadow Monster Hunt", 2: "Wasteland Monster Hunt", 3: "Dark Corridor" };
   m = /^clear_hunt_(\d+)$/.exec(type);
   if (m && hunt[m[1]]) return `${hunt[m[1]]} clear`;
-  if (type === "round_none") return "Round clear";
-  if (type === "round_first") return "Round bonus (first)";
-  if (type === "round_next") return "Round bonus (later)";
+  if (type === "round_first") return "Round 1 clear (Defend the Base, Stop the Try, Break the Line)";
+  if (type === "round_next") return "Round 2 and later clear (per round)";
+  if (type === "round_none") return "Consolation prize (no round cleared)";
   return null;
 };

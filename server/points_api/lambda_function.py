@@ -110,10 +110,11 @@ APP_EVENT_RULES = {
         "clear_hunt_1": {"points": 300, "label": "草原の魔物退治 クリア"},
         "clear_hunt_2": {"points": 500, "label": "荒れ地の魔物退治 クリア"},
         "clear_hunt_3": {"points": 1000, "label": "闇の回廊 クリア"},
-        # 陣地防衛戦・トライ阻止戦・突破線のラウンド(どれを送るかは、ゲームが決める)
-        "round_none": {"points": 100, "label": "ラウンドクリア"},
-        "round_first": {"points": 500, "label": "ラウンドボーナス(初回)"},
-        "round_next": {"points": 250, "label": "ラウンドボーナス(2回目以降)"},
+        # 陣地防衛戦・トライ阻止戦・突破線のラウンド
+        "round_first": {"points": 500, "label": "1ラウンド目クリア(陣地防衛戦・トライ阻止戦・突破線)"},
+        "round_next": {"points": 250, "label": "2ラウンド目以降クリア(1ラウンドごと)"},
+        # 残念賞(途中で諦めた場合は、ゲームが送らない)
+        "round_none": {"points": 100, "label": "残念賞(1ラウンドもクリアできなかった時)"},
     },
 }
 
