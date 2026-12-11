@@ -108,14 +108,12 @@ APP_EVENT_RULES = {
     "escape_3": {
         # 魔物退治のクリア(何回クリアしても同じ量)
         "clear_hunt_1": {"points": 300, "label": "草原の魔物退治 クリア"},
-        "clear_hunt_2": {"points": 400, "label": "荒れ地の魔物退治 クリア"},
-        "clear_hunt_3": {"points": 500, "label": "闇の回廊 クリア"},
-        # 魔物退治で敵を1体倒すごと
-        "hunt_kill": {"points": 50, "label": "魔物を1体倒した"},
-        # 陣地防衛戦・トライ阻止戦・突破線(共通)。1〜3ラウンド目のクリアごと
-        "round_clear": {"points": 100, "label": "ラウンドクリア"},
-        # 6・9・12…ラウンド目のクリア時(3ラウンドごとのボーナス)
-        "round_bonus": {"points": 300, "label": "3ラウンドごとのボーナス"},
+        "clear_hunt_2": {"points": 500, "label": "荒れ地の魔物退治 クリア"},
+        "clear_hunt_3": {"points": 1000, "label": "闇の回廊 クリア"},
+        # 陣地防衛戦・トライ阻止戦・突破線のラウンド(どれを送るかは、ゲームが決める)
+        "round_none": {"points": 100, "label": "ラウンドクリア"},
+        "round_first": {"points": 500, "label": "ラウンドボーナス(初回)"},
+        "round_next": {"points": 250, "label": "ラウンドボーナス(2回目以降)"},
     },
 }
 
