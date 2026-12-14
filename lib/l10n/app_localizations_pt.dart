@@ -534,11 +534,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get aiGptFeature =>
-      'Um modelo pequeno da OpenAI. Raramente confunde datas ou acontecimentos e deve gastar mais tokens que o Gemini.';
+      'Um modelo da OpenAI. É uma IA de outra empresa, diferente do Gemini, e escreve de outro jeito.';
 
   @override
   String get aiGptWriting =>
-      'Tende a escrever um texto fluido e bem encadeado. Pode acrescentar algum comentário que não está no diário, então confira antes de salvar.';
+      'Escreve num estilo diferente do Gemini. Pode acrescentar algum comentário que não está no diário, então confira antes de salvar.';
 
   @override
   String get aiGptData =>

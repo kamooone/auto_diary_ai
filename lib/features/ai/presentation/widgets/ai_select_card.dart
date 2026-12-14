@@ -7,6 +7,7 @@ import '../../../plan/domain/entities/usage_info.dart';
 import '../../application/providers/ai_model_provider.dart';
 import '../../domain/entities/ai_model.dart';
 import 'ai_model_selector.dart';
+import 'ai_send_consent_dialog.dart';
 import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 import 'package:auto_diary_ai/common/format/app_date_format.dart';
 
@@ -124,7 +125,8 @@ class _ModelPart extends StatelessWidget {
         ),
         const SizedBox(height: AppSizes.space8),
         Text(
-          context.l10n.aiModelWritesWith(model.modelName),
+          // モデルの名前ではなく、提供元とAIの名前を出す(モデルが替わっても、そのままで済む)
+          context.l10n.aiModelWritesWith(aiRecipient(context, model)),
           style: const TextStyle(fontSize: 12, color: AppColors.textSub),
         ),
       ],

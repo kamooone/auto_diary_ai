@@ -679,9 +679,8 @@ class DiaryCreateViewModel extends AutoDisposeNotifier<DiaryCreateState> {
         generatedTitle: result.title,
         generatedDiary: result.content,
         generatedByAi: true,
-        // サーバーが教えてくれたモデル。なければ、選んでいるAIのモデル
-        generatedModel:
-            result.modelName ?? ref.read(aiModelProvider).modelName,
+        // サーバーが教えてくれたモデル。なければ、選んでいるAIの名前(Gemini・GPT)
+        generatedModel: result.modelName ?? ref.read(aiModelProvider).label,
         isLoading: false,
       );
     } on UsageLimitExceededException catch (e) {

@@ -1020,13 +1020,13 @@ abstract class AppLocalizations {
   /// No description provided for @aiGptFeature.
   ///
   /// In en, this message translates to:
-  /// **'A small model from OpenAI. It rarely mixes up dates or events, and is expected to use more tokens than Gemini.'**
+  /// **'A model from OpenAI. It is AI from a different company than Gemini, and writes differently.'**
   String get aiGptFeature;
 
   /// No description provided for @aiGptWriting.
   ///
   /// In en, this message translates to:
-  /// **'Tends to write smooth, well-connected text. It may add a remark that isn\'t in your diary, so please check before saving.'**
+  /// **'Writes in a different style from Gemini. It may add a remark that isn\'t in your diary, so please check before saving.'**
   String get aiGptWriting;
 
   /// No description provided for @aiGptData.

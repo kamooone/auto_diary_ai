@@ -488,10 +488,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aiGeminiData => '发送的日记内容不会用于训练Google的模型(为确认滥用情况，可能会保存一定期间)';
 
   @override
-  String get aiGptFeature => 'OpenAI的小型模型。不容易弄错日期和事件，预计比Gemini消耗更多令牌';
+  String get aiGptFeature => 'OpenAI的模型。与Gemini是不同公司的AI，写法也不同';
 
   @override
-  String get aiGptWriting => '文笔流畅，容易写成前后连贯的文章。可能会加入日记里没有的话，保存前请确认';
+  String get aiGptWriting => '写法与Gemini不同。可能会加入日记里没有的话，保存前请确认';
 
   @override
   String get aiGptData => '发送的日记内容不会用于训练OpenAI的模型(为确认滥用情况，最长可能保存30天)';
@@ -2504,10 +2504,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get aiGeminiData => '送出的日記內容不會用於訓練Google的模型(為確認濫用情況，可能會保存一定期間)';
 
   @override
-  String get aiGptFeature => 'OpenAI的小型模型。不容易弄錯日期和事件，預計比Gemini消耗更多代幣';
+  String get aiGptFeature => 'OpenAI的模型。與Gemini是不同公司的AI，寫法也不同';
 
   @override
-  String get aiGptWriting => '文筆流暢，容易寫成前後連貫的文章。可能會加入日記裡沒有的話，儲存前請確認';
+  String get aiGptWriting => '寫法與Gemini不同。可能會加入日記裡沒有的話，儲存前請確認';
 
   @override
   String get aiGptData => '送出的日記內容不會用於訓練OpenAI的模型(為確認濫用情況，最長可能保存30天)';

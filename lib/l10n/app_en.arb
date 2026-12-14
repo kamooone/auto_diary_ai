@@ -236,8 +236,8 @@
   "aiGeminiFeature": "A fast model that uses few tokens. If it's temporarily unavailable, for example when many people are using it, the app waits a moment and retries automatically.",
   "aiGeminiWriting": "Tends to stay faithful to the events in your diary and rarely adds anything that isn't there. For long periods, the later part may read close to your original diary text.",
   "aiGeminiData": "The diary content you send isn't used to train Google's models (it may be kept for a certain period to check for abuse).",
-  "aiGptFeature": "A small model from OpenAI. It rarely mixes up dates or events, and is expected to use more tokens than Gemini.",
-  "aiGptWriting": "Tends to write smooth, well-connected text. It may add a remark that isn't in your diary, so please check before saving.",
+  "aiGptFeature": "A model from OpenAI. It is AI from a different company than Gemini, and writes differently.",
+  "aiGptWriting": "Writes in a different style from Gemini. It may add a remark that isn't in your diary, so please check before saving.",
   "aiGptData": "The diary content you send isn't used to train OpenAI's models (it may be kept for up to 30 days to check for abuse).",
   "aiModelWritesWith": "Writes with {model}",
   "@aiModelWritesWith": {

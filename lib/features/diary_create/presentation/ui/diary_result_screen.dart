@@ -207,10 +207,9 @@ class _DiaryResultScreenState extends ConsumerState<DiaryResultScreen> {
     if (state.isLoading || _isFinishing) {
       return GenerationProgress(
         expectedSeconds: state.expectedSeconds,
-        // AIを使うときは、使っているAIのモデル名を出す
-        modelName: state.generatedByAi
-            ? ref.read(aiModelProvider).modelName
-            : null,
+        // AIを使うときは、使っているAIの名前(Gemini・GPT)を出す
+        // (実際のモデルの名前は、書き上がったあとに、サーバーが返したものを出す)
+        modelName: state.generatedByAi ? ref.read(aiModelProvider).label : null,
         isDone: !state.isLoading,
         onFinished: () {
           if (mounted) setState(() => _isFinishing = false);

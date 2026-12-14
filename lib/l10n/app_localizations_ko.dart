@@ -499,12 +499,11 @@ class AppLocalizationsKo extends AppLocalizations {
       '보낸 일기 내용은 Google 모델 학습에 사용되지 않습니다(부정 이용 확인을 위해 일정 기간 저장될 수 있습니다)';
 
   @override
-  String get aiGptFeature =>
-      'OpenAI의 소형 모델입니다. 날짜나 일을 잘 헷갈리지 않으며, Gemini보다 사용량(토큰)을 많이 소모할 예정입니다';
+  String get aiGptFeature => 'OpenAI의 모델입니다. Gemini와는 다른 회사의 AI로, 쓰는 방식도 다릅니다';
 
   @override
   String get aiGptWriting =>
-      '문장이 매끄럽고 앞뒤가 이어지는 글이 되기 쉬운 경향입니다. 일기에 없는 한마디가 들어갈 수 있으니 저장 전에 확인해 주세요';
+      'Gemini와는 다른 방식으로 씁니다. 일기에 없는 한마디가 들어갈 수 있으니 저장 전에 확인해 주세요';
 
   @override
   String get aiGptData =>

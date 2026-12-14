@@ -494,12 +494,11 @@ class AppLocalizationsJa extends AppLocalizations {
       '送った日記の内容は、Googleのモデルの学習には使われません(不正利用の確認のため、一定の期間、保存されることがあります)';
 
   @override
-  String get aiGptFeature =>
-      'OpenAIの小型のモデルです。日付や出来事を取り違えにくく、Geminiより、使用量(トークン)を多く消費する予定です';
+  String get aiGptFeature => 'OpenAIのモデルです。Geminiとは別の会社のAIで、書きぶりも異なります';
 
   @override
   String get aiGptWriting =>
-      '文章がなめらかで、前後のつながりのある読み物になりやすい傾向です。日記にない一言が入ることがあるので、保存の前に確認してください';
+      'Geminiとは違う書きぶりになります。日記にない一言が入ることがあるので、保存の前に確認してください';
 
   @override
   String get aiGptData =>

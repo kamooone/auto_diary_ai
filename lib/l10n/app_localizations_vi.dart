@@ -522,11 +522,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get aiGptFeature =>
-      'Mô hình nhỏ của OpenAI. Ít nhầm lẫn ngày tháng hay sự việc, và dự kiến tốn nhiều token hơn Gemini.';
+      'Mô hình của OpenAI. Đây là AI của một công ty khác với Gemini, và cách viết cũng khác.';
 
   @override
   String get aiGptWriting =>
-      'Có xu hướng viết trôi chảy, mạch lạc. Có thể thêm một câu không có trong nhật ký, nên hãy kiểm tra trước khi lưu.';
+      'Cách viết khác với Gemini. Có thể thêm một câu không có trong nhật ký, nên hãy kiểm tra trước khi lưu.';
 
   @override
   String get aiGptData =>

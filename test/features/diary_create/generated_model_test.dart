@@ -77,11 +77,11 @@ void main() {
     expect(state.generatedModel, 'gemini-2.5-flash-lite');
   });
 
-  test('サーバーが教えてくれないときは、選んでいるAIのモデルの名前にする', () async {
+  test('サーバーが教えてくれないときは、選んでいるAIの名前にする(アプリはモデルの名前を持たない)', () async {
     final state = await generate(null);
 
     // 何も選んでいなければ Gemini
-    expect(state.generatedModel, 'gemini-3.5-flash-lite');
+    expect(state.generatedModel, 'Gemini');
   });
 
   test('AIを使わない日記(連結)は、モデルの名前を持たない', () async {

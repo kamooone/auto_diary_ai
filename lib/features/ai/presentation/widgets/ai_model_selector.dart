@@ -4,7 +4,6 @@ import 'package:auto_diary_ai/common/constants/app_sizes.dart';
 import 'package:auto_diary_ai/common/widgets/app_bottom_sheet.dart';
 import 'package:auto_diary_ai/common/widgets/app_buttons.dart';
 import 'package:auto_diary_ai/common/widgets/app_card.dart';
-import 'package:auto_diary_ai/common/widgets/app_tag.dart';
 import '../../../privacy/presentation/ui/privacy_policy_page.dart';
 import '../../domain/entities/ai_model.dart';
 import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
@@ -65,20 +64,13 @@ class _ModelCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  model.label,
-                  style: const TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.text,
-                  ),
-                ),
-              ),
-              AppTag(model.modelName),
-            ],
+          Text(
+            model.label,
+            style: const TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
+              color: AppColors.text,
+            ),
           ),
           _Item(title: context.l10n.aiFeature, body: aiModelFeature(context, model)),
           _Item(title: context.l10n.aiWritingStyle, body: aiModelWriting(context, model)),
