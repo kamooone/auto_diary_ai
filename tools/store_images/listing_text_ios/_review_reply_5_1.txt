@@ -1,10 +1,10 @@
-■App Reviewへの返信(Guideline 5.1.1(i)・5.1.2(i) への答え。英語。ビルド248)
+■App Reviewへの返信(Guideline 5.1.1(i)・5.1.2(i) への答え。英語。ビルド249)
 App Store Connect の返信に貼る。
-ビルドを248に替えると返信できなくなることがあるので、そのときは、この文の要点が入った「App Reviewに関する情報」のメモ(_review_notes_248.txt)で伝える。
+ビルドを249に替えると返信できなくなることがあるので、そのときは、この文の要点が入った「App Reviewに関する情報」のメモ(_review_notes_249.txt)で伝える。
 
 Hello,
 
-Thank you for your review. We have revised the app in build 248 to address Guidelines 5.1.1(i) and 5.1.2(i).
+Thank you for your review. We have revised the app in build 249 to address Guidelines 5.1.1(i) and 5.1.2(i).
 
 1. Consent before sending data to third-party AI services
 Before any data is sent to an AI service, the app now shows a confirmation screen. This applies to all three AI features: "Have the AI write your diary", "Create a review", and "Ask (AI) about the structure" of a review.

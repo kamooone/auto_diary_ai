@@ -1,14 +1,14 @@
-■App Reviewに関する情報のメモ(ビルド248。英語。4,000文字まで)
+■App Reviewに関する情報のメモ(ビルド249。英語。4,000文字まで)
 「App Reviewに関する情報」→「メモ」に、下の文をすべて貼る。
 
-Build 248 adds a consent screen before any data is sent to third-party AI services (Guidelines 5.1.1(i) and 5.1.2(i)); see "AI diary" in section 3.
+Build 249 adds a consent screen before any data is sent to third-party AI services (Guidelines 5.1.1(i) and 5.1.2(i)); see "AI diary" in section 3.
 
 1. Screen recording
 The attached recordings were made on a physical device with the latest OS.
 
 It starts with launching the app and shows choosing a language, writing a quick note, the map and activity history (location access not granted, for privacy), having the AI write a diary and saving it, opening it from the calendar, and the settings.
 
-It also shows the optional points feature: creating/logging in to an account on the points web page, linking the app, and deleting the account. The first recording is build 247; the second shows the consent screen in build 248.
+It also shows the optional points feature: creating/logging in to an account on the points web page, linking the app, and deleting the account. The first recording is build 247; the second shows the consent screen (build 248, same as 249).
 
 There is no user-generated content shared with other users and no paid content.
 
