@@ -1,0 +1,64 @@
+■Google Play のリリースノート(12言語。Play Consoleにそのまま貼れる、タグ付きの形)
+前回(12言語対応のリリース)と同じ文。リリースのたびに、変更がなければこの文を使う。
+Play Consoleの「リリースノート」の欄に、下の <ja-JP> から </zh-TW> までを、すべて貼る。
+
+<ja-JP>
+・12の言語に対応しました(日本語、英語、中国語(簡体字・繁体字)、韓国語、ベトナム語、ポルトガル語、スペイン語、インドネシア語、ヒンディー語、ドイツ語、フランス語)
+・言語は、設定の「言語」から変えられます。更新後、最初の起動で一度、言語を選んでください
+・AIは、選んだ言語で日記を書きます
+</ja-JP>
+<de-DE>
+• Die App unterstützt jetzt 12 Sprachen (Japanisch, Englisch, Chinesisch (vereinfacht und traditionell), Koreanisch, Vietnamesisch, Portugiesisch, Spanisch, Indonesisch, Hindi, Deutsch, Französisch).
+• Die Sprache lässt sich in den Einstellungen unter „Sprache“ ändern. Bitte wähle nach dem Update beim ersten Start einmal deine Sprache.
+• Die KI schreibt dein Tagebuch in der gewählten Sprache.
+</de-DE>
+<en-US>
+- The app now supports 12 languages (Japanese, English, Chinese (Simplified and Traditional), Korean, Vietnamese, Portuguese, Spanish, Indonesian, Hindi, German, French).
+- You can change the language in Settings under "Language". After updating, please choose your language once on the first launch.
+- The AI writes your diary in the language you choose.
+</en-US>
+<es-ES>
+• La app ahora admite 12 idiomas (japonés, inglés, chino (simplificado y tradicional), coreano, vietnamita, portugués, español, indonesio, hindi, alemán, francés).
+• Puedes cambiar el idioma en Ajustes, en «Idioma». Después de actualizar, elige tu idioma una vez en el primer inicio.
+• La IA escribe tu diario en el idioma que elijas.
+</es-ES>
+<fr-FR>
+• L'application prend désormais en charge 12 langues (japonais, anglais, chinois (simplifié et traditionnel), coréen, vietnamien, portugais, espagnol, indonésien, hindi, allemand, français).
+• Vous pouvez changer de langue dans les réglages, sous « Langue ». Après la mise à jour, choisissez votre langue une fois au premier lancement.
+• L'IA rédige votre journal dans la langue choisie.
+</fr-FR>
+<hi-IN>
+• ऐप अब 12 भाषाओं में उपलब्ध है (जापानी, अंग्रेज़ी, चीनी (सरलीकृत और पारंपरिक), कोरियाई, वियतनामी, पुर्तगाली, स्पेनिश, इंडोनेशियाई, हिंदी, जर्मन, फ़्रेंच)।
+• भाषा सेटिंग में "भाषा" से बदली जा सकती है। अपडेट के बाद पहली बार ऐप खोलने पर एक बार अपनी भाषा चुनें।
+• AI आपकी चुनी हुई भाषा में डायरी लिखता है।
+</hi-IN>
+<id>
+• Aplikasi kini mendukung 12 bahasa (Jepang, Inggris, Mandarin (Sederhana dan Tradisional), Korea, Vietnam, Portugis, Spanyol, Indonesia, Hindi, Jerman, Prancis).
+• Bahasa dapat diubah di Pengaturan pada bagian "Bahasa". Setelah pembaruan, pilih bahasa Anda sekali saat pertama kali membuka aplikasi.
+• AI menulis diary Anda dalam bahasa yang dipilih.
+</id>
+<ko-KR>
+• 12개 언어를 지원합니다(일본어, 영어, 중국어(간체·번체), 한국어, 베트남어, 포르투갈어, 스페인어, 인도네시아어, 힌디어, 독일어, 프랑스어).
+• 언어는 설정의 "언어"에서 바꿀 수 있습니다. 업데이트 후 처음 실행할 때 한 번 언어를 선택해 주세요.
+• AI는 선택한 언어로 일기를 씁니다.
+</ko-KR>
+<pt-BR>
+• O app agora está disponível em 12 idiomas (japonês, inglês, chinês (simplificado e tradicional), coreano, vietnamita, português, espanhol, indonésio, hindi, alemão, francês).
+• Você pode mudar o idioma em Configurações, em "Idioma". Depois de atualizar, escolha seu idioma uma vez na primeira abertura.
+• A IA escreve seu diário no idioma escolhido.
+</pt-BR>
+<vi>
+• Ứng dụng nay hỗ trợ 12 ngôn ngữ (tiếng Nhật, tiếng Anh, tiếng Trung (giản thể và phồn thể), tiếng Hàn, tiếng Việt, tiếng Bồ Đào Nha, tiếng Tây Ban Nha, tiếng Indonesia, tiếng Hindi, tiếng Đức, tiếng Pháp).
+• Bạn có thể đổi ngôn ngữ trong Cài đặt, mục "Ngôn ngữ". Sau khi cập nhật, hãy chọn ngôn ngữ một lần ở lần mở đầu tiên.
+• AI viết nhật ký bằng ngôn ngữ bạn chọn.
+</vi>
+<zh-CN>
+• 应用现已支持12种语言（日语、英语、中文（简体和繁体）、韩语、越南语、葡萄牙语、西班牙语、印度尼西亚语、印地语、德语、法语）。
+• 可以在设置的“语言”中更改语言。更新后，请在首次启动时选择一次语言。
+• AI 会用你选择的语言撰写日记。
+</zh-CN>
+<zh-TW>
+• 應用程式現已支援12種語言（日語、英語、中文（簡體和繁體）、韓語、越南語、葡萄牙語、西班牙語、印尼語、印地語、德語、法語）。
+• 可以在設定的「語言」中變更語言。更新後，請在首次啟動時選擇一次語言。
+• AI 會用你選擇的語言撰寫日記。
+</zh-TW>
