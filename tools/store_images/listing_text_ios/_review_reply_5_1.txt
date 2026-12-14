@@ -1,0 +1,25 @@
+■App Reviewへの返信(Guideline 5.1.1(i)・5.1.2(i) への答え。英語。ビルド248)
+App Store Connect の返信に貼る。
+ビルドを248に替えると返信できなくなることがあるので、そのときは、この文の要点が入った「App Reviewに関する情報」のメモ(_review_notes_248.txt)で伝える。
+
+Hello,
+
+Thank you for your review. We have revised the app in build 248 to address Guidelines 5.1.1(i) and 5.1.2(i).
+
+1. Consent before sending data to third-party AI services
+Before any data is sent to an AI service, the app now shows a confirmation screen. This applies to all three AI features: "Have the AI write your diary", "Create a review", and "Ask (AI) about the structure" of a review.
+
+The screen explains:
+- What is sent: the photos the user selected (image and date/time taken; not the location), quick notes, X posts, activity history (place names, times and moves; addresses only if the user chooses to send them), diaries used for a review, and the user's instructions to the AI.
+- Who it is sent to: through the developer's server (Amazon Web Services) to the AI the user chose - Google (Gemini) or OpenAI (GPT). Text is also sent to OpenAI's Moderation API to check for inappropriate content. The recipient for the current request is shown on the screen.
+- That the content is not used to train AI models and may be retained for a limited period to detect abuse, with a link to the privacy policy.
+
+Data is sent only if the user taps "Agree and send" or "Agree and send (don't ask again)". If the user taps "Don't agree" or closes the screen, nothing is sent.
+By default, the screen is shown every time. If the user chooses "don't ask again", it can be turned back on in Settings > "Confirm before sending to AI". The recipient is also always shown below each button that sends data to AI.
+
+How to see it: on the Home tab, tap "Write diary" > "Have the AI write your diary", then tap "Have Gemini write the diary" at the bottom. The confirmation screen appears before the rewarded ad and before anything is sent.
+
+2. Privacy policy
+The privacy policy (in the app: Settings > Privacy Policy; on the web: https://dq2edjyr3ccb9.cloudfront.net/privacy_en.html) identifies what data the app collects, how it is collected, all uses of the data, and that it is shared with Google and OpenAI for the AI features. We have added the consent step and a statement that these providers protect the data at a level equal to or greater than our policy, under their API terms and data processing terms.
+
+Thank you.

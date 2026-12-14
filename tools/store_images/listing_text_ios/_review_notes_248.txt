@@ -1,0 +1,48 @@
+■App Reviewに関する情報のメモ(ビルド248。英語。4,000文字まで)
+「App Reviewに関する情報」→「メモ」に、下の文をすべて貼る。
+
+Build 248 adds a consent screen before any data is sent to third-party AI services (Guidelines 5.1.1(i) and 5.1.2(i)); see "AI diary" in section 3.
+
+1. Screen recording
+The attached recording was made on a physical device with the latest OS.
+
+It starts with launching the app and shows choosing a language, writing a quick note, the map and activity history (location access not granted, for privacy), having the AI write a diary and saving it, opening it from the calendar, and the settings.
+
+It also shows the optional points feature: creating/logging in to an account on the points web page, linking the app, and deleting the account. The recording was made with build 247, before the consent screen was added.
+
+There is no user-generated content shared with other users and no paid content.
+
+2. Purpose and target audience
+Your Trail ("あなたの軌跡") is a personal diary app for adults (18+).
+It records where the user stayed and moved (with permission) and lets the user choose their own material - activity history, photos, quick notes, their own X posts - so an AI service can write a draft diary, which the user reviews and edits before saving.
+Users can also write diaries by hand and look back with a map and a calendar. Diaries, notes and activity history are stored on the device.
+
+3. Setup and main features
+- No account or sign-in is required to use the main features.
+- On first launch, choose a language.
+- Quick notes: on the Home tab, switch to "Notes" and tap the "+" button.
+- Activity history: tap the map icon at the top right and allow location access.
+- AI diary: on the Home tab, tap "Write diary" > "Have the AI write your diary", select material, and tap "Have Gemini write the diary". A consent screen then explains what is sent (selected photos, notes, X posts, activity history, diaries, instructions) and to whom (via the developer's server on AWS to Google for Gemini or OpenAI for GPT; text also to OpenAI Moderation). Nothing is sent unless the user taps "Agree and send" or "Agree and send (don't ask again)"; "Don't agree" sends nothing. It is shown every time by default and can be turned back on in Settings > "Confirm before sending to AI". The same screen appears before "Create a review" and "Ask about the structure". A rewarded ad follows consent.
+- X posts (optional): users can save their own X posts through the share sheet of the X app, or import their own X archive file (Settings > Import X archive).
+- Points (optional): Settings > "Points & games" opens the developer's points web page in Safari. An account on that page is needed only for this feature, and it can be deleted there ("Delete account").
+- Customer support: Settings > "Contact us".
+
+4. External services used
+- AI: Google Gemini API and OpenAI API (GPT) to write diary drafts; OpenAI Moderation API to check text before it is sent to the AI.
+- Developer's server: Amazon Web Services (incl. temporary photo upload and the points account).
+- Google AdMob and Google User Messaging Platform (ads and consent).
+- Firebase Cloud Messaging (replies to inquiries).
+- OpenStreetMap (map tiles; Overpass API for place names).
+- Apple geocoding (place names).
+
+5. Regional differences
+The app's features and content are the same in all regions where it is distributed.
+The app is available in 12 languages. Users in the UK and Switzerland see the Google consent form for ads before ads are loaded (the app is not distributed in the EU).
+AI text quality outside Japanese is not guaranteed.
+
+6. Regulated industries / third-party material
+Not a regulated industry. Map data: OpenStreetMap (ODbL), attribution shown on the map.
+
+7. In-App Purchase
+The app has no In-App Purchases.
+AI features can be used for free up to a monthly amount. As an optional bonus, users can earn points by playing the developer's own free games and exchange them for extra AI usage on the points web page. Points cannot be bought with money.
