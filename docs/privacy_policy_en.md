@@ -2,7 +2,7 @@
 
 Established: 15 November 2026
 
-Last revised: 3 December 2026
+Last revised: 15 December 2026
 
 The developer ("Developer") of "Your Trail" (Japanese name: あなたの軌跡; the "App") handles information in the App as follows.
 
@@ -33,7 +33,13 @@ The App uses the following with your permission. You can revoke permissions at a
 
 ## 4. Sending to AI services
 
-When you ask AI to write a diary or a retrospective, the material you selected is sent to an AI service through the Developer's server (Amazon Web Services). It is sent only when you run these actions.
+When you ask AI to write a diary or a retrospective, or to consult on how to structure a retrospective, the material you selected is sent to an AI service through the Developer's server (Amazon Web Services). It is sent only when you run these actions and agree to send it (see "Confirmation before sending (consent)" below).
+
+**Confirmation before sending (consent)**
+
+Before anything is sent to AI, the App shows a confirmation screen that explains what will be sent and to whom. It is sent only if you choose "Agree and send". If you choose "Don't agree", nothing is sent.
+
+If you choose "Agree and send (don't ask again)", the confirmation screen is no longer shown, but the recipient is always shown below the button that sends to AI. You can turn the confirmation back on at any time in the App under Settings > "Confirm before sending to AI".
 
 **What is sent**
 
@@ -64,7 +70,7 @@ The AI service you choose. Both may process data on servers outside your country
 - **Gemini** (Google): the content is not used to train Google's models. It may be retained for a period, for example to detect abuse.
 - **GPT** (OpenAI): the content is not used to train OpenAI's models. It may be retained for up to 30 days to detect abuse.
 
-These practices may change with each company's terms. Please check their privacy policies.
+Each company handles the content under its API terms and data processing terms (no use for training, limited retention, security measures and so on), providing protection equal to or greater than this policy. These practices may change with each company's terms. Please check their privacy policies.
 
 **Content check**
 
@@ -109,7 +115,7 @@ The App shows ads using Google AdMob. Google and its advertising partners may co
 
 ## 8. Disclosure to third parties
 
-We do not provide your information to third parties except as described in this policy, with your consent (including when you run the AI features), or as required by law.
+We do not provide your information to third parties except as described in this policy, with your consent (including when you agree on the confirmation screen before sending to AI), or as required by law.
 
 ## 9. Deleting information
 
