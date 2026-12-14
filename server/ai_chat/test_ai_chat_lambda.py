@@ -1180,8 +1180,8 @@ class AskOpenAiTest(unittest.TestCase):
             self.ask({"output": [{"type": "reasoning"}], "usage": {}})
 
     def test_model_comes_from_the_environment_with_a_default(self):
-        self.assertEqual(m.OPENAI_MODEL, "gpt-5-mini")
-        self.assertEqual(m.OPENAI_REASONING_EFFORT, "minimal")
+        self.assertEqual(m.OPENAI_MODEL, "gpt-6-luna")
+        self.assertEqual(m.OPENAI_REASONING_EFFORT, "none")
 
     def test_wait_time_is_limited_by_the_budget(self):
         _, _ = self.ask(self.PLAIN)

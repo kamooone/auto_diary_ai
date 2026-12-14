@@ -49,19 +49,20 @@ BUCKET_NAME = "auto-diary-ai-images"
 #   GEMINI_SECRET_NAME   : 古い保存先のSecrets Manager。Parameter Storeから読めないときだけ使う
 #                          (移行が済んで動作を確認したら、この分岐ごと消してよい)
 # シークレットの値は、JSON({"GEMINI_API_KEY": "..."})でも、キーだけの文字列でもよい
-# GPTのモデル。環境変数 OPENAI_MODEL で切り替えられる(なければ gpt-5-mini)
-# gpt-5-miniは、gpt-4o-miniより日付の取り違えや付け足しが少なく、gpt-5.4-miniより費用が低い
-# (1月の日記31件を出来事の一覧にして、約0.9円。2・3・10月のブログ風で、約2.1円)
+# GPTのモデル。環境変数 OPENAI_MODEL で切り替えられる(なければ gpt-6-luna)
+# gpt-5-miniは、2026-12-11に提供が終わった(model_not_found の404になる)。
+# 後継の gpt-6.1-terra($1/$5)は、gpt-5-miniの約3.2倍の費用になるため、
+# 費用が約0.3倍の gpt-6-luna($0.10/$0.50、100万トークンあたり)にした(2026-12-15)
 # 使えるモデルは、OpenAI側の設定と、提供状況による(古いモデルは、提供が終わると使えなくなる)
-# モデルを変えたら、アプリの AiModel(ai_model.dart)の表示も直すこと
-OPENAI_MODEL = os.environ.get("OPENAI_MODEL", "gpt-5-mini")
+# アプリはモデルの名前を持たない(書き上がった日記には、ここで使ったモデルの名前が出る)ので、アプリの直しは要らない
+OPENAI_MODEL = os.environ.get("OPENAI_MODEL", "gpt-6-luna")
 
 # 考える量(reasoning.effort)。環境変数 OPENAI_REASONING_EFFORT で指定する
-# なければ minimal(ほとんど考えず、速く、考える分のトークンを使わない)。空文字にすると、指定しない
+# なければ none(考えずに、速く、考える分のトークンを使わない)。空文字にすると、指定しない
 # モデルによって指定できる値が違い、合わない値は400で断られる
-# (gpt-4o-miniやgpt-5.4-miniに変えるときは、空文字にする)
+# (gpt-6-luna・gpt-6.1-terraは none・low・medium など。minimalは使えない。gpt-5-miniはminimalだった)
 OPENAI_REASONING_EFFORT = os.environ.get(
-    "OPENAI_REASONING_EFFORT", "minimal"
+    "OPENAI_REASONING_EFFORT", "none"
 ).strip()
 
 # 無料プランのモデル。リストの順に試し、使えないときは後ろのモデルに切り替える
