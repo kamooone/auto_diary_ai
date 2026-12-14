@@ -4,12 +4,13 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/router/app_routes.dart';
 import '../../../ads/application/ads_provider.dart';
 import '../../../ai/application/providers/ai_model_provider.dart';
+import '../../../ai/presentation/widgets/ai_send_consent_dialog.dart';
 import '../../domain/services/token_estimator.dart';
 import '../../../plan/application/providers/plan_provider.dart';
 import 'widgets/token_shortage_dialog.dart';
 import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
-/// AIに日記を書いてもらう前の確認(トークン不足の案内 → 広告の許可 → 広告)
+/// AIに日記を書いてもらう前の確認(トークン不足の案内 → AIに送ることへの同意 → 広告の許可 → 広告)
 ///
 /// 続けてよければtrueを返す。やめた場合や、広告を最後まで見なかった場合はfalse
 Future<bool> confirmBeforeGenerate(
@@ -18,6 +19,10 @@ Future<bool> confirmBeforeGenerate(
   required int estimatedTokens,
 }) async {
   if (!await _passShortage(context, ref, estimatedTokens)) return false;
+  if (!context.mounted) return false;
+
+  // 送る内容と送り先を伝えて、同意をもらう(同意しなければ、広告も出さずに終わる)
+  if (!await confirmAiSend(context, ref)) return false;
   if (!context.mounted) return false;
 
   // 広告を見る必要があることを伝えて、許可をもらう
@@ -92,6 +97,10 @@ Future<bool> confirmBeforeConsult(
   required int estimatedTokens,
 }) async {
   if (!await _passShortage(context, ref, estimatedTokens)) return false;
+  if (!context.mounted) return false;
+
+  // 送る内容と送り先を伝えて、同意をもらう
+  if (!await confirmAiSend(context, ref)) return false;
   if (!context.mounted) return false;
 
   final usage = ref.read(usageProvider);

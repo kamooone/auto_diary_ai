@@ -23,6 +23,7 @@ import '../../../tutorial/domain/tutorial_step.dart';
 import '../../../tutorial/presentation/tutorial_runner.dart';
 import '../providers/diary_create_provider.dart';
 import 'diary_result_screen.dart';
+import '../../../ai/presentation/widgets/ai_send_consent_dialog.dart';
 import 'generate_flow.dart';
 import 'memo_select_page.dart';
 import 'post_select_page.dart';
@@ -432,6 +433,8 @@ class _DiaryAiScreenState extends ConsumerState<DiaryAiScreen> {
             // 「自分で指定」は、書き方を書くまでは押せない
             onPressed: canGenerate ? () => _generate(context) : null,
           ),
+          // 送り先(確認の画面を省いた人にも見えるよう、いつも出す)
+          const AiSendNotice(),
           if (usage != null)
             Padding(
               padding: const EdgeInsets.only(top: 8),

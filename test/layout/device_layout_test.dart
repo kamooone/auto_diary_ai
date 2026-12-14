@@ -68,6 +68,8 @@ import 'package:auto_diary_ai/features/x_archive/presentation/ui/x_archive_impor
 import '../features/x_archive/fake_x_archive_repository.dart';
 import 'package:auto_diary_ai/common/widgets/confirm_dialog.dart';
 import 'package:auto_diary_ai/features/diary_create/presentation/ui/widgets/token_shortage_dialog.dart';
+import 'package:auto_diary_ai/features/ai/domain/entities/ai_model.dart';
+import 'package:auto_diary_ai/features/ai/presentation/widgets/ai_send_consent_dialog.dart';
 import 'package:auto_diary_ai/features/location/domain/entities/transport_mode.dart';
 import 'package:auto_diary_ai/features/location/presentation/ui/activity_permission_explanation.dart';
 import 'package:auto_diary_ai/features/map/presentation/ui/widgets/timeline_sheet.dart';
@@ -654,6 +656,10 @@ final screens = <Screen>[
       remaining: 1234,
       photoTokens: 1100,
     ),
+  ),
+  _dialog(
+    'ダイアログ: AIに送信する内容の確認',
+    (context) => showAiSendConsentDialog(context, AiModel.gemini),
   ),
   _dialog('ダイアログ: 身体活動の説明', showActivityPermissionExplanation),
   _dialog(

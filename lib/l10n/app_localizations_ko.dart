@@ -2027,4 +2027,42 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsLanguage => '언어';
+
+  @override
+  String get aiConsentTitle => 'AI에 보내기 전 확인';
+
+  @override
+  String get aiConsentBody =>
+      'AI가 글을 쓰도록 다음 내용을 외부 AI 서비스로 보냅니다.\n\n■ 보내는 내용\n・고른 사진(이미지와 촬영 일시. 촬영 장소는 보내지 않습니다)\n・고른 한마디 메모와 X 게시물\n・고른 행동 기록(장소 이름, 시각, 이동. 주소를 보내기로 고른 경우 주소)\n・돌아보기나 상담에 쓰는 일기\n・쓰는 방식 지정 등 AI에 대한 지시\n\n■ 보내는 곳\n개발자의 서버(Amazon Web Services)를 거쳐, 고른 AI로 보냅니다.\n・Gemini를 고른 경우: Google\n・GPT를 고른 경우: OpenAI\n부적절한 내용이 없는지 확인하기 위해, 글은 OpenAI의 Moderation에도 보냅니다.\n\n보낸 내용은 AI 모델의 학습에 사용되지 않습니다. 부정 이용 확인을 위해 일정 기간 보관될 수 있습니다.\n동의하지 않으면 아무것도 보내지 않습니다.';
+
+  @override
+  String aiConsentRecipient(String recipient) {
+    return '이번 전송 대상: $recipient';
+  }
+
+  @override
+  String get aiConsentAgree => '동의하고 보내기';
+
+  @override
+  String get aiConsentAgreeAlways => '동의하고 보내기(다음부터 표시 안 함)';
+
+  @override
+  String get aiConsentDecline => '동의하지 않음';
+
+  @override
+  String get aiRecipientGemini => 'Google (Gemini)';
+
+  @override
+  String get aiRecipientGpt => 'OpenAI (GPT)';
+
+  @override
+  String aiSendNotice(String recipient) {
+    return '고른 내용은 $recipient(으)로 전송됩니다';
+  }
+
+  @override
+  String get settingsAiConfirm => 'AI에 보내기 전에 확인';
+
+  @override
+  String get settingsAiConfirmSubtitle => '보낼 내용과 보내는 곳을 매번 확인합니다';
 }

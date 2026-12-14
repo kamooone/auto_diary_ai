@@ -21,6 +21,13 @@ void main() {
     await tester.tap(find.text('開く'));
     await tester.pumpAndSettle();
 
+    // 先に、AIに送信する内容と送信先の確認が出る
+    expect(find.text('AIに送信する内容の確認'), findsOneWidget);
+    await tester.ensureVisible(find.text('同意して送信'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('同意して送信'));
+    await tester.pumpAndSettle();
+
     expect(find.text('AIに構成を相談しますか？'), findsOneWidget);
     expect(
       find.textContaining('続けて相談するときは、日記の全文は送らないので、消費は少なくなりますが、'),

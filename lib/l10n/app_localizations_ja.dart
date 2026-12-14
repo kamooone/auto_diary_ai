@@ -2015,4 +2015,42 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsLanguage => '言語';
+
+  @override
+  String get aiConsentTitle => 'AIに送信する内容の確認';
+
+  @override
+  String get aiConsentBody =>
+      'AIに書いてもらうために、次の内容を、外部のAIのサービスに送信します。\n\n■ 送信する内容\n・選んだ写真(画像と撮影日時。撮影場所は送りません)\n・選んだひとことメモ・Xの投稿\n・選んだ行動履歴(場所の名前・時刻・移動。住所を送ることを選んだときは住所)\n・振り返りや相談に使う日記\n・書き方の指定など、AIへの指示\n\n■ 送信先\n開発者のサーバー(Amazon Web Services)を通して、選んだAIに送信します。\n・Geminiを選んだとき: Google\n・GPTを選んだとき: OpenAI\n文章は、不適切な内容がないかを確かめるため、OpenAIのModerationにも送信します。\n\n送った内容は、AIのモデルの学習には使われません。不正利用の確認のため、一定の期間、保存されることがあります。\n同意しない場合は、何も送信しません。';
+
+  @override
+  String aiConsentRecipient(String recipient) {
+    return '今回の送信先: $recipient';
+  }
+
+  @override
+  String get aiConsentAgree => '同意して送信';
+
+  @override
+  String get aiConsentAgreeAlways => '同意して送信(次回以降は表示しない)';
+
+  @override
+  String get aiConsentDecline => '同意しない';
+
+  @override
+  String get aiRecipientGemini => 'Google (Gemini)';
+
+  @override
+  String get aiRecipientGpt => 'OpenAI (GPT)';
+
+  @override
+  String aiSendNotice(String recipient) {
+    return '選んだ内容は、$recipientに送信されます';
+  }
+
+  @override
+  String get settingsAiConfirm => 'AIに送る前に確認する';
+
+  @override
+  String get settingsAiConfirmSubtitle => '送信する内容と送信先を、毎回確認します';
 }

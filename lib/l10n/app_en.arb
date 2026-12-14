@@ -1230,5 +1230,18 @@
   "settingsLanguage": "Language",
   "@settingsLanguage": {
     "description": "設定の言語の項目の題名"
-  }
+  },
+  "aiConsentTitle": "Before sending to AI",
+  "aiConsentBody": "To have the AI write for you, the following is sent to an external AI service.\n\n■ What is sent\n• Photos you chose (the image and the date and time taken; the location is not sent)\n• Quick notes and X posts you chose\n• Activity history you chose (place names, times and moves; addresses if you choose to send them)\n• Diaries used for a recap or consultation\n• Your instructions to the AI, such as the writing style\n\n■ Who it is sent to\nIt is sent through the developer's server (Amazon Web Services) to the AI you chose:\n• Gemini: Google\n• GPT: OpenAI\nText is also sent to OpenAI's Moderation service to check for inappropriate content.\n\nThe content is not used to train AI models. It may be kept for a period to detect abuse.\nIf you do not agree, nothing is sent.",
+  "aiConsentRecipient": "This time it is sent to: {recipient}",
+  "@aiConsentRecipient": {"placeholders": {"recipient": {"type": "String"}}},
+  "aiConsentAgree": "Agree and send",
+  "aiConsentAgreeAlways": "Agree and send (don't ask again)",
+  "aiConsentDecline": "Don't agree",
+  "aiRecipientGemini": "Google (Gemini)",
+  "aiRecipientGpt": "OpenAI (GPT)",
+  "aiSendNotice": "What you chose will be sent to {recipient}",
+  "@aiSendNotice": {"placeholders": {"recipient": {"type": "String"}}},
+  "settingsAiConfirm": "Confirm before sending to AI",
+  "settingsAiConfirmSubtitle": "Check what is sent and where, every time"
 }

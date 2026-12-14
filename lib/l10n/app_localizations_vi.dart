@@ -2094,4 +2094,43 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsLanguage => 'Ngôn ngữ';
+
+  @override
+  String get aiConsentTitle => 'Xác nhận trước khi gửi cho AI';
+
+  @override
+  String get aiConsentBody =>
+      'Để AI viết giúp bạn, các nội dung sau sẽ được gửi đến dịch vụ AI bên ngoài.\n\n■ Nội dung được gửi\n• Ảnh bạn chọn (hình ảnh và ngày giờ chụp; không gửi địa điểm chụp)\n• Ghi chú và bài đăng X bạn chọn\n• Lịch sử hoạt động bạn chọn (tên địa điểm, thời gian, di chuyển; cả địa chỉ nếu bạn chọn gửi)\n• Nhật ký dùng để nhìn lại hoặc tham khảo\n• Chỉ dẫn cho AI, như cách viết\n\n■ Nơi nhận\nNội dung được gửi qua máy chủ của nhà phát triển (Amazon Web Services) đến AI bạn chọn:\n• Gemini: Google\n• GPT: OpenAI\nVăn bản cũng được gửi đến dịch vụ Moderation của OpenAI để kiểm tra nội dung không phù hợp.\n\nNội dung đã gửi không được dùng để huấn luyện mô hình AI. Nội dung có thể được lưu trong một thời gian để phát hiện lạm dụng.\nNếu bạn không đồng ý, sẽ không có gì được gửi.';
+
+  @override
+  String aiConsentRecipient(String recipient) {
+    return 'Lần này gửi đến: $recipient';
+  }
+
+  @override
+  String get aiConsentAgree => 'Đồng ý và gửi';
+
+  @override
+  String get aiConsentAgreeAlways => 'Đồng ý và gửi (không hỏi lại)';
+
+  @override
+  String get aiConsentDecline => 'Không đồng ý';
+
+  @override
+  String get aiRecipientGemini => 'Google (Gemini)';
+
+  @override
+  String get aiRecipientGpt => 'OpenAI (GPT)';
+
+  @override
+  String aiSendNotice(String recipient) {
+    return 'Nội dung bạn chọn sẽ được gửi đến $recipient';
+  }
+
+  @override
+  String get settingsAiConfirm => 'Xác nhận trước khi gửi cho AI';
+
+  @override
+  String get settingsAiConfirmSubtitle =>
+      'Mỗi lần đều xác nhận nội dung gửi và nơi nhận';
 }

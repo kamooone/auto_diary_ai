@@ -2135,4 +2135,44 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsLanguage => 'Idioma';
+
+  @override
+  String get aiConsentTitle => 'Antes de enviar para a IA';
+
+  @override
+  String get aiConsentBody =>
+      'Para a IA escrever para você, o seguinte é enviado a um serviço de IA externo.\n\n■ O que é enviado\n• Fotos que você escolheu (a imagem e a data e hora; o local não é enviado)\n• Notas e posts do X que você escolheu\n• Histórico de atividades que você escolheu (nomes de lugares, horários e trajetos; endereços, se você escolher enviá-los)\n• Diários usados na retrospectiva ou na consulta\n• Suas instruções para a IA, como o estilo de escrita\n\n■ Para quem é enviado\nÉ enviado pelo servidor do desenvolvedor (Amazon Web Services) para a IA que você escolheu:\n• Gemini: Google\n• GPT: OpenAI\nO texto também é enviado ao serviço Moderation da OpenAI para verificar conteúdo inadequado.\n\nO conteúdo não é usado para treinar modelos de IA. Ele pode ser guardado por um período para detectar abusos.\nSe você não concordar, nada é enviado.';
+
+  @override
+  String aiConsentRecipient(String recipient) {
+    return 'Desta vez, é enviado para: $recipient';
+  }
+
+  @override
+  String get aiConsentAgree => 'Concordar e enviar';
+
+  @override
+  String get aiConsentAgreeAlways =>
+      'Concordar e enviar (não perguntar de novo)';
+
+  @override
+  String get aiConsentDecline => 'Não concordo';
+
+  @override
+  String get aiRecipientGemini => 'Google (Gemini)';
+
+  @override
+  String get aiRecipientGpt => 'OpenAI (GPT)';
+
+  @override
+  String aiSendNotice(String recipient) {
+    return 'O que você escolheu será enviado para $recipient';
+  }
+
+  @override
+  String get settingsAiConfirm => 'Confirmar antes de enviar para a IA';
+
+  @override
+  String get settingsAiConfirmSubtitle =>
+      'Confira sempre o que é enviado e para quem';
 }

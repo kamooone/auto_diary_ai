@@ -598,5 +598,16 @@
   "settingsNotificationSection": "通知",
   "settingsNotificationAllow": "允许通知",
   "settingsNotificationAllowSubtitle": "接收咨询回复等通知",
-  "settingsLanguage": "语言"
+  "settingsLanguage": "语言",
+  "aiConsentTitle": "发送给AI前的确认",
+  "aiConsentBody": "为了让AI帮你写作，以下内容将发送到外部的AI服务。\n\n■ 发送的内容\n・你选择的照片（图片和拍摄日期时间。不发送拍摄地点）\n・你选择的随手记和X帖子\n・你选择的行动记录（地点名称、时间、移动。选择发送地址时包括地址）\n・用于回顾或咨询的日记\n・写法要求等给AI的指示\n\n■ 发送对象\n通过开发者的服务器（Amazon Web Services）发送给你选择的AI。\n・选择Gemini时：Google\n・选择GPT时：OpenAI\n为了检查是否有不当内容，文字也会发送到OpenAI的Moderation服务。\n\n发送的内容不会用于AI模型的训练。为了检查滥用情况，可能会保存一段时间。\n如果不同意，将不会发送任何内容。",
+  "aiConsentRecipient": "本次发送对象：{recipient}",
+  "aiConsentAgree": "同意并发送",
+  "aiConsentAgreeAlways": "同意并发送（以后不再显示）",
+  "aiConsentDecline": "不同意",
+  "aiRecipientGemini": "Google (Gemini)",
+  "aiRecipientGpt": "OpenAI (GPT)",
+  "aiSendNotice": "所选内容将发送给 {recipient}",
+  "settingsAiConfirm": "发送给AI前确认",
+  "settingsAiConfirmSubtitle": "每次确认发送的内容和发送对象"
 }

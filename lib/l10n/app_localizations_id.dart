@@ -2103,4 +2103,43 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsLanguage => 'Bahasa';
+
+  @override
+  String get aiConsentTitle => 'Sebelum mengirim ke AI';
+
+  @override
+  String get aiConsentBody =>
+      'Agar AI bisa menulis untukmu, hal-hal berikut dikirim ke layanan AI eksternal.\n\n■ Yang dikirim\n• Foto yang kamu pilih (gambar serta tanggal dan waktu pengambilan; lokasi tidak dikirim)\n• Catatan dan postingan X yang kamu pilih\n• Riwayat aktivitas yang kamu pilih (nama tempat, waktu, dan perjalanan; alamat jika kamu memilih mengirimnya)\n• Diari yang dipakai untuk kilas balik atau konsultasi\n• Instruksimu untuk AI, seperti gaya penulisan\n\n■ Penerima\nDikirim melalui server pengembang (Amazon Web Services) ke AI yang kamu pilih:\n• Gemini: Google\n• GPT: OpenAI\nTeks juga dikirim ke layanan Moderation milik OpenAI untuk memeriksa konten yang tidak pantas.\n\nKonten tidak digunakan untuk melatih model AI. Konten mungkin disimpan untuk sementara waktu guna mendeteksi penyalahgunaan.\nJika kamu tidak setuju, tidak ada yang dikirim.';
+
+  @override
+  String aiConsentRecipient(String recipient) {
+    return 'Kali ini dikirim ke: $recipient';
+  }
+
+  @override
+  String get aiConsentAgree => 'Setuju dan kirim';
+
+  @override
+  String get aiConsentAgreeAlways => 'Setuju dan kirim (jangan tanya lagi)';
+
+  @override
+  String get aiConsentDecline => 'Tidak setuju';
+
+  @override
+  String get aiRecipientGemini => 'Google (Gemini)';
+
+  @override
+  String get aiRecipientGpt => 'OpenAI (GPT)';
+
+  @override
+  String aiSendNotice(String recipient) {
+    return 'Yang kamu pilih akan dikirim ke $recipient';
+  }
+
+  @override
+  String get settingsAiConfirm => 'Konfirmasi sebelum mengirim ke AI';
+
+  @override
+  String get settingsAiConfirmSubtitle =>
+      'Periksa apa yang dikirim dan ke mana, setiap kali';
 }

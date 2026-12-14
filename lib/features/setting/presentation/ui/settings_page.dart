@@ -14,6 +14,7 @@ import 'package:permission_handler/permission_handler.dart' show openAppSettings
 import 'package:go_router/go_router.dart';
 import '../../../../app/router/app_routes.dart';
 import '../../../ads/application/ads_provider.dart';
+import '../../../ai/application/providers/ai_send_consent_provider.dart';
 import '../../../ai/presentation/widgets/ai_select_card.dart';
 import '../../../inquiry/application/providers/inquiry_providers.dart';
 import '../../../plan/application/providers/plan_provider.dart';
@@ -85,6 +86,22 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           const SectionTitle("AI"),
           // 日記を書くAIの種類(Gemini / GPT)と、今月の使用量
           AiSelectCard(usage: usage),
+          const SizedBox(height: AppSizes.space12),
+          // AIに送る前に、送る内容と送り先を確認するか(確認の画面で「次回以降は表示しない」を選んだあと、戻せる)
+          AppCard(
+            child: SettingsRow(
+              icon: Icons.verified_user_outlined,
+              title: context.l10n.settingsAiConfirm,
+              subtitle: context.l10n.settingsAiConfirmSubtitle,
+              trailing: Switch(
+                value: ref.watch(aiSendConfirmProvider),
+                onChanged: (value) => ref.read(aiSendConfirmProvider.notifier).set(value),
+              ),
+              onTap: () => ref
+                  .read(aiSendConfirmProvider.notifier)
+                  .set(!ref.read(aiSendConfirmProvider)),
+            ),
+          ),
           // 有料プランがない間は、使用量は上のカードで見えるので、プランの画面は開かない
           if (paidPlanEnabled) ...[
             const SizedBox(height: AppSizes.space12),

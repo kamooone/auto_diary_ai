@@ -3710,6 +3710,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Language'**
   String get settingsLanguage;
+
+  /// No description provided for @aiConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Before sending to AI'**
+  String get aiConsentTitle;
+
+  /// No description provided for @aiConsentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To have the AI write for you, the following is sent to an external AI service.\n\n■ What is sent\n• Photos you chose (the image and the date and time taken; the location is not sent)\n• Quick notes and X posts you chose\n• Activity history you chose (place names, times and moves; addresses if you choose to send them)\n• Diaries used for a recap or consultation\n• Your instructions to the AI, such as the writing style\n\n■ Who it is sent to\nIt is sent through the developer\'s server (Amazon Web Services) to the AI you chose:\n• Gemini: Google\n• GPT: OpenAI\nText is also sent to OpenAI\'s Moderation service to check for inappropriate content.\n\nThe content is not used to train AI models. It may be kept for a period to detect abuse.\nIf you do not agree, nothing is sent.'**
+  String get aiConsentBody;
+
+  /// No description provided for @aiConsentRecipient.
+  ///
+  /// In en, this message translates to:
+  /// **'This time it is sent to: {recipient}'**
+  String aiConsentRecipient(String recipient);
+
+  /// No description provided for @aiConsentAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree and send'**
+  String get aiConsentAgree;
+
+  /// No description provided for @aiConsentAgreeAlways.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree and send (don\'t ask again)'**
+  String get aiConsentAgreeAlways;
+
+  /// No description provided for @aiConsentDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t agree'**
+  String get aiConsentDecline;
+
+  /// No description provided for @aiRecipientGemini.
+  ///
+  /// In en, this message translates to:
+  /// **'Google (Gemini)'**
+  String get aiRecipientGemini;
+
+  /// No description provided for @aiRecipientGpt.
+  ///
+  /// In en, this message translates to:
+  /// **'OpenAI (GPT)'**
+  String get aiRecipientGpt;
+
+  /// No description provided for @aiSendNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'What you chose will be sent to {recipient}'**
+  String aiSendNotice(String recipient);
+
+  /// No description provided for @settingsAiConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm before sending to AI'**
+  String get settingsAiConfirm;
+
+  /// No description provided for @settingsAiConfirmSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check what is sent and where, every time'**
+  String get settingsAiConfirmSubtitle;
 }
 
 class _AppLocalizationsDelegate

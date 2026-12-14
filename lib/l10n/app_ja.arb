@@ -598,5 +598,16 @@
   "settingsNotificationSection": "通知",
   "settingsNotificationAllow": "通知を許可する",
   "settingsNotificationAllowSubtitle": "お問い合わせへの返信などを、お知らせします",
-  "settingsLanguage": "言語"
+  "settingsLanguage": "言語",
+  "aiConsentTitle": "AIに送信する内容の確認",
+  "aiConsentBody": "AIに書いてもらうために、次の内容を、外部のAIのサービスに送信します。\n\n■ 送信する内容\n・選んだ写真(画像と撮影日時。撮影場所は送りません)\n・選んだひとことメモ・Xの投稿\n・選んだ行動履歴(場所の名前・時刻・移動。住所を送ることを選んだときは住所)\n・振り返りや相談に使う日記\n・書き方の指定など、AIへの指示\n\n■ 送信先\n開発者のサーバー(Amazon Web Services)を通して、選んだAIに送信します。\n・Geminiを選んだとき: Google\n・GPTを選んだとき: OpenAI\n文章は、不適切な内容がないかを確かめるため、OpenAIのModerationにも送信します。\n\n送った内容は、AIのモデルの学習には使われません。不正利用の確認のため、一定の期間、保存されることがあります。\n同意しない場合は、何も送信しません。",
+  "aiConsentRecipient": "今回の送信先: {recipient}",
+  "aiConsentAgree": "同意して送信",
+  "aiConsentAgreeAlways": "同意して送信(次回以降は表示しない)",
+  "aiConsentDecline": "同意しない",
+  "aiRecipientGemini": "Google (Gemini)",
+  "aiRecipientGpt": "OpenAI (GPT)",
+  "aiSendNotice": "選んだ内容は、{recipient}に送信されます",
+  "settingsAiConfirm": "AIに送る前に確認する",
+  "settingsAiConfirmSubtitle": "送信する内容と送信先を、毎回確認します"
 }

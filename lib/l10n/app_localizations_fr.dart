@@ -2155,4 +2155,43 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsLanguage => 'Langue';
+
+  @override
+  String get aiConsentTitle => 'Avant l\'envoi à l\'IA';
+
+  @override
+  String get aiConsentBody =>
+      'Pour que l\'IA écrive pour toi, les éléments suivants sont envoyés à un service d\'IA externe.\n\n■ Ce qui est envoyé\n• Les photos choisies (l\'image ainsi que la date et l\'heure de prise de vue ; le lieu n\'est pas envoyé)\n• Les notes et publications X choisies\n• L\'historique des activités choisi (noms de lieux, heures et trajets ; les adresses si tu choisis de les envoyer)\n• Les journaux utilisés pour une rétrospective ou une consultation\n• Tes instructions pour l\'IA, comme le style d\'écriture\n\n■ À qui c\'est envoyé\nVia le serveur du développeur (Amazon Web Services), à l\'IA que tu as choisie :\n• Gemini : Google\n• GPT : OpenAI\nLe texte est aussi envoyé au service Moderation d\'OpenAI pour vérifier l\'absence de contenu inapproprié.\n\nLe contenu n\'est pas utilisé pour entraîner des modèles d\'IA. Il peut être conservé un certain temps pour détecter les abus.\nSi tu refuses, rien n\'est envoyé.';
+
+  @override
+  String aiConsentRecipient(String recipient) {
+    return 'Cette fois, envoyé à : $recipient';
+  }
+
+  @override
+  String get aiConsentAgree => 'Accepter et envoyer';
+
+  @override
+  String get aiConsentAgreeAlways => 'Accepter et envoyer (ne plus demander)';
+
+  @override
+  String get aiConsentDecline => 'Refuser';
+
+  @override
+  String get aiRecipientGemini => 'Google (Gemini)';
+
+  @override
+  String get aiRecipientGpt => 'OpenAI (GPT)';
+
+  @override
+  String aiSendNotice(String recipient) {
+    return 'Ta sélection sera envoyée à $recipient';
+  }
+
+  @override
+  String get settingsAiConfirm => 'Confirmer avant l\'envoi à l\'IA';
+
+  @override
+  String get settingsAiConfirmSubtitle =>
+      'Vérifier à chaque fois ce qui est envoyé et à qui';
 }

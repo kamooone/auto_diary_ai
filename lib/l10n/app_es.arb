@@ -598,5 +598,16 @@
   "settingsNotificationSection": "Notificaciones",
   "settingsNotificationAllow": "Permitir notificaciones",
   "settingsNotificationAllowSubtitle": "Recibe avisos sobre las respuestas a tus consultas y más",
-  "settingsLanguage": "Idioma"
+  "settingsLanguage": "Idioma",
+  "aiConsentTitle": "Antes de enviar a la IA",
+  "aiConsentBody": "Para que la IA escriba por ti, se envía lo siguiente a un servicio de IA externo.\n\n■ Qué se envía\n• Las fotos que elegiste (la imagen y la fecha y hora; no se envía el lugar)\n• Las notas y publicaciones de X que elegiste\n• El historial de actividad que elegiste (nombres de lugares, horas y trayectos; direcciones si eliges enviarlas)\n• Los diarios usados para el resumen o la consulta\n• Tus instrucciones para la IA, como el estilo de escritura\n\n■ A quién se envía\nSe envía a través del servidor del desarrollador (Amazon Web Services) a la IA que elegiste:\n• Gemini: Google\n• GPT: OpenAI\nEl texto también se envía al servicio Moderation de OpenAI para comprobar si hay contenido inapropiado.\n\nEl contenido no se usa para entrenar modelos de IA. Puede guardarse durante un tiempo para detectar abusos.\nSi no aceptas, no se envía nada.",
+  "aiConsentRecipient": "Esta vez se envía a: {recipient}",
+  "aiConsentAgree": "Aceptar y enviar",
+  "aiConsentAgreeAlways": "Aceptar y enviar (no volver a preguntar)",
+  "aiConsentDecline": "No acepto",
+  "aiRecipientGemini": "Google (Gemini)",
+  "aiRecipientGpt": "OpenAI (GPT)",
+  "aiSendNotice": "Lo que elegiste se enviará a {recipient}",
+  "settingsAiConfirm": "Confirmar antes de enviar a la IA",
+  "settingsAiConfirmSubtitle": "Revisa cada vez qué se envía y a quién"
 }

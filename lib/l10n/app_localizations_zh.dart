@@ -1980,6 +1980,44 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsLanguage => '语言';
+
+  @override
+  String get aiConsentTitle => '发送给AI前的确认';
+
+  @override
+  String get aiConsentBody =>
+      '为了让AI帮你写作，以下内容将发送到外部的AI服务。\n\n■ 发送的内容\n・你选择的照片（图片和拍摄日期时间。不发送拍摄地点）\n・你选择的随手记和X帖子\n・你选择的行动记录（地点名称、时间、移动。选择发送地址时包括地址）\n・用于回顾或咨询的日记\n・写法要求等给AI的指示\n\n■ 发送对象\n通过开发者的服务器（Amazon Web Services）发送给你选择的AI。\n・选择Gemini时：Google\n・选择GPT时：OpenAI\n为了检查是否有不当内容，文字也会发送到OpenAI的Moderation服务。\n\n发送的内容不会用于AI模型的训练。为了检查滥用情况，可能会保存一段时间。\n如果不同意，将不会发送任何内容。';
+
+  @override
+  String aiConsentRecipient(String recipient) {
+    return '本次发送对象：$recipient';
+  }
+
+  @override
+  String get aiConsentAgree => '同意并发送';
+
+  @override
+  String get aiConsentAgreeAlways => '同意并发送（以后不再显示）';
+
+  @override
+  String get aiConsentDecline => '不同意';
+
+  @override
+  String get aiRecipientGemini => 'Google (Gemini)';
+
+  @override
+  String get aiRecipientGpt => 'OpenAI (GPT)';
+
+  @override
+  String aiSendNotice(String recipient) {
+    return '所选内容将发送给 $recipient';
+  }
+
+  @override
+  String get settingsAiConfirm => '发送给AI前确认';
+
+  @override
+  String get settingsAiConfirmSubtitle => '每次确认发送的内容和发送对象';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -3960,4 +3998,42 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsLanguage => '語言';
+
+  @override
+  String get aiConsentTitle => '傳送給AI前的確認';
+
+  @override
+  String get aiConsentBody =>
+      '為了讓AI幫你寫作，以下內容將傳送到外部的AI服務。\n\n■ 傳送的內容\n・你選擇的照片（圖片和拍攝日期時間。不傳送拍攝地點）\n・你選擇的隨手記和X貼文\n・你選擇的行動紀錄（地點名稱、時間、移動。選擇傳送地址時包括地址）\n・用於回顧或諮詢的日記\n・寫法要求等給AI的指示\n\n■ 傳送對象\n透過開發者的伺服器（Amazon Web Services）傳送給你選擇的AI。\n・選擇Gemini時：Google\n・選擇GPT時：OpenAI\n為了檢查是否有不當內容，文字也會傳送到OpenAI的Moderation服務。\n\n傳送的內容不會用於AI模型的訓練。為了檢查濫用情況，可能會保存一段時間。\n如果不同意，將不會傳送任何內容。';
+
+  @override
+  String aiConsentRecipient(String recipient) {
+    return '本次傳送對象：$recipient';
+  }
+
+  @override
+  String get aiConsentAgree => '同意並傳送';
+
+  @override
+  String get aiConsentAgreeAlways => '同意並傳送（以後不再顯示）';
+
+  @override
+  String get aiConsentDecline => '不同意';
+
+  @override
+  String get aiRecipientGemini => 'Google (Gemini)';
+
+  @override
+  String get aiRecipientGpt => 'OpenAI (GPT)';
+
+  @override
+  String aiSendNotice(String recipient) {
+    return '所選內容將傳送給 $recipient';
+  }
+
+  @override
+  String get settingsAiConfirm => '傳送給AI前確認';
+
+  @override
+  String get settingsAiConfirmSubtitle => '每次確認傳送的內容和傳送對象';
 }

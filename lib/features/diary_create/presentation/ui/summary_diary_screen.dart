@@ -26,6 +26,7 @@ import '../providers/diary_create_provider.dart';
 import '../viewmodel/diary_create_view_model.dart';
 import 'diary_result_screen.dart';
 import 'diary_select_page.dart';
+import '../../../ai/presentation/widgets/ai_send_consent_dialog.dart';
 import 'generate_flow.dart';
 import 'summary_consult_screen.dart';
 import 'widgets/length_field.dart';
@@ -254,6 +255,7 @@ class _SummaryDiaryScreenState extends ConsumerState<SummaryDiaryScreen> {
                 ? null
                 : () => _consult(context, selected),
           ),
+          const AiSendNotice(),
           const SizedBox(height: 24),
 
           // AIを使わない「日記を連結させる」では、伝える相手がいないので出さない
@@ -290,6 +292,8 @@ class _SummaryDiaryScreenState extends ConsumerState<SummaryDiaryScreen> {
             // 2件以上選ぶまでは押せない。使用量の上限に達している場合も、押せない
             onPressed: canGenerate ? () => _generate(context) : null,
           ),
+          // 送り先(「日記を連結させる」はAIを使わないので、出さない)
+          if (!isJoin) const AiSendNotice(),
 
           // 押せない理由や、トークンの目安は、ボタンのすぐ下に出す
           ..._notes(

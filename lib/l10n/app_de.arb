@@ -598,5 +598,16 @@
   "settingsNotificationSection": "Benachrichtigungen",
   "settingsNotificationAllow": "Benachrichtigungen erlauben",
   "settingsNotificationAllowSubtitle": "Erhalte Hinweise zu Antworten auf deine Anfragen und mehr",
-  "settingsLanguage": "Sprache"
+  "settingsLanguage": "Sprache",
+  "aiConsentTitle": "Vor dem Senden an die KI",
+  "aiConsentBody": "Damit die KI für dich schreiben kann, wird Folgendes an einen externen KI-Dienst gesendet.\n\n■ Was gesendet wird\n• Von dir gewählte Fotos (Bild sowie Datum und Uhrzeit der Aufnahme; der Aufnahmeort wird nicht gesendet)\n• Von dir gewählte Notizen und X-Beiträge\n• Von dir gewählter Aktivitätsverlauf (Ortsnamen, Zeiten und Wege; Adressen, wenn du sie mitsenden lässt)\n• Tagebücher für einen Rückblick oder eine Beratung\n• Deine Anweisungen an die KI, z. B. der Schreibstil\n\n■ An wen gesendet wird\nÜber den Server des Entwicklers (Amazon Web Services) an die von dir gewählte KI:\n• Gemini: Google\n• GPT: OpenAI\nText wird außerdem an den Moderation-Dienst von OpenAI gesendet, um unangemessene Inhalte zu prüfen.\n\nDie Inhalte werden nicht zum Training von KI-Modellen verwendet. Sie können zur Erkennung von Missbrauch eine Zeit lang gespeichert werden.\nWenn du nicht zustimmst, wird nichts gesendet.",
+  "aiConsentRecipient": "Diesmal gesendet an: {recipient}",
+  "aiConsentAgree": "Zustimmen und senden",
+  "aiConsentAgreeAlways": "Zustimmen und senden (nicht mehr fragen)",
+  "aiConsentDecline": "Nicht zustimmen",
+  "aiRecipientGemini": "Google (Gemini)",
+  "aiRecipientGpt": "OpenAI (GPT)",
+  "aiSendNotice": "Deine Auswahl wird an {recipient} gesendet",
+  "settingsAiConfirm": "Vor dem Senden an die KI bestätigen",
+  "settingsAiConfirmSubtitle": "Jedes Mal prüfen, was an wen gesendet wird"
 }
