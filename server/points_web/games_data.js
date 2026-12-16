@@ -20,6 +20,7 @@ window.GAMES = [
     pointsEn: "Clear a stage to earn 100 to 900 points, depending on the stage. Catching enemies earns bonus points.",
     icon: "escape_2.png",
     storeUrl: "https://play.google.com/store/apps/details?id=com.Kamooone.escapegame2",
+    iosUrl: "https://apps.apple.com/us/app/dont-let-them-escape/id6844086967",
   },
   {
     id: "escape_3",
@@ -33,6 +34,7 @@ window.GAMES = [
     // 公開したら、Google Play のアドレスを入れる(空のあいだは、ボタンを出さない)
     // https://play.google.com/store/apps/details?id=com.Kamooone.escapegame3
     storeUrl: "",
+    iosUrl: "https://apps.apple.com/us/app/tackle-master-pixel-action/id6846335379",
   },
 ];
 
