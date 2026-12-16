@@ -52,6 +52,8 @@
   // Google Play へのリンクなど、Android向けの表示は、iOSのときは隠す
   if (ios) {
     for (const el of document.querySelectorAll("[data-android-only]")) el.hidden = true;
+    // App Store へのリンクなど、iOS向けの表示は、iOSのときだけ出す
+    for (const el of document.querySelectorAll("[data-ios-only]")) el.hidden = false;
   }
 
   window.LANG = lang;
