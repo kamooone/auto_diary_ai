@@ -31,9 +31,7 @@ window.GAMES = [
     summaryEn: "Pixel-art action. Dodge, tackle and reflect bullets across four quest types.",
     pointsEn: "Monster Hunt quests earn 300 to 1,000 points per clear. In Defend the Base, Stop the Try and Break the Line, you earn 500 points for clearing round 1, then 250 points for every round from round 2. Even if you can't clear a single round, you get a 100-point consolation prize (not if you give up partway).",
     icon: "escape_3.png",
-    // 公開したら、Google Play のアドレスを入れる(空のあいだは、ボタンを出さない)
-    // https://play.google.com/store/apps/details?id=com.Kamooone.escapegame3
-    storeUrl: "",
+    storeUrl: "https://play.google.com/store/apps/details?id=com.Kamooone.escapegame3",
     iosUrl: "https://apps.apple.com/us/app/tackle-master-pixel-action/id6846335379",
   },
 ];
