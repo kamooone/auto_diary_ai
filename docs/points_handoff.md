@@ -40,7 +40,7 @@ python3 -m unittest server/ai_chat/test_diary_prompts.py server/ai_chat/test_inq
 | 反映先 | 上げるファイル | 備考 |
 |---|---|---|
 | ポイントAPIのLambda `auto-diary-points-api` | `server/points_api/lambda_function.py`(1ファイル) | ハンドラ `lambda_function.lambda_handler` |
-| AIのLambda | `server/ai_chat/` の中の **`ai_chat_lambda.py`、`inquiry.py`、`diary_prompts*.py`(全部)** | ハンドラは `ai_chat_lambda.lambda_handler`(ファイル内の関数)。`inquiry.py` が同じ場所にないと、問い合わせが動かない。**本当のLambdaの関数名は、このリポジトリには書いていない。ユーザーに確認する** |
+| AIのLambda `ai-chat` | `server/ai_chat/` の中の **`ai_chat_lambda.py`、`inquiry.py`、`diary_prompts*.py`(全部)** | **AWSでは、`ai_chat_lambda.py` の中身が、`lambda_function.py` という名前で入っている**(ハンドラ `lambda_function.lambda_handler`)。上げるときは、名前を `lambda_function.py` にする。`inquiry.py` と `diary_prompts*.py` は、同じ場所に、そのままの名前で置く(ないと、問い合わせや日記の書き方が動かない) |
 | ポイントのページ(S3 + CloudFront) | `server/points_web/` の `index.html`、`app.js`、`i18n.js`、`config.js`、`games*.js`、`games.html`、`privacy*.html` など。変更したファイルだけ | 反映後、CloudFrontの無効化(`/*`) |
 
 - プライバシーポリシーのHTMLは、`assets/privacy_policy.md`(日本語)と `docs/privacy_policy_en.md` から、`python3 tools/make_privacy_html.py` で作る(`--check` で、最新かを確認できる)。直接編集しない。
