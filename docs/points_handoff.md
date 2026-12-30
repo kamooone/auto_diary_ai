@@ -90,7 +90,7 @@ API Gatewayのルートと、環境変数 `ENABLE_DEV_GRANT` も、2026-12-31 �
 
 ## 7. やりかけの作業と、わかっている問題
 
-- AIスケジュールの公開後に、`EXCHANGEABLE_APPS` を `auto_diary,schedule_app` にする(ユーザー)。交換比率は、公開前に決める(`TOKENS_PER_POINT_BY_APP`)。
+- `EXCHANGEABLE_APPS` は、2026-12-31 に `auto_diary,schedule_app` にした。AIスケジュールの交換比率は、公開前に決める(`TOKENS_PER_POINT_BY_APP`)。
 - ポイントAPIの `consume_tokens` の、**使った量の記録**(grants の `use#…`)は、アカウントを削除しても、最大30日残る(成果の二重付与の記録と同じ扱い)。
 - 窓口の回数制限は、ルート全体の合計にかかる(呼び出し元ごとではない)。
 - API Gatewayの、`/pairing/*` などの回数制限は、確認していない。

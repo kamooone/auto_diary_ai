@@ -12,8 +12,9 @@
 const { cognitoDomain, clientId, apiBase } = window.APP_CONFIG;
 
 // ブラウザに古い index.html が残っていて、このファイルと合わないときは、1回だけ読み直す
-if (!document.getElementById("exchangeApps") && !sessionStorage.getItem("reloaded")) {
-  sessionStorage.setItem("reloaded", "1");
+const PAGE = "3";
+if (document.body.dataset.page !== PAGE && sessionStorage.getItem("reloadedFor") !== PAGE) {
+  sessionStorage.setItem("reloadedFor", PAGE);
   location.reload();
 }
 
@@ -21,6 +22,10 @@ if (!document.getElementById("exchangeApps") && !sessionStorage.getItem("reloade
 const redirectUri = location.origin + location.pathname;
 
 const els = {
+  main: document.getElementById("main"),
+  loading: document.getElementById("loading"),
+  brandIcon: document.getElementById("brandIcon"),
+  brandName: document.getElementById("brandName"),
   signedOut: document.getElementById("signedOut"),
   signedIn: document.getElementById("signedIn"),
   email: document.getElementById("email"),
@@ -39,7 +44,7 @@ const els = {
   historyPager: document.getElementById("historyPager"),
   historyPrev: document.getElementById("historyPrev"),
   historyNext: document.getElementById("historyNext"),
-  historyPage: document.getElementById("historyPage"),
+  historyNumbers: document.getElementById("historyNumbers"),
   message: document.getElementById("message"),
   deleteIntro: document.getElementById("deleteIntro"),
   deleteForm: document.getElementById("deleteForm"),
@@ -80,6 +85,37 @@ function showNotice(message) {
   els.message.textContent = "";
 }
 
+// 読み込みの間、くるくる回る印を出して、ページを操作できないようにする。
+// 通信が返ってこなくても、ずっと操作できないままにはしない
+const LOADING_MAX_MS = 15000;
+let loadingCount = 0;
+
+async function withLoading(work) {
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    loadingCount--;
+    setLoading(loadingCount > 0);
+  };
+
+  loadingCount++;
+  setLoading(true);
+  const timer = setTimeout(finish, LOADING_MAX_MS);
+
+  try {
+    return await work();
+  } finally {
+    clearTimeout(timer);
+    finish();
+  }
+}
+
+function setLoading(on) {
+  els.loading.hidden = !on;
+  els.main.inert = on;
+}
+
 const yen = new Intl.NumberFormat("ja-JP");
 
 // サーバーが持っているアプリの名前・成果の名前を、見せる名前にする
@@ -89,6 +125,23 @@ function appNameOf(appId, fallback) {
   if (LANG === "ja") return fallback;
   if (appId === "schedule_app") return "AI Schedule";
   return (window.GAMES ?? []).find((g) => g.id === appId)?.nameEn ?? fallback;
+}
+
+// 上の帯に出す、アプリのアイコン(アプリを足すときは、ここにも足す)
+const APP_ICONS = { auto_diary: "icon.png", schedule_app: "schedule_app.png" };
+
+// 上の帯を、交換先に選んでいるアプリに合わせる(選べるアプリがなければ、あなたの軌跡)
+function showBrand() {
+  const app = chosenApp() ?? { appId: "auto_diary" };
+  const name = app.appId === "auto_diary"
+    ? t("あなたの軌跡", "Your Trail")
+    : appNameOf(app.appId, app.name);
+  const icon = APP_ICONS[app.appId];
+
+  els.brandName.textContent = name;
+  els.brandIcon.hidden = !icon;
+  if (icon) els.brandIcon.src = icon;
+  document.title = t(`${name} ポイント`, `${name} – Points`);
 }
 
 function historyLabelOf(entry) {
@@ -269,6 +322,7 @@ function showExchangeApps(apps) {
       chosenAppId = app.appId;
       setExchangeMessage("");
       showExchangeRule();
+      showBrand();
     };
 
     const text = document.createElement("div");
@@ -331,6 +385,7 @@ function showBalance(balance) {
   els.points.textContent = yen.format(balance.points);
   showExchangeApps(balance.apps);
   showExchangeRule();
+  showBrand();
 
   // 最初の入力は、持っているポイントすべて(持っていなければ、最低のポイント)
   if (!els.exchangePoints.value) {
@@ -417,17 +472,37 @@ async function fetchHistory(next) {
   return true;
 }
 
+// 出すページ番号の数(スマホの幅に収まる数)
+const HISTORY_NUMBERS = 5;
+
 function showHistory() {
   const start = historyPage * HISTORY_PER_PAGE;
-  const end = start + HISTORY_PER_PAGE;
-  const hasNext = historyEntries.length > end || historyNext !== null;
+  // 続きがあるときは、まだ読んでいない次のページも、あると分かっている
+  const pages = Math.ceil(historyEntries.length / HISTORY_PER_PAGE) + (historyNext ? 1 : 0);
 
-  els.historyList.replaceChildren(...historyEntries.slice(start, end).map(historyRow));
+  els.historyList.replaceChildren(
+    ...historyEntries.slice(start, start + HISTORY_PER_PAGE).map(historyRow));
   els.historyEmpty.hidden = historyEntries.length > 0;
-  els.historyPager.hidden = historyPage === 0 && !hasNext;
-  els.historyPage.textContent = t(`${historyPage + 1}ページ目`, `Page ${historyPage + 1}`);
+  els.historyPager.hidden = pages <= 1;
   els.historyPrev.disabled = historyPage === 0;
-  els.historyNext.disabled = !hasNext;
+  els.historyNext.disabled = historyPage >= pages - 1;
+
+  // いまのページが、なるべく真ん中に来るように並べる
+  const first = Math.max(0, Math.min(
+    historyPage - Math.floor(HISTORY_NUMBERS / 2), pages - HISTORY_NUMBERS));
+  const count = Math.min(HISTORY_NUMBERS, pages);
+  els.historyNumbers.replaceChildren(...Array.from({ length: count }, (_, i) => {
+    const page = first + i;
+    const button = document.createElement("button");
+    button.textContent = String(page + 1);
+    button.setAttribute("aria-label", t(`${page + 1}ページ目`, `Page ${page + 1}`));
+    if (page === historyPage) {
+      button.setAttribute("aria-current", "page");
+    } else {
+      button.onclick = () => openHistoryPage(page);
+    }
+    return button;
+  }));
 }
 
 // 先頭から読み直して、1ページ目を出す(開いたときと、交換した直後)
@@ -438,20 +513,24 @@ async function loadHistory() {
   showHistory();
 }
 
-// 前後のページへ移る(足りない分だけ、サーバーから読む)
-async function moveHistory(step) {
-  const page = historyPage + step;
-  els.historyPrev.disabled = true;
-  els.historyNext.disabled = true;
+// ページを移る(足りない分だけ、サーバーから読む)
+async function openHistoryPage(page) {
+  const readMore = async () => {
+    while (historyEntries.length < (page + 1) * HISTORY_PER_PAGE && historyNext) {
+      if (!(await fetchHistory(historyNext))) return false;
+    }
+    return true;
+  };
 
   try {
-    while (historyEntries.length < (page + 1) * HISTORY_PER_PAGE && historyNext) {
-      if (!(await fetchHistory(historyNext))) return;
-    }
-    historyPage = page;
-  } finally {
-    showHistory();
+    const isRead = historyEntries.length > page * HISTORY_PER_PAGE;
+    if (!isRead && !(await withLoading(readMore))) return;
+  } catch (e) {
+    show(e.message);
+    return;
   }
+  historyPage = page;
+  showHistory();
   document.getElementById("historyTitle").scrollIntoView({ block: "start" });
 }
 
@@ -829,8 +908,8 @@ async function main() {
   document.getElementById("deleteCancelButton").onclick = cancelDelete;
   document.getElementById("deleteCancelConfirmButton").onclick = cancelDelete;
   document.getElementById("deleteExecuteButton").onclick = executeDelete;
-  els.historyPrev.onclick = () => moveHistory(-1).catch((e) => show(e.message));
-  els.historyNext.onclick = () => moveHistory(1).catch((e) => show(e.message));
+  els.historyPrev.onclick = () => openHistoryPage(historyPage - 1);
+  els.historyNext.onclick = () => openHistoryPage(historyPage + 1);
 
   const query = new URLSearchParams(location.search);
 
@@ -846,7 +925,7 @@ async function main() {
       throw new Error(t(`ログインできませんでした: ${query.get("error")}`, `Login failed: ${query.get("error")}`));
     }
     if (query.get("code")) {
-      await handleCallback(query.get("code"), query.get("state"));
+      await withLoading(() => handleCallback(query.get("code"), query.get("state")));
     }
   } catch (e) {
     show(e.message);
@@ -867,9 +946,7 @@ async function main() {
 
   if (sessionStorage.getItem("access_token")) {
     try {
-      await loadBalance();
-      await loadHistory();
-      await loadDevices();
+      await withLoading(() => Promise.all([loadBalance(), loadHistory(), loadDevices()]));
       fillPendingPairingCode();
     } catch (e) {
       show(e.message);
