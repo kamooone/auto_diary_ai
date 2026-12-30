@@ -13,7 +13,7 @@ Geminiを `gemini-3.5-flash-lite` に固定し、従量課金に切り替えた�
 
 ## 準備
 
-1. **Lambda(ai-chat)の `MONTHLY_LIMIT_TOKENS` の `FREE` を、一時的に大きくする**(例: `2_000_000`)。Deployする。
+1. **Lambda(ai-chat)の環境変数 `MONTHLY_LIMIT_FREE_TOKENS` を、一時的に大きくする**(例: `2_000_000`)。Deployする。
    - 本番は `10_000`。**テストが終わったら、必ず `10_000` に戻して、Deployする**(戻し忘れると、全員の無料枠が大きくなる)。
    - E区分(枠の不足)のテストの前に、`10_000` に戻して、アプリを入れ直す(使用量は、端末ごとに数えられるため)。
 2. GPTのテスト(D区分)をするときは、Lambdaの環境変数 `GPT_ENABLED` が `true` であること。

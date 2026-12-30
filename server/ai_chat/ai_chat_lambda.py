@@ -186,16 +186,34 @@ DEVICES_TABLE_NAME = os.environ.get(
 )
 
 # 毎月使えるトークン数(プランごと)
-# 上限は、Lambdaに貼る前に、下の「/* … */」の部分を数字に書き換えて決める。
-# 書き換えずにそのまま貼ると、構文エラーで動かない(入れ忘れを防ぐため)。
-# 変えるときも、ここだけ直す。
-# (リリース用の目安: 無料プラン 10_000、有料プラン 500_000。有料は仮の値)
+# 上限は、Lambdaの環境変数で決める(コードには数字を書かない)。
+#   MONTHLY_LIMIT_FREE_TOKENS : 無料プラン(リリース用の目安: 10_000)
+#   MONTHLY_LIMIT_PAID_TOKENS : 有料プラン(今は使わない。仮の値でよいが、必ず入れる)
+# どちらも、正の整数。無い・正の整数でないときは、起動のときにエラーで止まる
+# (入れ忘れたまま動いてしまうのを防ぐ)。変えるときは、環境変数を直して、保存するだけでよい。
 # (無料プランの10_000は、写真つきの日記を月に約6回、または短い月まとめを1回書ける量。
-#  運用して、多い・少ないと思ったら、ここだけ直して Deploy する。アプリの更新は要らない)
+#  運用して、多い・少ないと思ったら、環境変数を直す。アプリの更新は要らない)
 # アカウントのトークンは、この枠を使い切ったあとに減る(使える量が増えるだけ)
+def read_monthly_limit(name):
+    raw = os.environ.get(name)
+
+    if raw is None or raw.strip() == "":
+        raise RuntimeError(f"環境変数 {name} が設定されていません(正の整数を入れてください)")
+
+    try:
+        value = int(raw.strip().replace("_", ""))
+    except ValueError:
+        value = 0
+
+    if value <= 0:
+        raise RuntimeError(f"環境変数 {name} は、正の整数にしてください")
+
+    return value
+
+
 MONTHLY_LIMIT_TOKENS = {
-    FREE: /* ここは直接入力する */,
-    PAID: /* ここは直接入力する */,
+    FREE: read_monthly_limit("MONTHLY_LIMIT_FREE_TOKENS"),
+    PAID: read_monthly_limit("MONTHLY_LIMIT_PAID_TOKENS"),
 }
 
 # 月の区切りは、日本時間

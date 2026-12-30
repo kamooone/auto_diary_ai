@@ -19,9 +19,10 @@
 
 - ポイントAPI(`server/points_api/lambda_function.py`)、AIのLambda(`server/ai_chat/ai_chat_lambda.py`)、ポイントのページの `index.html`・`app.js` は、
   **コミット `6a59cde` の内容**と同じ(2026-12-30〜31に反映)。
-  - AIのLambdaは、リポジトリのコードの月の上限(`MONTHLY_LIMIT_TOKENS` の2行)が、**わざと穴あきの文**になっている。
-    本番では、ユーザーがその2行に、実際の数字を手で入れている。**反映のときは、同じ数字を入れ直す必要がある**(入れ忘れると、Lambdaが起動しない)。
-    数字は、反映の直前に、今のLambdaのコードから控える。
+  - AIのLambdaの月の上限は、**環境変数**(`MONTHLY_LIMIT_FREE_TOKENS`、`MONTHLY_LIMIT_PAID_TOKENS`)で決める(コードに数字は書かない)。
+    **環境変数が先に設定されていないと、新しいコードは、起動のときにエラーで止まる。** 順番は、
+    ①ユーザーが `ai-chat` に環境変数を足す(値は、今動いているコードの `MONTHLY_LIMIT_TOKENS` の2つの数字)→ ②コードをDeploy。
+    ※この変更は、コミットのあと、まだAWSには反映していない(いまAWSで動いているのは、数字を直接書いた版)。
 - ポイントのページの `privacy.html`・`privacy_en.html` は、**まだ反映していない**(コミット `1301534` で、年齢の記述を直した)。
   アプリの新しい版が、ストアに出るのに合わせて、ユーザーが反映する。
 - 未コミットの変更: なし(この文書のコミットのあと)。
@@ -57,6 +58,7 @@ python3 -m unittest server/ai_chat/test_diary_prompts.py server/ai_chat/test_inq
 - `EXCHANGEABLE_APPS`: トークンに交換できるアプリ(カンマ区切り)。未設定なら `auto_diary` だけ
 
 AIのLambda:
+- `MONTHLY_LIMIT_FREE_TOKENS`、`MONTHLY_LIMIT_PAID_TOKENS`: 月の無料枠のトークン数(正の整数。無い・不正なら、起動でエラー)
 - `USAGE_TABLE_NAME`(月の使用量)、`ACCOUNTS_TABLE_NAME`、`DEVICES_TABLE_NAME`、`INQUIRY_TABLE_NAME`、`INQUIRY_MAX_PER_DAY`
 - `OPENAI_MODEL`(モデル名。環境変数が、コードの既定より優先)、`GPT_ENABLED`、`PAID_ENABLED`
 - `MODERATION_ENABLED`、`MODERATION_SCORE_THRESHOLD`

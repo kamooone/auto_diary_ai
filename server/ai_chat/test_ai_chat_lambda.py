@@ -79,22 +79,18 @@ sys.modules["botocore.exceptions"] = exceptions
 sys.path.insert(0, os.path.dirname(__file__))
 
 LAMBDA_PATH = os.path.join(os.path.dirname(__file__), "ai_chat_lambda.py")
-LIMIT_PLACEHOLDER = "/* ここは直接入力する */"
+
+# 月の上限は、環境変数で決める(本番と同じ)。テスト用の数字を入れて読み込む
+os.environ["MONTHLY_LIMIT_FREE_TOKENS"] = "3_000"
+os.environ["MONTHLY_LIMIT_PAID_TOKENS"] = "500000"
 
 
 def load_lambda():
-    """月の上限は、ファイルでは「直接入力する」の印のため、テスト用の数字に置き換えて読み込む"""
-    with open(LAMBDA_PATH, encoding="utf-8") as f:
-        source = f.read()
-
-    assert source.count(LIMIT_PLACEHOLDER) == 2
-    source = source.replace(LIMIT_PLACEHOLDER, "3_000", 1)
-    source = source.replace(LIMIT_PLACEHOLDER, "500_000", 1)
-
     module = types.ModuleType("ai_chat_lambda")
     module.__file__ = LAMBDA_PATH
     sys.modules["ai_chat_lambda"] = module
-    exec(compile(source, LAMBDA_PATH, "exec"), module.__dict__)
+    with open(LAMBDA_PATH, encoding="utf-8") as f:
+        exec(compile(f.read(), LAMBDA_PATH, "exec"), module.__dict__)
     return module
 
 
@@ -349,6 +345,22 @@ class AiChatUsageTest(unittest.TestCase):
         self.assertEqual(status, 401)
         self.assertEqual(body["error"], "invalid_device_token")
         self.gemini.assert_not_called()
+
+    def test_monthly_limit_is_read_from_environment(self):
+        self.assertEqual(m.MONTHLY_LIMIT_TOKENS, {m.FREE: 3000, m.PAID: 500000})
+
+    def test_monthly_limit_must_be_set_and_positive(self):
+        for value in (None, "", "  ", "abc", "0", "-5", "1.5"):
+            env = {} if value is None else {"MONTHLY_LIMIT_X": value}
+            with mock.patch.dict(os.environ, env, clear=False):
+                if value is None:
+                    os.environ.pop("MONTHLY_LIMIT_X", None)
+                with self.assertRaises(RuntimeError, msg=repr(value)) as ctx:
+                    m.read_monthly_limit("MONTHLY_LIMIT_X")
+                self.assertIn("MONTHLY_LIMIT_X", str(ctx.exception))
+
+        with mock.patch.dict(os.environ, {"MONTHLY_LIMIT_X": " 10_000 "}):
+            self.assertEqual(m.read_monthly_limit("MONTHLY_LIMIT_X"), 10000)
 
     def test_device_of_another_app_cannot_use_auto_diary_tokens(self):
         # ゲームやAIスケジュールの端末用トークンでは、auto_diaryのトークンを減らさせない
@@ -1360,13 +1372,15 @@ class ImageSizeTest(unittest.TestCase):
         )
 
 
-class UnfilledLimitTest(unittest.TestCase):
-    def test_上限を入力せずに貼ると_構文エラーになる(self):
-        with open(LAMBDA_PATH, encoding="utf-8") as f:
-            source = f.read()
-
-        with self.assertRaises(SyntaxError):
-            compile(source, LAMBDA_PATH, "exec")
+class UnsetLimitTest(unittest.TestCase):
+    def test_上限の環境変数がないと_起動のときにエラーで止まる(self):
+        env = {k: v for k, v in os.environ.items() if not k.startswith("MONTHLY_LIMIT_")}
+        with mock.patch.dict(os.environ, env, clear=True):
+            with self.assertRaises(RuntimeError) as ctx:
+                load_lambda()
+        self.assertIn("MONTHLY_LIMIT_FREE_TOKENS", str(ctx.exception))
+        # 他のテストが使う、読み込み済みのモジュールに、戻す
+        load_lambda()
 
 
 if __name__ == "__main__":
