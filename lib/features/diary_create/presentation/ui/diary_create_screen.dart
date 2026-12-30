@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/router/app_routes.dart';
 import '../../../../core/app_info/install_date_provider.dart';
 import '../../../ads/presentation/banner_ad_view.dart';
+import '../../../age_signal/application/age_signal_providers.dart';
 import '../../../tutorial/application/tutorial_providers.dart';
 import '../../../tutorial/domain/tutorial_step.dart';
 import '../../../tutorial/presentation/tutorial_runner.dart';
@@ -170,20 +171,22 @@ class _DiaryCreateScreenState extends ConsumerState<DiaryCreateScreen> {
           ),
           const SizedBox(height: 24),
 
-          // ---------- AIの力をかりる
-          SectionTitle(context.l10n.dcAiHelp),
-          // AIに書いてもらう場合は専用の画面へ
-          SecondaryButton(
-            key: _aiKey,
-            icon: Icons.auto_awesome,
-            label: context.l10n.dcAiTitle,
-            onPressed: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(builder: (context) => const DiaryAiScreen()),
-              );
-            },
-          ),
-          const SizedBox(height: 12),
+          // ---------- AIの力をかりる(18歳未満と分かった端末では、AIの機能は出さない)
+          if (ref.watch(aiAvailableProvider)) ...[
+            SectionTitle(context.l10n.dcAiHelp),
+            // AIに書いてもらう場合は専用の画面へ
+            SecondaryButton(
+              key: _aiKey,
+              icon: Icons.auto_awesome,
+              label: context.l10n.dcAiTitle,
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(builder: (context) => const DiaryAiScreen()),
+                );
+              },
+            ),
+            const SizedBox(height: 12),
+          ],
 
           // 作成済みの日記をまとめる場合は専用の画面へ
           SecondaryButton(

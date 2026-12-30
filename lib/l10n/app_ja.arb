@@ -609,5 +609,7 @@
   "aiRecipientGpt": "OpenAI (GPT)",
   "aiSendNotice": "選んだ内容は、{recipient}に送信されます",
   "settingsAiConfirm": "AIに送る前に確認する",
-  "settingsAiConfirmSubtitle": "送信する内容と送信先を、毎回確認します"
+  "settingsAiConfirmSubtitle": "送信する内容と送信先を、毎回確認します",
+  "ageBlockedTitle": "ご利用いただけません",
+  "ageBlockedBody": "このアプリは、13歳以上の方向けです。お使いのアカウントの年齢の情報から、ご利用いただけないと判断しました。ご理解をお願いします。"
 }

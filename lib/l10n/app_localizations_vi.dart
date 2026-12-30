@@ -2133,4 +2133,11 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get settingsAiConfirmSubtitle =>
       'Mỗi lần đều xác nhận nội dung gửi và nơi nhận';
+
+  @override
+  String get ageBlockedTitle => 'Không thể sử dụng ứng dụng';
+
+  @override
+  String get ageBlockedBody =>
+      'Ứng dụng này dành cho người từ 13 tuổi trở lên. Dựa trên thông tin độ tuổi của tài khoản, bạn không thể sử dụng ứng dụng. Cảm ơn bạn đã thông cảm.';
 }

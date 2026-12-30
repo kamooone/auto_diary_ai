@@ -2,6 +2,8 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../../../core/logging/app_log.dart';
+import '../../age_signal/domain/age_group.dart';
+import '../../age_signal/domain/age_signal_gateway.dart';
 import '../domain/ad_gateway.dart';
 import 'ad_unit_ids.dart';
 import 'tracking_authorization.dart';
@@ -10,6 +12,12 @@ import 'tracking_authorization.dart';
 ///
 /// 表示するときに待たされないよう、広告はあらかじめ読み込んでおく
 class AdMobAdGateway implements AdGateway {
+  AdMobAdGateway({AgeSignalGateway? ageSignal})
+    : _ageSignal = ageSignal ?? const NoAgeSignalGateway();
+
+  /// 利用者の年齢の区分(13〜17歳のときは、広告を個人に合わせない設定にする)
+  final AgeSignalGateway _ageSignal;
+
   // 読み込み中の広告を待つ時間(これを過ぎたら、広告なしで先へ進む)
   static const _waitLoad = Duration(seconds: 3);
 
@@ -106,10 +114,20 @@ class AdMobAdGateway implements AdGateway {
   }
 
   Future<void> _initialize() async {
-    if (AdUnitIds.testDeviceIds.isNotEmpty) {
+    // 13〜17歳のときは、広告を個人に合わせない設定にする(広告は、これまでどおり表示する)。
+    // 広告を読み込む前に、設定しておく
+    final isTeen = await _ageSignal.fetch() == AgeGroup.teen;
+
+    if (AdUnitIds.testDeviceIds.isNotEmpty || isTeen) {
       await MobileAds.instance.updateRequestConfiguration(
-        RequestConfiguration(testDeviceIds: AdUnitIds.testDeviceIds),
+        RequestConfiguration(
+          testDeviceIds: AdUnitIds.testDeviceIds.isEmpty
+              ? null
+              : AdUnitIds.testDeviceIds,
+          ageRestrictedTreatment: isTeen ? AgeRestrictedTreatment.teen : null,
+        ),
       );
+      if (isTeen) AppLog.add('広告', '13〜17歳向けの設定で、広告を読み込みます');
     }
 
     await MobileAds.instance.initialize();

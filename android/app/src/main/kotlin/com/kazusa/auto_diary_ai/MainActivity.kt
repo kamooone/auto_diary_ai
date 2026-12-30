@@ -8,6 +8,19 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
 
+        // 年齢の区分(Play Age Signals API)をDart側へ渡す
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            AgeSignalProvider.CHANNEL,
+        ).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "get" -> AgeSignalProvider.fetch(applicationContext) { range ->
+                    result.success(range)
+                }
+                else -> result.notImplemented()
+            }
+        }
+
         // 行動認識(徒歩・自転車・乗り物など)の記録をDart側から操作する
         MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,

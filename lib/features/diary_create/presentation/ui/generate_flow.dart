@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../app/router/app_routes.dart';
 import '../../../ads/application/ads_provider.dart';
+import '../../../age_signal/application/age_signal_providers.dart';
 import '../../../ai/application/providers/ai_model_provider.dart';
 import '../../../ai/presentation/widgets/ai_send_consent_dialog.dart';
 import '../../domain/services/token_estimator.dart';
@@ -18,6 +19,9 @@ Future<bool> confirmBeforeGenerate(
   WidgetRef ref, {
   required int estimatedTokens,
 }) async {
+  // 18歳未満と分かった端末では、AIに送らない(画面の入口でも出さないが、念のため)
+  if (!ref.read(aiAvailableProvider)) return false;
+
   if (!await _passShortage(context, ref, estimatedTokens)) return false;
   if (!context.mounted) return false;
 
@@ -96,6 +100,9 @@ Future<bool> confirmBeforeConsult(
   WidgetRef ref, {
   required int estimatedTokens,
 }) async {
+  // 18歳未満と分かった端末では、AIに送らない(画面の入口でも出さないが、念のため)
+  if (!ref.read(aiAvailableProvider)) return false;
+
   if (!await _passShortage(context, ref, estimatedTokens)) return false;
   if (!context.mounted) return false;
 

@@ -2064,4 +2064,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsAiConfirmSubtitle => '보낼 내용과 보내는 곳을 매번 확인합니다';
+
+  @override
+  String get ageBlockedTitle => '이용할 수 없습니다';
+
+  @override
+  String get ageBlockedBody =>
+      '이 앱은 만 13세 이상을 위한 앱입니다. 계정의 연령 정보에 따라 이용할 수 없는 것으로 확인되었습니다. 양해 부탁드립니다.';
 }

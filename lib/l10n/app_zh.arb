@@ -609,5 +609,7 @@
   "aiRecipientGpt": "OpenAI (GPT)",
   "aiSendNotice": "所选内容将发送给 {recipient}",
   "settingsAiConfirm": "发送给AI前确认",
-  "settingsAiConfirmSubtitle": "每次确认发送的内容和发送对象"
+  "settingsAiConfirmSubtitle": "每次确认发送的内容和发送对象",
+  "ageBlockedTitle": "无法使用",
+  "ageBlockedBody": "本应用面向 13 岁及以上的用户。根据您账号的年龄信息,判断您无法使用。感谢您的理解。"
 }

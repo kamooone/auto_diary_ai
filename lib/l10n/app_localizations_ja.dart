@@ -2052,4 +2052,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsAiConfirmSubtitle => '送信する内容と送信先を、毎回確認します';
+
+  @override
+  String get ageBlockedTitle => 'ご利用いただけません';
+
+  @override
+  String get ageBlockedBody =>
+      'このアプリは、13歳以上の方向けです。お使いのアカウントの年齢の情報から、ご利用いただけないと判断しました。ご理解をお願いします。';
 }

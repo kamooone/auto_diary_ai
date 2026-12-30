@@ -2175,4 +2175,11 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settingsAiConfirmSubtitle =>
       'Confira sempre o que é enviado e para quem';
+
+  @override
+  String get ageBlockedTitle => 'Não é possível usar o app';
+
+  @override
+  String get ageBlockedBody =>
+      'Este app é para pessoas com 13 anos ou mais. Com base nas informações de idade da sua conta, não é possível usá-lo. Obrigado pela compreensão.';
 }

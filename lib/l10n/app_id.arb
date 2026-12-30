@@ -609,5 +609,7 @@
   "aiRecipientGpt": "OpenAI (GPT)",
   "aiSendNotice": "Yang kamu pilih akan dikirim ke {recipient}",
   "settingsAiConfirm": "Konfirmasi sebelum mengirim ke AI",
-  "settingsAiConfirmSubtitle": "Periksa apa yang dikirim dan ke mana, setiap kali"
+  "settingsAiConfirmSubtitle": "Periksa apa yang dikirim dan ke mana, setiap kali",
+  "ageBlockedTitle": "Tidak dapat menggunakan aplikasi",
+  "ageBlockedBody": "Aplikasi ini untuk pengguna berusia 13 tahun ke atas. Berdasarkan informasi usia akun Anda, Anda tidak dapat menggunakannya. Terima kasih atas pengertiannya."
 }

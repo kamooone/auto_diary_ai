@@ -10,6 +10,8 @@ import 'core/database/isar_provider.dart';
 import 'core/database/isar_schemas.dart';
 import 'features/ads/application/ads_provider.dart';
 import 'features/ads/data/admob_ad_gateway.dart';
+import 'features/age_signal/application/age_signal_providers.dart';
+import 'features/age_signal/data/platform_age_signal_gateway.dart';
 import 'features/location/data/datasources/isar_location_datasource.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -54,7 +56,9 @@ void main() async {
     }
 
     // 広告の準備は、ホーム画面で、言語を選んだあとに始める(同意の画面を出すことがあるため)
-    final ads = AdMobAdGateway();
+    // 年齢の区分は、OSから受け取る(広告の設定と、13歳未満の案内に使う。起動中は同じ値)
+    final ageSignal = PlatformAgeSignalGateway();
+    final ads = AdMobAdGateway(ageSignal: ageSignal);
 
     runApp(
         ProviderScope(
@@ -64,6 +68,7 @@ void main() async {
             overrides: [
                 isarProvider.overrideWithValue(isar),
                 adGatewayProvider.overrideWithValue(ads),
+                ageSignalGatewayProvider.overrideWithValue(ageSignal),
                 installDateProvider.overrideWith((ref) => installDate),
             ],
 

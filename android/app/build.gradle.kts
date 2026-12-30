@@ -76,6 +76,9 @@ dependencies {
 
     // 行動認識(徒歩・自転車・乗り物など)
     implementation("com.google.android.gms:play-services-location:21.2.0")
+
+    // 年齢の区分(カリフォルニア州のAB 1043など)。Google Playが、年齢の信号を返す
+    implementation("com.google.android.play:age-signals:0.0.6")
 }
 
 kotlin {

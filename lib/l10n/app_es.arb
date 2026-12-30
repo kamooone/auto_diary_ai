@@ -609,5 +609,7 @@
   "aiRecipientGpt": "OpenAI (GPT)",
   "aiSendNotice": "Lo que elegiste se enviará a {recipient}",
   "settingsAiConfirm": "Confirmar antes de enviar a la IA",
-  "settingsAiConfirmSubtitle": "Revisa cada vez qué se envía y a quién"
+  "settingsAiConfirmSubtitle": "Revisa cada vez qué se envía y a quién",
+  "ageBlockedTitle": "No puedes usar esta app",
+  "ageBlockedBody": "Esta app es para personas de 13 años o más. Según la información de edad de tu cuenta, no puedes usarla. Gracias por tu comprensión."
 }

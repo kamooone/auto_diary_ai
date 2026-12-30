@@ -15,6 +15,7 @@ import '../../../../common/widgets/app_text_field.dart';
 import '../../../../common/widgets/section_title.dart';
 import '../../../../common/widgets/select_row.dart';
 import '../../../../common/widgets/style_radio_list.dart';
+import '../../../age_signal/application/age_signal_providers.dart';
 import '../../../../core/language/language_quality_notice.dart';
 import '../../../tutorial/application/tutorial_providers.dart';
 import '../../../tutorial/domain/tutorial_step.dart';
@@ -78,6 +79,15 @@ class _SummaryDiaryScreenState extends ConsumerState<SummaryDiaryScreen> {
 
       // 前回選んだ書き方を戻す
       await _viewModel.loadSummaryStyle();
+
+      // 18歳未満と分かった端末では、AIを使わない「日記を連結させる」だけにする
+      try {
+        await ref.read(ageGroupProvider.future);
+      } catch (_) {}
+      if (!ref.read(aiAvailableProvider) &&
+          ref.read(diaryCreateProvider).summaryStyle != SummaryStyle.chronicle) {
+        _viewModel.setSummaryStyle(SummaryStyle.chronicle);
+      }
     });
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -171,7 +181,9 @@ class _SummaryDiaryScreenState extends ConsumerState<SummaryDiaryScreen> {
 
     // 「自分で指定」は、書き方を書くまでは作れない
     // 日記を連結させるは、AIを使わずにつなげるので、トークンも広告もいらない
-    final isJoin = state.summaryStyle == SummaryStyle.chronicle;
+    // 18歳未満と分かった端末では、AIの機能を出さず、日記を連結させるだけにする
+    final aiAvailable = ref.watch(aiAvailableProvider);
+    final isJoin = !aiAvailable || state.summaryStyle == SummaryStyle.chronicle;
 
     final needsCustom =
         state.summaryStyle == SummaryStyle.custom &&
@@ -208,55 +220,59 @@ class _SummaryDiaryScreenState extends ConsumerState<SummaryDiaryScreen> {
           ),
           const SizedBox(height: 24),
 
-          // ---------- 使うAIと、今月の使用量
-          // AIを使わない「日記を連結させる」では、AIを選ぶ必要がないので、使用量だけを出す
-          AiSelectCard(
-            usage: usage,
-            showModel: !isJoin,
-            modelKey: _modelKey,
-            usageKey: _usageKey,
-          ),
-          const SizedBox(height: 24),
+          // ---------- AIの機能(18歳未満と分かった端末では、出さない)
+          if (aiAvailable) ...[
+            // ---------- 使うAIと、今月の使用量
+            // AIを使わない「日記を連結させる」では、AIを選ぶ必要がないので、使用量だけを出す
+            AiSelectCard(
+              usage: usage,
+              showModel: !isJoin,
+              modelKey: _modelKey,
+              usageKey: _usageKey,
+            ),
+            const SizedBox(height: 24),
 
-          // ---------- 書き方
-          Column(
-            key: _styleKey,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SectionTitle(context.l10n.dcStyle),
-              StyleRadioList<SummaryStyle>(
-                values: SummaryStyle.values,
-                selected: state.summaryStyle,
-                label: (style) => summaryStyleLabel(context, style),
-                description: (style) => summaryStyleDescription(context, style),
-                onSelected: viewModel.setSummaryStyle,
+            // ---------- 書き方
+            Column(
+              key: _styleKey,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SectionTitle(context.l10n.dcStyle),
+                StyleRadioList<SummaryStyle>(
+                  values: SummaryStyle.values,
+                  selected: state.summaryStyle,
+                  label: (style) => summaryStyleLabel(context, style),
+                  description: (style) =>
+                      summaryStyleDescription(context, style),
+                  onSelected: viewModel.setSummaryStyle,
+                ),
+              ],
+            ),
+            if (state.summaryStyle == SummaryStyle.custom) ...[
+              const SizedBox(height: 16),
+              AppTextField(
+                controller: _customController,
+                label: context.l10n.dcCustomLabel,
+                hintText: context.l10n.sdCustomHint,
+                height: 120,
+                onChanged: viewModel.setSummaryCustom,
               ),
             ],
-          ),
-          if (state.summaryStyle == SummaryStyle.custom) ...[
-            const SizedBox(height: 16),
-            AppTextField(
-              controller: _customController,
-              label: context.l10n.dcCustomLabel,
-              hintText: context.l10n.sdCustomHint,
-              height: 120,
-              onChanged: viewModel.setSummaryCustom,
-            ),
-          ],
-          const SizedBox(height: 24),
+            const SizedBox(height: 24),
 
-          // 選んだ日記を見て、書き方をAIに相談する
-          SecondaryButton(
-            key: _consultKey,
-            icon: Icons.chat_outlined,
-            label: context.l10n.sdConsultWith(model.label),
-            // 1つにするには、2件以上必要なので、それまでは相談もできない
-            onPressed: selected.length < SummaryText.minCount || isExceeded
-                ? null
-                : () => _consult(context, selected),
-          ),
-          const AiSendNotice(),
-          const SizedBox(height: 24),
+            // 選んだ日記を見て、書き方をAIに相談する
+            SecondaryButton(
+              key: _consultKey,
+              icon: Icons.chat_outlined,
+              label: context.l10n.sdConsultWith(model.label),
+              // 1つにするには、2件以上必要なので、それまでは相談もできない
+              onPressed: selected.length < SummaryText.minCount || isExceeded
+                  ? null
+                  : () => _consult(context, selected),
+            ),
+            const AiSendNotice(),
+            const SizedBox(height: 24),
+          ],
 
           // AIを使わない「日記を連結させる」では、伝える相手がいないので出さない
           // 一覧は、1件ずつ短く書く形なので、文字数は指定しない
@@ -386,7 +402,9 @@ class _SummaryDiaryScreenState extends ConsumerState<SummaryDiaryScreen> {
 
   Future<void> _generate(BuildContext context) async {
     // AIを使わないときは、確認も広告もなしで、すぐにつなげる
-    if (ref.read(diaryCreateProvider).summaryStyle == SummaryStyle.chronicle) {
+    // (18歳未満と分かった端末では、AIは使わず、必ずつなげるだけにする)
+    if (!ref.read(aiAvailableProvider) ||
+        ref.read(diaryCreateProvider).summaryStyle == SummaryStyle.chronicle) {
       ref.read(diaryCreateProvider.notifier).generateSummaryDiary();
 
       Navigator.of(context).push(

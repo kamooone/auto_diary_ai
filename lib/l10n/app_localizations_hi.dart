@@ -2127,4 +2127,11 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get settingsAiConfirmSubtitle =>
       'हर बार देखें कि क्या और किसे भेजा जा रहा है';
+
+  @override
+  String get ageBlockedTitle => 'इस ऐप का उपयोग नहीं किया जा सकता';
+
+  @override
+  String get ageBlockedBody =>
+      'यह ऐप 13 वर्ष या उससे अधिक उम्र के लोगों के लिए है। आपके खाते की आयु की जानकारी के आधार पर, आप इसका उपयोग नहीं कर सकते। आपकी समझ के लिए धन्यवाद।';
 }

@@ -5,6 +5,7 @@ import 'package:auto_diary_ai/common/constants/app_sizes.dart';
 import 'package:auto_diary_ai/common/widgets/app_card.dart';
 import 'package:auto_diary_ai/common/widgets/confirm_dialog.dart';
 import 'package:auto_diary_ai/common/widgets/section_title.dart';
+import 'package:auto_diary_ai/features/age_signal/application/age_signal_providers.dart';
 import 'package:auto_diary_ai/common/widgets/select_row.dart' show RowDivider;
 import 'package:auto_diary_ai/core/app_info/app_version_provider.dart';
 import 'package:auto_diary_ai/core/language/app_language_provider.dart';
@@ -82,58 +83,60 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           AppSizes.space24,
         ),
         children: [
-          // ---------- AI
-          const SectionTitle("AI"),
-          // 日記を書くAIの種類(Gemini / GPT)と、今月の使用量
-          AiSelectCard(usage: usage),
-          const SizedBox(height: AppSizes.space12),
-          // AIに送る前に、送る内容と送り先を確認するか(確認の画面で「次回以降は表示しない」を選んだあと、戻せる)
-          AppCard(
-            child: SettingsRow(
-              icon: Icons.verified_user_outlined,
-              title: context.l10n.settingsAiConfirm,
-              subtitle: context.l10n.settingsAiConfirmSubtitle,
-              trailing: Switch(
-                value: ref.watch(aiSendConfirmProvider),
-                onChanged: (value) => ref.read(aiSendConfirmProvider.notifier).set(value),
-              ),
-              onTap: () => ref
-                  .read(aiSendConfirmProvider.notifier)
-                  .set(!ref.read(aiSendConfirmProvider)),
-            ),
-          ),
-          // 有料プランがない間は、使用量は上のカードで見えるので、プランの画面は開かない
-          if (paidPlanEnabled) ...[
+          // ---------- AI(18歳未満と分かった端末では、AIの機能とポイントは出さない)
+          if (ref.watch(aiAvailableProvider)) ...[
+            const SectionTitle("AI"),
+            // 日記を書くAIの種類(Gemini / GPT)と、今月の使用量
+            AiSelectCard(usage: usage),
             const SizedBox(height: AppSizes.space12),
+            // AIに送る前に、送る内容と送り先を確認するか(確認の画面で「次回以降は表示しない」を選んだあと、戻せる)
             AppCard(
               child: SettingsRow(
-                icon: Icons.workspace_premium,
-                title: "プラン",
-                trailing: Text(
-                  plan.label,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.navy,
-                  ),
+                icon: Icons.verified_user_outlined,
+                title: context.l10n.settingsAiConfirm,
+                subtitle: context.l10n.settingsAiConfirmSubtitle,
+                trailing: Switch(
+                  value: ref.watch(aiSendConfirmProvider),
+                  onChanged: (value) => ref.read(aiSendConfirmProvider.notifier).set(value),
                 ),
-                onTap: () => context.push(AppRoutes.plan),
+                onTap: () => ref
+                    .read(aiSendConfirmProvider.notifier)
+                    .set(!ref.read(aiSendConfirmProvider)),
+              ),
+            ),
+            // 有料プランがない間は、使用量は上のカードで見えるので、プランの画面は開かない
+            if (paidPlanEnabled) ...[
+              const SizedBox(height: AppSizes.space12),
+              AppCard(
+                child: SettingsRow(
+                  icon: Icons.workspace_premium,
+                  title: "プラン",
+                  trailing: Text(
+                    plan.label,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.navy,
+                    ),
+                  ),
+                  onTap: () => context.push(AppRoutes.plan),
+                ),
+              ),
+            ],
+            const SizedBox(height: AppSizes.space16),
+            AppCard(
+              child: Column(
+                children: [
+                  SettingsRow(
+                    icon: Icons.savings_outlined,
+                    title: context.l10n.settingsPointsGame,
+                    subtitle: context.l10n.settingsPointsGameSubtitle,
+                    onTap: () => context.push(AppRoutes.points),
+                  ),
+                ],
               ),
             ),
           ],
-          const SizedBox(height: AppSizes.space16),
-          AppCard(
-            child: Column(
-              children: [
-                SettingsRow(
-                  icon: Icons.savings_outlined,
-                  title: context.l10n.settingsPointsGame,
-                  subtitle: context.l10n.settingsPointsGameSubtitle,
-                  onTap: () => context.push(AppRoutes.points),
-                ),
-              ],
-            ),
-          ),
           const SizedBox(height: AppSizes.space24),
 
           // ---------- Xの投稿

@@ -609,5 +609,7 @@
   "aiRecipientGpt": "OpenAI (GPT)",
   "aiSendNotice": "Ta sélection sera envoyée à {recipient}",
   "settingsAiConfirm": "Confirmer avant l'envoi à l'IA",
-  "settingsAiConfirmSubtitle": "Vérifier à chaque fois ce qui est envoyé et à qui"
+  "settingsAiConfirmSubtitle": "Vérifier à chaque fois ce qui est envoyé et à qui",
+  "ageBlockedTitle": "Utilisation impossible",
+  "ageBlockedBody": "Cette application est destinée aux personnes de 13 ans et plus. D'après l'âge indiqué pour votre compte, vous ne pouvez pas l'utiliser. Merci de votre compréhension."
 }

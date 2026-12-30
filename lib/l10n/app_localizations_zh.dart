@@ -2018,6 +2018,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsAiConfirmSubtitle => '每次确认发送的内容和发送对象';
+
+  @override
+  String get ageBlockedTitle => '无法使用';
+
+  @override
+  String get ageBlockedBody => '本应用面向 13 岁及以上的用户。根据您账号的年龄信息,判断您无法使用。感谢您的理解。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -4036,4 +4042,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsAiConfirmSubtitle => '每次確認傳送的內容和傳送對象';
+
+  @override
+  String get ageBlockedTitle => '無法使用';
+
+  @override
+  String get ageBlockedBody => '本應用程式適用於 13 歲以上的使用者。根據您帳號的年齡資訊,判斷您無法使用。感謝您的理解。';
 }

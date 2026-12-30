@@ -2142,4 +2142,11 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get settingsAiConfirmSubtitle =>
       'Periksa apa yang dikirim dan ke mana, setiap kali';
+
+  @override
+  String get ageBlockedTitle => 'Tidak dapat menggunakan aplikasi';
+
+  @override
+  String get ageBlockedBody =>
+      'Aplikasi ini untuk pengguna berusia 13 tahun ke atas. Berdasarkan informasi usia akun Anda, Anda tidak dapat menggunakannya. Terima kasih atas pengertiannya.';
 }

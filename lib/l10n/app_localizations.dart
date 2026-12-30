@@ -3776,6 +3776,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check what is sent and where, every time'**
   String get settingsAiConfirmSubtitle;
+
+  /// No description provided for @ageBlockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to use this app'**
+  String get ageBlockedTitle;
+
+  /// No description provided for @ageBlockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This app is for people aged 13 and over. Based on the age information of your account, we have determined that you cannot use it. Thank you for your understanding.'**
+  String get ageBlockedBody;
 }
 
 class _AppLocalizationsDelegate
