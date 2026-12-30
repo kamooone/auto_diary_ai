@@ -11,6 +11,12 @@
 
 const { cognitoDomain, clientId, apiBase } = window.APP_CONFIG;
 
+// ブラウザに古い index.html が残っていて、このファイルと合わないときは、1回だけ読み直す
+if (!document.getElementById("exchangeApps") && !sessionStorage.getItem("reloaded")) {
+  sessionStorage.setItem("reloaded", "1");
+  location.reload();
+}
+
 // ログイン後に戻ってくるURL(Cognito のアプリクライアントに登録した値と、完全に同じにする)
 const redirectUri = location.origin + location.pathname;
 
@@ -19,8 +25,9 @@ const els = {
   signedIn: document.getElementById("signedIn"),
   email: document.getElementById("email"),
   points: document.getElementById("points"),
-  tokens: document.getElementById("tokens"),
   notice: document.getElementById("notice"),
+  exchangeApps: document.getElementById("exchangeApps"),
+  exchangeButton: document.getElementById("exchangeButton"),
   exchangeRule: document.getElementById("exchangeRule"),
   exchangePoints: document.getElementById("exchangePoints"),
   exchangeHint: document.getElementById("exchangeHint"),
@@ -29,7 +36,10 @@ const els = {
   deviceList: document.getElementById("deviceList"),
   historyList: document.getElementById("historyList"),
   historyEmpty: document.getElementById("historyEmpty"),
-  historyMore: document.getElementById("historyMoreButton"),
+  historyPager: document.getElementById("historyPager"),
+  historyPrev: document.getElementById("historyPrev"),
+  historyNext: document.getElementById("historyNext"),
+  historyPage: document.getElementById("historyPage"),
   message: document.getElementById("message"),
   deleteIntro: document.getElementById("deleteIntro"),
   deleteForm: document.getElementById("deleteForm"),
@@ -72,11 +82,12 @@ function showNotice(message) {
 
 const yen = new Intl.NumberFormat("ja-JP");
 
-// サーバーが日本語で持っているゲームの名前・成果の名前を、英語にする
+// サーバーが持っているアプリの名前・成果の名前を、見せる名前にする
 // (知らないものは、サーバーが返した名前のまま出す)
 function appNameOf(appId, fallback) {
+  if (appId === "auto_diary") return t("あなたの軌跡", "Your Trail (diary app)");
   if (LANG === "ja") return fallback;
-  if (appId === "auto_diary") return "Your Trail (diary app)";
+  if (appId === "schedule_app") return "AI Schedule";
   return (window.GAMES ?? []).find((g) => g.id === appId)?.nameEn ?? fallback;
 }
 
@@ -220,97 +231,110 @@ let lastBalance = null;
 // 交換の通信中か(途中で画面を作り直しても、ボタンを押せるようにしない)
 let exchanging = false;
 
-// 交換できるアプリが2つ以上のときだけ、「どのアプリのトークンにするか」を出す
-function showExchangeApps(balance) {
-  const apps = balance.apps ?? [];
-  const field = document.getElementById("exchangeAppField");
-  const select = document.getElementById("exchangeApp");
-  field.hidden = apps.length < 2;
-  if (apps.length < 2) return;
+// 交換先に選んでいるアプリのID
+let chosenAppId = null;
 
-  const chosen = select.value;
-  select.replaceChildren(...apps.map((app) => {
-    const option = document.createElement("option");
-    option.value = app.appId;
-    option.textContent = isLinked(app)
-      ? app.name
-      : t(`${app.name}(紐づけてください)`, `${app.name} (link it first)`);
-    option.disabled = !isLinked(app);
-    return option;
-  }));
-  // 前に選んだアプリか、紐づけ済みの最初のアプリを選ぶ
-  const usable = apps.filter(isLinked);
-  const next = usable.find((app) => app.appId === chosen) ?? usable[0] ?? apps[0];
-  select.value = next.appId;
-
-  document.getElementById("appTokens").textContent = apps
-    .map((app) => `${app.name}: ${yen.format(app.tokens)} ${t("トークン", "tokens")}`)
-    .join(" / ");
-}
-
-// 紐づけ済みのアプリだけ、交換できる(サーバーも確かめる)
+// 紐づけ済みのアプリだけ、交換できる(サーバーも確かめる)。
+// linked を返さないサーバーのときは、紐づけ済みとして扱う
 function isLinked(app) {
   return app.linked !== false;
 }
 
-// いま選んでいるアプリに、交換できるか(アプリが1つのときは、そのアプリ)
-function canExchange(balance) {
-  const apps = balance.apps ?? [];
-  const chosen = document.getElementById("exchangeApp").value;
-  const app = apps.length < 2 ? apps[0] : apps.find((a) => a.appId === chosen);
-  return !app || isLinked(app);
+function chosenApp() {
+  return (lastBalance?.apps ?? []).find((app) => app.appId === chosenAppId);
 }
 
-// 選んだアプリの比率(アプリが1つのときは、これまでの値)
-function selectedTokensPerPoint(balance) {
-  const select = document.getElementById("exchangeApp");
-  const app = (balance.apps ?? []).find((a) => a.appId === select.value);
-  return app && !document.getElementById("exchangeAppField").hidden
-    ? app.tokensPerPoint
-    : balance.exchange.tokensPerPoint;
+function canExchange() {
+  const app = chosenApp();
+  return app !== undefined && isLinked(app);
+}
+
+// 交換できるアプリを、残高と一緒に縦に並べる
+function showExchangeApps(apps) {
+  // 前に選んだアプリか、紐づけ済みの最初のアプリを選ぶ
+  const usable = apps.filter(isLinked);
+  chosenAppId = (usable.find((app) => app.appId === chosenAppId) ?? usable[0])?.appId ?? null;
+
+  els.exchangeApps.replaceChildren(...apps.map((app) => {
+    const row = document.createElement("label");
+    row.className = "appRow";
+
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "exchangeApp";
+    radio.value = app.appId;
+    radio.disabled = !isLinked(app);
+    radio.checked = app.appId === chosenAppId;
+    radio.onchange = () => {
+      chosenAppId = app.appId;
+      setExchangeMessage("");
+      showExchangeRule();
+    };
+
+    const text = document.createElement("div");
+    const name = document.createElement("div");
+    name.className = "rowTitle";
+    name.textContent = appNameOf(app.appId, app.name);
+    const left = document.createElement("div");
+    left.className = "rowSub";
+    // 紐づけを解除しても残高は残るので、残っていれば一緒に出す
+    left.textContent = [
+      ...(isLinked(app) || app.tokens > 0
+        ? [t(`残り ${yen.format(app.tokens)} トークン`, `${yen.format(app.tokens)} tokens left`)]
+        : []),
+      ...(isLinked(app) ? [] : [t("先に紐づけてください", "Link this app first")]),
+    ].join(" ・ ");
+    text.append(name, left);
+
+    row.append(radio, text);
+    return row;
+  }));
+}
+
+// 選んでいるアプリの交換のルールと、交換できるかを表示する(値は、サーバーが決める)
+function showExchangeRule() {
+  const { points, exchange: rule } = lastBalance;
+  const tokensPerPoint = chosenApp()?.tokensPerPoint ?? rule.tokensPerPoint;
+  minExchangePoints = rule.minPoints;
+
+  // 最低ポイントがない(1ポイントから)ときは、「1ポイントから」と表示する
+  els.exchangeRule.textContent = t(
+    (rule.minPoints <= 1
+      ? "1ポイントから交換できます"
+      : `${yen.format(rule.minPoints)}ポイント以上から交換できます`) +
+      `(1ポイント = ${tokensPerPoint}トークン)`,
+    (rule.minPoints <= 1
+      ? "You can exchange from 1 point"
+      : `You can exchange from ${yen.format(rule.minPoints)} points`) +
+      ` (1 point = ${tokensPerPoint} tokens)`,
+  );
+
+  // 交換できないときは、理由を出す(表示だけ。サーバーも確かめる)
+  const shortage = rule.minPoints - points;
+  let hint = "";
+  if (!canExchange()) {
+    hint = t(
+      "交換するには、先にアプリをアカウントに紐づけてください。",
+      "Link the app to your account before you exchange.");
+  } else if (shortage > 0) {
+    hint = t(
+      `あと ${yen.format(shortage)} ポイントで交換できます`,
+      `${yen.format(shortage)} more points needed to exchange`);
+  }
+  els.exchangeHint.textContent = hint;
+  els.exchangeHint.hidden = !hint;
+  els.exchangeButton.disabled = exchanging || !canExchange();
 }
 
 function showBalance(balance) {
   lastBalance = balance;
   els.points.textContent = yen.format(balance.points);
-  els.tokens.textContent = yen.format(balance.tokens);
-  showExchangeApps(balance);
+  showExchangeApps(balance.apps);
+  showExchangeRule();
 
-  // 交換のルールは、サーバーが決めた値を表示する
-  const rule = { ...balance.exchange, tokensPerPoint: selectedTokensPerPoint(balance) };
-  if (balance.exchange) {
-    minExchangePoints = rule.minPoints;
-    // 最低ポイントがない(1ポイントから)ときは、「1ポイントから」と表示する
-    els.exchangeRule.textContent = t(
-      (rule.minPoints <= 1
-        ? "1ポイントから交換できます"
-        : `${yen.format(rule.minPoints)}ポイント以上から交換できます`) +
-        `(1ポイント = ${rule.tokensPerPoint}トークン)`,
-      (rule.minPoints <= 1
-        ? "You can exchange from 1 point"
-        : `You can exchange from ${yen.format(rule.minPoints)} points`) +
-        ` (1 point = ${rule.tokensPerPoint} tokens)`,
-    );
-    // 最初の入力は、持っているポイントすべて(持っていなければ、最低のポイント)
-    if (!els.exchangePoints.value) {
-      els.exchangePoints.value = Math.max(rule.minPoints, balance.points);
-    }
-
-    // 交換できるポイントに届いていないときは、あといくつかを表示する(表示だけ。交換の処理は変わらない)
-    const shortage = rule.minPoints - balance.points;
-    els.exchangeHint.hidden = shortage <= 0;
-    els.exchangeHint.textContent = t(
-      `あと ${yen.format(shortage)} ポイントで交換できます`,
-      `${yen.format(shortage)} more points needed to exchange`);
-  }
-
-  const linked = canExchange(balance);
-  document.getElementById("exchangeButton").disabled = exchanging || !linked;
-  if (!linked) {
-    els.exchangeHint.hidden = false;
-    els.exchangeHint.textContent = t(
-      "交換するには、先にアプリをアカウントに紐づけてください。",
-      "Link the app to your account before you exchange.");
+  // 最初の入力は、持っているポイントすべて(持っていなければ、最低のポイント)
+  if (!els.exchangePoints.value) {
+    els.exchangePoints.value = Math.max(balance.exchange.minPoints, balance.points);
   }
 }
 
@@ -324,9 +348,14 @@ async function loadBalance() {
 
 // ---------- ポイントの履歴
 
+// 1ページに出す件数(サーバーは、これより多くまとめて返す。読んだ分は、覚えておく)
+const HISTORY_PER_PAGE = 10;
+let historyEntries = [];
+let historyPage = 0;
 // 続きを読み込むための目印(サーバーが返した next)。続きがなければ null
 let historyNext = null;
-let historyLoading = false;
+// 読み直すたびに増やす。読み直す前に頼んだ分が、あとから届いても使わないため
+let historyRound = 0;
 
 // 日時は、日本語では日本時間、英語ではその端末の時間で表示する
 const historyTime = new Intl.DateTimeFormat(t("ja-JP", "en-US"), {
@@ -377,33 +406,59 @@ function amountLine(number, unit, className) {
   return line;
 }
 
-// reset: true なら、先頭から読み直す(交換した直後など)。false なら、続きを足す
-async function loadHistory({ reset }) {
-  if (historyLoading) return;
-  historyLoading = true;
-  els.historyMore.disabled = true;
+async function fetchHistory(next) {
+  const round = historyRound;
+  const data = await callApi(
+    "GET", next ? `/history?next=${encodeURIComponent(next)}` : "/history");
+  if (round !== historyRound) return false;
+
+  historyEntries = next ? [...historyEntries, ...data.entries] : data.entries;
+  historyNext = data.next ?? null;
+  return true;
+}
+
+function showHistory() {
+  const start = historyPage * HISTORY_PER_PAGE;
+  const end = start + HISTORY_PER_PAGE;
+  const hasNext = historyEntries.length > end || historyNext !== null;
+
+  els.historyList.replaceChildren(...historyEntries.slice(start, end).map(historyRow));
+  els.historyEmpty.hidden = historyEntries.length > 0;
+  els.historyPager.hidden = historyPage === 0 && !hasNext;
+  els.historyPage.textContent = t(`${historyPage + 1}ページ目`, `Page ${historyPage + 1}`);
+  els.historyPrev.disabled = historyPage === 0;
+  els.historyNext.disabled = !hasNext;
+}
+
+// 先頭から読み直して、1ページ目を出す(開いたときと、交換した直後)
+async function loadHistory() {
+  historyRound++;
+  if (!(await fetchHistory(null))) return;
+  historyPage = 0;
+  showHistory();
+}
+
+// 前後のページへ移る(足りない分だけ、サーバーから読む)
+async function moveHistory(step) {
+  const page = historyPage + step;
+  els.historyPrev.disabled = true;
+  els.historyNext.disabled = true;
 
   try {
-    const next = reset ? null : historyNext;
-    const path = next ? `/history?next=${encodeURIComponent(next)}` : "/history";
-    const data = await callApi("GET", path);
-
-    if (reset) els.historyList.replaceChildren();
-    els.historyList.append(...data.entries.map(historyRow));
-
-    historyNext = data.next ?? null;
-    els.historyEmpty.hidden = els.historyList.children.length > 0;
-    els.historyMore.hidden = historyNext === null;
+    while (historyEntries.length < (page + 1) * HISTORY_PER_PAGE && historyNext) {
+      if (!(await fetchHistory(historyNext))) return;
+    }
+    historyPage = page;
   } finally {
-    historyLoading = false;
-    els.historyMore.disabled = false;
+    showHistory();
   }
+  document.getElementById("historyTitle").scrollIntoView({ block: "start" });
 }
 
 // 履歴の読み込みに失敗しても、残高などの表示は止めない
 async function refreshHistory() {
   try {
-    await loadHistory({ reset: true });
+    await loadHistory();
   } catch (e) {
     show(e.message);
   }
@@ -648,29 +703,31 @@ async function exchange() {
     return;
   }
 
-  // 同じポイント数の操作の送り直しなら、同じIDを使う
-  // 交換先のアプリ(選ぶ欄が出ているときだけ。出ていなければ、auto_diary)
-  const appField = document.getElementById("exchangeAppField");
-  const appId = appField.hidden ? undefined : document.getElementById("exchangeApp").value;
+  const app = chosenApp();
+  const { appId } = app;
 
+  // 同じ内容の操作の送り直しなら、同じIDを使う
   if (!pendingExchange || pendingExchange.points !== points || pendingExchange.appId !== appId) {
-    pendingExchange = { points, requestId: crypto.randomUUID(), ...(appId ? { appId } : {}) };
+    pendingExchange = { points, requestId: crypto.randomUUID(), appId };
   }
 
-  const button = document.getElementById("exchangeButton");
   exchanging = true;
-  button.disabled = true;
+  els.exchangeButton.disabled = true;
 
   try {
     showBalance(await callApi("POST", "/exchange", pendingExchange));
     pendingExchange = null;
-    setExchangeMessage(t(`${yen.format(points)}ポイントを、トークンに交換しました。`, `Exchanged ${yen.format(points)} points for tokens.`), "ok");
+    const name = appNameOf(appId, app.name);
+    const tokens = yen.format(points * app.tokensPerPoint);
+    setExchangeMessage(t(
+      `${yen.format(points)}ポイントを、${name}の${tokens}トークンに交換しました。`,
+      `Exchanged ${yen.format(points)} points for ${tokens} tokens in ${name}.`), "ok");
     await refreshHistory();
   } catch (e) {
     setExchangeMessage(e.message, "error");
   } finally {
     exchanging = false;
-    button.disabled = !canExchange(lastBalance);
+    els.exchangeButton.disabled = !canExchange();
   }
 }
 
@@ -765,8 +822,6 @@ async function main() {
   document.getElementById("loginButton").onclick = () => login();
   document.getElementById("logoutButton").onclick = logout;
   document.getElementById("exchangeButton").onclick = exchange;
-  // 交換先を変えたら、そのアプリの比率を表示し直す
-  document.getElementById("exchangeApp").onchange = () => lastBalance && showBalance(lastBalance);
   document.getElementById("pairingButton").onclick = pairDevice;
   document.getElementById("deleteStartButton").onclick = startDelete;
   document.getElementById("deleteContinueButton").onclick = () =>
@@ -774,8 +829,8 @@ async function main() {
   document.getElementById("deleteCancelButton").onclick = cancelDelete;
   document.getElementById("deleteCancelConfirmButton").onclick = cancelDelete;
   document.getElementById("deleteExecuteButton").onclick = executeDelete;
-  els.historyMore.onclick = () =>
-    loadHistory({ reset: false }).catch((e) => show(e.message));
+  els.historyPrev.onclick = () => moveHistory(-1).catch((e) => show(e.message));
+  els.historyNext.onclick = () => moveHistory(1).catch((e) => show(e.message));
 
   const query = new URLSearchParams(location.search);
 
@@ -813,7 +868,7 @@ async function main() {
   if (sessionStorage.getItem("access_token")) {
     try {
       await loadBalance();
-      await loadHistory({ reset: true });
+      await loadHistory();
       await loadDevices();
       fillPendingPairingCode();
     } catch (e) {

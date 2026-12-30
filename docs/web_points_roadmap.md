@@ -220,7 +220,7 @@ CloudFrontの「無効化」タブで、`/*` を指定して作成すると、�
 
 ### 3-3. API Gateway(HTTP API)
 - API Gateway → 「APIを作成」→ **HTTP API**。統合: 上のLambda。
-- ルート: `GET /me`。(以前の `POST /dev/grant` は、なくなった。残っていれば、削除する)ステージ: `$default`(自動デプロイ)。
+- ルート: `GET /me`。(以前の `POST /dev/grant` は、削除した)ステージ: `$default`(自動デプロイ)。
 - 認可 → 「オーソライザーを作成」(JWT): 発行者 `https://cognito-idp.ap-northeast-1.amazonaws.com/<ユーザープールID>`、
   対象者 = アプリクライアントID。2つのルートに割り当てる。
 - CORS: 許可するオリジンに `https://dq2edjyr3ccb9.cloudfront.net` と `http://localhost:8080`、
@@ -441,7 +441,7 @@ python3 -m unittest server/points_api/test_lambda_function.py
 Webのポイント画面に、「ポイントの履歴」を出す。データは、手順4・7から、ledgerテーブルに記録済み。
 
 ### 決めたこと
-- 新しい順に50件ずつ表示し、「もっと見る」で続きを読み込む。
+- 新しい順に、1ページに10件ずつ表示し、「前へ」「次へ」で移る(サーバーは50件ずつ返す。ページが覚えておき、足りなくなったら続きを読む)。
 - 出す種類: ゲームで獲得(`game_grant`)、トークンへの交換(`exchange`)。
   (以前は、動作確認用の追加(`dev_grant`)もあった。その機能はなくなったが、残った履歴は、「テスト用のポイント追加」と表示する)
 - 表示名はサーバーが決める: ゲームの獲得は「ゲーム名: 成果の名前」(例: `KamoooneShot: ステージクリア`)。

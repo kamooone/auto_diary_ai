@@ -82,7 +82,7 @@ AIのLambda:
 ## 5. `POST /dev/grant`
 
 動作確認用に、ポイントを足す窓口だった。**コードからは、もう消してある**(呼ぶと、Lambdaが 404 `not_found` を返す。`DevGrantRemovedTest` で確認)。
-API Gatewayに、ルートが残っていれば、**削除してよい**(誰も使っていない)。残っているかは、API Gatewayの画面で確認する。
+API Gatewayのルートと、環境変数 `ENABLE_DEV_GRANT` も、2026-12-31 に削除した。
 
 ## 6. `/tokens/balance`・`/tokens/consume` の回数制限
 
