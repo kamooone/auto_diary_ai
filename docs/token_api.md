@@ -63,8 +63,9 @@ AIスケジュール(`schedule_app`)など、ほかのアプリは、このペ�
 
 1. **Lambda `auto-diary-points-api`**: コード(`server/points_api/lambda_function.py`)を置き換えて Deploy。
    - 環境変数は、**今は変えない**(`EXCHANGEABLE_APPS` なし = auto_diary だけ)。
-   - IAM: 今のままでよい(grants の表への `TransactWriteItems`〔Put〕と `GetItem` は、すでにある。accounts の `UpdateItem`・`GetItem` も同じ)。
-     grants の表に `dynamodb:GetItem` がなければ、足す。
+   - IAM: **grants の表に `dynamodb:GetItem` を足す**(今は `PutItem`・`UpdateItem` だけ。同じ `requestId` の送り直しで、最初に減らした量を読むのに使う)。
+     accounts の `UpdateItem`・`GetItem`、devices の `GetItem` は、すでにある。
+   - 減らした記録(`use#<アカウントID>#…`)は、grants の表に最大30日残る(アカウントを削除しても、期限で消える。成果の二重付与の記録と同じ扱い)。
 2. **API Gateway(HTTP API)**: ルートを2つ足す。統合は同じLambda。**オーソライザーは付けない**(`GET /device/status` と同じ)。
    - `GET /tokens/balance`
    - `POST /tokens/consume`
