@@ -18,6 +18,8 @@
     GET    /rules               ゲームごとの、ポイントが貯まるケースの一覧(誰でも見られる)
     GET    /device/status       端末の紐づけが、まだ有効かを確かめる(端末用のトークンが必要)
     POST   /device/unlink       端末自身が、紐づけを解除する(端末用のトークンが必要)
+    GET    /tokens/balance      そのアプリのトークンの残高(端末用のトークンが必要。auto_diary以外のアプリ)
+    POST   /tokens/consume      使った分のトークンを減らす(同上。requestIdで二重に減らさない)
 
 誰のリクエストかは、確認済みのトークンの中の `sub`(アカウント固有のID)で分かる。
 
@@ -49,6 +51,36 @@ USER_POOL_ID = os.environ.get("USER_POOL_ID")
 TOKENS_PER_POINT = 1  # 1ポイントあたりのトークン数
 MIN_EXCHANGE_POINTS = 1  # 1回の交換で、最低限使うポイント数(1 = 最低ポイントなし)
 
+# アプリごとの、1ポイントあたりのトークン数(書いていないアプリは、TOKENS_PER_POINT)。
+# トークンの重さは、アプリのAIの費用や無料枠で違うので、アプリごとに決められる
+TOKENS_PER_POINT_BY_APP = {}
+
+# ポイントのページで、トークンに交換できるアプリ(環境変数 EXCHANGEABLE_APPS、カンマ区切り)。
+# 新しいアプリは、公開されるまで入れない(使えないトークンに交換されるのを防ぐ)。
+# 公開したら、環境変数に schedule_app を足して、Deployする(コードの直しは要らない)
+DEFAULT_APP_ID_FOR_TOKENS = "auto_diary"
+
+
+def exchangeable_apps():
+    raw = os.environ.get("EXCHANGEABLE_APPS") or DEFAULT_APP_ID_FOR_TOKENS
+    apps = [a.strip() for a in raw.split(",") if a.strip()]
+    return [a for a in apps if a in APPS and not APPS[a]["isGame"]]
+
+
+def tokens_per_point(app_id):
+    return TOKENS_PER_POINT_BY_APP.get(app_id, TOKENS_PER_POINT)
+
+
+def token_field(app_id):
+    """accountsテーブルの、そのアプリのトークン残高の項目名
+
+    auto_diaryは、これまでどおり `tokens`(AIのLambdaが読む)。ほかは `tokens_<アプリID>`
+    """
+    if app_id == DEFAULT_APP_ID_FOR_TOKENS:
+        return "tokens"
+    return f"tokens_{app_id}"
+
+
 # 紐づけのルール(変えるときは、ここだけ直す)
 MAX_DEVICES = 3  # 1アカウントに、1つのアプリごとに紐づけられる端末の数
 PAIRING_CODE_TTL_SECONDS = 600  # 紐づけコードの有効期間(10分)
@@ -65,6 +97,8 @@ DEFAULT_APP_ID = "auto_diary"  # アプリID未指定(これまでのauto_diary)
 
 APPS = {
     "auto_diary": {"name": "auto_diary", "isGame": False},
+    # AIスケジュールアプリ(トークンは、auto_diaryとは別の残高)
+    "schedule_app": {"name": "AIスケジュール", "isGame": False},
     "kamoooneshot": {"name": "KamoooneShot", "isGame": True},
     "escape_2": {"name": "脱出させるなゲーム", "isGame": True},
     "escape_3": {"name": "タックルの達人", "isGame": True},
@@ -124,6 +158,9 @@ DAILY_POINTS_CEILING = 100_000
 
 EVENT_ID_PATTERN = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
 
+# トークンを減らすとき、同時に別の処理が残高を変えていたら、読み直してやり直す回数
+CONSUME_RETRIES = 3
+
 # 成果の記録の保存期間(同じeventIdの二重付与を防げる期間)
 EVENT_MARKER_TTL_SECONDS = 30 * 24 * 60 * 60
 
@@ -180,6 +217,10 @@ def to_int(value):
     return value
 
 
+def tokens_of(item, app_id):
+    return int(item.get(token_field(app_id), {}).get("N", "0"))
+
+
 def balance_of(item):
     return {
         "points": int(item["points"]["N"]),
@@ -188,6 +229,17 @@ def balance_of(item):
             "minPoints": MIN_EXCHANGE_POINTS,
             "tokensPerPoint": TOKENS_PER_POINT,
         },
+        # 交換できるアプリごとの、トークンの残高と比率(ページが、選ぶ欄を作る)。
+        # 1つだけのときは、ページは選ぶ欄を出さない
+        "apps": [
+            {
+                "appId": app_id,
+                "name": APPS[app_id]["name"],
+                "tokens": tokens_of(item, app_id),
+                "tokensPerPoint": tokens_per_point(app_id),
+            }
+            for app_id in exchangeable_apps()
+        ],
     }
 
 
@@ -230,6 +282,7 @@ def change_balance(
     points_delta,
     tokens_delta,
     request_id=None,
+    app_id=None,
 ):
     """残高の更新と、履歴の記録を、トランザクションで同時に行う
 
@@ -269,6 +322,9 @@ def change_balance(
             "createdAt": {"N": str(now)},
         },
     }
+    # トークンをどのアプリに交換したか(auto_diaryは、これまでどおり書かない)
+    if app_id and app_id != DEFAULT_APP_ID_FOR_TOKENS:
+        ledger["Item"]["appId"] = {"S": app_id}
 
     args = {"TransactItems": [{"Update": update}, {"Put": ledger}]}
     if request_id:
@@ -297,7 +353,14 @@ def exchange(account_id, body):
             "minPoints": MIN_EXCHANGE_POINTS,
         })
 
-    tokens = points * TOKENS_PER_POINT
+    # 交換先のアプリ(省略したら、auto_diary)。交換できると設定したアプリだけ
+    app_id = data.get("appId") or DEFAULT_APP_ID_FOR_TOKENS
+
+    if not isinstance(app_id, str) or app_id not in exchangeable_apps():
+        return response(400, {"error": "invalid_app"})
+
+    field = token_field(app_id)
+    tokens = points * tokens_per_point(app_id)
 
     try:
         change_balance(
@@ -305,8 +368,8 @@ def exchange(account_id, body):
             # ポイントが足りないときは、条件が満たされず、何も変わらない
             condition="points >= :points",
             update_expression=(
-                "SET points = points - :points, "
-                "tokens = if_not_exists(tokens, :zero) + :tokens"
+                f"SET points = points - :points, "
+                f"{field} = if_not_exists({field}, :zero) + :tokens"
             ),
             values={
                 ":points": {"N": str(points)},
@@ -316,6 +379,7 @@ def exchange(account_id, body):
             points_delta=-points,
             tokens_delta=tokens,
             request_id=valid_request_id(data.get("requestId")),
+            app_id=app_id,
         )
     except ClientError as e:
         code = e.response["Error"]["Code"]
@@ -825,7 +889,15 @@ def history_label(item):
         app_name = APPS.get(app_id, {}).get("name", "ゲーム")
         return f"{app_name}: {event_label(app_id, item['eventType']['S'])}"
 
-    return HISTORY_TYPE_LABELS.get(kind, kind)
+    label = HISTORY_TYPE_LABELS.get(kind, kind)
+
+    # auto_diary以外のアプリに交換したときは、アプリの名前を付ける
+    if kind == "exchange" and "appId" in item:
+        app_name = APPS.get(item["appId"]["S"], {}).get("name")
+        if app_name:
+            return f"{label}({app_name})"
+
+    return label
 
 
 def history_game(item):
@@ -991,6 +1063,141 @@ def device_status(event):
         return response(401, {"error": "invalid_device_token"})
 
     return response(200, {"linked": True})
+
+
+def token_device(event):
+    """トークンの窓口を呼んだ端末と、そのアプリのIDを返す(errorがあれば、返す応答)
+
+    どのアプリの残高かは、リクエストの本文ではなく、端末用トークンの appId で決まる。
+    ゲームには、トークンの残高はない。
+    """
+    device = device_of_token(header_of(event, "x-device-token"))
+
+    if device is None:
+        return None, None, response(401, {"error": "invalid_device_token"})
+
+    app_id = app_id_of(device)
+
+    if app_id not in APPS or APPS[app_id]["isGame"]:
+        return None, None, response(403, {"error": "app_not_supported"})
+
+    return device, app_id, None
+
+
+def token_balance(event):
+    """アプリが呼ぶ。そのアプリのトークンの残高を返す"""
+    device, app_id, error = token_device(event)
+
+    if error:
+        return error
+
+    result = dynamodb.get_item(
+        TableName=TABLE_NAME,
+        Key={"accountId": device["accountId"]},
+        ConsistentRead=True,
+    )
+
+    return response(200, {
+        "appId": app_id,
+        "tokenBalance": tokens_of(result.get("Item") or {}, app_id),
+    })
+
+
+def consume_tokens(event):
+    """アプリが呼ぶ。使った分のトークンを減らす
+
+    AIの使用量は、返事ができたあとに分かる。残高が足りないときは、エラーにせず、
+    0まで減らして、実際に減らした量(consumed)を返す(マイナスにはならない)。
+    同じ requestId は、1回しか減らさない(送り直しても、二重に減らない)。
+    """
+    device, app_id, error = token_device(event)
+
+    if error:
+        return error
+
+    data = parse_body(event.get("body"))
+    tokens = to_int(data.get("tokens"))
+    request_id = data.get("requestId")
+
+    if tokens is None or tokens < 1:
+        return response(400, {"error": "invalid_tokens"})
+
+    if not isinstance(request_id, str) or not EVENT_ID_PATTERN.match(request_id):
+        return response(400, {"error": "invalid_request_id"})
+
+    account_id = device["accountId"]["S"]
+    field = token_field(app_id)
+    marker_key = f"use#{account_id}#{app_id}#{request_id}"
+
+    # 同時に別の処理が残高を変えたときは、読み直してやり直す
+    for _ in range(CONSUME_RETRIES):
+        item = dynamodb.get_item(
+            TableName=TABLE_NAME,
+            Key={"accountId": {"S": account_id}},
+            ConsistentRead=True,
+        ).get("Item") or {}
+        balance = tokens_of(item, app_id)
+        consumed = min(tokens, balance)
+        now = int(time.time())
+
+        items = [
+            {
+                "Put": {
+                    "TableName": GRANTS_TABLE_NAME,
+                    "Item": {
+                        "counterKey": {"S": marker_key},
+                        "consumed": {"N": str(consumed)},
+                        "expiresAt": {"N": str(now + EVENT_MARKER_TTL_SECONDS)},
+                    },
+                    "ConditionExpression": "attribute_not_exists(counterKey)",
+                }
+            }
+        ]
+        if consumed > 0:
+            items.insert(0, {
+                "Update": {
+                    "TableName": TABLE_NAME,
+                    "Key": {"accountId": {"S": account_id}},
+                    "UpdateExpression": f"SET {field} = {field} - :c",
+                    "ConditionExpression": f"{field} >= :c",
+                    "ExpressionAttributeValues": {":c": {"N": str(consumed)}},
+                }
+            })
+
+        try:
+            dynamodb.transact_write_items(TransactItems=items)
+        except ClientError as e:
+            if error_code(e) != "TransactionCanceledException":
+                raise
+
+            reasons = e.response.get("CancellationReasons", [])
+            marker_reason = reasons[-1] if reasons else {}
+
+            # 同じ requestId は、すでに減らした。そのときの量を返す(二重には減らさない)
+            if marker_reason.get("Code") == "ConditionalCheckFailed":
+                marker = dynamodb.get_item(
+                    TableName=GRANTS_TABLE_NAME,
+                    Key={"counterKey": {"S": marker_key}},
+                    ConsistentRead=True,
+                ).get("Item") or {}
+                current = dynamodb.get_item(
+                    TableName=TABLE_NAME,
+                    Key={"accountId": {"S": account_id}},
+                    ConsistentRead=True,
+                ).get("Item") or {}
+                return response(200, {
+                    "consumed": int(marker.get("consumed", {}).get("N", "0")),
+                    "tokenBalance": tokens_of(current, app_id),
+                })
+
+            continue  # 残高が変わった。読み直す
+
+        return response(200, {
+            "consumed": consumed,
+            "tokenBalance": balance - consumed,
+        })
+
+    return response(409, {"error": "try_again"})
 
 
 def grant_event(event):
@@ -1178,6 +1385,10 @@ def lambda_handler(event, context):
             return device_status(event)
         if route == "GET /rules":
             return list_rules()
+        if route == "GET /tokens/balance":
+            return token_balance(event)
+        if route == "POST /tokens/consume":
+            return consume_tokens(event)
 
         # ここから先は、ログインが必要。オーソライザーが付いていないと、
         # account_id_of が失敗して、エラーになる(何も実行されない)

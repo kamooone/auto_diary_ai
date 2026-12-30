@@ -189,6 +189,7 @@ async function callApi(method, path, body) {
         `${yen.format(data.minPoints ?? 0)}ポイント以上から交換できます。`,
         `You can exchange from ${yen.format(data.minPoints ?? 0)} points.`),
       insufficient_points: t("ポイントが足りません。", "You do not have enough points."),
+      invalid_app: t("このアプリのトークンには、まだ交換できません。", "You cannot exchange for this app's tokens yet."),
       invalid_points: t("ポイントは、1以上の整数で入力してください。", "Enter a whole number of points (1 or more)."),
       request_id_conflict: t("同じ操作が重複しました。もう一度お試しください。", "The same operation was sent twice. Please try again."),
       invalid_code: t(
@@ -212,14 +213,48 @@ async function callApi(method, path, body) {
 }
 
 let minExchangePoints = null;
+let lastBalance = null;
+
+// 交換できるアプリが2つ以上のときだけ、「どのアプリのトークンにするか」を出す
+function showExchangeApps(balance) {
+  const apps = balance.apps ?? [];
+  const field = document.getElementById("exchangeAppField");
+  const select = document.getElementById("exchangeApp");
+  field.hidden = apps.length < 2;
+  if (apps.length < 2) return;
+
+  const chosen = select.value;
+  select.replaceChildren(...apps.map((app) => {
+    const option = document.createElement("option");
+    option.value = app.appId;
+    option.textContent = app.name;
+    return option;
+  }));
+  if (apps.some((app) => app.appId === chosen)) select.value = chosen;
+
+  document.getElementById("appTokens").textContent = apps
+    .map((app) => `${app.name}: ${yen.format(app.tokens)} ${t("トークン", "tokens")}`)
+    .join(" / ");
+}
+
+// 選んだアプリの比率(アプリが1つのときは、これまでの値)
+function selectedTokensPerPoint(balance) {
+  const select = document.getElementById("exchangeApp");
+  const app = (balance.apps ?? []).find((a) => a.appId === select.value);
+  return app && !document.getElementById("exchangeAppField").hidden
+    ? app.tokensPerPoint
+    : balance.exchange.tokensPerPoint;
+}
 
 function showBalance(balance) {
+  lastBalance = balance;
   els.points.textContent = yen.format(balance.points);
   els.tokens.textContent = yen.format(balance.tokens);
+  showExchangeApps(balance);
 
   // 交換のルールは、サーバーが決めた値を表示する
-  const rule = balance.exchange;
-  if (rule) {
+  const rule = { ...balance.exchange, tokensPerPoint: selectedTokensPerPoint(balance) };
+  if (balance.exchange) {
     minExchangePoints = rule.minPoints;
     // 最低ポイントがない(1ポイントから)ときは、「1ポイントから」と表示する
     els.exchangeRule.textContent = t(
@@ -567,8 +602,12 @@ async function exchange() {
   }
 
   // 同じポイント数の操作の送り直しなら、同じIDを使う
-  if (!pendingExchange || pendingExchange.points !== points) {
-    pendingExchange = { points, requestId: crypto.randomUUID() };
+  // 交換先のアプリ(選ぶ欄が出ているときだけ。出ていなければ、auto_diary)
+  const appField = document.getElementById("exchangeAppField");
+  const appId = appField.hidden ? undefined : document.getElementById("exchangeApp").value;
+
+  if (!pendingExchange || pendingExchange.points !== points || pendingExchange.appId !== appId) {
+    pendingExchange = { points, requestId: crypto.randomUUID(), ...(appId ? { appId } : {}) };
   }
 
   const button = document.getElementById("exchangeButton");
@@ -677,6 +716,8 @@ async function main() {
   document.getElementById("loginButton").onclick = () => login();
   document.getElementById("logoutButton").onclick = logout;
   document.getElementById("exchangeButton").onclick = exchange;
+  // 交換先を変えたら、そのアプリの比率を表示し直す
+  document.getElementById("exchangeApp").onchange = () => lastBalance && showBalance(lastBalance);
   document.getElementById("pairingButton").onclick = pairDevice;
   document.getElementById("deleteStartButton").onclick = startDelete;
   document.getElementById("deleteContinueButton").onclick = () =>

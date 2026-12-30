@@ -183,6 +183,12 @@
 
       <h2 data-en="Exchange for tokens">トークンに交換</h2>
       <div class="card">
+        <!-- 交換できるアプリが2つ以上になったときだけ出す(サーバーの設定で切り替わる) -->
+        <div id="exchangeAppField" hidden>
+          <label for="exchangeApp" data-en="Exchange for the tokens of">どのアプリのトークンにするか</label>
+          <div class="field gap"><select id="exchangeApp" style="flex:1;border:0;outline:0;font:inherit;font-size:16px;background:transparent"></select></div>
+          <p id="appTokens" class="hint"></p>
+        </div>
         <p id="exchangeRule"></p>
         <div class="field gap">
           <input id="exchangePoints" type="number" min="1" step="1" inputmode="numeric">

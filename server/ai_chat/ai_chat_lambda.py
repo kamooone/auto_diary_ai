@@ -739,6 +739,12 @@ def account_of_device_token(token):
     ):
         raise InvalidDeviceToken()
 
+    # このAIは、auto_diaryのトークンを使う。ほかのアプリ(ゲーム、AIスケジュールなど)の
+    # 端末用トークンでは、auto_diaryのトークンを減らさせない。
+    # appIdのない古い端末の行は、auto_diaryとして扱う(今の利用者が、使えなくならないように)
+    if item.get("appId", {}).get("S", "auto_diary") != "auto_diary":
+        raise InvalidDeviceToken()
+
     return item["accountId"]["S"]
 
 

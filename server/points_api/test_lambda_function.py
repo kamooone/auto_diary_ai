@@ -1220,5 +1220,185 @@ class DeleteAccountTest(unittest.TestCase):
         self.assertEqual(len(device_calls), 2)
 
 
+class AppTokensExchangeTest(unittest.TestCase):
+    """アプリごとのトークン(auto_diaryとAIスケジュールは、別の残高)"""
+
+    def setUp(self):
+        fake_client.reset_mock(side_effect=True)
+        fake_client.get_item.return_value = balance_item(0, 0)
+        patcher = mock.patch.dict(os.environ, {"EXCHANGEABLE_APPS": "auto_diary,schedule_app"})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def exchange(self, body):
+        return call("POST /exchange", body)
+
+    def update(self):
+        return fake_client.transact_write_items.call_args.kwargs["TransactItems"][0]["Update"]
+
+    def test_appIdがなければauto_diaryのトークンに交換する(self):
+        status, _ = self.exchange({"points": 100})
+        self.assertEqual(status, 200)
+        self.assertIn("tokens = if_not_exists(tokens,", self.update()["UpdateExpression"])
+        ledger = fake_client.transact_write_items.call_args.kwargs["TransactItems"][1]["Put"]
+        self.assertNotIn("appId", ledger["Item"])
+
+    def test_schedule_appに交換すると_別の項目に足し_履歴にアプリを残す(self):
+        status, _ = self.exchange({"points": 100, "appId": "schedule_app"})
+        self.assertEqual(status, 200)
+        self.assertIn("tokens_schedule_app = if_not_exists(tokens_schedule_app,", self.update()["UpdateExpression"])
+        ledger = fake_client.transact_write_items.call_args.kwargs["TransactItems"][1]["Put"]
+        self.assertEqual(ledger["Item"]["appId"], {"S": "schedule_app"})
+
+    def test_アプリごとの比率で交換する(self):
+        with mock.patch.dict(m.TOKENS_PER_POINT_BY_APP, {"schedule_app": 20}):
+            self.exchange({"points": 100, "appId": "schedule_app"})
+        self.assertEqual(self.update()["ExpressionAttributeValues"][":tokens"], {"N": "2000"})
+
+    def test_設定にないアプリや_ゲームには交換できない(self):
+        for app in ("escape_2", "unknown", 5):
+            status, body = self.exchange({"points": 100, "appId": app})
+            self.assertEqual((status, body["error"]), (400, "invalid_app"), app)
+        fake_client.transact_write_items.assert_not_called()
+
+    def test_公開前は_設定に入れないかぎり交換できない(self):
+        with mock.patch.dict(os.environ, {"EXCHANGEABLE_APPS": ""}):
+            status, body = self.exchange({"points": 100, "appId": "schedule_app"})
+            self.assertEqual((status, body["error"]), (400, "invalid_app"))
+            # 何も設定しなければ、auto_diaryだけ
+            self.assertEqual(m.exchangeable_apps(), ["auto_diary"])
+
+    def test_残高にアプリごとのトークンと比率が出る(self):
+        fake_client.get_item.return_value = {"Item": {
+            "points": {"N": "5"}, "tokens": {"N": "7"}, "tokens_schedule_app": {"N": "300"},
+        }}
+        _, body = self.exchange({"points": 1, "appId": "schedule_app"})
+        apps = {a["appId"]: a for a in body["apps"]}
+        self.assertEqual(apps["auto_diary"]["tokens"], 7)
+        self.assertEqual(apps["schedule_app"]["tokens"], 300)
+
+    def test_公開前は_残高に出るアプリはauto_diaryだけ(self):
+        with mock.patch.dict(os.environ, {"EXCHANGEABLE_APPS": ""}):
+            fake_client.update_item.return_value = {
+                "Attributes": {"points": {"N": "5"}, "tokens": {"N": "7"}}
+            }
+            _, body = call("GET /me")
+        self.assertEqual([a["appId"] for a in body["apps"]], ["auto_diary"])
+
+    def test_履歴の表示名に_交換先のアプリが付く(self):
+        item = {
+            "entryId": {"S": "x"}, "type": {"S": "exchange"}, "appId": {"S": "schedule_app"},
+        }
+        self.assertEqual(m.history_label(item), "トークンに交換(AIスケジュール)")
+        del item["appId"]
+        self.assertEqual(m.history_label(item), "トークンに交換")
+
+
+class TokensApiTest(unittest.TestCase):
+    """アプリが呼ぶ、トークンの残高と消費の窓口"""
+
+    def setUp(self):
+        fake_client.reset_mock(side_effect=True)
+        self.device = device_row(app_id="schedule_app")
+        self.tokens = 1000
+        fake_client.get_item.side_effect = self.get_item
+
+    def get_item(self, **kwargs):
+        if kwargs["TableName"] == m.DEVICES_TABLE_NAME:
+            return self.device
+        if kwargs["TableName"] == m.TABLE_NAME:
+            return {"Item": {"points": {"N": "0"}, "tokens": {"N": "99"},
+                             "tokens_schedule_app": {"N": str(self.tokens)}}}
+        return {"Item": {"counterKey": kwargs["Key"]["counterKey"], "consumed": {"N": "300"}}}
+
+    def send(self, route, body=None, token=f"dev1.{DEVICE_SECRET}"):
+        headers = {"X-Device-Token": token} if token else {}
+        return call(route, body, logged_in=False, headers=headers)
+
+    def test_残高は端末のアプリのトークンだけを返す(self):
+        status, body = self.send("GET /tokens/balance")
+        self.assertEqual(status, 200)
+        self.assertEqual(body, {"appId": "schedule_app", "tokenBalance": 1000})
+
+    def test_端末用トークンが正しくなければ401(self):
+        for route, body in (("GET /tokens/balance", None), ("POST /tokens/consume", {"tokens": 1, "requestId": "req-00001"})):
+            for token in ("dev1.wrong", "garbage", None):
+                status, result = self.send(route, body, token)
+                self.assertEqual((status, result["error"]), (401, "invalid_device_token"))
+        fake_client.transact_write_items.assert_not_called()
+
+    def test_ゲームの端末は使えない(self):
+        self.device = device_row(app_id="escape_2")
+        status, body = self.send("GET /tokens/balance")
+        self.assertEqual((status, body["error"]), (403, "app_not_supported"))
+
+    def test_使った分を減らす(self):
+        status, body = self.send("POST /tokens/consume", {"tokens": 300, "requestId": "req-00001"})
+        self.assertEqual(status, 200)
+        self.assertEqual(body, {"consumed": 300, "tokenBalance": 700})
+
+        items = fake_client.transact_write_items.call_args.kwargs["TransactItems"]
+        update = items[0]["Update"]
+        self.assertEqual(update["UpdateExpression"], "SET tokens_schedule_app = tokens_schedule_app - :c")
+        self.assertEqual(update["ConditionExpression"], "tokens_schedule_app >= :c")
+        self.assertEqual(update["ExpressionAttributeValues"], {":c": {"N": "300"}})
+        # auto_diaryの残高(tokens)は触らない
+        self.assertNotIn(" tokens ", " " + update["UpdateExpression"] + " ")
+        marker = items[1]["Put"]
+        self.assertEqual(marker["Item"]["counterKey"], {"S": "use#user-1#schedule_app#req-00001"})
+        self.assertEqual(marker["ConditionExpression"], "attribute_not_exists(counterKey)")
+
+    def test_残高が足りないときは_0まで減らして_実際の量を返す(self):
+        self.tokens = 120
+        status, body = self.send("POST /tokens/consume", {"tokens": 1850, "requestId": "req-00001"})
+        self.assertEqual(status, 200)
+        self.assertEqual(body, {"consumed": 120, "tokenBalance": 0})
+        update = fake_client.transact_write_items.call_args.kwargs["TransactItems"][0]["Update"]
+        self.assertEqual(update["ExpressionAttributeValues"], {":c": {"N": "120"}})
+
+    def test_残高が0なら_残高は変えず_記録だけ残す(self):
+        self.tokens = 0
+        status, body = self.send("POST /tokens/consume", {"tokens": 50, "requestId": "req-00001"})
+        self.assertEqual((status, body), (200, {"consumed": 0, "tokenBalance": 0}))
+        items = fake_client.transact_write_items.call_args.kwargs["TransactItems"]
+        self.assertEqual(len(items), 1)
+        self.assertIn("Put", items[0])
+
+    def cancelled(self, *codes):
+        return ClientError({
+            "Error": {"Code": "TransactionCanceledException"},
+            "CancellationReasons": [{"Code": c} for c in codes],
+        }, "TransactWriteItems")
+
+    def test_同じrequestIdは二重に減らさず_最初の量を返す(self):
+        fake_client.transact_write_items.side_effect = self.cancelled("None", "ConditionalCheckFailed")
+        status, body = self.send("POST /tokens/consume", {"tokens": 300, "requestId": "req-00001"})
+        self.assertEqual((status, body), (200, {"consumed": 300, "tokenBalance": 1000}))
+        self.assertEqual(fake_client.transact_write_items.call_count, 1)
+
+    def test_同時に残高が変わったときは_読み直してやり直す(self):
+        fake_client.transact_write_items.side_effect = [
+            self.cancelled("ConditionalCheckFailed", "None"),
+            None,
+        ]
+        status, body = self.send("POST /tokens/consume", {"tokens": 300, "requestId": "req-00001"})
+        self.assertEqual((status, body["consumed"]), (200, 300))
+        self.assertEqual(fake_client.transact_write_items.call_count, 2)
+
+    def test_何度やり直しても失敗するなら409(self):
+        fake_client.transact_write_items.side_effect = self.cancelled("ConditionalCheckFailed", "None")
+        status, body = self.send("POST /tokens/consume", {"tokens": 300, "requestId": "req-00001"})
+        self.assertEqual((status, body["error"]), (409, "try_again"))
+
+    def test_不正な値は断る(self):
+        for tokens in (0, -1, 1.5, "10", True, None):
+            status, body = self.send("POST /tokens/consume", {"tokens": tokens, "requestId": "req-00001"})
+            self.assertEqual((status, body["error"]), (400, "invalid_tokens"), tokens)
+        for request_id in (None, "", "short", "a b c d e f g h", 5):
+            status, body = self.send("POST /tokens/consume", {"tokens": 1, "requestId": request_id})
+            self.assertEqual((status, body["error"]), (400, "invalid_request_id"), request_id)
+        fake_client.transact_write_items.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()

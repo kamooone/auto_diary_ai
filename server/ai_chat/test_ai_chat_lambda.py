@@ -350,6 +350,29 @@ class AiChatUsageTest(unittest.TestCase):
         self.assertEqual(body["error"], "invalid_device_token")
         self.gemini.assert_not_called()
 
+    def test_device_of_another_app_cannot_use_auto_diary_tokens(self):
+        # ゲームやAIスケジュールの端末用トークンでは、auto_diaryのトークンを減らさせない
+        for app_id in ("schedule_app", "escape_2"):
+            self.link_device(balance=5000)
+            fake_dynamo.tables["devices"]["dev1"]["appId"] = {"S": app_id}
+
+            status, body = call(chat_event(device_token="dev1.secret"))
+
+            self.assertEqual(status, 401, app_id)
+            self.assertEqual(body["error"], "invalid_device_token")
+
+        self.gemini.assert_not_called()
+        self.assertEqual(self.balance(), 5000)
+
+    def test_device_of_auto_diary_or_old_row_without_app_id_is_accepted(self):
+        # appIdのない古い端末の行は、auto_diaryとして扱う
+        self.link_device(balance=5000)
+        self.assertNotIn("appId", fake_dynamo.tables["devices"]["dev1"])
+        self.assertEqual(m.account_of_device_token("dev1.secret"), "acc1")
+
+        fake_dynamo.tables["devices"]["dev1"]["appId"] = {"S": "auto_diary"}
+        self.assertEqual(m.account_of_device_token("dev1.secret"), "acc1")
+
     def test_display_adds_balance_to_the_monthly_limit(self):
         # 残高10,000 を足した状態で、毎月の枠 + 3,000 使った場合
         self.link_device(balance=10_000)
