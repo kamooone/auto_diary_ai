@@ -190,6 +190,9 @@ async function callApi(method, path, body) {
         `You can exchange from ${yen.format(data.minPoints ?? 0)} points.`),
       insufficient_points: t("ポイントが足りません。", "You do not have enough points."),
       invalid_app: t("このアプリのトークンには、まだ交換できません。", "You cannot exchange for this app's tokens yet."),
+      app_not_linked: t(
+        "このアプリは、まだ紐づけていません。先に、アプリをアカウントに紐づけてください。",
+        "This app is not linked yet. Link it to your account first."),
       invalid_points: t("ポイントは、1以上の整数で入力してください。", "Enter a whole number of points (1 or more)."),
       request_id_conflict: t("同じ操作が重複しました。もう一度お試しください。", "The same operation was sent twice. Please try again."),
       invalid_code: t(
@@ -214,6 +217,8 @@ async function callApi(method, path, body) {
 
 let minExchangePoints = null;
 let lastBalance = null;
+// 交換の通信中か(途中で画面を作り直しても、ボタンを押せるようにしない)
+let exchanging = false;
 
 // 交換できるアプリが2つ以上のときだけ、「どのアプリのトークンにするか」を出す
 function showExchangeApps(balance) {
@@ -227,14 +232,33 @@ function showExchangeApps(balance) {
   select.replaceChildren(...apps.map((app) => {
     const option = document.createElement("option");
     option.value = app.appId;
-    option.textContent = app.name;
+    option.textContent = isLinked(app)
+      ? app.name
+      : t(`${app.name}(紐づけてください)`, `${app.name} (link it first)`);
+    option.disabled = !isLinked(app);
     return option;
   }));
-  if (apps.some((app) => app.appId === chosen)) select.value = chosen;
+  // 前に選んだアプリか、紐づけ済みの最初のアプリを選ぶ
+  const usable = apps.filter(isLinked);
+  const next = usable.find((app) => app.appId === chosen) ?? usable[0] ?? apps[0];
+  select.value = next.appId;
 
   document.getElementById("appTokens").textContent = apps
     .map((app) => `${app.name}: ${yen.format(app.tokens)} ${t("トークン", "tokens")}`)
     .join(" / ");
+}
+
+// 紐づけ済みのアプリだけ、交換できる(サーバーも確かめる)
+function isLinked(app) {
+  return app.linked !== false;
+}
+
+// いま選んでいるアプリに、交換できるか(アプリが1つのときは、そのアプリ)
+function canExchange(balance) {
+  const apps = balance.apps ?? [];
+  const chosen = document.getElementById("exchangeApp").value;
+  const app = apps.length < 2 ? apps[0] : apps.find((a) => a.appId === chosen);
+  return !app || isLinked(app);
 }
 
 // 選んだアプリの比率(アプリが1つのときは、これまでの値)
@@ -278,6 +302,15 @@ function showBalance(balance) {
     els.exchangeHint.textContent = t(
       `あと ${yen.format(shortage)} ポイントで交換できます`,
       `${yen.format(shortage)} more points needed to exchange`);
+  }
+
+  const linked = canExchange(balance);
+  document.getElementById("exchangeButton").disabled = exchanging || !linked;
+  if (!linked) {
+    els.exchangeHint.hidden = false;
+    els.exchangeHint.textContent = t(
+      "交換するには、先にアプリをアカウントに紐づけてください。",
+      "Link the app to your account before you exchange.");
   }
 }
 
@@ -394,8 +427,22 @@ function setPairStatus(text) {
   document.getElementById("pairStatus").hidden = !text;
 }
 
+// 紐づけや解除のあと、ページを開き直さなくても、交換できるアプリを最新にする
+function updateLinkedApps(devices) {
+  // linked を返さないサーバーのときは、紐づけ済みとして扱ったままにする
+  if (!lastBalance?.apps?.every((app) => "linked" in app)) return;
+  const apps = lastBalance.apps.map((app) => ({
+    ...app,
+    linked: devices.some((d) => d.appId === app.appId && !d.pending),
+  }));
+  if (apps.some((app, i) => app.linked !== lastBalance.apps[i].linked)) {
+    showBalance({ ...lastBalance, apps });
+  }
+}
+
 function showDevices({ devices }) {
   els.deviceCount.textContent = String(devices.length);
+  updateLinkedApps(devices);
 
   // 待っていたアプリが、トークンを受け取って(受け取り前の印が消えて)、完了したら知らせる
   if (
@@ -611,6 +658,7 @@ async function exchange() {
   }
 
   const button = document.getElementById("exchangeButton");
+  exchanging = true;
   button.disabled = true;
 
   try {
@@ -621,7 +669,8 @@ async function exchange() {
   } catch (e) {
     setExchangeMessage(e.message, "error");
   } finally {
-    button.disabled = false;
+    exchanging = false;
+    button.disabled = !canExchange(lastBalance);
   }
 }
 

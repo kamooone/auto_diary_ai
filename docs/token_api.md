@@ -48,9 +48,13 @@ AIスケジュール(`schedule_app`)など、ほかのアプリは、このペ�
 - **AIスケジュールを公開したら**、`EXCHANGEABLE_APPS` を `auto_diary,schedule_app` にして Deploy する(コードの直しは要らない)。
   公開前は入れない(使えないトークンに交換されるのを防ぐ)。
   交換できるアプリが2つ以上になると、ポイントのページに「どのアプリのトークンにするか」の欄が出る。
+- **紐づけが済んでいるアプリのトークンにだけ、交換できる**(auto_diary も同じ)。済んでいなければ、400 `app_not_linked`(ポイントは減らない)。
+  数えるのは、アプリがトークンを受け取った端末(`tokenHash` があり、`pendingUntil` がない)。`appId` のない古い行は、auto_diary とする。
+  紐づけを解除すると、交換できなくなるが、交換済みのトークンは残る。
 - 比率は、コードの `TOKENS_PER_POINT_BY_APP`(例: `{"schedule_app": 1}`)で、アプリごとに決める。書いていないアプリは、`TOKENS_PER_POINT`(1)。
   **AIスケジュールの比率は、まだ決まっていない**(今は 1 ポイント = 1 トークン)。
-- `GET /me` と `POST /exchange` の応答に、`apps`(交換できるアプリごとの `appId`・`name`・`tokens`・`tokensPerPoint`)が付く。
+- `GET /me` と `POST /exchange` の応答に、`apps`(交換できるアプリごとの `appId`・`name`・`tokens`・`tokensPerPoint`・`linked`)が付く。
+  ページは、`linked` が `false` のアプリを選べなくする(`linked` がなければ、紐づけ済みとして扱う)。
 - 履歴(ledger)の交換の行には、auto_diary 以外のとき `appId` が付き、表示名は「トークンに交換(AIスケジュール)」になる。
 
 ## auto_diary のAIの確認(`ai_chat_lambda.py`)

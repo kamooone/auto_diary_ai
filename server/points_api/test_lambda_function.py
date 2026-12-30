@@ -88,10 +88,30 @@ def balance_item(points, tokens):
     return {"Item": {"points": {"N": str(points)}, "tokens": {"N": str(tokens)}}}
 
 
+def linked_device(app_id=None, received=True, pending=None):
+    """端末の行。app_id がないのは、これまでの auto_diary の行"""
+    item = {"deviceId": {"S": "d1"}}
+    if app_id:
+        item["appId"] = {"S": app_id}
+    if received:
+        item["tokenHash"] = {"S": "hash"}
+    if pending is not None:
+        item["pendingUntil"] = {"N": str(int(m.time.time()) + pending)}
+    return item
+
+
+def set_devices(test, *items):
+    """このテストの間だけ、アカウントに紐づいている端末を決める"""
+    before = fake_client.query.return_value
+    test.addCleanup(setattr, fake_client.query, "return_value", before)
+    fake_client.query.return_value = {"Items": list(items)}
+
+
 class ExchangeTest(unittest.TestCase):
     def setUp(self):
         fake_client.reset_mock(side_effect=True)
         fake_client.get_item.return_value = balance_item(0, 12000)
+        set_devices(self, linked_device())
 
     def call(self, body):
         result = m.lambda_handler(event("POST /exchange", body), None)
@@ -1229,6 +1249,7 @@ class AppTokensExchangeTest(unittest.TestCase):
         patcher = mock.patch.dict(os.environ, {"EXCHANGEABLE_APPS": "auto_diary,schedule_app"})
         patcher.start()
         self.addCleanup(patcher.stop)
+        set_devices(self, linked_device(), linked_device("schedule_app"))
 
     def exchange(self, body):
         return call("POST /exchange", body)
@@ -1292,6 +1313,60 @@ class AppTokensExchangeTest(unittest.TestCase):
         self.assertEqual(m.history_label(item), "トークンに交換(AIスケジュール)")
         del item["appId"]
         self.assertEqual(m.history_label(item), "トークンに交換")
+
+
+class ExchangeNeedsLinkTest(unittest.TestCase):
+    """紐づけが済んでいるアプリのトークンにだけ、交換できる"""
+
+    def setUp(self):
+        fake_client.reset_mock(side_effect=True)
+        fake_client.get_item.return_value = balance_item(0, 0)
+        patcher = mock.patch.dict(os.environ, {"EXCHANGEABLE_APPS": "auto_diary,schedule_app"})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def assert_refused(self, app_id):
+        status, body = call("POST /exchange", {"points": 1, "appId": app_id})
+        self.assertEqual((status, body["error"]), (400, "app_not_linked"))
+        fake_client.transact_write_items.assert_not_called()
+
+    def test_端末がないか_ゲームだけなら_交換できない(self):
+        for devices in ([], [linked_device("escape_2")]):
+            set_devices(self, *devices)
+            self.assert_refused("auto_diary")
+            self.assert_refused("schedule_app")
+
+    def test_別のアプリの紐づけでは_交換できない(self):
+        set_devices(self, linked_device("schedule_app"))
+        self.assert_refused("auto_diary")
+        set_devices(self, linked_device())
+        self.assert_refused("schedule_app")
+
+    def test_アプリがトークンを受け取る前は_交換できない(self):
+        for pending in (60, -60):
+            set_devices(self, linked_device("schedule_app", received=False, pending=pending))
+            self.assert_refused("schedule_app")
+
+    def test_appIdのない古い端末は_auto_diaryとして交換できる(self):
+        set_devices(self, linked_device())
+        status, _ = call("POST /exchange", {"points": 1})
+        self.assertEqual(status, 200)
+
+    def test_応答のappsに_紐づけ済みかが付く(self):
+        set_devices(self, linked_device("schedule_app"))
+        fake_client.update_item.return_value = {
+            "Attributes": {"points": {"N": "5"}, "tokens": {"N": "0"}}
+        }
+        for route, body in (
+            ("GET /me", None),
+            ("POST /exchange", {"points": 1, "appId": "schedule_app"}),
+        ):
+            status, result = call(route, body)
+            self.assertEqual(status, 200)
+            self.assertEqual(
+                {a["appId"]: a["linked"] for a in result["apps"]},
+                {"auto_diary": False, "schedule_app": True},
+            )
 
 
 class TokensApiTest(unittest.TestCase):

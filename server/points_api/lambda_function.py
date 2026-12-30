@@ -243,6 +243,12 @@ def balance_of(item):
     }
 
 
+def with_links(balance, linked):
+    """交換できるアプリごとに、紐づけ済みか(linked)を足す(ページが、選べるかを決める)"""
+    apps = [{**app, "linked": app["appId"] in linked} for app in balance["apps"]]
+    return {**balance, "apps": apps}
+
+
 def get_or_create(account_id):
     """残高を返す。アカウントの行がなければ、残高0で作る(1回の呼び出しで行う)"""
     result = dynamodb.update_item(
@@ -359,6 +365,11 @@ def exchange(account_id, body):
     if not isinstance(app_id, str) or app_id not in exchangeable_apps():
         return response(400, {"error": "invalid_app"})
 
+    # 紐づけていないアプリでは、トークンを使えないので、交換させない
+    linked = linked_apps(account_id)
+    if app_id not in linked:
+        return response(400, {"error": "app_not_linked"})
+
     field = token_field(app_id)
     tokens = points * tokens_per_point(app_id)
 
@@ -392,7 +403,7 @@ def exchange(account_id, body):
             return response(409, {"error": "request_id_conflict"})
         raise
 
-    return response(200, read_balance(account_id))
+    return response(200, with_links(read_balance(account_id), linked))
 
 
 # ---------- 紐づけ(アプリとアカウントを結ぶ)
@@ -547,6 +558,21 @@ def is_expired_pending(item):
     """受け取り前のまま、期限(pendingUntil)が過ぎた端末(一覧にも、数にも入れない)"""
     until = item.get("pendingUntil")
     return until is not None and int(until["N"]) <= int(time.time())
+
+
+def linked_apps(account_id):
+    """そのアカウントに、紐づけが済んでいる(トークンを受け取った)アプリのID"""
+    result = dynamodb.query(
+        TableName=DEVICES_TABLE_NAME,
+        IndexName="accountId-index",
+        KeyConditionExpression="accountId = :a",
+        ExpressionAttributeValues={":a": {"S": account_id}},
+    )
+    return {
+        app_id_of(item)
+        for item in result["Items"]
+        if "tokenHash" in item and not is_pending(item)
+    }
 
 
 def count_devices(account_id, app_id):
@@ -1395,7 +1421,8 @@ def lambda_handler(event, context):
         account_id = account_id_of(event)
 
         if route == "GET /me":
-            return response(200, get_or_create(account_id))
+            balance = get_or_create(account_id)
+            return response(200, with_links(balance, linked_apps(account_id)))
 
         if route == "DELETE /me":
             return delete_account(event, account_id)
