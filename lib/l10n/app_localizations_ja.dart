@@ -483,7 +483,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get aiGeminiFeature =>
-      '速くて、使用量(トークン)の消費が少ないモデルです。利用者が多いときなどに一時的に使えないときは、少し待って、自動でやり直します';
+      '速く、写真が少ないときは使用量(トークン)の消費が少ないモデルです。写真が多い日記では、GPTのほうが少なくなることがあります。利用者が多いときなどに一時的に使えないときは、少し待って、自動でやり直します';
 
   @override
   String get aiGeminiWriting =>
@@ -494,7 +494,8 @@ class AppLocalizationsJa extends AppLocalizations {
       '送った日記の内容は、Googleのモデルの学習には使われません(不正利用の確認のため、一定の期間、保存されることがあります)';
 
   @override
-  String get aiGptFeature => 'OpenAIのモデルです。Geminiとは別の会社のAIで、書きぶりも異なります';
+  String get aiGptFeature =>
+      'OpenAIのモデルです。Geminiとは別の会社のAIで、書きぶりも異なります。写真が多い日記では、Geminiより使用量(トークン)の消費が少なくなることがあります';
 
   @override
   String get aiGptWriting =>

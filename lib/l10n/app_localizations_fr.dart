@@ -529,7 +529,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get aiGeminiFeature =>
-      'Un modèle rapide qui consomme peu de jetons. S\'il est temporairement indisponible, par exemple en cas d\'affluence, l\'application patiente un instant et réessaie automatiquement.';
+      'Un modèle rapide qui consomme peu de jetons quand il y a peu de photos. Avec beaucoup de photos, GPT peut en consommer moins. S\'il est temporairement indisponible, par exemple en cas d\'affluence, l\'application patiente un instant et réessaie automatiquement.';
 
   @override
   String get aiGeminiWriting =>
@@ -541,7 +541,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get aiGptFeature =>
-      'Un modèle d\'OpenAI. C\'est une IA d\'une autre entreprise que Gemini, qui écrit différemment.';
+      'Un modèle d\'OpenAI. C\'est une IA d\'une autre entreprise que Gemini, qui écrit différemment. Avec beaucoup de photos, il peut consommer moins de jetons que Gemini.';
 
   @override
   String get aiGptWriting =>

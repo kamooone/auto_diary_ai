@@ -514,7 +514,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get aiGeminiFeature =>
-      'Model cepat yang memakai sedikit token. Jika sementara tidak tersedia, misalnya saat banyak pengguna, aplikasi akan menunggu sebentar lalu mencoba lagi secara otomatis.';
+      'Model cepat yang memakai sedikit token saat fotonya sedikit. Jika fotonya banyak, GPT bisa memakai lebih sedikit. Jika sementara tidak tersedia, misalnya saat banyak pengguna, aplikasi akan menunggu sebentar lalu mencoba lagi secara otomatis.';
 
   @override
   String get aiGeminiWriting =>
@@ -526,7 +526,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get aiGptFeature =>
-      'Model dari OpenAI. AI dari perusahaan yang berbeda dengan Gemini, dan gaya menulisnya pun berbeda.';
+      'Model dari OpenAI. AI dari perusahaan yang berbeda dengan Gemini, dan gaya menulisnya pun berbeda. Jika fotonya banyak, token yang dipakai bisa lebih sedikit daripada Gemini.';
 
   @override
   String get aiGptWriting =>

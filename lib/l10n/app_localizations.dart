@@ -1002,7 +1002,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiGeminiFeature.
   ///
   /// In en, this message translates to:
-  /// **'A fast model that uses few tokens. If it\'s temporarily unavailable, for example when many people are using it, the app waits a moment and retries automatically.'**
+  /// **'A fast model that uses few tokens when there are few photos. With many photos, GPT may use fewer. If it\'s temporarily unavailable, for example when many people are using it, the app waits a moment and retries automatically.'**
   String get aiGeminiFeature;
 
   /// No description provided for @aiGeminiWriting.
@@ -1020,7 +1020,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiGptFeature.
   ///
   /// In en, this message translates to:
-  /// **'A model from OpenAI. It is AI from a different company than Gemini, and writes differently.'**
+  /// **'A model from OpenAI. It is AI from a different company than Gemini, and writes differently. With many photos, it may use fewer tokens than Gemini.'**
   String get aiGptFeature;
 
   /// No description provided for @aiGptWriting.

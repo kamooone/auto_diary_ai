@@ -510,7 +510,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get aiGeminiFeature =>
-      'Mô hình nhanh, tốn ít token. Nếu tạm thời không dùng được (ví dụ khi có nhiều người dùng), ứng dụng sẽ đợi một chút rồi tự động thử lại.';
+      'Mô hình nhanh, tốn ít token khi có ít ảnh. Khi có nhiều ảnh, GPT có thể tốn ít hơn. Nếu tạm thời không dùng được (ví dụ khi có nhiều người dùng), ứng dụng sẽ đợi một chút rồi tự động thử lại.';
 
   @override
   String get aiGeminiWriting =>
@@ -522,7 +522,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get aiGptFeature =>
-      'Mô hình của OpenAI. Đây là AI của một công ty khác với Gemini, và cách viết cũng khác.';
+      'Mô hình của OpenAI. Đây là AI của một công ty khác với Gemini, và cách viết cũng khác. Khi có nhiều ảnh, có thể tốn ít token hơn Gemini.';
 
   @override
   String get aiGptWriting =>

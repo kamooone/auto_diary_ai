@@ -478,7 +478,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get usageExchangedTokensNote => '(在每月免费额度用完后使用)';
 
   @override
-  String get aiGeminiFeature => '速度快、令牌消耗少的模型。在用户较多等情况下暂时无法使用时，会稍等片刻后自动重试';
+  String get aiGeminiFeature =>
+      '速度快，照片少时令牌消耗少的模型。照片多时，GPT可能消耗得更少。在用户较多等情况下暂时无法使用时，会稍等片刻后自动重试';
 
   @override
   String get aiGeminiWriting =>
@@ -488,7 +489,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aiGeminiData => '发送的日记内容不会用于训练Google的模型(为确认滥用情况，可能会保存一定期间)';
 
   @override
-  String get aiGptFeature => 'OpenAI的模型。与Gemini是不同公司的AI，写法也不同';
+  String get aiGptFeature =>
+      'OpenAI的模型。与Gemini是不同公司的AI，写法也不同。照片多时，令牌消耗可能比Gemini少';
 
   @override
   String get aiGptWriting => '写法与Gemini不同。可能会加入日记里没有的话，保存前请确认';
@@ -2500,7 +2502,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get usageExchangedTokensNote => '(在每月免費額度用完後使用)';
 
   @override
-  String get aiGeminiFeature => '速度快、代幣消耗少的模型。在使用者較多等情況下暫時無法使用時，會稍等片刻後自動重試';
+  String get aiGeminiFeature =>
+      '速度快，照片少時代幣消耗少的模型。照片多時，GPT可能消耗得更少。在使用者較多等情況下暫時無法使用時，會稍等片刻後自動重試';
 
   @override
   String get aiGeminiWriting =>
@@ -2510,7 +2513,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get aiGeminiData => '送出的日記內容不會用於訓練Google的模型(為確認濫用情況，可能會保存一定期間)';
 
   @override
-  String get aiGptFeature => 'OpenAI的模型。與Gemini是不同公司的AI，寫法也不同';
+  String get aiGptFeature =>
+      'OpenAI的模型。與Gemini是不同公司的AI，寫法也不同。照片多時，代幣消耗可能比Gemini少';
 
   @override
   String get aiGptWriting => '寫法與Gemini不同。可能會加入日記裡沒有的話，儲存前請確認';

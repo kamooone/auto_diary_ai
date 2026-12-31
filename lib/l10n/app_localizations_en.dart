@@ -518,7 +518,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiGeminiFeature =>
-      'A fast model that uses few tokens. If it\'s temporarily unavailable, for example when many people are using it, the app waits a moment and retries automatically.';
+      'A fast model that uses few tokens when there are few photos. With many photos, GPT may use fewer. If it\'s temporarily unavailable, for example when many people are using it, the app waits a moment and retries automatically.';
 
   @override
   String get aiGeminiWriting =>
@@ -530,7 +530,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiGptFeature =>
-      'A model from OpenAI. It is AI from a different company than Gemini, and writes differently.';
+      'A model from OpenAI. It is AI from a different company than Gemini, and writes differently. With many photos, it may use fewer tokens than Gemini.';
 
   @override
   String get aiGptWriting =>

@@ -508,7 +508,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get aiGeminiFeature =>
-      'तेज़ मॉडल, जो कम टोकन इस्तेमाल करता है। अगर यह कुछ देर के लिए उपलब्ध न हो, जैसे बहुत लोग इस्तेमाल कर रहे हों, तो ऐप थोड़ा रुककर अपने-आप फिर कोशिश करता है।';
+      'तेज़ मॉडल, जो कम फ़ोटो होने पर कम टोकन इस्तेमाल करता है। बहुत सारी फ़ोटो होने पर GPT कम टोकन इस्तेमाल कर सकता है। अगर यह कुछ देर के लिए उपलब्ध न हो, जैसे बहुत लोग इस्तेमाल कर रहे हों, तो ऐप थोड़ा रुककर अपने-आप फिर कोशिश करता है।';
 
   @override
   String get aiGeminiWriting =>
@@ -520,7 +520,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get aiGptFeature =>
-      'OpenAI का मॉडल। यह Gemini से अलग कंपनी का AI है, और इसका लिखने का तरीका भी अलग है।';
+      'OpenAI का मॉडल। यह Gemini से अलग कंपनी का AI है, और इसका लिखने का तरीका भी अलग है। बहुत सारी फ़ोटो होने पर यह Gemini से कम टोकन इस्तेमाल कर सकता है।';
 
   @override
   String get aiGptWriting =>

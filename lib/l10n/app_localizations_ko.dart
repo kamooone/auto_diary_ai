@@ -488,7 +488,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get aiGeminiFeature =>
-      '빠르고 사용량(토큰) 소모가 적은 모델입니다. 이용자가 많을 때 등 일시적으로 쓸 수 없을 때는 잠시 기다렸다가 자동으로 다시 시도합니다';
+      '빠르고, 사진이 적을 때는 사용량(토큰) 소모가 적은 모델입니다. 사진이 많은 일기에서는 GPT 쪽이 더 적을 수 있습니다. 이용자가 많을 때 등 일시적으로 쓸 수 없을 때는 잠시 기다렸다가 자동으로 다시 시도합니다';
 
   @override
   String get aiGeminiWriting =>
@@ -499,7 +499,8 @@ class AppLocalizationsKo extends AppLocalizations {
       '보낸 일기 내용은 Google 모델 학습에 사용되지 않습니다(부정 이용 확인을 위해 일정 기간 저장될 수 있습니다)';
 
   @override
-  String get aiGptFeature => 'OpenAI의 모델입니다. Gemini와는 다른 회사의 AI로, 쓰는 방식도 다릅니다';
+  String get aiGptFeature =>
+      'OpenAI의 모델입니다. Gemini와는 다른 회사의 AI로, 쓰는 방식도 다릅니다. 사진이 많은 일기에서는 Gemini보다 사용량(토큰) 소모가 적을 수 있습니다';
 
   @override
   String get aiGptWriting =>
