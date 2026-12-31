@@ -354,7 +354,9 @@ def run_with_deadline(work, seconds):
     try:
         return future.result(timeout=max(0.1, seconds))
     except FuturesTimeoutError as e:
-        raise socket.timeout("the request took too long") from e
+        # 文に "timed out" を入れる(アプリは、この文字で、時間切れ[AiTimeoutException]と見分ける。
+        # 入っていないと、「混み合っている」と表示されて、利用者が何度も試してしまう)
+        raise socket.timeout("the request timed out") from e
     finally:
         pool.shutdown(wait=False)
 

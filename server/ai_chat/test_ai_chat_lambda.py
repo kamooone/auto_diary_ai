@@ -1095,6 +1095,32 @@ class AskGeminiTimeoutTest(unittest.TestCase):
 
         self.assertLess(real_time.monotonic() - started, 1.5)
 
+    def test_a_real_cut_off_tells_the_app_it_timed_out(self):
+        # アプリは、"timed out" の文字で時間切れを見分ける(ないと「混み合っている」と表示される)。
+        # post_json ではなく urlopen を遅くして、全体の打ち切りを、本当に起こす
+        import time as real_time
+
+        def slow_urlopen(request, timeout=None):
+            real_time.sleep(2)
+            raise AssertionError("should have been cut off")
+
+        context = mock.Mock()
+        # 残り5.2秒 → 打ち切りまで、最小の1秒
+        context.get_remaining_time_in_millis.return_value = 5_200
+
+        for provider, ask in (
+            ("Gemini", lambda: m.ask_gemini("key", "message", [], context)),
+            ("OpenAI", lambda: m.ask_openai("key", "message", [], context)),
+        ):
+            started = real_time.monotonic()
+            with mock.patch.object(m.urllib.request, "urlopen", slow_urlopen):
+                with self.assertRaises(m.UpstreamError) as raised:
+                    ask()
+
+            self.assertLess(real_time.monotonic() - started, 1.9, provider)
+            self.assertEqual(raised.exception.provider, provider)
+            self.assertIn("timed out", str(raised.exception.details).lower(), provider)
+
     def test_a_fast_request_and_errors_pass_through_the_total_limit(self):
         class Response(io.BytesIO):
             def __enter__(self):
