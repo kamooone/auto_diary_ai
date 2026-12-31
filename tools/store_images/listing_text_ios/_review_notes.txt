@@ -14,7 +14,7 @@ Permissions
 - App Tracking Transparency: requested for Google AdMob ads, before ads are loaded. All features work if the user does not allow it.
 
 Ads
-- Banner ads, an interstitial ad before the map, and a rewarded video ad before an AI-written diary are shown (Google AdMob). In the EU/UK, the Google UMP consent form is shown first.
+- Banner ads and a rewarded video ad before an AI-written diary are shown (Google AdMob). In the EU/UK, the Google UMP consent form is shown first.
 
 How to see the main features
 1. Open the app. On first launch, a language picker appears; choose "English".

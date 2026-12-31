@@ -206,11 +206,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           key: _mapKey,
           icon: const Icon(Icons.map_outlined),
           tooltip: context.l10n.homeMap,
-          onPressed: () async {
-            // 地図を表示する直前に、広告を表示する
-            await ref.read(adPolicyProvider).beforeMap();
-            if (!context.mounted) return;
-
+          onPressed: () {
             context.push(AppRoutes.map);
           },
         ),

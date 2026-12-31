@@ -9,17 +9,6 @@ class AdPolicy {
 
   const AdPolicy({required this.gateway, required this.enabled});
 
-  /// 地図を表示する直前に、インタースティシャル広告を出す
-  Future<void> beforeMap() async {
-    if (!enabled) return;
-
-    try {
-      await gateway.showInterstitial();
-    } catch (_) {
-      // 広告の失敗で、地図を開けなくならないようにする
-    }
-  }
-
   /// AIに日記を書いてもらう前に、リワード広告を出す
   /// 先へ進んでよい場合はtrue
   ///

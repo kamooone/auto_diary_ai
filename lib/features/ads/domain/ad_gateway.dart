@@ -27,10 +27,6 @@ abstract class AdGateway {
   /// 同意を選び直す画面を出す
   Future<void> showPrivacyOptions();
 
-  /// インタースティシャル広告を表示し、閉じられるまで待つ
-  /// 広告を用意できていない場合は、待たずに何もしない
-  Future<void> showInterstitial();
-
   /// リワード広告を表示し、閉じられるまで待つ
   Future<RewardedResult> showRewarded();
 }
@@ -48,9 +44,6 @@ class NoAdGateway implements AdGateway {
 
   @override
   Future<void> showPrivacyOptions() async {}
-
-  @override
-  Future<void> showInterstitial() async {}
 
   @override
   Future<RewardedResult> showRewarded() async => RewardedResult.unavailable;
