@@ -12,7 +12,9 @@ import hmac
 import time
 from datetime import datetime, timedelta, timezone
 
+from botocore.config import Config
 from botocore.exceptions import ClientError
+from concurrent.futures import ThreadPoolExecutor
 
 # 日記まわりのプロンプト(同じフォルダのファイル。Lambdaには、このファイルと一緒に置くこと)
 # 貼り忘れたときに、原因が分かる返事(500)にするため、読み込めないときは None にしておく
@@ -33,7 +35,9 @@ except ImportError:
 
 secrets_manager = boto3.client("secretsmanager")
 ssm = boto3.client("ssm")
-s3 = boto3.client("s3")
+# 写真を並列に読む(S3_READ_WORKERS)ので、接続の数も、それ以上にしておく
+S3_READ_WORKERS = 16
+s3 = boto3.client("s3", config=Config(max_pool_connections=S3_READ_WORKERS * 2))
 dynamodb = boto3.client("dynamodb")
 
 OPENAI_SECRET_NAME = "auto-diary-ai/openai-api-key"
@@ -238,6 +242,19 @@ class UpstreamError(Exception):
         self.details = details
 
 
+def moderation_failed_log(e):
+    """違反の確認が失敗したときのログ。原因を調べられるよう、エラーの種類と(あれば)HTTPの状態を出す
+
+    文章・キー・details(提供元の応答)は、出さない。
+    """
+    log = {"warning": "moderation_failed", "error": type(e).__name__}
+
+    if isinstance(e, UpstreamError):
+        log["status"] = e.status
+
+    return json.dumps(log)
+
+
 def get_parameter_value(name):
     response = ssm.get_parameter(Name=name, WithDecryption=True)
     return response["Parameter"]["Value"].strip()
@@ -387,9 +404,7 @@ def blocked_categories(
                         hit_sources.append(source)
     except Exception as e:
         # 確認できなかったときは、通す。原因は、CloudWatch Logsに残す(文章は残さない)
-        print(json.dumps({
-            "warning": "moderation_failed", "error": type(e).__name__,
-        }))
+        print(moderation_failed_log(e))
         return []
 
     return sorted(found)
@@ -914,21 +929,45 @@ def read_state(event, plan):
     }
 
 
+# delete_objects の1回で消せる最大の数(S3の制限)
+S3_DELETE_BATCH = 1000
+
+
 def delete_uploaded_images(images):
-    """アプリがアップロードした画像をS3から消す(消せなくても、処理は続ける)"""
+    """アプリがアップロードした画像をS3から消す(消せなくても、処理は続ける)
+
+    1枚ずつ消すと、500枚近い日記では十数秒かかり、Lambdaの時間切れで日記が届かなくなる。
+    そのため、まとめて(1回1000枚まで)消す。
+    """
     if not isinstance(images, list):
         return
 
-    for image in images:
-        s3_key = image.get("s3_key") if isinstance(image, dict) else None
+    keys = [
+        image.get("s3_key")
+        for image in images
+        if isinstance(image, dict) and image.get("s3_key")
+    ]
 
-        if not s3_key:
-            continue
+    for start in range(0, len(keys), S3_DELETE_BATCH):
+        batch = keys[start:start + S3_DELETE_BATCH]
 
         try:
-            s3.delete_object(Bucket=BUCKET_NAME, Key=s3_key)
+            result = s3.delete_objects(
+                Bucket=BUCKET_NAME,
+                Delete={"Objects": [{"Key": key} for key in batch], "Quiet": True},
+            )
         except Exception:
             traceback.print_exc()
+            continue
+
+        # 消せなかった分は、ログに残す(写真の名前は出さず、数と理由だけ)
+        errors = result.get("Errors") or [] if isinstance(result, dict) else []
+        if errors:
+            print(json.dumps({
+                "warning": "image_delete_failed",
+                "count": len(errors),
+                "codes": sorted({str(e.get("Code")) for e in errors}),
+            }))
 
 
 def is_plan_usage_request(event):
@@ -1036,9 +1075,7 @@ def check_content(prompt):
     try:
         api_key = get_api_key(OPENAI_SECRET_NAME, "OPENAI_API_KEY")
     except Exception as e:
-        print(json.dumps({
-            "warning": "moderation_failed", "error": type(e).__name__,
-        }))
+        print(moderation_failed_log(e))
         return [], []
 
     names = [name for name, _ in inputs]
@@ -1171,17 +1208,24 @@ def lambda_handler(event, context):
             })
 
         # S3から画像を取得(どちらのAIにも、Base64で渡す)
-        image_sizes = []
-
-        for image in image_keys:
-
+        # 500枚近い日記では、1枚ずつだと十数秒かかるため、並列に読む(順番は変えない)
+        def read_image(image):
             s3_object = s3.get_object(
                 Bucket=BUCKET_NAME,
                 Key=image["s3_key"],
             )
+            return s3_object["Body"].read()
 
-            image_bytes = s3_object["Body"].read()
+        image_sizes = []
 
+        if image_keys:
+            workers = min(S3_READ_WORKERS, len(image_keys))
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                all_bytes = list(pool.map(read_image, image_keys))
+        else:
+            all_bytes = []
+
+        for image, image_bytes in zip(image_keys, all_bytes):
             size = image_size(image_bytes)
             image_sizes.append(
                 f"{size[0]}x{size[1]}:{len(image_bytes)}" if size

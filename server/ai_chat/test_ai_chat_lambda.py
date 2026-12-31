@@ -72,8 +72,11 @@ sys.modules["boto3"] = types.SimpleNamespace(client=fake_client)
 botocore = types.ModuleType("botocore")
 exceptions = types.ModuleType("botocore.exceptions")
 exceptions.ClientError = ClientError
+config_module = types.ModuleType("botocore.config")
+config_module.Config = lambda **kwargs: kwargs
 sys.modules["botocore"] = botocore
 sys.modules["botocore.exceptions"] = exceptions
+sys.modules["botocore.config"] = config_module
 
 # ai_chat_lambda.py が読み込む diary_prompts.py を、同じフォルダから見つけられるようにする
 sys.path.insert(0, os.path.dirname(__file__))
@@ -536,7 +539,11 @@ class AiChatUsageTest(unittest.TestCase):
             ), mock.patch.object(m, "get_gemini_api_key", return_value="k"):
                 call(self.prompt_event(CHAT_PROMPT, images))
 
-            fake_s3.delete_object.assert_called_once_with(Bucket=m.BUCKET_NAME, Key="a")
+            fake_s3.delete_objects.assert_called_once_with(
+                Bucket=m.BUCKET_NAME,
+                Delete={"Objects": [{"Key": "a"}], "Quiet": True},
+            )
+            fake_s3.delete_object.assert_not_called()
 
     def test_an_invalid_prompt_is_refused_without_using_ai(self):
         status, body = call(self.prompt_event({"kind": "unknown"}))
@@ -1342,10 +1349,9 @@ class ImageSizeTest(unittest.TestCase):
         }
         jpeg = self.jpeg(576, 1024)
         fake_s3 = mock.MagicMock()
-        fake_s3.get_object.side_effect = [
-            {"Body": io.BytesIO(jpeg)},
-            {"Body": io.BytesIO(b"image")},
-        ]
+        # 並列に読むので、呼ばれる順番ではなく、写真の名前で返す
+        bodies = {"a": jpeg, "b": b"image"}
+        fake_s3.get_object.side_effect = lambda Bucket, Key: {"Body": io.BytesIO(bodies[Key])}
         event = chat_event()
         body = json.loads(event["body"])
         body["prompt"] = prompt
@@ -1370,6 +1376,125 @@ class ImageSizeTest(unittest.TestCase):
         self.assertEqual(
             logged[0]["images"], [f"576x1024:{len(jpeg)}", "?:5"]
         )
+
+    def test_写真が多くても_並列に読んで_順番は変わらない(self):
+        prompt = {
+            "kind": "diary", "style": "diary", "diaryDate": "2026-01-01",
+            "startDate": "2026-01-01", "endDate": "2026-01-01",
+        }
+        count = 60
+        # 写真ごとに、バイト数を変えて、順番を見分ける
+        bodies = {f"k{i}": b"x" * (i + 1) for i in range(count)}
+        fake_s3 = mock.MagicMock()
+        fake_s3.get_object.side_effect = lambda Bucket, Key: {"Body": io.BytesIO(bodies[Key])}
+        event = chat_event()
+        body = json.loads(event["body"])
+        body["prompt"] = prompt
+        body["images"] = [{"s3_key": f"k{i}", "content_type": "image/jpeg"} for i in range(count)]
+        event["body"] = json.dumps(body)
+
+        printed = io.StringIO()
+        with mock.patch.object(m, "s3", fake_s3), \
+                mock.patch.object(m, "get_gemini_api_key", return_value="k"), \
+                mock.patch.object(m, "ask_gemini", return_value=("ok", 10)), \
+                mock.patch("sys.stdout", printed):
+            status, result = call(event)
+
+        logged = [
+            json.loads(line) for line in printed.getvalue().splitlines()
+            if line.startswith("{") and "imageCount" in line
+        ]
+        self.assertEqual(status, 200, result)
+        self.assertEqual(logged[0]["images"], [f"?:{i + 1}" for i in range(count)])
+        # 日記を返す前に、まとめて1回で消している
+        fake_s3.delete_objects.assert_called_once()
+        fake_s3.delete_object.assert_not_called()
+
+    def test_写真を読めなかったときは_500で_写真は消す(self):
+        prompt = {
+            "kind": "diary", "style": "diary", "diaryDate": "2026-01-01",
+            "startDate": "2026-01-01", "endDate": "2026-01-01",
+        }
+        fake_s3 = mock.MagicMock()
+        fake_s3.get_object.side_effect = RuntimeError("s3 down")
+        event = chat_event()
+        body = json.loads(event["body"])
+        body["prompt"] = prompt
+        body["images"] = [{"s3_key": "a", "content_type": "image/jpeg"}]
+        event["body"] = json.dumps(body)
+
+        with mock.patch.object(m, "s3", fake_s3), mock.patch("traceback.print_exc"):
+            status, _ = call(event)
+
+        self.assertEqual(status, 500)
+        fake_s3.delete_objects.assert_called_once()
+
+
+class ImageHandlingTest(unittest.TestCase):
+    """写真の多い日記が、Lambdaの時間切れにならないための、まとめて消す・並列に読む処理"""
+
+    def test_写真はまとめて消す(self):
+        fake_s3 = mock.MagicMock()
+        images = [{"s3_key": f"k{i}"} for i in range(5)]
+
+        with mock.patch.object(m, "s3", fake_s3):
+            m.delete_uploaded_images(images)
+
+        fake_s3.delete_objects.assert_called_once()
+        kwargs = fake_s3.delete_objects.call_args.kwargs
+        self.assertEqual([o["Key"] for o in kwargs["Delete"]["Objects"]], [f"k{i}" for i in range(5)])
+        self.assertTrue(kwargs["Delete"]["Quiet"])
+        fake_s3.delete_object.assert_not_called()
+
+    def test_1000枚を超えたら_1000枚ずつに分けて消す(self):
+        fake_s3 = mock.MagicMock()
+        images = [{"s3_key": f"k{i}"} for i in range(2300)]
+
+        with mock.patch.object(m, "s3", fake_s3):
+            m.delete_uploaded_images(images)
+
+        sizes = [len(c.kwargs["Delete"]["Objects"]) for c in fake_s3.delete_objects.call_args_list]
+        self.assertEqual(sizes, [1000, 1000, 300])
+
+    def test_キーのない写真や_リストでないものは_無視する(self):
+        fake_s3 = mock.MagicMock()
+        with mock.patch.object(m, "s3", fake_s3):
+            m.delete_uploaded_images("x")
+            m.delete_uploaded_images([{}, {"s3_key": ""}, "a", None])
+        fake_s3.delete_objects.assert_not_called()
+
+    def test_消せなかった分は_ログに残し_処理は続ける(self):
+        fake_s3 = mock.MagicMock()
+        fake_s3.delete_objects.return_value = {
+            "Errors": [{"Key": "secret-name", "Code": "AccessDenied"}] * 3
+        }
+        printed = io.StringIO()
+
+        with mock.patch.object(m, "s3", fake_s3), mock.patch("sys.stdout", printed):
+            m.delete_uploaded_images([{"s3_key": "a"}])
+
+        logged = json.loads(printed.getvalue().strip())
+        self.assertEqual(logged, {"warning": "image_delete_failed", "count": 3, "codes": ["AccessDenied"]})
+        self.assertNotIn("secret-name", printed.getvalue())
+
+    def test_削除が例外になっても_次のまとまりを消す(self):
+        fake_s3 = mock.MagicMock()
+        fake_s3.delete_objects.side_effect = [RuntimeError("boom"), {}]
+        images = [{"s3_key": f"k{i}"} for i in range(1500)]
+
+        with mock.patch.object(m, "s3", fake_s3), mock.patch("traceback.print_exc"):
+            m.delete_uploaded_images(images)
+
+        self.assertEqual(fake_s3.delete_objects.call_count, 2)
+
+    def test_違反の確認の失敗ログに_提供元の状態が出る(self):
+        error = m.UpstreamError("openai", 429, {"message": "secret details"})
+        logged = json.loads(m.moderation_failed_log(error))
+        self.assertEqual(logged, {"warning": "moderation_failed", "error": "UpstreamError", "status": 429})
+        self.assertNotIn("secret", json.dumps(logged))
+
+        logged = json.loads(m.moderation_failed_log(KeyError("x")))
+        self.assertEqual(logged, {"warning": "moderation_failed", "error": "KeyError"})
 
 
 class UnsetLimitTest(unittest.TestCase):
