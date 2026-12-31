@@ -9,6 +9,17 @@ class AdPolicy {
 
   const AdPolicy({required this.gateway, required this.enabled});
 
+  /// AIに書き方を相談する直前に、インタースティシャル広告を出す
+  Future<void> beforeConsult() async {
+    if (!enabled) return;
+
+    try {
+      await gateway.showInterstitial();
+    } catch (_) {
+      // 広告の失敗で、相談を始められなくならないようにする
+    }
+  }
+
   /// AIに日記を書いてもらう前に、リワード広告を出す
   /// 先へ進んでよい場合はtrue
   ///

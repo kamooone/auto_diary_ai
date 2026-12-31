@@ -3408,7 +3408,7 @@ abstract class AppLocalizations {
   /// No description provided for @gfConsultBody.
   ///
   /// In en, this message translates to:
-  /// **'The chosen entries will be sent to the AI. Estimated tokens: about {estimate}{remaining}.\nFollow-up messages don\'t send the full entries, so they use fewer tokens, but if you run out partway, you won\'t be able to send more.'**
+  /// **'The chosen entries will be sent to the AI. Estimated tokens: about {estimate}{remaining}.\nFollow-up messages don\'t send the full entries, so they use fewer tokens, but if you run out partway, you won\'t be able to send more.\nAn ad may be shown before the chat starts.'**
   String gfConsultBody(String estimate, String remaining);
 
   /// No description provided for @gfConsult.

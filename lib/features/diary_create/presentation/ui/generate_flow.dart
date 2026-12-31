@@ -94,7 +94,8 @@ Future<bool> _passShortage(
 
 /// 書き方の相談を始める前の確認(日記の全文をAIに送るので、消費トークンの目安を知らせる)
 ///
-/// 相談は広告を見ずに始められる。始めてよければtrueを返す
+/// 「相談する」を選んだら、インタースティシャル広告を出す(用意できないときは、そのまま始める)。
+/// 始めてよければtrueを返す
 Future<bool> confirmBeforeConsult(
   BuildContext context,
   WidgetRef ref, {
@@ -136,5 +137,10 @@ Future<bool> confirmBeforeConsult(
     ),
   );
 
-  return agreed == true;
+  if (agreed != true || !context.mounted) return false;
+
+  // 相談を始める直前に、広告を表示する
+  await ref.read(adPolicyProvider).beforeConsult();
+
+  return context.mounted;
 }

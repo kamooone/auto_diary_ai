@@ -1847,7 +1847,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String gfConsultBody(String estimate, String remaining) {
-    return '선택한 일기 내용을 AI에 보냅니다. 예상 소모 토큰은 약 $estimate$remaining입니다.\n이어서 상담할 때는 일기 전문을 보내지 않아 소모가 줄지만, 도중에 토큰이 부족해지면 다음 전송부터 쓸 수 없습니다.';
+    return '선택한 일기 내용을 AI에 보냅니다. 예상 소모 토큰은 약 $estimate$remaining입니다.\n이어서 상담할 때는 일기 전문을 보내지 않아 소모가 줄지만, 도중에 토큰이 부족해지면 다음 전송부터 쓸 수 없습니다.\n상담을 시작하기 전에 광고가 표시될 수 있습니다.';
   }
 
   @override

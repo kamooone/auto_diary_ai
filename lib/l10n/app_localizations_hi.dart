@@ -1902,7 +1902,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String gfConsultBody(String estimate, String remaining) {
-    return 'चुनी गई डायरियों की सामग्री AI को भेजी जाएगी। अनुमानित टोकन: लगभग $estimate$remaining।\nआगे के संदेशों में पूरा पाठ नहीं भेजा जाता, इसलिए कम टोकन लगते हैं, पर बीच में टोकन खत्म हुए तो आगे नहीं भेज पाएँगे।';
+    return 'चुनी गई डायरियों की सामग्री AI को भेजी जाएगी। अनुमानित टोकन: लगभग $estimate$remaining।\nआगे के संदेशों में पूरा पाठ नहीं भेजा जाता, इसलिए कम टोकन लगते हैं, पर बीच में टोकन खत्म हुए तो आगे नहीं भेज पाएँगे।\nबातचीत शुरू होने से पहले विज्ञापन दिख सकता है।';
   }
 
   @override

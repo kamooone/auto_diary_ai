@@ -1918,7 +1918,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String gfConsultBody(String estimate, String remaining) {
-    return 'Isi buku harian yang dipilih akan dikirim ke AI. Perkiraan token: sekitar $estimate$remaining.\nPesan lanjutan tidak mengirim seluruh teks sehingga lebih hemat, tetapi jika token habis di tengah jalan, Anda tidak bisa mengirim lagi.';
+    return 'Isi buku harian yang dipilih akan dikirim ke AI. Perkiraan token: sekitar $estimate$remaining.\nPesan lanjutan tidak mengirim seluruh teks sehingga lebih hemat, tetapi jika token habis di tengah jalan, Anda tidak bisa mengirim lagi.\nIklan mungkin ditampilkan sebelum konsultasi dimulai.';
   }
 
   @override

@@ -66,7 +66,7 @@
 
 1. **広告SDKの位置情報の収集を止める(最優先)。** `google_mobile_ads` 9.1.0 の iOS は `Google-Mobile-Ads-SDK ~> 13.7` を指定するので、13.12.0 以降(位置情報を集める版)が入りうる。`ios/Podfile.lock` には広告SDKの記載がまだ無い(iOSを現在の依存でビルドしていない)。`pod install` のあと版を確認し、13.12.0 以降なら無効化の設定を入れる。**設定の名前は未確認**。AdMobの通知「Google Mobile Ads SDK でのおおよその位置情報の収集に関する今後の変更」(2026-12-01)のiOSのリンク先で確かめる(推測で書かない)。理由:アプリ内の位置情報の説明(「端末に保存し、AI日記の材料に選んだときだけAIに送る」)と食い違わせないため。
 2. **AdMobのアプリID**:`ios/Runner/Info.plist` の `GADApplicationIdentifier` は、Googleの**テスト用ID**(`ca-app-pub-3940256099942544~1458002511`)のまま。AdMobで iOS アプリを作り(**「既存のアプリに追加」を選ぶ**。Androidでは間違って新規を作った)、本物のIDに替える。
-3. **iOSの広告ユニット**:`lib/features/ads/data/ad_unit_ids.dart` は iOS が null(広告を出さない)。バナー・リワードを作って入れる。同意画面(UMP)の処理は `AdUnitIds.banner == null` だと何もしないので、ユニットを入れると iOS でも動き出す。AdMobの欧州の同意メッセージの対象に iOS アプリを追加する。
+3. **iOSの広告ユニット**:`lib/features/ads/data/ad_unit_ids.dart` は iOS が null(広告を出さない)。バナー・インタースティシャル・リワードを作って入れる。同意画面(UMP)の処理は `AdUnitIds.banner == null` だと何もしないので、ユニットを入れると iOS でも動き出す。AdMobの欧州の同意メッセージの対象に iOS アプリを追加する。
 4. **ATT**(トラッキングの許可のダイアログ)と `NSUserTrackingUsageDescription`。
 5. **プライバシーの申告**(App Store)と、ポリシーの食い違いがないか。ポリシーの「18歳未満」に関する修正も未了。
 6. **app-ads.txt**:全アプリで共有の置き場所(ルーティン管理のS3の静的サイト)を使う。そのバケットは消さない。

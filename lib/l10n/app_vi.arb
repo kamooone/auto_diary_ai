@@ -548,7 +548,7 @@
   "gfAdIncomplete": "Xem hết quảng cáo để AI viết nhật ký",
   "gfRemaining": " (còn {tokens} trong tháng)",
   "gfConsultTitle": "Hỏi AI về bố cục?",
-  "gfConsultBody": "Nội dung các nhật ký đã chọn sẽ được gửi cho AI. Token ước tính: khoảng {estimate}{remaining}.\nKhi hỏi tiếp sẽ không gửi lại toàn văn nên tốn ít hơn, nhưng nếu giữa chừng hết token thì không gửi tiếp được.",
+  "gfConsultBody": "Nội dung các nhật ký đã chọn sẽ được gửi cho AI. Token ước tính: khoảng {estimate}{remaining}.\nKhi hỏi tiếp sẽ không gửi lại toàn văn nên tốn ít hơn, nhưng nếu giữa chừng hết token thì không gửi tiếp được.\nQuảng cáo có thể hiển thị trước khi bắt đầu trao đổi.",
   "gfConsult": "Hỏi",
   "tsTitle": "Không đủ token",
   "tsBody": "Nhật ký này dự kiến cần khoảng {estimated} token (ước tính). Tháng này bạn còn {remaining}.\n\nGiảm số ảnh hoặc rút ngắn khoảng thời gian sẽ giảm lượng cần. Mỗi ảnh khoảng {photo} token.\n\nHạn mức miễn phí hằng tháng sẽ đặt lại vào ngày 1 tháng sau. Hãy chờ đến lúc đó, hoặc tích điểm trong trò chơi rồi đổi thành token.",

@@ -548,7 +548,7 @@
   "gfAdIncomplete": "看完广告后，就能让AI写日记",
   "gfRemaining": "(本月剩余 {tokens})",
   "gfConsultTitle": "要向AI商量结构吗？",
-  "gfConsultBody": "会把所选日记的内容发送给AI。预计消耗令牌约{estimate}{remaining}。\n继续咨询时不会再发送日记全文，消耗会减少，但如果中途令牌不足，下次就无法发送。",
+  "gfConsultBody": "会把所选日记的内容发送给AI。预计消耗令牌约{estimate}{remaining}。\n继续咨询时不会再发送日记全文，消耗会减少，但如果中途令牌不足，下次就无法发送。\n开始咨询前，可能会显示广告。",
   "gfConsult": "咨询",
   "tsTitle": "令牌不足",
   "tsBody": "这篇日记预计需要约{estimated}令牌(仅供参考)。本月剩余{remaining}。\n\n减少照片或缩短期间可以减少所需量。每张照片约{photo}令牌。\n\n每月免费额度会在下月1日恢复。请等到那时，或在游戏中攒积分兑换令牌。",

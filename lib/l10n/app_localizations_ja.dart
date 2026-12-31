@@ -1835,7 +1835,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String gfConsultBody(String estimate, String remaining) {
-    return '選んだ日記の内容をAIに送ります。消費トークンの目安は、約$estimate$remainingです。\n続けて相談するときは、日記の全文は送らないので、消費は少なくなりますが、途中でトークンが足りなくなると、次の送信から使えなくなります。';
+    return '選んだ日記の内容をAIに送ります。消費トークンの目安は、約$estimate$remainingです。\n続けて相談するときは、日記の全文は送らないので、消費は少なくなりますが、途中でトークンが足りなくなると、次の送信から使えなくなります。\n相談を始める前に、広告が表示されることがあります。';
   }
 
   @override

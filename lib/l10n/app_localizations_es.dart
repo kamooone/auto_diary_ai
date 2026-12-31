@@ -1954,7 +1954,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String gfConsultBody(String estimate, String remaining) {
-    return 'Se enviará a la IA el contenido de los diarios elegidos. Tokens estimados: unos $estimate$remaining.\nEn los siguientes mensajes no se reenvía todo el texto, así que se gasta menos, pero si te quedas sin tokens a mitad, no podrás enviar más.';
+    return 'Se enviará a la IA el contenido de los diarios elegidos. Tokens estimados: unos $estimate$remaining.\nEn los siguientes mensajes no se reenvía todo el texto, así que se gasta menos, pero si te quedas sin tokens a mitad, no podrás enviar más.\nEs posible que se muestre un anuncio antes de empezar la consulta.';
   }
 
   @override

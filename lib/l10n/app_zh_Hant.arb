@@ -548,7 +548,7 @@
   "gfAdIncomplete": "看完廣告後，就能讓AI寫日記",
   "gfRemaining": "(本月剩餘 {tokens})",
   "gfConsultTitle": "要向AI商量結構嗎？",
-  "gfConsultBody": "會把所選日記的內容傳送給AI。預計消耗代幣約{estimate}{remaining}。\n繼續諮詢時不會再傳送日記全文，消耗會減少，但如果中途代幣不足，下次就無法傳送。",
+  "gfConsultBody": "會把所選日記的內容傳送給AI。預計消耗代幣約{estimate}{remaining}。\n繼續諮詢時不會再傳送日記全文，消耗會減少，但如果中途代幣不足，下次就無法傳送。\n開始諮詢前，可能會顯示廣告。",
   "gfConsult": "諮詢",
   "tsTitle": "代幣不足",
   "tsBody": "這篇日記預計需要約{estimated}代幣(僅供參考)。本月剩餘{remaining}。\n\n減少照片或縮短期間可以減少所需量。每張照片約{photo}代幣。\n\n每月免費額度會在下月1日恢復。請等到那時，或在遊戲中累積點數兌換代幣。",

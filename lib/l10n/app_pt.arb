@@ -548,7 +548,7 @@
   "gfAdIncomplete": "Assista ao anúncio até o fim para a IA escrever o diário",
   "gfRemaining": " (restam {tokens} neste mês)",
   "gfConsultTitle": "Pedir ajuda à IA com a estrutura?",
-  "gfConsultBody": "O conteúdo dos diários escolhidos será enviado à IA. Tokens estimados: cerca de {estimate}{remaining}.\nNas mensagens seguintes o texto completo não é reenviado, então o gasto é menor, mas se os tokens acabarem no meio, não dá para enviar mais.",
+  "gfConsultBody": "O conteúdo dos diários escolhidos será enviado à IA. Tokens estimados: cerca de {estimate}{remaining}.\nNas mensagens seguintes o texto completo não é reenviado, então o gasto é menor, mas se os tokens acabarem no meio, não dá para enviar mais.\nUm anúncio pode ser exibido antes de a conversa começar.",
   "gfConsult": "Perguntar",
   "tsTitle": "Tokens insuficientes",
   "tsBody": "Este diário deve precisar de cerca de {estimated} tokens (estimativa). Restam {remaining} neste mês.\n\nMenos fotos ou um período menor reduzem o necessário. Cada foto usa cerca de {photo} tokens.\n\nA cota mensal gratuita volta no dia 1º do próximo mês. Espere até lá ou ganhe pontos nos jogos e troque por tokens.",

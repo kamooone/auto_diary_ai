@@ -1907,7 +1907,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String gfConsultBody(String estimate, String remaining) {
-    return 'Nội dung các nhật ký đã chọn sẽ được gửi cho AI. Token ước tính: khoảng $estimate$remaining.\nKhi hỏi tiếp sẽ không gửi lại toàn văn nên tốn ít hơn, nhưng nếu giữa chừng hết token thì không gửi tiếp được.';
+    return 'Nội dung các nhật ký đã chọn sẽ được gửi cho AI. Token ước tính: khoảng $estimate$remaining.\nKhi hỏi tiếp sẽ không gửi lại toàn văn nên tốn ít hơn, nhưng nếu giữa chừng hết token thì không gửi tiếp được.\nQuảng cáo có thể hiển thị trước khi bắt đầu trao đổi.';
   }
 
   @override

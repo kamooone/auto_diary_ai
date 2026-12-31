@@ -1805,7 +1805,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String gfConsultBody(String estimate, String remaining) {
-    return '会把所选日记的内容发送给AI。预计消耗令牌约$estimate$remaining。\n继续咨询时不会再发送日记全文，消耗会减少，但如果中途令牌不足，下次就无法发送。';
+    return '会把所选日记的内容发送给AI。预计消耗令牌约$estimate$remaining。\n继续咨询时不会再发送日记全文，消耗会减少，但如果中途令牌不足，下次就无法发送。\n开始咨询前，可能会显示广告。';
   }
 
   @override
@@ -3831,7 +3831,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String gfConsultBody(String estimate, String remaining) {
-    return '會把所選日記的內容傳送給AI。預計消耗代幣約$estimate$remaining。\n繼續諮詢時不會再傳送日記全文，消耗會減少，但如果中途代幣不足，下次就無法傳送。';
+    return '會把所選日記的內容傳送給AI。預計消耗代幣約$estimate$remaining。\n繼續諮詢時不會再傳送日記全文，消耗會減少，但如果中途代幣不足，下次就無法傳送。\n開始諮詢前，可能會顯示廣告。';
   }
 
   @override

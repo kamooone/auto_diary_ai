@@ -548,7 +548,7 @@
   "gfAdIncomplete": "Regardez la publicité jusqu'au bout pour que l'IA écrive",
   "gfRemaining": " (reste {tokens} ce mois-ci)",
   "gfConsultTitle": "Demander conseil à l'IA sur la structure ?",
-  "gfConsultBody": "Le contenu des entrées choisies sera envoyé à l'IA. Jetons estimés : environ {estimate}{remaining}.\nLes messages suivants ne renvoient pas tout le texte et consomment moins, mais si vous manquez de jetons en cours de route, vous ne pourrez plus envoyer.",
+  "gfConsultBody": "Le contenu des entrées choisies sera envoyé à l'IA. Jetons estimés : environ {estimate}{remaining}.\nLes messages suivants ne renvoient pas tout le texte et consomment moins, mais si vous manquez de jetons en cours de route, vous ne pourrez plus envoyer.\nUne publicité peut s'afficher avant le début de la discussion.",
   "gfConsult": "Demander",
   "tsTitle": "Jetons insuffisants",
   "tsBody": "Cette entrée devrait nécessiter environ {estimated} jetons (estimation). Il vous en reste {remaining} ce mois-ci.\n\nMoins de photos ou une période plus courte réduisent le besoin. Chaque photo utilise environ {photo} jetons.\n\nLe quota gratuit mensuel est rétabli le 1er du mois prochain. Attendez jusque-là ou gagnez des points dans les jeux pour les échanger contre des jetons.",

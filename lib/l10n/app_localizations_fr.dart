@@ -1966,7 +1966,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String gfConsultBody(String estimate, String remaining) {
-    return 'Le contenu des entrées choisies sera envoyé à l\'IA. Jetons estimés : environ $estimate$remaining.\nLes messages suivants ne renvoient pas tout le texte et consomment moins, mais si vous manquez de jetons en cours de route, vous ne pourrez plus envoyer.';
+    return 'Le contenu des entrées choisies sera envoyé à l\'IA. Jetons estimés : environ $estimate$remaining.\nLes messages suivants ne renvoient pas tout le texte et consomment moins, mais si vous manquez de jetons en cours de route, vous ne pourrez plus envoyer.\nUne publicité peut s\'afficher avant le début de la discussion.';
   }
 
   @override

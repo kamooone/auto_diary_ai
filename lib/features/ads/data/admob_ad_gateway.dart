@@ -21,6 +21,7 @@ class AdMobAdGateway implements AdGateway {
   // 読み込み中の広告を待つ時間(これを過ぎたら、広告なしで先へ進む)
   static const _waitLoad = Duration(seconds: 3);
 
+  Future<InterstitialAd?>? _interstitial;
   Future<RewardedAd?>? _rewarded;
 
   // 同意の情報の確認を待つ時間(通信が遅くても、アプリの操作を待たせない)
@@ -132,6 +133,7 @@ class AdMobAdGateway implements AdGateway {
     await MobileAds.instance.initialize();
     AppLog.add('広告', 'AdMobを初期化しました');
 
+    _interstitial = _loadInterstitial();
     _rewarded = _loadRewarded();
     ready.value = true;
   }
@@ -158,10 +160,37 @@ class AdMobAdGateway implements AdGateway {
     await closed.future;
 
     // 選び直す前に読み込んだ広告は使わない
+    _interstitial = null;
     _rewarded = null;
     if (await _prepare()) {
+      _interstitial ??= _loadInterstitial();
       _rewarded ??= _loadRewarded();
     }
+  }
+
+  Future<InterstitialAd?> _loadInterstitial() {
+    // 広告ユニットがない環境(iOSなど)では、広告を出さない
+    final adUnitId = AdUnitIds.interstitial;
+    if (adUnitId == null) return Future.value(null);
+
+    final completer = Completer<InterstitialAd?>();
+
+    InterstitialAd.load(
+      adUnitId: adUnitId,
+      request: const AdRequest(),
+      adLoadCallback: InterstitialAdLoadCallback(
+        onAdLoaded: (ad) {
+          AppLog.add('広告', 'インタースティシャル広告を読み込みました');
+          completer.complete(ad);
+        },
+        onAdFailedToLoad: (error) {
+          AppLog.add('広告', 'インタースティシャル広告を読み込めません: ${error.message}');
+          completer.complete(null);
+        },
+      ),
+    );
+
+    return completer.future;
   }
 
   Future<RewardedAd?> _loadRewarded() {
@@ -187,6 +216,41 @@ class AdMobAdGateway implements AdGateway {
     );
 
     return completer.future;
+  }
+
+  @override
+  Future<void> showInterstitial() async {
+    if (AdUnitIds.interstitial == null || !await _prepare()) return;
+
+    // 読み込みが始まっていなければ、次の表示に備えて始める
+    final pending = _interstitial ??= _loadInterstitial();
+
+    final ad = await pending.timeout(_waitLoad, onTimeout: () => null);
+
+    // 使う広告は、次の表示のために読み込み直す
+    _interstitial = _loadInterstitial();
+
+    if (ad == null) {
+      AppLog.add('広告', 'インタースティシャル広告を用意できていないため、表示しません');
+      return;
+    }
+
+    final closed = Completer<void>();
+
+    ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdDismissedFullScreenContent: (ad) {
+        ad.dispose();
+        closed.complete();
+      },
+      onAdFailedToShowFullScreenContent: (ad, error) {
+        AppLog.add('広告', 'インタースティシャル広告を表示できません: ${error.message}');
+        ad.dispose();
+        closed.complete();
+      },
+    );
+
+    await ad.show();
+    await closed.future;
   }
 
   @override

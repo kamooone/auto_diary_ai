@@ -548,7 +548,7 @@
   "gfAdIncomplete": "Sehen Sie die Werbung bis zum Ende, damit die KI schreibt",
   "gfRemaining": " (noch {tokens} diesen Monat)",
   "gfConsultTitle": "Die KI zum Aufbau befragen?",
-  "gfConsultBody": "Der Inhalt der gewählten Einträge wird an die KI gesendet. Geschätzte Tokens: etwa {estimate}{remaining}.\nFolgenachrichten senden nicht den ganzen Text und verbrauchen weniger, aber wenn die Tokens unterwegs ausgehen, können Sie nicht weiter senden.",
+  "gfConsultBody": "Der Inhalt der gewählten Einträge wird an die KI gesendet. Geschätzte Tokens: etwa {estimate}{remaining}.\nFolgenachrichten senden nicht den ganzen Text und verbrauchen weniger, aber wenn die Tokens unterwegs ausgehen, können Sie nicht weiter senden.\nVor Beginn des Gesprächs wird möglicherweise eine Werbeanzeige gezeigt.",
   "gfConsult": "Fragen",
   "tsTitle": "Nicht genug Tokens",
   "tsBody": "Für diesen Eintrag werden voraussichtlich etwa {estimated} Tokens benötigt (Schätzung). Diesen Monat haben Sie noch {remaining}.\n\nWeniger Fotos oder ein kürzerer Zeitraum verringern den Bedarf. Jedes Foto braucht etwa {photo} Tokens.\n\nDas kostenlose Monatskontingent wird am 1. des nächsten Monats zurückgesetzt. Warten Sie bis dahin oder sammeln Sie Punkte in Spielen und tauschen Sie sie gegen Tokens.",

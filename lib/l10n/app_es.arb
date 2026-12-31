@@ -548,7 +548,7 @@
   "gfAdIncomplete": "Ve el anuncio hasta el final para que la IA escriba tu diario",
   "gfRemaining": " (quedan {tokens} este mes)",
   "gfConsultTitle": "¿Consultar la estructura con la IA?",
-  "gfConsultBody": "Se enviará a la IA el contenido de los diarios elegidos. Tokens estimados: unos {estimate}{remaining}.\nEn los siguientes mensajes no se reenvía todo el texto, así que se gasta menos, pero si te quedas sin tokens a mitad, no podrás enviar más.",
+  "gfConsultBody": "Se enviará a la IA el contenido de los diarios elegidos. Tokens estimados: unos {estimate}{remaining}.\nEn los siguientes mensajes no se reenvía todo el texto, así que se gasta menos, pero si te quedas sin tokens a mitad, no podrás enviar más.\nEs posible que se muestre un anuncio antes de empezar la consulta.",
   "gfConsult": "Consultar",
   "tsTitle": "No hay suficientes tokens",
   "tsBody": "Se calcula que este diario necesitará unos {estimated} tokens (estimación). Te quedan {remaining} este mes.\n\nCon menos fotos o un periodo más corto se necesita menos. Cada foto gasta unos {photo} tokens.\n\nEl cupo gratuito mensual se restablece el día 1 del mes que viene. Espera hasta entonces o gana puntos en los juegos y canjéalos por tokens.",

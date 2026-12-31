@@ -26,6 +26,12 @@ class AdUnitIds {
       ? 'ca-app-pub-2678597473306441/4955576993'
       : 'ca-app-pub-2678597473306441/5140498531';
 
+  /// インタースティシャル広告(diary_map_interstitial)。AIに書き方を相談する直前に出す
+  /// (名前が「map」なのは、以前、地図を開く直前に出していたため。同じ広告ユニットを使っている)
+  static String? get interstitial => Platform.isAndroid
+      ? 'ca-app-pub-2678597473306441/4813388025'
+      : 'ca-app-pub-2678597473306441/3987198969';
+
   /// リワード広告(diary_ai_rewarded)。AIに日記を書いてもらう前に出す
   static String? get rewarded => Platform.isAndroid
       ? 'ca-app-pub-2678597473306441/7745391867'

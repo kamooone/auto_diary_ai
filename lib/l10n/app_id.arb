@@ -548,7 +548,7 @@
   "gfAdIncomplete": "Tonton iklan sampai selesai agar AI menulis buku harian",
   "gfRemaining": " (sisa {tokens} bulan ini)",
   "gfConsultTitle": "Konsultasikan struktur dengan AI?",
-  "gfConsultBody": "Isi buku harian yang dipilih akan dikirim ke AI. Perkiraan token: sekitar {estimate}{remaining}.\nPesan lanjutan tidak mengirim seluruh teks sehingga lebih hemat, tetapi jika token habis di tengah jalan, Anda tidak bisa mengirim lagi.",
+  "gfConsultBody": "Isi buku harian yang dipilih akan dikirim ke AI. Perkiraan token: sekitar {estimate}{remaining}.\nPesan lanjutan tidak mengirim seluruh teks sehingga lebih hemat, tetapi jika token habis di tengah jalan, Anda tidak bisa mengirim lagi.\nIklan mungkin ditampilkan sebelum konsultasi dimulai.",
   "gfConsult": "Tanya",
   "tsTitle": "Token tidak cukup",
   "tsBody": "Buku harian ini diperkirakan butuh sekitar {estimated} token (perkiraan). Sisa bulan ini {remaining}.\n\nMengurangi foto atau memperpendek periode akan mengurangi kebutuhan. Setiap foto sekitar {photo} token.\n\nKuota gratis bulanan pulih pada tanggal 1 bulan depan. Tunggu sampai saat itu, atau kumpulkan poin di game dan tukarkan dengan token.",

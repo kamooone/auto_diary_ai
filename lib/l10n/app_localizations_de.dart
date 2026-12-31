@@ -1958,7 +1958,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String gfConsultBody(String estimate, String remaining) {
-    return 'Der Inhalt der gewählten Einträge wird an die KI gesendet. Geschätzte Tokens: etwa $estimate$remaining.\nFolgenachrichten senden nicht den ganzen Text und verbrauchen weniger, aber wenn die Tokens unterwegs ausgehen, können Sie nicht weiter senden.';
+    return 'Der Inhalt der gewählten Einträge wird an die KI gesendet. Geschätzte Tokens: etwa $estimate$remaining.\nFolgenachrichten senden nicht den ganzen Text und verbrauchen weniger, aber wenn die Tokens unterwegs ausgehen, können Sie nicht weiter senden.\nVor Beginn des Gesprächs wird möglicherweise eine Werbeanzeige gezeigt.';
   }
 
   @override

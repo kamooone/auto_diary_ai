@@ -1939,7 +1939,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String gfConsultBody(String estimate, String remaining) {
-    return 'The chosen entries will be sent to the AI. Estimated tokens: about $estimate$remaining.\nFollow-up messages don\'t send the full entries, so they use fewer tokens, but if you run out partway, you won\'t be able to send more.';
+    return 'The chosen entries will be sent to the AI. Estimated tokens: about $estimate$remaining.\nFollow-up messages don\'t send the full entries, so they use fewer tokens, but if you run out partway, you won\'t be able to send more.\nAn ad may be shown before the chat starts.';
   }
 
   @override
