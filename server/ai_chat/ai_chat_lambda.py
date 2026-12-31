@@ -15,6 +15,7 @@ from datetime import datetime, timedelta, timezone
 from botocore.config import Config
 from botocore.exceptions import ClientError
 from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as FuturesTimeoutError
 
 # 日記まわりのプロンプト(同じフォルダのファイル。Lambdaには、このファイルと一緒に置くこと)
 # 貼り忘れたときに、原因が分かる返事(500)にするため、読み込めないときは None にしておく
@@ -123,7 +124,19 @@ OPENAI_TOTAL_BUDGET = 110
 MIN_REMAINING_SECONDS = 12
 
 # Lambdaの残り時間から、回答を受け取ったあとの記録などの分として引く時間(秒)
+# (トークンを引く前に、残りがこれ未満なら、引かずに時間切れとして返す)
 RESERVED_SECONDS = 3
+
+# AIを待つのを打ち切る時間。Lambdaの残りが、これだけになる前に、必ず打ち切る(秒)
+# (打ち切ったあとの、写真の削除・トークンを引く・回答を返す、の分)
+CUTOFF_RESERVE_SECONDS = 5
+
+# Geminiが写真を読む細かさ(generationConfig.mediaResolution)。写真が多い日記ほど粗くする。
+# 粗くすると、処理が速く、トークンも少なくなるが、細部(看板の小さな文字など)は落ちる。
+# 写真1枚あたりのトークン(Gemini 3系): 標準(指定なし)1,120 / MEDIUM 560 / LOW 280
+#   100枚以下: 指定なし(標準) / 101〜250枚: MEDIUM / 251枚以上: LOW
+GEMINI_MEDIUM_RESOLUTION_FROM_PHOTOS = 101
+GEMINI_LOW_RESOLUTION_FROM_PHOTOS = 251
 
 # 受け付けるプラン。これ以外(未指定を含む)は、無料プランとして扱う
 PAID = "paid"
@@ -242,6 +255,19 @@ class UpstreamError(Exception):
         self.details = details
 
 
+def openai_error_code(details):
+    """OpenAIのエラー応答(JSONの文字列)から、error.code だけを取り出す(安全な形のときだけ)"""
+    try:
+        code = json.loads(details)["error"]["code"]
+    except Exception:
+        return None
+
+    if isinstance(code, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,64}", code):
+        return code
+
+    return None
+
+
 def moderation_failed_log(e):
     """違反の確認が失敗したときのログ。原因を調べられるよう、エラーの種類と(あれば)HTTPの状態を出す
 
@@ -251,6 +277,12 @@ def moderation_failed_log(e):
 
     if isinstance(e, UpstreamError):
         log["status"] = e.status
+
+        # 429(上限超え・残高なし・混雑)のときは、OpenAIの error.code だけを出す
+        # (「insufficient_quota」「rate_limit_exceeded」など。メッセージ・キー・文章は出さない)
+        code = openai_error_code(e.details) if e.status == 429 else None
+        if code:
+            log["code"] = code
 
     return json.dumps(log)
 
@@ -298,7 +330,40 @@ def parse_api_key(value, key_name, secret_name):
     raise KeyError(f"{key_name} not found in {secret_name} (keys: {list(secret)})")
 
 
-def post_json(provider, url, headers, body, timeout=None):
+def gemini_media_resolution(photo_count):
+    """写真の枚数に応じた、Geminiの写真を読む細かさ(標準のときは None)"""
+    if photo_count >= GEMINI_LOW_RESOLUTION_FROM_PHOTOS:
+        return "MEDIA_RESOLUTION_LOW"
+
+    if photo_count >= GEMINI_MEDIUM_RESOLUTION_FROM_PHOTOS:
+        return "MEDIA_RESOLUTION_MEDIUM"
+
+    return None
+
+
+def run_with_deadline(work, seconds):
+    """work() を、全体で seconds 秒までに終える。間に合わなければ、socket.timeout にする
+
+    urlopen の timeout は、通信の1回ごと(接続・送信・受信)の待ち時間で、全体の制限ではない。
+    写真が多く、送るデータが大きいと、全体で、制限を超えてしまう。そのため、別のスレッドで
+    動かして、全体の時間で打ち切る(打ち切ったあとも、通信は裏で続くが、回答は使わない)。
+    """
+    pool = ThreadPoolExecutor(max_workers=1)
+    future = pool.submit(work)
+
+    try:
+        return future.result(timeout=max(0.1, seconds))
+    except FuturesTimeoutError as e:
+        raise socket.timeout("the request took too long") from e
+    finally:
+        pool.shutdown(wait=False)
+
+
+def post_json(provider, url, headers, body, timeout=None, total_timeout=None):
+    """JSONを送って、JSONを受け取る
+
+    timeout: 通信の1回ごとの待ち時間。total_timeout: 送信を含む、全体の制限(秒)
+    """
     request = urllib.request.Request(
         url,
         data=json.dumps(body).encode("utf-8"),
@@ -306,9 +371,15 @@ def post_json(provider, url, headers, body, timeout=None):
         method="POST",
     )
 
-    try:
+    def send():
         with urllib.request.urlopen(request, timeout=timeout) as response:
             return json.loads(response.read())
+
+    try:
+        if total_timeout is None:
+            return send()
+
+        return run_with_deadline(send, total_timeout)
     except urllib.error.HTTPError as e:
         raise UpstreamError(
             provider, e.code, e.read().decode("utf-8")
@@ -488,7 +559,7 @@ def ask_openai(api_key, message, images, context=None, info=None):
 
     if context is not None:
         lambda_left = context.get_remaining_time_in_millis() / 1000
-        wait = min(wait, lambda_left - RESERVED_SECONDS)
+        wait = min(wait, lambda_left - CUTOFF_RESERVE_SECONDS)
 
     try:
         data = post_json(
@@ -497,6 +568,7 @@ def ask_openai(api_key, message, images, context=None, info=None):
             {"Authorization": f"Bearer {api_key}"},
             payload,
             timeout=max(1, wait),
+            total_timeout=max(1, wait),
         )
     except (socket.timeout, TimeoutError, urllib.error.URLError) as e:
         # 返事が間に合わないときは、アプリが時間切れと分かるよう、AI側の失敗(502)にする
@@ -575,9 +647,16 @@ def ask_gemini(api_key, message, images, context=None, info=None):
 
         if context is not None:
             lambda_left = context.get_remaining_time_in_millis() / 1000
-            left = min(left, lambda_left - RESERVED_SECONDS)
+            left = min(left, lambda_left - CUTOFF_RESERVE_SECONDS)
 
         return left
+
+    # 写真が多いときは、写真を粗く読ませて、速く・少ないトークンで済ませる
+    media_resolution = gemini_media_resolution(len(images))
+    print(json.dumps({
+        "provider": "Gemini", "photos": len(images),
+        "mediaResolution": media_resolution or "default",
+    }))
 
     models = list(GEMINI_MODELS)
 
@@ -593,10 +672,19 @@ def ask_gemini(api_key, message, images, context=None, info=None):
         def request(with_thinking):
             body = {"contents": [{"role": "user", "parts": parts}]}
 
+            # 考える量と、写真の細かさ。考える量を外してやり直すときも、写真の細かさは残す
+            config = {}
+
             if with_thinking:
-                body["generationConfig"] = {
-                    "thinkingConfig": GEMINI_THINKING_CONFIG
-                }
+                config["thinkingConfig"] = GEMINI_THINKING_CONFIG
+
+            if media_resolution:
+                config["mediaResolution"] = media_resolution
+
+            if config:
+                body["generationConfig"] = config
+
+            wait = max(1, min(GEMINI_ATTEMPT_TIMEOUT, seconds_left()))
 
             return post_json(
                 "Gemini",
@@ -607,7 +695,9 @@ def ask_gemini(api_key, message, images, context=None, info=None):
                 # URLにキーを付けると、ログに残るため、ヘッダーで渡す
                 {"x-goog-api-key": api_key},
                 body,
-                timeout=max(1, min(GEMINI_ATTEMPT_TIMEOUT, seconds_left())),
+                timeout=wait,
+                # 送信も含めて、Lambdaの残りが少なくなる前に、必ず打ち切る
+                total_timeout=wait,
             )
 
         def fetch():
@@ -710,6 +800,7 @@ def ask_gemini(api_key, message, images, context=None, info=None):
             "output": usage.get("candidatesTokenCount", 0),
             "thoughts": usage.get("thoughtsTokenCount", 0),
             "total": tokens,
+            "mediaResolution": media_resolution or "default",
             "seconds": round(time.monotonic() - attempt_started, 1),
         }))
 
@@ -1214,31 +1305,33 @@ def lambda_handler(event, context):
             })
 
         # S3から画像を取得(どちらのAIにも、Base64で渡す)
-        # 500枚近い日記では、1枚ずつだと十数秒かかるため、並列に読む(順番は変えない)
+        # 500枚近い日記では、1枚ずつだと十数秒かかるため、並列に読む(順番は変えない)。
+        # メモリを減らすため、1枚ごとに、読んだ元のデータは捨て、Base64だけを残す
         def read_image(image):
             s3_object = s3.get_object(
                 Bucket=BUCKET_NAME,
                 Key=image["s3_key"],
             )
-            return s3_object["Body"].read()
+            image_bytes = s3_object["Body"].read()
+
+            size = image_size(image_bytes)
+            size_text = (
+                f"{size[0]}x{size[1]}:{len(image_bytes)}" if size
+                else f"?:{len(image_bytes)}"
+            )
+
+            return size_text, base64.b64encode(image_bytes).decode("utf-8")
 
         image_sizes = []
 
         if image_keys:
             workers = min(S3_READ_WORKERS, len(image_keys))
             with ThreadPoolExecutor(max_workers=workers) as pool:
-                all_bytes = list(pool.map(read_image, image_keys))
-        else:
-            all_bytes = []
+                results = list(pool.map(read_image, image_keys))
 
-        for image, image_bytes in zip(image_keys, all_bytes):
-            size = image_size(image_bytes)
-            image_sizes.append(
-                f"{size[0]}x{size[1]}:{len(image_bytes)}" if size
-                else f"?:{len(image_bytes)}"
-            )
-
-            image["base64"] = base64.b64encode(image_bytes).decode("utf-8")
+            for image, (size_text, encoded) in zip(image_keys, results):
+                image_sizes.append(size_text)
+                image["base64"] = encoded
 
         # AIに渡す画像の、縦横(ピクセル)とバイト数(画像のトークンと見比べるため)
         if image_sizes:

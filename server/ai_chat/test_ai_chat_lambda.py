@@ -982,7 +982,7 @@ class AskGeminiTimeoutTest(unittest.TestCase):
         queue = list(outcomes)
         self.sleeps = sleeps
 
-        def fake_post(provider, url, headers, body, timeout=None):
+        def fake_post(provider, url, headers, body, timeout=None, total_timeout=None):
             timeouts.append(timeout)
             result, seconds = queue.pop(0)
             clock[0] += seconds
@@ -1007,7 +1007,7 @@ class AskGeminiTimeoutTest(unittest.TestCase):
     def test_thinking_is_limited_and_retried_without_on_400(self):
         bodies = []
 
-        def fake_post(provider, url, headers, body, timeout=None):
+        def fake_post(provider, url, headers, body, timeout=None, total_timeout=None):
             bodies.append(body)
             if len(bodies) == 1:
                 raise m.UpstreamError("Gemini", 400, "bad thinking")
@@ -1022,6 +1022,116 @@ class AskGeminiTimeoutTest(unittest.TestCase):
             m.GEMINI_THINKING_CONFIG,
         )
         self.assertNotIn("generationConfig", bodies[1])
+
+    @staticmethod
+    def photos(count):
+        return [{"content_type": "image/jpeg", "base64": "QQ=="} for _ in range(count)]
+
+    def test_media_resolution_depends_on_the_number_of_photos(self):
+        cases = {0: None, 1: None, 100: None, 101: "MEDIA_RESOLUTION_MEDIUM",
+                 250: "MEDIA_RESOLUTION_MEDIUM", 251: "MEDIA_RESOLUTION_LOW",
+                 492: "MEDIA_RESOLUTION_LOW"}
+        for count, expected in cases.items():
+            self.assertEqual(m.gemini_media_resolution(count), expected, count)
+
+    def sent_bodies(self, count, outcomes=None):
+        bodies = []
+        queue = list(outcomes or [self.OK])
+
+        def fake_post(provider, url, headers, body, timeout=None, total_timeout=None):
+            bodies.append(body)
+            result = queue.pop(0)
+            if isinstance(result, Exception):
+                raise result
+            return result
+
+        printed = io.StringIO()
+        with mock.patch.object(m, "post_json", fake_post), mock.patch("sys.stdout", printed):
+            m.ask_gemini("key", "message", self.photos(count))
+
+        return bodies, printed.getvalue()
+
+    def test_many_photos_are_read_coarsely_and_the_value_is_logged(self):
+        for count, expected in ((100, None), (101, "MEDIA_RESOLUTION_MEDIUM"), (300, "MEDIA_RESOLUTION_LOW")):
+            bodies, logged = self.sent_bodies(count)
+            config = bodies[0]["generationConfig"]
+            self.assertEqual(config["thinkingConfig"], m.GEMINI_THINKING_CONFIG)
+            self.assertEqual(config.get("mediaResolution"), expected, count)
+            self.assertIn(f'"mediaResolution": "{expected or "default"}"', logged)
+
+    def test_media_resolution_stays_when_thinking_is_dropped_on_400(self):
+        bodies, _ = self.sent_bodies(300, [m.UpstreamError("Gemini", 400, "bad"), self.OK])
+
+        self.assertNotIn("thinkingConfig", bodies[1]["generationConfig"])
+        self.assertEqual(bodies[1]["generationConfig"]["mediaResolution"], "MEDIA_RESOLUTION_LOW")
+
+    def test_the_whole_request_is_cut_off_before_the_lambda_runs_out(self):
+        calls = []
+
+        def fake_post(provider, url, headers, body, timeout=None, total_timeout=None):
+            calls.append((timeout, total_timeout))
+            return self.OK
+
+        context = mock.Mock()
+        context.get_remaining_time_in_millis.return_value = 60_000
+
+        with mock.patch.object(m, "post_json", fake_post):
+            m.ask_gemini("key", "message", [], context)
+
+        self.assertEqual(calls, [(60 - m.CUTOFF_RESERVE_SECONDS,) * 2])
+        self.assertGreaterEqual(m.CUTOFF_RESERVE_SECONDS, 5)
+
+    def test_a_slow_request_is_cut_off_by_the_total_limit(self):
+        import time as real_time
+
+        def slow_urlopen(request, timeout=None):
+            real_time.sleep(2)
+            raise AssertionError("should have been cut off")
+
+        started = real_time.monotonic()
+        with mock.patch.object(m.urllib.request, "urlopen", slow_urlopen):
+            with self.assertRaises(TimeoutError):
+                m.post_json("Gemini", "https://example.test", {}, {}, timeout=10, total_timeout=0.2)
+
+        self.assertLess(real_time.monotonic() - started, 1.5)
+
+    def test_a_fast_request_and_errors_pass_through_the_total_limit(self):
+        class Response(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        with mock.patch.object(m.urllib.request, "urlopen", lambda r, timeout=None: Response(b'{"ok": 1}')):
+            self.assertEqual(m.post_json("G", "https://example.test", {}, {}, total_timeout=5), {"ok": 1})
+
+        error = m.urllib.error.HTTPError("https://example.test", 429, "x", {}, io.BytesIO(b'{"e": 1}'))
+        with mock.patch.object(m.urllib.request, "urlopen", mock.Mock(side_effect=error)):
+            with self.assertRaises(m.UpstreamError) as raised:
+                m.post_json("G", "https://example.test", {}, {}, total_timeout=5)
+        self.assertEqual((raised.exception.status, raised.exception.details), (429, '{"e": 1}'))
+
+    def test_moderation_failure_on_429_logs_only_the_openai_error_code(self):
+        details = json.dumps({"error": {
+            "message": "You exceeded your current quota, sk-secret",
+            "type": "insufficient_quota", "code": "insufficient_quota"}})
+        logged = m.moderation_failed_log(m.UpstreamError("OpenAI", 429, details))
+
+        self.assertEqual(json.loads(logged), {
+            "warning": "moderation_failed", "error": "UpstreamError",
+            "status": 429, "code": "insufficient_quota"})
+        self.assertNotIn("secret", logged)
+        self.assertNotIn("exceeded", logged)
+
+    def test_moderation_log_ignores_unsafe_or_missing_codes_and_other_statuses(self):
+        for details in ("not json", "{}", json.dumps({"error": {"code": "has space!"}}),
+                        json.dumps({"error": {"code": None}}), json.dumps({"error": {"code": "x" * 100}})):
+            logged = json.loads(m.moderation_failed_log(m.UpstreamError("OpenAI", 429, details)))
+            self.assertNotIn("code", logged, details)
+
+        other = json.dumps({"error": {"code": "invalid_api_key"}})
+        self.assertNotIn("code", json.loads(m.moderation_failed_log(m.UpstreamError("OpenAI", 401, other))))
 
     def test_only_flash_lite_is_used(self):
         self.assertEqual(["gemini-3.5-flash-lite"], m.GEMINI_MODELS)
@@ -1089,7 +1199,7 @@ class AskGeminiTimeoutTest(unittest.TestCase):
     # --- 実際に答えたモデルの名前 ---
 
     def test_the_answering_model_is_reported(self):
-        def fake_post(provider, url, headers, body, timeout=None):
+        def fake_post(provider, url, headers, body, timeout=None, total_timeout=None):
             return self.OK
 
         info = {}
@@ -1240,8 +1350,12 @@ class AskOpenAiTest(unittest.TestCase):
         with mock.patch.object(m, "post_json", return_value=self.PLAIN) as post:
             m.ask_openai("key", "こんにちは", [], context)
 
+        # Lambdaの残りが5秒になる前に、必ず打ち切る(送信を含めた全体の制限も同じ)
         self.assertEqual(
-            post.call_args.kwargs["timeout"], 30 - m.RESERVED_SECONDS
+            post.call_args.kwargs["timeout"], 30 - m.CUTOFF_RESERVE_SECONDS
+        )
+        self.assertEqual(
+            post.call_args.kwargs["total_timeout"], 30 - m.CUTOFF_RESERVE_SECONDS
         )
 
     def test_timeout_becomes_an_upstream_error_the_app_can_recognize(self):
