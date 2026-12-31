@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../diary_create/domain/entities/photo.dart';
 import '../../../diary_create/presentation/ui/widgets/photo_selection_card.dart';
+import '../../../diary_create/presentation/ui/widgets/photo_viewer_page.dart';
 import '../../application/providers/diary_providers.dart';
 import '../../domain/entities/diary.dart';
 import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
@@ -110,6 +111,8 @@ class _DiaryEditScreenState extends ConsumerState<DiaryEditScreen> {
             onChanged: (photos) {
               setState(() => _photos = photos);
             },
+            onPhotoTap: (i) =>
+                showPhotoViewer(context, _photos, initialIndex: i),
           ),
         ],
       ),

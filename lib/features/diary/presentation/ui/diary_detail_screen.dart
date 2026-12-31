@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../diary_create/domain/entities/photo.dart';
-import '../../../diary_create/presentation/ui/widgets/photo_thumbnail.dart';
+import '../../../diary_create/presentation/ui/widgets/photo_strip.dart';
+import '../../../diary_create/presentation/ui/widgets/photo_viewer_page.dart';
 import '../../application/providers/diary_providers.dart';
 import '../../domain/entities/diary.dart';
 import 'diary_edit_screen.dart';
@@ -64,27 +65,20 @@ class DiaryDetailScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 12),
           if (diary.photoIds.isNotEmpty) ...[
-            SizedBox(
-              height: 96,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                itemCount: diary.photoIds.length,
-                separatorBuilder: (context, index) => const SizedBox(width: 6),
-                itemBuilder: (context, index) {
-                  return SizedBox(
-                    width: 96,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: PhotoThumbnail(
-                        photo: Photo(
-                          id: diary.photoIds[index],
-                          createdAt: diary.date,
-                        ),
-                      ),
-                    ),
-                  );
-                },
-              ),
+            // 写真をタップすると、全画面で見られる(めくる・拡大)
+            Builder(
+              builder: (context) {
+                final photos = [
+                  for (final id in diary.photoIds)
+                    Photo(id: id, createdAt: diary.date),
+                ];
+                return PhotoStrip(
+                  photos: photos,
+                  size: 96,
+                  radius: 8,
+                  onTap: (i) => showPhotoViewer(context, photos, initialIndex: i),
+                );
+              },
             ),
             const SizedBox(height: 12),
           ],

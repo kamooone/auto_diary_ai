@@ -18,6 +18,7 @@ import '../providers/diary_create_provider.dart';
 import 'widgets/diary_period_text.dart';
 import 'diary_ai_screen.dart';
 import 'widgets/photo_selection_card.dart';
+import 'widgets/photo_viewer_page.dart';
 import 'package:auto_diary_ai/common/extensions/build_context_ext.dart';
 
 /// 日記を自分で書く画面
@@ -141,6 +142,11 @@ class _DiaryCreateScreenState extends ConsumerState<DiaryCreateScreen> {
           PhotoSelectionCard(
             photos: state.selectedPhotos,
             onChanged: viewModel.setSelectedPhotos,
+            onPhotoTap: (i) => showPhotoViewer(
+              context,
+              state.selectedPhotos,
+              initialIndex: i,
+            ),
           ),
           const SizedBox(height: 24),
 
