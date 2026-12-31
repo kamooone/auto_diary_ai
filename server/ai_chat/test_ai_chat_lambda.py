@@ -1497,6 +1497,93 @@ class ImageHandlingTest(unittest.TestCase):
         self.assertEqual(logged, {"warning": "moderation_failed", "error": "KeyError"})
 
 
+class RecordOrderTest(unittest.TestCase):
+    """成功時は「写真の削除 → トークンを引く → 回答」の順。残り時間がなければ、引かない"""
+
+    def setUp(self):
+        fake_dynamo.tables = {"usage": {}, "accounts": {}, "devices": {}}
+        for name, value in (
+            ("ask_gemini", mock.Mock(return_value=("本文あり\n日記です。", 1000))),
+            ("get_gemini_api_key", mock.Mock(return_value="k")),
+            ("check_content", mock.Mock(return_value=([], []))),
+        ):
+            patcher = mock.patch.object(m, name, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+        self.calls = mock.Mock()
+        self.s3 = mock.MagicMock()
+        self.s3.get_object.return_value = {"Body": io.BytesIO(b"image")}
+        self.s3.delete_objects.side_effect = lambda **k: self.calls.delete(k) or {}
+        real_record = m.record_usage
+        self.record = mock.Mock(side_effect=lambda *a, **k: (self.calls.record(), real_record(*a, **k))[1])
+
+    def event(self):
+        event = chat_event()
+        body = json.loads(event["body"])
+        body["prompt"] = {
+            "kind": "diary", "style": "diary", "diaryDate": "2026-01-01",
+            "startDate": "2026-01-01", "endDate": "2026-01-01",
+        }
+        body["images"] = [{"s3_key": "a", "content_type": "image/jpeg"}]
+        event["body"] = json.dumps(body)
+        return event
+
+    def run_handler(self, remaining_millis=60_000, event=None):
+        context = mock.Mock()
+        context.get_remaining_time_in_millis.return_value = remaining_millis
+
+        with mock.patch.object(m, "s3", self.s3), \
+                mock.patch.object(m, "record_usage", self.record), \
+                mock.patch.object(m.diary_prompts, "is_empty_diary_answer", return_value=False):
+            result = m.lambda_handler(event or self.event(), context)
+
+        return result["statusCode"], json.loads(result["body"])
+
+    def test_写真の削除のあとに_トークンを引く(self):
+        status, _ = self.run_handler()
+
+        self.assertEqual(status, 200)
+        self.assertEqual([c[0] for c in self.calls.mock_calls], ["delete", "record"])
+
+    def test_成功時の削除は1回だけ(self):
+        self.run_handler()
+        self.assertEqual(self.s3.delete_objects.call_count, 1)
+
+    def test_残り時間が3秒未満なら_引かずに時間切れを返す(self):
+        status, body = self.run_handler(remaining_millis=2_900)
+
+        self.assertEqual(status, 502)
+        self.assertIn("timed out", json.dumps(body).lower())
+        self.record.assert_not_called()
+        # 写真は消えている(1回だけ)
+        self.assertEqual(self.s3.delete_objects.call_count, 1)
+
+    def test_残り時間がちょうど3秒なら_引く(self):
+        status, _ = self.run_handler(remaining_millis=3_000)
+        self.assertEqual(status, 200)
+        self.record.assert_called_once()
+
+    def test_写真の削除に失敗しても_日記は返り_トークンも引かれる(self):
+        self.s3.delete_objects.side_effect = RuntimeError("s3 down")
+
+        with mock.patch("traceback.print_exc"):
+            status, body = self.run_handler()
+
+        self.assertEqual(status, 200)
+        self.assertIn("answer", body)
+        self.record.assert_called_once()
+
+    def test_AIが失敗したときも_写真は消し_トークンは引かない(self):
+        m.ask_gemini.side_effect = m.UpstreamError("gemini", 503, "busy")
+
+        status, _ = self.run_handler()
+
+        self.assertEqual(status, 502)
+        self.assertEqual(self.s3.delete_objects.call_count, 1)
+        self.record.assert_not_called()
+
+
 class UnsetLimitTest(unittest.TestCase):
     def test_上限の環境変数がないと_起動のときにエラーで止まる(self):
         env = {k: v for k, v in os.environ.items() if not k.startswith("MONTHLY_LIMIT_")}

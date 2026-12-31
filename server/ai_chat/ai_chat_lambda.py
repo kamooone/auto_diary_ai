@@ -1110,8 +1110,14 @@ def lambda_handler(event, context):
 
     image_keys = []
 
-    # アプリがアップロードした画像(どう終わっても、最後にS3から消す)
+    # アプリがアップロードした画像(どう終わっても、S3から消す)
     uploaded_images = None
+
+    def delete_images_once():
+        """写真を消す(2回目以降は、何もしない)。成功時は、回答を返す前に呼ぶ"""
+        nonlocal uploaded_images
+        images, uploaded_images = uploaded_images, None
+        delete_uploaded_images(images)
 
     try:
         if is_plan_usage_request(event):
@@ -1272,6 +1278,24 @@ def lambda_handler(event, context):
                 "details": "no diary body in the answer",
             })
 
+        # 写真を消してから、トークンを引く(引いたあとに時間切れで、日記が届かない、を避けるため)
+        delete_images_once()
+
+        # 引く前に、残り時間を確かめる。足りなければ、引かずに時間切れとして返す
+        # (日記は届かないので、トークンは使わせない)
+        remaining = context.get_remaining_time_in_millis() if context is not None else None
+
+        if isinstance(remaining, (int, float)) and remaining / 1000 < RESERVED_SECONDS:
+            print(json.dumps({
+                "model": model, "tokens": tokens, "action": "no_time_to_record",
+                "remainingMillis": remaining,
+            }))
+
+            return response(UPSTREAM_ERROR_STATUS, {
+                "error": "request timed out",
+                "details": "no time left to record the usage",
+            })
+
         # 使ったトークンを、毎月の枠 → アカウントのトークンの順に減らす
         from_allowance, from_balance = record_usage(
             state["usage_key"], plan, state["account_id"], tokens,
@@ -1319,5 +1343,5 @@ def lambda_handler(event, context):
 
     finally:
 
-        # 成功しても、失敗しても、写真は残さない
-        delete_uploaded_images(uploaded_images)
+        # 成功しても、失敗しても、写真は残さない(成功時は、すでに消してある)
+        delete_images_once()
