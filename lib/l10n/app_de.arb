@@ -544,6 +544,7 @@
   "csHint": "Nachricht an {model} (z. B. kürzer)",
   "gfAdTitle": "Werbung ansehen?",
   "gfAdBody": "Damit die KI Ihr Tagebuch schreibt, müssen Sie eine Werbung (Video) bis zum Ende ansehen.",
+  "gfAdHeavyNote": "Wenn mehr als {tokens} Tokens verbraucht werden, wird nach dem Speichern des Tagebuchs möglicherweise noch eine Werbung gezeigt.",
   "gfWatchAd": "Werbung ansehen",
   "gfAdIncomplete": "Sehen Sie die Werbung bis zum Ende, damit die KI schreibt",
   "gfRemaining": " (noch {tokens} diesen Monat)",

@@ -1034,6 +1034,14 @@
   },
   "gfAdTitle": "Watch an ad?",
   "gfAdBody": "To have the AI write your diary, you need to watch an ad (video) to the end.",
+  "gfAdHeavyNote": "If more than {tokens} tokens are used, an ad may also be shown after you save the diary.",
+  "@gfAdHeavyNote": {
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
   "gfWatchAd": "Watch ad",
   "gfAdIncomplete": "Watch the ad to the end to have the AI write your diary",
   "gfRemaining": " ({tokens} left this month)",

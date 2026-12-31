@@ -544,6 +544,7 @@
   "csHint": "Pesan untuk {model} (contoh: buat lebih singkat)",
   "gfAdTitle": "Tonton iklan?",
   "gfAdBody": "Agar AI menulis buku harian, Anda perlu menonton iklan (video) sampai selesai.",
+  "gfAdHeavyNote": "Jika token yang terpakai lebih dari {tokens}, iklan mungkin juga ditampilkan setelah buku harian disimpan.",
   "gfWatchAd": "Tonton iklan",
   "gfAdIncomplete": "Tonton iklan sampai selesai agar AI menulis buku harian",
   "gfRemaining": " (sisa {tokens} bulan ini)",

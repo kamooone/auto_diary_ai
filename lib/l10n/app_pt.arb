@@ -544,6 +544,7 @@
   "csHint": "Mensagem para {model} (ex.: mais curto)",
   "gfAdTitle": "Assistir a um anúncio?",
   "gfAdBody": "Para a IA escrever o diário, é preciso assistir a um anúncio (vídeo) até o fim.",
+  "gfAdHeavyNote": "Se forem gastos mais de {tokens} tokens, um anúncio também pode ser exibido depois de salvar o diário.",
   "gfWatchAd": "Assistir",
   "gfAdIncomplete": "Assista ao anúncio até o fim para a IA escrever o diário",
   "gfRemaining": " (restam {tokens} neste mês)",

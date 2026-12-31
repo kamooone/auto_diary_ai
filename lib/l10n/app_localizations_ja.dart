@@ -1820,6 +1820,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get gfAdBody => 'AIに日記を書いてもらうには、広告(動画)を最後まで見る必要があります。';
 
   @override
+  String gfAdHeavyNote(String tokens) {
+    return '消費トークンが$tokensを超えたときは、日記を保存したあとにも、広告が表示されることがあります。';
+  }
+
+  @override
   String get gfWatchAd => '広告を見る';
 
   @override

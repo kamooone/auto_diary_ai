@@ -1902,6 +1902,11 @@ class AppLocalizationsId extends AppLocalizations {
       'Agar AI menulis buku harian, Anda perlu menonton iklan (video) sampai selesai.';
 
   @override
+  String gfAdHeavyNote(String tokens) {
+    return 'Jika token yang terpakai lebih dari $tokens, iklan mungkin juga ditampilkan setelah buku harian disimpan.';
+  }
+
+  @override
   String get gfWatchAd => 'Tonton iklan';
 
   @override

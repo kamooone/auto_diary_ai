@@ -544,6 +544,7 @@
   "csHint": "想告訴{model}的事(例：想寫短一點)",
   "gfAdTitle": "要看廣告嗎？",
   "gfAdBody": "要讓AI寫日記，需要把廣告(影片)看完。",
+  "gfAdHeavyNote": "消耗代幣超過{tokens}時，儲存日記後也可能會顯示廣告。",
   "gfWatchAd": "看廣告",
   "gfAdIncomplete": "看完廣告後，就能讓AI寫日記",
   "gfRemaining": "(本月剩餘 {tokens})",

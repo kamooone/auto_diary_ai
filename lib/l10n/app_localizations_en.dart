@@ -1923,6 +1923,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'To have the AI write your diary, you need to watch an ad (video) to the end.';
 
   @override
+  String gfAdHeavyNote(String tokens) {
+    return 'If more than $tokens tokens are used, an ad may also be shown after you save the diary.';
+  }
+
+  @override
   String get gfWatchAd => 'Watch ad';
 
   @override

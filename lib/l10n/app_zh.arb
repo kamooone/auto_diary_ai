@@ -544,6 +544,7 @@
   "csHint": "想告诉{model}的事(例：想写短一点)",
   "gfAdTitle": "要看广告吗？",
   "gfAdBody": "要让AI写日记，需要把广告(视频)看完。",
+  "gfAdHeavyNote": "消耗令牌超过{tokens}时，保存日记后也可能会显示广告。",
   "gfWatchAd": "看广告",
   "gfAdIncomplete": "看完广告后，就能让AI写日记",
   "gfRemaining": "(本月剩余 {tokens})",

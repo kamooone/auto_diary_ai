@@ -8,6 +8,7 @@ import '../../../../common/widgets/app_card.dart';
 import '../../../../common/widgets/app_tag.dart';
 import '../../../../common/widgets/app_text_field.dart';
 import '../../../../common/widgets/confirm_dialog.dart';
+import '../../../ads/application/ads_provider.dart';
 import '../../../ai/application/providers/ai_model_provider.dart';
 import '../../domain/services/diary_copy_text.dart';
 import '../providers/diary_create_provider.dart';
@@ -29,6 +30,9 @@ class _DiaryResultScreenState extends ConsumerState<DiaryResultScreen> {
 
   // 書き終えたあと、ゲージを100%まで満たしている間(満たし終えたら、確認画面にする)
   var _isFinishing = false;
+
+  // 保存してから、ホームに戻るまでの間(広告を待つ間に、もう一度保存されるのを防ぐ)
+  var _isSaving = false;
 
   @override
   void initState() {
@@ -148,7 +152,7 @@ class _DiaryResultScreenState extends ConsumerState<DiaryResultScreen> {
                             child: PrimaryButton(
                               icon: Icons.save_outlined,
                               label: context.l10n.rsSave,
-                              onPressed: isEmpty ? null : _save,
+                              onPressed: isEmpty || _isSaving ? null : _save,
                             ),
                           ),
                         ],
@@ -185,10 +189,22 @@ class _DiaryResultScreenState extends ConsumerState<DiaryResultScreen> {
     final l10n = context.l10n;
 
     final viewModel = ref.read(diaryCreateProvider.notifier);
+    final adPolicy = ref.read(adPolicyProvider);
+    final usedTokens = ref.read(diaryCreateProvider).generatedTokens;
+
+    setState(() => _isSaving = true);
+
     final saved = await viewModel.saveGeneratedDiary(
       title: _titleController.text,
       content: _contentController.text,
     );
+
+    if (saved) {
+      // 保存が終わってから、広告を出す(広告の途中でアプリを閉じても、日記は残る)
+      await adPolicy.afterSave(usedTokens: usedTokens);
+    } else if (mounted) {
+      setState(() => _isSaving = false);
+    }
 
     messenger.showSnackBar(
       SnackBar(content: Text(saved ? l10n.dcSaved : l10n.commonSaveFailed)),

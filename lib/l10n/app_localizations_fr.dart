@@ -1950,6 +1950,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Pour que l\'IA écrive votre journal, regardez une publicité (vidéo) jusqu\'au bout.';
 
   @override
+  String gfAdHeavyNote(String tokens) {
+    return 'Si plus de $tokens jetons sont consommés, une publicité peut aussi s\'afficher après l\'enregistrement du journal.';
+  }
+
+  @override
   String get gfWatchAd => 'Regarder';
 
   @override

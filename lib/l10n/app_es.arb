@@ -544,6 +544,7 @@
   "csHint": "Mensaje para {model} (ej.: más corto)",
   "gfAdTitle": "¿Ver un anuncio?",
   "gfAdBody": "Para que la IA escriba tu diario, tienes que ver un anuncio (vídeo) hasta el final.",
+  "gfAdHeavyNote": "Si se gastan más de {tokens} tokens, es posible que también se muestre un anuncio después de guardar el diario.",
   "gfWatchAd": "Ver anuncio",
   "gfAdIncomplete": "Ve el anuncio hasta el final para que la IA escriba tu diario",
   "gfRemaining": " (quedan {tokens} este mes)",

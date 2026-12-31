@@ -1938,6 +1938,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Para que la IA escriba tu diario, tienes que ver un anuncio (vídeo) hasta el final.';
 
   @override
+  String gfAdHeavyNote(String tokens) {
+    return 'Si se gastan más de $tokens tokens, es posible que también se muestre un anuncio después de guardar el diario.';
+  }
+
+  @override
   String get gfWatchAd => 'Ver anuncio';
 
   @override

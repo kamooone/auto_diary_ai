@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../app/router/app_routes.dart';
 import '../../../ads/application/ads_provider.dart';
+import '../../../ads/domain/ad_policy.dart';
 import '../../../age_signal/application/age_signal_providers.dart';
 import '../../../ai/application/providers/ai_model_provider.dart';
 import '../../../ai/presentation/widgets/ai_send_consent_dialog.dart';
@@ -35,7 +36,12 @@ Future<bool> confirmBeforeGenerate(
     builder: (context) => AlertDialog(
       scrollable: true,
       title: Text(context.l10n.gfAdTitle),
-      content: Text(context.l10n.gfAdBody),
+      content: Text([
+        context.l10n.gfAdBody,
+        // トークンを多く使いそうなときは、保存のあとの広告も、先に知らせる
+        if (estimatedTokens > AdPolicy.heavyUseNoticeTokens)
+          context.l10n.gfAdHeavyNote(formatTokens(AdPolicy.heavyUseTokens)),
+      ].join('\n\n')),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),

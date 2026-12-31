@@ -63,6 +63,35 @@ void main() {
     });
   });
 
+  group('AIが書いた日記を保存したあと', () {
+    test('使ったトークンが15,000を超えたときだけ、広告を表示する', () async {
+      final policy = AdPolicy(gateway: gateway, enabled: true);
+
+      await policy.afterSave(usedTokens: 0);
+      await policy.afterSave(usedTokens: 15000);
+      expect(gateway.interstitialCount, 0);
+
+      await policy.afterSave(usedTokens: 15001);
+      expect(gateway.interstitialCount, 1);
+    });
+
+    test('広告の表示に失敗しても、先へ進める', () async {
+      gateway.throws = true;
+
+      await AdPolicy(gateway: gateway, enabled: true)
+          .afterSave(usedTokens: 20000);
+
+      expect(gateway.interstitialCount, 1);
+    });
+
+    test('広告を表示しない設定のときは、広告を出さない', () async {
+      await AdPolicy(gateway: gateway, enabled: false)
+          .afterSave(usedTokens: 20000);
+
+      expect(gateway.interstitialCount, 0);
+    });
+  });
+
   group('AIに日記を書いてもらう前', () {
     test('リワード広告を最後まで見たら、先へ進める', () async {
       final allowed =

@@ -544,6 +544,7 @@
   "csHint": "{model}に伝えたいこと(例: もっと短くしたい)",
   "gfAdTitle": "広告を見ますか？",
   "gfAdBody": "AIに日記を書いてもらうには、広告(動画)を最後まで見る必要があります。",
+  "gfAdHeavyNote": "消費トークンが{tokens}を超えたときは、日記を保存したあとにも、広告が表示されることがあります。",
   "gfWatchAd": "広告を見る",
   "gfAdIncomplete": "広告を最後まで見ると、AIに日記を書いてもらえます",
   "gfRemaining": "(今月の残り {tokens})",

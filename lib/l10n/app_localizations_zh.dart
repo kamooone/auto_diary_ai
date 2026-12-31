@@ -1790,6 +1790,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gfAdBody => '要让AI写日记，需要把广告(视频)看完。';
 
   @override
+  String gfAdHeavyNote(String tokens) {
+    return '消耗令牌超过$tokens时，保存日记后也可能会显示广告。';
+  }
+
+  @override
   String get gfWatchAd => '看广告';
 
   @override
@@ -3814,6 +3819,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get gfAdBody => '要讓AI寫日記，需要把廣告(影片)看完。';
+
+  @override
+  String gfAdHeavyNote(String tokens) {
+    return '消耗代幣超過$tokens時，儲存日記後也可能會顯示廣告。';
+  }
 
   @override
   String get gfWatchAd => '看廣告';

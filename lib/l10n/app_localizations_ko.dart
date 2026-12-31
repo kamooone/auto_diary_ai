@@ -1832,6 +1832,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get gfAdBody => 'AI에게 일기를 맡기려면 광고(동영상)를 끝까지 봐야 합니다.';
 
   @override
+  String gfAdHeavyNote(String tokens) {
+    return '소모 토큰이 $tokens을 넘으면 일기를 저장한 뒤에도 광고가 표시될 수 있습니다.';
+  }
+
+  @override
   String get gfWatchAd => '광고 보기';
 
   @override

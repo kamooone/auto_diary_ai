@@ -1892,6 +1892,11 @@ class AppLocalizationsVi extends AppLocalizations {
       'Để AI viết nhật ký, bạn cần xem hết quảng cáo (video).';
 
   @override
+  String gfAdHeavyNote(String tokens) {
+    return 'Nếu tốn hơn $tokens token, quảng cáo cũng có thể hiển thị sau khi bạn lưu nhật ký.';
+  }
+
+  @override
   String get gfWatchAd => 'Xem quảng cáo';
 
   @override

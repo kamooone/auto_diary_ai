@@ -1933,6 +1933,11 @@ class AppLocalizationsPt extends AppLocalizations {
       'Para a IA escrever o diário, é preciso assistir a um anúncio (vídeo) até o fim.';
 
   @override
+  String gfAdHeavyNote(String tokens) {
+    return 'Se forem gastos mais de $tokens tokens, um anúncio também pode ser exibido depois de salvar o diário.';
+  }
+
+  @override
   String get gfWatchAd => 'Assistir';
 
   @override

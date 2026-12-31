@@ -544,6 +544,7 @@
   "csHint": "{model}에게 전하고 싶은 것(예: 더 짧게 하고 싶어요)",
   "gfAdTitle": "광고를 볼까요?",
   "gfAdBody": "AI에게 일기를 맡기려면 광고(동영상)를 끝까지 봐야 합니다.",
+  "gfAdHeavyNote": "소모 토큰이 {tokens}을 넘으면 일기를 저장한 뒤에도 광고가 표시될 수 있습니다.",
   "gfWatchAd": "광고 보기",
   "gfAdIncomplete": "광고를 끝까지 보면 AI에게 일기를 맡길 수 있습니다",
   "gfRemaining": "(이번 달 남은 {tokens})",

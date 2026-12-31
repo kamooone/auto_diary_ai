@@ -42,6 +42,9 @@ class DiaryCreateState {
   /// 使用したモデルの名前(AIを使わないとき、分からないときは空文字)
   final String generatedModel;
 
+  /// この日記を書くのに使ったトークン(AIを使わないとき、分からないときは0)
+  final int generatedTokens;
+
   final String? errorMessage;
   final bool isLoading;
 
@@ -104,6 +107,7 @@ class DiaryCreateState {
     this.generatedDiary = '',
     this.generatedByAi = true,
     this.generatedModel = '',
+    this.generatedTokens = 0,
     this.errorMessage,
     this.isLoading = false,
     this.expectedSeconds = 0,
@@ -138,6 +142,7 @@ class DiaryCreateState {
     String? generatedDiary,
     bool? generatedByAi,
     String? generatedModel,
+    int? generatedTokens,
     String? errorMessage,
     bool clearError = false,
     bool? isLoading,
@@ -172,6 +177,7 @@ class DiaryCreateState {
       generatedDiary: generatedDiary ?? this.generatedDiary,
       generatedByAi: generatedByAi ?? this.generatedByAi,
       generatedModel: generatedModel ?? this.generatedModel,
+      generatedTokens: generatedTokens ?? this.generatedTokens,
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
       isLoading: isLoading ?? this.isLoading,
       expectedSeconds: expectedSeconds ?? this.expectedSeconds,
@@ -623,6 +629,7 @@ class DiaryCreateViewModel extends AutoDisposeNotifier<DiaryCreateState> {
         generatedDiary: SummaryJoin.content(diaries, ref.read(appLanguageProvider)),
         generatedByAi: false,
         generatedModel: '',
+        generatedTokens: 0,
         isLoading: false,
         clearError: true,
       );
@@ -667,10 +674,15 @@ class DiaryCreateViewModel extends AutoDisposeNotifier<DiaryCreateState> {
     );
 
     try {
+      // 使ったトークン = 書いたあとの今月の累計 − 書く前の累計
+      final before = ref.read(usageProvider)?.usedTokens;
       final result = await request();
 
       // 今月の使用量を、画面に反映する
       final usage = result.usage;
+      final used = usage != null && before != null && usage.usedTokens >= before
+          ? usage.usedTokens - before
+          : 0;
       if (usage != null) ref.read(usageProvider.notifier).update(usage);
 
       if (_isDisposed) return;
@@ -681,6 +693,7 @@ class DiaryCreateViewModel extends AutoDisposeNotifier<DiaryCreateState> {
         generatedByAi: true,
         // サーバーが教えてくれたモデル。なければ、選んでいるAIの名前(Gemini・GPT)
         generatedModel: result.modelName ?? ref.read(aiModelProvider).label,
+        generatedTokens: used,
         isLoading: false,
       );
     } on UsageLimitExceededException catch (e) {

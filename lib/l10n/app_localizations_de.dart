@@ -1942,6 +1942,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Damit die KI Ihr Tagebuch schreibt, müssen Sie eine Werbung (Video) bis zum Ende ansehen.';
 
   @override
+  String gfAdHeavyNote(String tokens) {
+    return 'Wenn mehr als $tokens Tokens verbraucht werden, wird nach dem Speichern des Tagebuchs möglicherweise noch eine Werbung gezeigt.';
+  }
+
+  @override
   String get gfWatchAd => 'Werbung ansehen';
 
   @override

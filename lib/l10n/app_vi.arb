@@ -544,6 +544,7 @@
   "csHint": "Nhắn cho {model} (VD: Viết ngắn hơn)",
   "gfAdTitle": "Xem quảng cáo?",
   "gfAdBody": "Để AI viết nhật ký, bạn cần xem hết quảng cáo (video).",
+  "gfAdHeavyNote": "Nếu tốn hơn {tokens} token, quảng cáo cũng có thể hiển thị sau khi bạn lưu nhật ký.",
   "gfWatchAd": "Xem quảng cáo",
   "gfAdIncomplete": "Xem hết quảng cáo để AI viết nhật ký",
   "gfRemaining": " (còn {tokens} trong tháng)",

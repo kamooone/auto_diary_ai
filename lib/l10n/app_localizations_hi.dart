@@ -1887,6 +1887,11 @@ class AppLocalizationsHi extends AppLocalizations {
       'AI से डायरी लिखवाने के लिए विज्ञापन (वीडियो) पूरा देखना होगा।';
 
   @override
+  String gfAdHeavyNote(String tokens) {
+    return 'अगर $tokens से ज़्यादा टोकन खर्च हों, तो डायरी सेव करने के बाद भी विज्ञापन दिख सकता है।';
+  }
+
+  @override
   String get gfWatchAd => 'विज्ञापन देखें';
 
   @override

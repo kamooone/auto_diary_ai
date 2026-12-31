@@ -9,6 +9,25 @@ class AdPolicy {
 
   const AdPolicy({required this.gateway, required this.enabled});
 
+  /// 1回の作成で使ったトークンが、これを超えたら、保存のあとにも広告を出す
+  static const heavyUseTokens = 15000;
+
+  /// 作成の前の見積もりが、これを超えたら、保存のあとの広告を、先に知らせる
+  /// (見積もりは、実際の75〜80%ほどになるため、[heavyUseTokens] より小さくする)
+  static const heavyUseNoticeTokens = 11000;
+
+  /// AIが書いた日記を保存したあと、ホームに戻る前に、インタースティシャル広告を出す
+  /// ([usedTokens] は、その日記を書くのに使ったトークン。多く使ったときだけ出す)
+  Future<void> afterSave({required int usedTokens}) async {
+    if (!enabled || usedTokens <= heavyUseTokens) return;
+
+    try {
+      await gateway.showInterstitial();
+    } catch (_) {
+      // 広告の失敗で、ホームに戻れなくならないようにする
+    }
+  }
+
   /// AIに書き方を相談する直前に、インタースティシャル広告を出す
   Future<void> beforeConsult() async {
     if (!enabled) return;

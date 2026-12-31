@@ -544,6 +544,7 @@
   "csHint": "Message pour {model} (ex. : plus court)",
   "gfAdTitle": "Regarder une publicité ?",
   "gfAdBody": "Pour que l'IA écrive votre journal, regardez une publicité (vidéo) jusqu'au bout.",
+  "gfAdHeavyNote": "Si plus de {tokens} jetons sont consommés, une publicité peut aussi s'afficher après l'enregistrement du journal.",
   "gfWatchAd": "Regarder",
   "gfAdIncomplete": "Regardez la publicité jusqu'au bout pour que l'IA écrive",
   "gfRemaining": " (reste {tokens} ce mois-ci)",
