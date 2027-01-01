@@ -2,7 +2,7 @@
 
 Established: 15 November 2026
 
-Last revised: 15 December 2026
+Last revised: 1 January 2027
 
 The developer ("Developer") of "Your Trail" (Japanese name: あなたの軌跡; the "App") handles information in the App as follows.
 
