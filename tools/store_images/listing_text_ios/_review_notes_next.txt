@@ -1,0 +1,44 @@
+■App Reviewに関する情報のメモ(次の申請。英語。4,000文字まで)
+「App Reviewに関する情報」→「メモ」に、下の文をすべて貼る。前回(249)のメモを元に、広告と年齢の区分を足したもの。
+
+Changes since build 249: full-screen diary photos; ad changes (section 4); age range where required by law (section 5). The AI consent screen (Guidelines 5.1.1(i), 5.1.2(i)) is unchanged (section 3).
+
+1. Screen recording
+Recorded on a physical device. The first (build 247) shows the main flow and the optional points account (create, link, delete). The second (build 249, Japanese UI, English captions) shows the consent screen.
+
+No user-generated content is shared with other users; no paid content.
+
+2. Purpose and target audience
+Your Trail ("あなたの軌跡") is a personal diary app for adults (18+).
+It records where the user stayed and moved (with permission) and lets the user choose their own material - activity history, photos, quick notes, their own X posts - so an AI service can write a draft diary, which the user reviews and edits before saving.
+Users can also write diaries by hand and look back with a map and a calendar. Diaries, notes and activity history are stored on the device.
+
+3. Setup and main features
+- No account or sign-in is required to use the main features.
+- On first launch, choose a language.
+- Quick notes: on the Home tab, switch to "Notes" and tap the "+" button.
+- Activity history: tap the map icon at the top right and allow location access.
+- AI diary: on the Home tab, tap "Write diary" > "Have the AI write your diary", select material, and tap "Have Gemini write the diary". A consent screen explains what is sent (selected photos, notes, X posts, activity history, diaries, instructions) and to whom (via the developer's AWS server to Google or OpenAI; text also to OpenAI Moderation). Nothing is sent unless the user taps "Agree and send" or "Agree and send (don't ask again)"; "Don't agree" sends nothing. It is shown every time by default and can be turned back on in Settings > "Confirm before sending to AI". The same screen appears before "Create a review" and "Ask about the structure". A rewarded ad follows consent.
+- X posts (optional): the user's own posts, via the X app's share sheet or their X archive file (Settings > Import X archive).
+- Points (optional): Settings > "Points & games" opens the developer's points web page in Safari; its account is only for this feature and can be deleted there.
+- Customer support: Settings > "Contact us".
+
+4. External services used
+- AI: Google Gemini API and OpenAI API (GPT) for drafts; OpenAI Moderation API to check text first.
+- Developer's server: Amazon Web Services (incl. temporary photo upload and the points account).
+- Google AdMob and Google User Messaging Platform (ads and consent): banner ads; a rewarded ad before the AI writes a diary; an interstitial ad before the AI consultation chat and after saving an AI diary that used over 15,000 tokens. If an ad can't be loaded, the app continues without it. All features work if tracking (ATT) is not allowed.
+- Firebase Cloud Messaging (replies to inquiries).
+- OpenStreetMap (map tiles; Overpass API for place names).
+- Apple geocoding (place names).
+
+5. Regional differences
+Same features in all regions (12 languages). In the UK and Switzerland, the Google ad consent form is shown first (not distributed in the EU).
+AI text quality outside Japanese is not guaranteed.
+Age range: only where the law requires it (e.g. California AB 1043; isEligibleForAgeFeatures is true), the app uses the Declared Age Range API. Under 13 cannot use the app; ages 13-17 cannot use the AI features and points, and see non-personalized ads. The age range stays on the device: not sent, stored or used for analytics. Elsewhere, no prompt is shown.
+
+6. Regulated industries / third-party material
+Not a regulated industry. Map data: OpenStreetMap (ODbL), attribution shown on the map.
+
+7. In-App Purchase
+The app has no In-App Purchases.
+AI is free up to a monthly amount. Optionally, points earned in the developer's free games can be exchanged for extra AI usage on the points web page. Points cannot be bought.
