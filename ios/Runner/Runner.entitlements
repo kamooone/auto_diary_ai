@@ -5,6 +5,9 @@
 	<!-- プッシュ通知(お問い合わせの返信)。配布用のビルドでは、Xcodeが production に置き換える -->
 	<key>aps-environment</key>
 	<string>development</string>
+	<!-- 年齢の区分(Declared Age Range API。docs/age_signal.md) -->
+	<key>com.apple.developer.declared-age-range</key>
+	<true/>
 	<key>com.apple.security.application-groups</key>
 	<array>
 		<string>group.com.kazusa.autodiaryai.autoDiaryAi</string>

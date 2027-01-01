@@ -1,6 +1,7 @@
 import AppTrackingTransparency
 import CoreLocation
 import CoreMotion
+import DeclaredAgeRange
 import FirebaseCore
 import FirebaseMessaging
 import Flutter
@@ -71,6 +72,121 @@ import UserNotifications
     TrackingAuthorization.shared.registerChannel(
       messenger: engineBridge.applicationRegistrar.messenger()
     )
+
+    AgeSignal.shared.registerChannel(
+      messenger: engineBridge.applicationRegistrar.messenger()
+    )
+  }
+}
+
+/// 年齢の区分(カリフォルニア州 AB 1043 などへの対応。仕様は docs/age_signal.md)
+///
+/// AppleのDeclared Age Range APIで、年齢の範囲を受け取り、両端を含む年齢にして返す
+/// (`{"lower": 整数, "upper": 整数かnull}`)。
+/// - 法律で必要な地域・アカウント(isEligibleForAgeFeatures が true)のときだけ、範囲を求める。
+///   それ以外(日本など)では、確認の画面を出さないよう、何も求めずに nil を返す
+/// - 共有を断られた・使えないiOS(26.2より前)・失敗のときも、エラーにせず nil を返す
+/// - 区分は、返すだけ。ログにも残さず、保存しない
+final class AgeSignal {
+  static let shared = AgeSignal()
+
+  private static let channelName = "auto_diary_ai/age_signal"
+
+  /// アプリが区切りにする年齢(13歳未満・13〜15歳・16〜17歳・18歳以上)
+  private static let ageGates = [13, 16, 18]
+
+  private var channel: FlutterMethodChannel?
+
+  private init() {}
+
+  func registerChannel(messenger: FlutterBinaryMessenger) {
+    let channel = FlutterMethodChannel(
+      name: AgeSignal.channelName,
+      binaryMessenger: messenger
+    )
+
+    channel.setMethodCallHandler { call, result in
+      switch call.method {
+      case "get":
+        AgeSignal.get(result: result)
+      default:
+        result(FlutterMethodNotImplemented)
+      }
+    }
+
+    self.channel = channel
+  }
+
+  private static func get(result: @escaping FlutterResult) {
+    // 対象かを調べる isEligibleForAgeFeatures は、iOS 26.2 から
+    guard #available(iOS 26.2, *) else {
+      result(nil)
+      return
+    }
+
+    Task { @MainActor in
+      result(await AgeSignal.requestRange())
+    }
+  }
+
+  @available(iOS 26.2, *)
+  @MainActor
+  private static func requestRange() async -> [String: Any]? {
+    do {
+      guard try await AgeRangeService.shared.isEligibleForAgeFeatures else {
+        return nil
+      }
+      guard let viewController = AgeSignal.topViewController() else {
+        return nil
+      }
+
+      let response = try await AgeRangeService.shared.requestAgeRange(
+        ageGates: ageGates[0], ageGates[1], ageGates[2],
+        in: viewController
+      )
+
+      guard case let .sharing(range) = response else {
+        return nil
+      }
+      return AgeSignal.inclusiveRange(lower: range.lowerBound, upper: range.upperBound)
+    } catch {
+      NSLog("年齢の区分を受け取れません")
+      return nil
+    }
+  }
+
+  /// Appleの範囲を、両端を含む年齢にする
+  ///
+  /// - lowerBound: 超えている区切りの年齢(含む)。nil は、いちばん低い区切り(13)より下 → 0
+  /// - upperBound: nil は上限なし。値は「超えていない区切りの年齢」(含まない)と説明されているが、
+  ///   公式のサンプルには、含むとも読めるもの(upperBound < 18 で18歳未満)がある。
+  ///   区切りの年齢(13・16・18)と同じ値なら、含まない上限とみなして1を引く。
+  ///   それ以外(12・15・17 など)は、含む上限として、そのまま使う。
+  ///   どちらの意味で来ても、13歳未満・13〜17歳・18歳以上の判定は変わらない
+  static func inclusiveRange(lower: Int?, upper: Int?) -> [String: Any] {
+    var upperInclusive: Int? = upper
+    if let upper = upper, ageGates.contains(upper) {
+      upperInclusive = upper - 1
+    }
+
+    return [
+      "lower": lower ?? 0,
+      "upper": upperInclusive.map { $0 as Any } ?? NSNull(),
+    ]
+  }
+
+  /// 確認の画面を出すための、いちばん手前の画面
+  @MainActor
+  private static func topViewController() -> UIViewController? {
+    let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+    let window =
+      scenes.flatMap { $0.windows }.first { $0.isKeyWindow }
+      ?? scenes.flatMap { $0.windows }.first
+    var top = window?.rootViewController
+    while let presented = top?.presentedViewController {
+      top = presented
+    }
+    return top
   }
 }
 
