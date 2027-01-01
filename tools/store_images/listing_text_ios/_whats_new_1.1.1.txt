@@ -1,0 +1,75 @@
+■App Store の「このバージョンの新機能」(1.1.1。12言語)
+App Store Connect の各言語のページに、それぞれ貼る(言語ごとに入力が要る)。
+内容: 写真の全画面表示、地図を開くときの広告をやめた、一部の地域の法律に合わせた年齢の扱い、細かな改善
+
+【日本語】
+・日記の写真をタップすると、全画面で見られるようになりました(日記の詳細・作成・編集)
+・地図を開くときに、広告が出ないようにしました
+・一部の地域(アメリカのカリフォルニア州など)の法律に合わせて、年齢に応じた扱いを追加しました
+・そのほか、細かな改善を行いました
+
+【英語(米国)】
+- Tap a photo in a diary to view it full screen (diary details, writing and editing).
+- Ads no longer appear when you open the map.
+- Added age-appropriate handling required by law in some regions (such as California, USA).
+- Other minor improvements.
+
+【簡体字中国語】
+・点击日记中的照片，即可全屏查看（日记详情、写日记、编辑）。
+・打开地图时不再显示广告。
+・根据部分地区（如美国加利福尼亚州）的法律，新增了按年龄区分的处理。
+・其他细节改进。
+
+【繁体字中国語】
+・點擊日記中的照片，即可全螢幕查看（日記詳情、寫日記、編輯）。
+・開啟地圖時不再顯示廣告。
+・依照部分地區（如美國加州）的法律，新增了依年齡區分的處理。
+・其他細節改進。
+
+【韓国語】
+・일기의 사진을 탭하면 전체 화면으로 볼 수 있습니다(일기 상세·작성·편집).
+・지도를 열 때 광고가 나오지 않도록 했습니다.
+・일부 지역(미국 캘리포니아주 등)의 법률에 맞춰, 연령에 따른 처리를 추가했습니다.
+・그 밖의 세부 개선을 했습니다.
+
+【ベトナム語】
+• Chạm vào ảnh trong nhật ký để xem toàn màn hình (chi tiết, viết và chỉnh sửa nhật ký).
+• Không còn hiển thị quảng cáo khi mở bản đồ.
+• Bổ sung cách xử lý phù hợp với độ tuổi theo quy định pháp luật ở một số khu vực (như bang California, Hoa Kỳ).
+• Các cải tiến nhỏ khác.
+
+【ポルトガル語(ブラジル)】
+• Toque em uma foto do diário para vê-la em tela cheia (detalhes, criação e edição do diário).
+• Os anúncios não aparecem mais ao abrir o mapa.
+• Adicionamos um tratamento adequado à idade, exigido por lei em algumas regiões (como a Califórnia, EUA).
+• Outras pequenas melhorias.
+
+【スペイン語(スペイン)】
+• Toca una foto del diario para verla a pantalla completa (detalles, creación y edición del diario).
+• Ya no aparecen anuncios al abrir el mapa.
+• Hemos añadido un tratamiento adecuado a la edad, exigido por ley en algunas regiones (como California, EE. UU.).
+• Otras pequeñas mejoras.
+
+【インドネシア語】
+• Ketuk foto di diary untuk melihatnya layar penuh (detail, penulisan, dan pengeditan diary).
+• Iklan tidak lagi muncul saat membuka peta.
+• Menambahkan penanganan sesuai usia yang diwajibkan hukum di beberapa wilayah (seperti California, AS).
+• Perbaikan kecil lainnya.
+
+【ヒンディー語】
+• डायरी की फ़ोटो पर टैप करके उसे पूरी स्क्रीन पर देखें (डायरी का विवरण, लिखना और संपादन)।
+• मैप खोलते समय अब विज्ञापन नहीं दिखते।
+• कुछ क्षेत्रों (जैसे अमेरिका का कैलिफ़ोर्निया) के क़ानून के अनुसार, उम्र के हिसाब से व्यवस्था जोड़ी गई है।
+• अन्य छोटे सुधार।
+
+【ドイツ語】
+• Tippe auf ein Foto im Tagebuch, um es im Vollbild anzusehen (Tagebuchdetails, Schreiben und Bearbeiten).
+• Beim Öffnen der Karte wird keine Werbung mehr angezeigt.
+• Altersgerechte Einschränkungen hinzugefügt, wie sie in einigen Regionen gesetzlich vorgeschrieben sind (z. B. Kalifornien, USA).
+• Weitere kleine Verbesserungen.
+
+【フランス語】
+• Touchez une photo du journal pour l'afficher en plein écran (détails, rédaction et modification du journal).
+• Les publicités n'apparaissent plus à l'ouverture de la carte.
+• Ajout d'un traitement adapté à l'âge, exigé par la loi dans certaines régions (comme la Californie, États-Unis).
+• Autres améliorations mineures.
